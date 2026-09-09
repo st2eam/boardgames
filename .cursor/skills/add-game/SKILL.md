@@ -1,11 +1,17 @@
 ---
 name: add-game
-description: Add new board games, DLCs, expansions, or variants to The Game Shelf project. Use when user asks to add a game, create game content, or set up a new game entry. Includes bilingual rules.md, flow.json, and SVG diagrams at key mechanics. Score trackers: only multi-player running totals — see add-score-tracker.
+description: "Add new board games, DLCs, expansions, or variants to The Game Shelf project. Use when user asks to add a game, create game content, or set up a new game entry. Includes bilingual rules.md, flow.json, key-mechanic SVGs, and the required hybrid-interactive-rules pass. Score trackers: only multi-player running totals — see add-score-tracker."
 ---
 
 # Adding Games to The Game Shelf
 
 Complete guide for adding game content: standalone games, DLCs/expansions, and standalone variants.
+
+## Required companion skill
+
+Every new-game task **must also read and apply** [`hybrid-interactive-rules`](../hybrid-interactive-rules/SKILL.md), even when the user does not separately ask for page design. Its content audit and completion checks ensure the game's complete rules and interactive flow form one cohesive experience on the canonical game page.
+
+Applying the companion skill does not mean creating bespoke React code for every game. If the shared hybrid rule experience already supports the new game's rule shapes, configure and verify that path. Add reusable UI or content schema only when the new game exposes a genuine unsupported pattern.
 
 ## Quick Reference
 
@@ -34,7 +40,7 @@ If rules can't be found, leave `rules.md` with only the heading — don't guess.
 ```
 content/games/{slug}/
 ├── meta.json       # required
-├── flow.json       # required — single bilingual decision tree
+├── flow.json       # required — bilingual teaching data rendered on the rule page
 ├── score.json      # only if multi-player running totals — see add-score-tracker
 ├── trainer.json    # if applicable — trainer config
 ├── calculator.json # if applicable — score calculator config (e.g., riichi fan/fu)
@@ -191,7 +197,7 @@ The order in this file determines display order on the homepage (sorted alphabet
 
 ### Step 6: Create flow.json (REQUIRED)
 
-Every game **must** have an interactive decision tree. A flow is a **directed graph** — each node is a rule snippet with jump options, allowing players to quickly navigate rules during gameplay.
+Every game **must** have interactive teaching data rendered directly on its canonical rule page. `flow.json` is a **directed graph** — each node is a rule snippet with jump options, allowing players to quickly navigate rules during gameplay. It does not create or justify a separate `/flow/` page or an interactive-flow button.
 
 Place `flow.json` in the game's root directory (not inside locale folders):
 
@@ -253,6 +259,16 @@ A good flow typically covers these topics (adapt to the game):
 6. **Game end / 游戏结束** — win/loss conditions
 
 Aim for **5–15 nodes**. Fewer is better for simple games; complex games may need more. Every node should link to at least one other node (no dead ends except terminal nodes like "Game End").
+
+### Step 6a: Apply the hybrid interactive-rules pass (REQUIRED)
+
+After both locale rules and `flow.json` are drafted, apply [`hybrid-interactive-rules`](../hybrid-interactive-rules/SKILL.md):
+
+1. Audit the objective, setup, turn loop, branches, references, scoring, end conditions, and exceptions across `rules.md` and `flow.json`.
+2. Resolve factual or bilingual drift at the content source.
+3. Confirm the catalog card opens the canonical game page and that page immediately presents interactive teaching together with the complete readable rules.
+4. Select only the interaction patterns justified by this game. Prefer the shared renderer; do not add slug-specific UI merely to satisfy this step.
+5. Confirm no `/flow/` route, flow button, or catalog flow chip is added; include the companion skill's mobile, keyboard, accessibility, reduced-motion, export, TOC, metadata, and chat checks in final verification.
 
 ### Step 6b: Evaluate and create score.json (if applicable)
 
@@ -404,7 +420,10 @@ The `prebuild` script (`scripts/generate-game-data.mjs`) auto-generates `public/
 - [ ] New game appears on homepage
 - [ ] Clicking the card opens the correct rule page
 - [ ] Language switcher works on the rule page
-- [ ] Decision tree loads and navigates correctly
+- [ ] Complete rules and the interactive flow coexist coherently on the canonical game page
+- [ ] No separate `/flow/` page, interactive-flow button, or catalog flow chip exists
+- [ ] Interactive setup / stages / branches / references load and navigate correctly where applicable
+- [ ] Hybrid rule interactions work on mobile and keyboard, including reduced motion
 - [ ] Score tracker works (if score.json added)
 - [ ] Play table works (if play.json added): lobby → start → finish a round; host cannot see AI/remote hands
 - [ ] AI chat works with game-specific mode (tests rule context injection)
@@ -573,6 +592,8 @@ If you're adding a DLC to a game that was previously standalone (no `family` fie
 - [ ] `zh/rules.md` written (matching English content)
 - [ ] Key-mechanic SVG diagrams in `public/images/rules/{slug}/` (see `rule-svg-diagrams` skill)
 - [ ] `flow.json` created at game root with bilingual title/content/label (**required**)
+- [ ] `hybrid-interactive-rules` applied: content audited, canonical page integration confirmed, and no unnecessary game-specific UI added
+- [ ] Catalog entry opens the inline interactive teaching directly; no flow-only route or CTA was created
 - [ ] `score.json` evaluated — **default skip**; created only per add-score-tracker gate
 - [ ] `trainer.json` evaluated — created if game has trainable skills
 - [ ] `calculator.json` added for games with score calculators (if applicable)
@@ -580,7 +601,7 @@ If you're adding a DLC to a game that was previously standalone (no `family` fie
 - [ ] Slug registered in `content/games/index.json`
 - [ ] `README.md` / `README-en.md` 文首规模数字已按 `print-project-stats` 更新（无游戏清单）
 - [ ] `npm run build` succeeds (`npm run test:bbge` if playable)
-- [ ] Visual check: card renders, links work, decision tree works, AI chat works; Play first in header if `hasPlay`
+- [ ] Visual check: card renders; links, hybrid rules, mobile/keyboard flow, and AI chat work; Play first in header if `hasPlay`
 - [ ] Reminded user about missing cover / `bggRank` / `price`; applied BGG fallback for rank if still unanswered
 
 ---

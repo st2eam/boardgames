@@ -14,6 +14,7 @@ interface Props {
   lobby: LobbyState | null;
   shareUrl: string;
   roomStatus?: "connecting" | "open" | "disconnected" | "failed";
+  roomStatusDetail?: string;
   lan?: boolean;
   displayName: string;
   onDisplayName: (v: string) => void;
@@ -138,6 +139,7 @@ export function LobbyView({
   lobby,
   shareUrl,
   roomStatus = "open",
+  roomStatusDetail,
   lan = false,
   displayName,
   onDisplayName,
@@ -211,17 +213,13 @@ export function LobbyView({
       </div>
 
       <div className="flex shrink-0 items-start gap-2 border-b border-emerald-200 bg-emerald-50 px-4 py-2.5 text-emerald-900">
-        <span
-          className={`mt-1 h-2 w-2 shrink-0 rounded-full ${roomReady ? "bg-emerald-500" : "animate-pulse bg-amber-500"}`}
-          aria-hidden="true"
-        />
+        <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
         <div className="min-w-0 text-xs leading-relaxed">
           <p className="font-semibold">
             {zh ? "房主浏览器主持本局" : "The host browser runs this match"}
           </p>
           <p className="text-emerald-800/80">
-            {inviteStatus}
-            {roomReady && (zh ? " 房主关闭页面后，房间会结束。" : " Closing the host page ends the room.")}
+            {zh ? "房主关闭页面后，房间会结束。" : "Closing the host page ends the room."}
           </p>
         </div>
       </div>
@@ -231,7 +229,7 @@ export function LobbyView({
         </p>
       )}
 
-      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_minmax(0,1fr)] gap-3 overflow-hidden p-2.5 sm:gap-4 sm:p-4 lg:grid-cols-[minmax(0,1fr)_280px] lg:grid-rows-1">
+      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_minmax(0,1fr)] gap-3 overflow-hidden p-2.5 sm:gap-4 sm:p-4 sm:max-lg:landscape:grid-cols-[minmax(0,1fr)_minmax(11rem,34%)] sm:landscape:grid-rows-1 lg:grid-cols-[minmax(0,1fr)_280px] lg:grid-rows-1">
         <div className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-border bg-white/95 shadow-sm">
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3 sm:space-y-4 sm:p-4">
           {stakes && (
@@ -370,7 +368,6 @@ export function LobbyView({
                   disabled={!roomReady}
                   className="min-w-0 flex-1 truncate rounded-lg border border-border bg-surface px-3 py-2.5 text-xs text-stone-600"
                   value={roomReady ? shareUrl : ""}
-                  placeholder={inviteStatus}
                 />
                 <button
                   type="button"
@@ -381,7 +378,12 @@ export function LobbyView({
                   {zh ? "复制" : "Copy"}
                 </button>
               </div>
-              {copyResult?.url === shareUrl && (
+              {!roomReady && (
+                <p role="status" className="mt-1 text-xs text-stone-600">
+                  {inviteStatus} {roomStatusDetail}
+                </p>
+              )}
+              {roomReady && copyResult?.url === shareUrl && (
                 <p role="status" className="mt-1 text-xs text-stone-600">
                   {copyResult.copied
                     ? (zh ? "已复制邀请链接" : "Invite copied")

@@ -79,7 +79,9 @@ export function PlayPageClient({
         gameName={gameName}
         pluginId={pluginId}
         edition={edition}
+        key={room ?? "host"}
         roomIdFromUrl={room}
+        lanInvite={search.get("network") === "lan"}
         loadApiKey={loadApiKey}
         createDeepSeekSeat={getLlmSeatFactory(pluginId, locale, slug)}
       />

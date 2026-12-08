@@ -1,6 +1,6 @@
 # BBGE 邀请联机规范
 
-BBGE 的在线对局继续采用 **GitHub Pages 静态导出 + PeerJS P2P**。没有游戏服务器、观战、主机迁移或跨设备持久房间；插件也不得感知网络。
+公网对局由 GitHub Pages 提供静态页面，使用 PeerJS 建立 WebRTC 数据通道。局域网模式由 `npm run preview:lan` 托管同一静态导出，并以同源 WebSocket 转发房间消息。房主浏览器主持对局，关闭页面即结束房间。
 
 ## 分层
 
@@ -9,12 +9,11 @@ PlayShell（UI / AI 调度）
         ↓
 room-controller（房主权威、握手、恢复、revision）
         ↓
-peer-transport（PeerJS 生命周期与超时）
-        ↓
-HostSession → GamePlugin（规则、投影视图、胜负）
+        ├─ PeerJS / LAN WebSocket（生命周期与超时）
+        └─ HostSession → GamePlugin（规则、投影视图、胜负）
 ```
 
-- `bbge/network/` 只传输未知类型消息，不读取规则或私有手牌。
+- `bbge/network/` 校验 v2 消息封装。局域网服务为连接分配 ID，并按连接定向转发；游戏规则、座位权限和私有视图由房主浏览器处理。
 - `bbge/ui/src/room-controller.ts` 维护座位与连接绑定、恢复令牌和单调 revision。
 - `HostSession` 是唯一能够应用动作与生成每位玩家私有投影视图的权威。
 - 插件只能处理合法 `Action` 与状态，禁止导入网络或浏览器 API。
@@ -49,9 +48,9 @@ HostSession → GamePlugin（规则、投影视图、胜负）
 
 ## 生命周期与体验
 
-- PeerJS transport 必须暴露 `connecting`、`open`、`disconnected`、`failed` 状态。
+- 界面在等待传输时显示建房或入房进度。传输层提供 `open`、`disconnected`、`failed` 状态。
 - 建房及访客连接/握手各有约 15 秒超时；房间未成功创建前禁止复制邀请链接。
-- 访客断线后使用退避重连，同时提供显式“重新连接”按钮和 P2P/NAT 限制说明。
+- 已入房的访客短暂掉线后退避重连，大厅和对局都提供“重新连接”按钮。公网信令暂时断开时，已开启的 WebRTC 数据通道可以继续传输。
 - 访客发送动作后显示短暂 pending，并在确认、拒绝或较新 revision 抵达时解除，避免重复点击。
 - 纯 P2P 无 TURN 凭据，企业网络或复杂 NAT 下可能无法建立 WebRTC 连接；这是可见、可重试的限制，而不是无限加载状态。
 
@@ -60,4 +59,4 @@ HostSession → GamePlugin（规则、投影视图、胜负）
 1. 协议或控制器改动必须补充 `messages.test.ts` 或 `room-controller.test.ts`。
 2. 至少覆盖：版本校验、座位绑定、防伪造动作、revision 去重、动作确认/拒绝、恢复令牌。
 3. 修改 `PlayShell` 联机 UI 时，保留 host-authoritative 边界，且提供失败与重试状态。
-4. 运行 `npm run test:bbge`、`npm run lint`、`npm run build`；邀请链路至少用两独立浏览器验收一次。
+4. 运行 `npm run test:bbge`、`npm run lint`、`npm run build`，构建后运行 `npm run test:network`。局域网测试使用实际网卡地址并阻断外网请求，公网测试使用 PeerJS。

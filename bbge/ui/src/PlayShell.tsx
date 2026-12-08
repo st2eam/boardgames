@@ -5,7 +5,7 @@ import type { Action, Event } from "@bbge/core";
 import { createRng } from "@bbge/core";
 import { HostSession, type AiChatMessage, type LobbyState } from "@bbge/runtime";
 import type { AiSeat } from "@bbge/ai";
-import type { PeerRoomGuest, PeerRoomHost } from "@bbge/network";
+import type { RoomGuestTransport, RoomHostTransport } from "@bbge/network";
 import {
   maxPlayersForMode,
   minPlayersForMode,
@@ -41,6 +41,7 @@ export interface PlayShellProps {
   /** Initial Love Letter edition (lobby can change). */
   edition?: string;
   roomIdFromUrl?: string | null;
+  lanInvite?: boolean;
   loadApiKey: () => Promise<string | null>;
   /** Shelf-provided LLM seat factory for this plugin (Action + optional speak). */
   createDeepSeekSeat?: (id: string, apiKey: string) => AiSeat;
@@ -283,6 +284,7 @@ export function PlayShell({
   pluginId,
   edition: editionProp,
   roomIdFromUrl,
+  lanInvite = false,
   loadApiKey,
   createDeepSeekSeat,
 }: PlayShellProps) {
@@ -349,7 +351,8 @@ export function PlayShell({
   const [guestStatus, setGuestStatus] = useState<
     "connecting" | "joined" | "error"
   >("connecting");
-  const [hostRoomReady, setHostRoomReady] = useState(false);
+  const [hostRoomStatus, setHostRoomStatus] = useState<"connecting" | "open" | "disconnected" | "failed">("connecting");
+  const [lanHost, setLanHost] = useState(false);
   const [guestActionPending, setGuestActionPending] = useState(false);
   const [guestRetryNonce, setGuestRetryNonce] = useState(0);
 
@@ -367,10 +370,19 @@ export function PlayShell({
   const playLogRef = useRef<PlayLogEntry[]>([]);
   const aiRef = useRef<Map<string, AiSeat>>(new Map());
   const llmSeatIdsRef = useRef<Set<string>>(new Set());
-  const peerRef = useRef<PeerRoomHost | PeerRoomGuest | null>(null);
+  const hostTransportRef = useRef<RoomHostTransport | null>(null);
+  const guestTransportRef = useRef<RoomGuestTransport | null>(null);
   const hostRoomRef = useRef<HostRoomController | null>(null);
   const guestRoomRef = useRef<GuestRoomController | null>(null);
-  const reconnectTimerRef = useRef<number | null>(null);
+  const reconnectAttempts = useRef(0);
+  const guestHasJoined = useRef(false);
+  const pendingActionRef = useRef<string | null>(null);
+  const pendingActionTimer = useRef<number | undefined>(undefined);
+  const clearPendingAction = useCallback(() => {
+    window.clearTimeout(pendingActionTimer.current);
+    pendingActionRef.current = null;
+    setGuestActionPending(false);
+  }, []);
   const aiRunning = useRef(false);
   const autoAdvanceRunning = useRef(false);
   const localSeatIdsRef = useRef<Set<string>>(new Set([hostId]));
@@ -476,13 +488,13 @@ export function PlayShell({
         hostRoomRef.current?.broadcastChat(msg);
         tick();
       } else {
-        const guest = peerRef.current as PeerRoomGuest | null;
+        const guest = guestTransportRef.current;
         const ctl = guestRoomRef.current;
-        if (!guest || !ctl) return;
+        if (!guest || !ctl || guestStatus !== "joined") return;
         guest.send(ctl.chatRequest(msg.text, msg.at));
       }
     },
-    [isHost, tick],
+    [isHost, tick, guestStatus],
   );
 
   /** AI table talk: LLM speak, else first-person event bubble (e.g. Guard guess). */
@@ -521,7 +533,7 @@ export function PlayShell({
     const prefix = mod.roomIdPrefix ?? "bbge";
     const rid = newRoomId(prefix);
     queueMicrotask(() => setRoomId(rid));
-    queueMicrotask(() => setHostRoomReady(false));
+    queueMicrotask(() => setHostRoomStatus("connecting"));
     const session = new HostSession(mod.plugin, {
       seed: newSeed(),
       hostPlayerId: hostId,
@@ -536,16 +548,22 @@ export function PlayShell({
     queueMicrotask(() => setMyId(hostId));
     tick();
 
-    let cancelled = false;
+    const attempt = new AbortController();
+    const seats = aiRef.current;
+    const llmSeats = llmSeatIdsRef.current;
     (async () => {
       try {
-        const { createPeerRoomHost } = await import("@bbge/network");
-        const host = await createPeerRoomHost(rid, { timeoutMs: 15_000 });
-        if (cancelled) {
+        const { createPeerRoomHost, createLanRoomHost, detectLanServer } = await import("@bbge/network");
+        const useLan = await detectLanServer(attempt.signal);
+        if (attempt.signal.aborted) return;
+        setLanHost(useLan);
+        const createHost = useLan ? createLanRoomHost : createPeerRoomHost;
+        const host = await createHost(rid, { signal: attempt.signal });
+        if (attempt.signal.aborted) {
           host.destroy();
           return;
         }
-        peerRef.current = host;
+        hostTransportRef.current = host;
         hostRoomRef.current = new HostRoomController({
           session,
           transport: host,
@@ -573,30 +591,27 @@ export function PlayShell({
           },
         });
         host.onStatus((status, reason) => {
-          setHostRoomReady(status === "open");
-          if (status === "failed") setError(locale === "zh" ? `联机房间创建失败：${reason ?? "未知错误"}` : `Room failed: ${reason ?? "Unknown error"}`);
+          setHostRoomStatus(status);
+          if (reason) setError(locale === "zh" ? `联机房间：${reason}` : `Room: ${reason}`);
+          else if (status === "open") setError(null);
         });
-        setHostRoomReady(true);
-      } catch (e) {
-        setHostRoomReady(false);
-        setError(
-          e instanceof Error
-            ? `PeerJS: ${e.message}`
-            : "PeerJS connection failed",
-        );
+      } catch (error) {
+        if (attempt.signal.aborted) return;
+        setHostRoomStatus("failed");
+        const reason = error instanceof Error ? error.message : String(error);
+        setError(locale === "zh" ? `创建联机房间失败：${reason}` : `Could not create the room: ${reason}`);
       }
     })();
 
     return () => {
-      cancelled = true;
-      peerRef.current?.destroy();
-      peerRef.current = null;
+      attempt.abort();
       hostRoomRef.current?.destroy();
       hostRoomRef.current = null;
+      hostTransportRef.current?.destroy();
+      hostTransportRef.current = null;
       sessionRef.current = null;
-      aiRef.current.clear();
-      llmSeatIdsRef.current.clear();
-      setHostRoomReady(false);
+      seats.clear();
+      llmSeats.clear();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isHost, pluginId]);
@@ -618,10 +633,32 @@ export function PlayShell({
 
   useEffect(() => {
     if (isHost || !roomIdFromUrl) return;
-    let cancelled = false;
+    const attempt = new AbortController();
+    let active = true;
+    let handshakeTimer: number | undefined;
+    let reconnectTimer: number | undefined;
+    const stop = () => {
+      active = false;
+      window.clearTimeout(handshakeTimer);
+      guestTransportRef.current?.destroy();
+      guestTransportRef.current = null;
+    };
+    const fail = (reason: string, recover = true) => {
+      if (!active) return;
+      stop();
+      clearPendingAction();
+      setGuestStatus("error");
+      setError(reason);
+      if (recover && guestHasJoined.current && reconnectAttempts.current < 3) {
+        const delay = 1500 * 2 ** reconnectAttempts.current++;
+        reconnectTimer = window.setTimeout(() => setGuestRetryNonce((value) => value + 1), delay);
+      }
+    };
     queueMicrotask(() => {
+      if (!active) return;
       setGuestStatus("connecting");
-      setGuestActionPending(false);
+      setError(null);
+      clearPendingAction();
     });
     const applySync = (sync: {
       phase: "lobby" | "playing" | "finished";
@@ -653,25 +690,28 @@ export function PlayShell({
       if (gc && typeof gc.smallBlind === "number" && typeof gc.bigBlind === "number" && typeof gc.startingStack === "number") {
         setStakes({ smallBlind: gc.smallBlind, bigBlind: gc.bigBlind, startingStack: gc.startingStack });
       }
-      setGuestActionPending(false);
+      clearPendingAction();
     };
     const handleUpdate = (update: GuestRoomUpdate) => {
-      if (!update) return;
+      if (!active || !update) return;
       if (update.type === "joined") {
+        window.clearTimeout(handshakeTimer);
+        guestHasJoined.current = true;
+        reconnectAttempts.current = 0;
+        setError(null);
         setMyId(update.playerId);
         setControllingId(update.playerId);
         setGuestStatus("joined");
         applySync(update.sync);
       } else if (update.type === "sync") {
         applySync(update.sync);
-      } else if (update.type === "accepted") {
-        setGuestActionPending(false);
-      } else if (update.type === "rejected") {
-        setGuestActionPending(false);
-        setError(update.error);
+      } else if (update.type === "accepted" || update.type === "rejected") {
+        if (pendingActionRef.current === update.clientActionId) {
+          clearPendingAction();
+          if (update.type === "rejected") setError(update.error);
+        }
       } else if (update.type === "joinRejected") {
-        setGuestStatus("error");
-        setError(locale === "zh" ? `无法加入：${update.error}` : `Cannot join: ${update.error}`);
+        fail(locale === "zh" ? `无法加入：${update.error}` : `Cannot join: ${update.error}`, false);
       } else if (update.type === "chat") {
         setChat((items) => items.some((item) => item.at === update.message.at && item.playerId === update.message.playerId && item.text === update.message.text) ? items : [...items, update.message]);
       } else if (update.type === "aiPresence") {
@@ -687,54 +727,50 @@ export function PlayShell({
     };
     const connect = async () => {
       try {
-        const { createPeerRoomGuest } = await import("@bbge/network");
-        const guest = await createPeerRoomGuest(roomIdFromUrl, { timeoutMs: 15_000 });
-        if (cancelled) {
+        const { createPeerRoomGuest, createLanRoomGuest } = await import("@bbge/network");
+        const createGuest = lanInvite ? createLanRoomGuest : createPeerRoomGuest;
+        const guest = await createGuest(roomIdFromUrl, { signal: attempt.signal });
+        if (!active) {
           guest.destroy();
           return;
         }
-        peerRef.current = guest;
-        const ctl = new GuestRoomController(pluginId, roomIdFromUrl);
+        guestTransportRef.current = guest;
+        const ctl = guestRoomRef.current ?? new GuestRoomController(pluginId, roomIdFromUrl);
         guestRoomRef.current = ctl;
-        guest.onMessage((msg) => handleUpdate(ctl.handle(msg)));
+        guest.onMessage((message) => handleUpdate(ctl.handle(message)));
         guest.onStatus((status, reason) => {
           if (status === "open") return;
-          setGuestActionPending(false);
-          setGuestStatus("error");
-          setError(locale === "zh" ? `与房主断开：${reason ?? "连接已关闭"}。可重新连接；纯 P2P 在复杂网络下可能无法直连。` : `Disconnected from host: ${reason ?? "connection closed"}. Retry; pure P2P may fail on restrictive networks.`);
-          if (!reconnectTimerRef.current) {
-            reconnectTimerRef.current = window.setTimeout(() => {
-              reconnectTimerRef.current = null;
-              if (!cancelled) {
-                setGuestStatus("connecting");
-                setGuestRetryNonce((value) => value + 1);
-              }
-            }, 1_500);
-          }
+          fail(locale === "zh" ? `与房主断开：${reason ?? "连接已关闭"}` : `Disconnected from host: ${reason ?? "Connection closed"}`);
         });
-        guest.send(ctl.joinRequest(displayNameRef.current || (locale === "zh" ? "玩家" : "Player")));
-      } catch (e) {
-        setGuestStatus("error");
-        setError(
-          e instanceof Error
-            ? locale === "zh"
-              ? `加入失败：${e.message}（请确认房主页面仍开着，且链接里的房间号一致）`
-              : `Join failed: ${e.message}`
-            : "join failed",
-        );
+        if (!active) return;
+        handshakeTimer = window.setTimeout(() => {
+          fail(locale === "zh"
+            ? "等待房主确认入房超时。请确认房主页面仍开着，并让双方刷新到同一版本后重试。"
+            : "The host did not confirm your seat. Keep the host page open and retry with both pages on the same version.");
+        }, 15_000);
+        if (!guest.send(ctl.joinRequest(displayNameRef.current || (locale === "zh" ? "玩家" : "Player")))) {
+          fail(locale === "zh" ? "连接已关闭，请重新连接。" : "Connection closed. Reconnect to retry.");
+        }
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        fail(locale === "zh" ? `加入失败：${reason}` : `Join failed: ${reason}`);
       }
     };
     void connect();
     return () => {
-      cancelled = true;
-      peerRef.current?.destroy();
-      peerRef.current = null;
-      guestRoomRef.current = null;
-      if (reconnectTimerRef.current) window.clearTimeout(reconnectTimerRef.current);
-      reconnectTimerRef.current = null;
+      attempt.abort();
+      stop();
+      window.clearTimeout(reconnectTimer);
+      window.clearTimeout(pendingActionTimer.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isHost, roomIdFromUrl, pluginId, guestRetryNonce]);
+  }, [isHost, roomIdFromUrl, pluginId, lanInvite, guestRetryNonce, clearPendingAction]);
+
+  const reconnectGuest = () => {
+    reconnectAttempts.current = 0;
+    setGuestStatus("connecting");
+    setGuestRetryNonce((value) => value + 1);
+  };
 
   const resolveAiSeat = async (
     seatId: string,
@@ -1375,14 +1411,18 @@ export function PlayShell({
 
   const onDispatch = (action: Action) => {
     if (!isHost) {
-      const guest = peerRef.current as PeerRoomGuest | null;
+      const guest = guestTransportRef.current;
       const ctl = guestRoomRef.current;
-      if (!guest || !ctl) {
-        setError(locale === "zh" ? "尚未连接到房主" : "Not connected to host");
-        return;
-      }
+      if (!guest || !ctl || guestStatus !== "joined" || pendingActionRef.current) return;
+      const request = ctl.actionRequest(action);
+      if (!guest.send(request)) return;
+      pendingActionRef.current = request.payload.clientActionId;
       setGuestActionPending(true);
-      guest.send(ctl.actionRequest(action));
+      pendingActionTimer.current = window.setTimeout(() => {
+        clearPendingAction();
+        setError(locale === "zh" ? "未收到操作确认，正在重新同步…" : "The action was not confirmed. Resyncing…");
+        reconnectGuest();
+      }, 8000);
       return;
     }
     const s = sessionRef.current;
@@ -1413,7 +1453,10 @@ export function PlayShell({
   const shareUrl = (() => {
     if (typeof window === "undefined" || !roomId) return "";
     const url = new URL(window.location.href);
+    if (lanHost && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) return "";
     url.searchParams.set("room", roomId);
+    if (lanHost) url.searchParams.set("network", "lan");
+    else url.searchParams.delete("network");
     if (edition) url.searchParams.set("edition", edition);
     return url.toString();
   })();
@@ -1454,7 +1497,8 @@ export function PlayShell({
             locale={locale}
             lobby={lobby}
             shareUrl={shareUrl}
-            roomReady={hostRoomReady}
+            roomStatus={hostRoomStatus}
+            lan={lanHost}
             displayName={displayName}
             onDisplayName={setDisplayName}
             onDisplayNameCommit={onHostDisplayNameCommit}
@@ -1555,8 +1599,8 @@ export function PlayShell({
                 : "Connecting to host…"
               : guestStatus === "error"
                 ? zhUi
-                  ? "连接失败。请重试；纯 P2P 在公司网络或严格 NAT 下可能无法直连。"
-                  : "Connection failed. Retry; pure P2P can fail on restrictive networks."
+                  ? lanInvite ? "连接失败。请确认设备在同一局域网，且房主页面仍开着。" : "连接失败。请确认房主页面仍开着，并重试。"
+                  : lanInvite ? "Connection failed. Check that both devices are on the same network and the host page is open." : "Connection failed. Check that the host page is open and retry."
                 : zhUi
                   ? "已进入房间 · 等待房主开战…"
                 : "In lobby · waiting for host to start…"}
@@ -1585,11 +1629,7 @@ export function PlayShell({
           {guestStatus === "error" && (
             <button
               type="button"
-              onClick={() => {
-                setError(null);
-                setGuestStatus("connecting");
-                setGuestRetryNonce((value) => value + 1);
-              }}
+              onClick={reconnectGuest}
               className="mt-3 w-fit cursor-pointer rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-white hover:bg-accent-dark"
             >
               {zhUi ? "重新连接" : "Reconnect"}
@@ -1651,6 +1691,19 @@ export function PlayShell({
         </div>
       )}
 
+      {phase !== "lobby" && !isHost && guestStatus !== "joined" && (
+        <div role="status" className="flex shrink-0 items-center justify-between gap-2 rounded-xl bg-surface px-4 py-2 text-sm text-primary-dark">
+          {guestStatus === "connecting"
+            ? (zhUi ? "正在重新连接房主…" : "Reconnecting to the host…")
+            : (zhUi ? "与房主的连接已断开" : "Disconnected from host")}
+          {guestStatus === "error" && (
+            <button type="button" onClick={reconnectGuest} className="cursor-pointer font-semibold underline">
+              {zhUi ? "重新连接" : "Reconnect"}
+            </button>
+          )}
+        </div>
+      )}
+
       {(phase === "playing" || phase === "finished") && view != null ? (
         <div className="relative min-h-0 flex-1 overflow-hidden">
           {!isHost && guestActionPending && (
@@ -1665,6 +1718,7 @@ export function PlayShell({
               myId={controllingId}
               disabled={
                 Boolean(hotseatHandoffId) ||
+                (!isHost && guestStatus !== "joined") ||
                 guestActionPending ||
                 thinkingIds.length > 0 &&
                 !(

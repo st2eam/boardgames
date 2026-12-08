@@ -70,6 +70,20 @@ describe("v2 room controller", () => {
     expect(guest.joinRequest("Player").payload.resumeToken).toBe("resume-1234567890");
   });
 
+  it("does not give the same connection multiple seats", () => {
+    const session = new HostSession(plugin, { seed: "test", hostPlayerId: "host" });
+    session.addHumanSeat("host", "Host");
+    const fake = fakeHost();
+    new HostRoomController({ session, transport: fake.transport, maxSeats: 3 });
+    const request = { type: "joinRequest", protocolVersion: ROOM_PROTOCOL_VERSION, payload: { name: "Guest" } } as const;
+
+    fake.receive(request);
+    fake.receive(request);
+
+    expect(session.getLobby().seats.map((seat) => seat.name)).toEqual(["Host", "Guest"]);
+    expect(fake.sent.filter(({ message }) => message.type === "joinAccepted")).toHaveLength(1);
+  });
+
   it("reads a changing seat cap when the host switches editions", () => {
     const session = new HostSession(plugin, { seed: "test", hostPlayerId: "host" });
     session.addHumanSeat("host", "Host");

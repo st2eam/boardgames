@@ -36,6 +36,12 @@ Rules:
 | `build` | `next build` | static export under `out/` |
 | `postbuild` | `generate-sw-precache.mjs`, `generate-seo.mjs` | SW precache list, sitemap/robots |
 
+`node scripts/build-cached.mjs` (also `npm run build:cached`) can reuse a completed
+local `out/` when the working files, environment, npm installation and export
+still match. Its first run or any cache miss runs the complete pipeline. Use
+`npm run build` for CI, to refresh remote fonts, or after editing files directly
+inside `node_modules`.
+
 ## Layers
 
 | Path | Role |

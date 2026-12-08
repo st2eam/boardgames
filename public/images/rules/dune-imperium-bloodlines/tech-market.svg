@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img">
+  <title>技术市场 / Tech market</title>
+  <style>
+    text { fill: #5d4037; font: 19px "PingFang SC", "Microsoft YaHei", sans-serif; text-anchor: middle }
+    .zh { fill: #795c51; font-size: 17px }
+    .lift { fill: #f5e8ca; stroke: #a27523; stroke-width: 2 }
+  </style>
+  <rect width="720" height="260" rx="16" fill="#fafaf5"/>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#a27523"/>
+    </marker>
+  </defs>
+
+  <defs>
+    <g id="stack">
+      <rect x="-37" y="-24" width="74" height="60" rx="6" fill="#e4d9ca" stroke="#8d6e63"/>
+      <rect x="-40" y="-30" width="74" height="60" rx="6" fill="#fff" stroke="#8d6e63" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect x="20" y="38" width="405" height="184" rx="14" fill="#fff" stroke="#dbccbe" stroke-width="2"/>
+  <rect x="490" y="38" width="210" height="184" rx="14" fill="#fff" stroke="#dbccbe" stroke-width="2"/>
+  <text x="222" y="71">Tech market · 技术市场</text>
+  <use href="#stack" x="106" y="128"/>
+  <use href="#stack" x="222" y="128"/>
+  <use href="#stack" x="339" y="128"/>
+  <text x="106" y="135">2</text><text x="339" y="135">4</text>
+  <rect class="lift" x="182" y="98" width="74" height="60" rx="6"/>
+  <text x="219" y="135">3</text>
+  <path d="M263 170C330 205 453 203 515 148" fill="none" stroke="#a27523" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="161" y="202" class="zh">翻开同一叠下一块</text>
+  <text x="595" y="71">Your supply</text>
+  <text x="595" y="96" class="zh">个人供应区</text>
+  <rect class="lift" x="558" y="111" width="74" height="60" rx="6"/>
+  <text x="595" y="147">3</text>
+  <text x="595" y="202">3 − 1 − 1 = 1 香料</text>
+</svg>

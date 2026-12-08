@@ -5,6 +5,8 @@
 
 *Dune: Imperium – Uprising* is a standalone deck-building and worker-placement game. It shares the core Agent / Reveal structure of *Dune: Imperium* but adds **Spies**, **Contracts**, and **Sandworms**. This guide covers the standard competitive 1–4 player game; six-player team rules use the separate supplement.
 
+When adding Bloodlines, see the [expansion rules](../dune-imperium-bloodlines/) for Sardaukar Commanders, the Tech Module, and six-player setup.
+
 <!-- rule-section: game-objective -->
 ## Game Objective
 

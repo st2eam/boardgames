@@ -73,6 +73,9 @@ function main() {
       if (hasFile(slug, join(locale, "tutorial.md"))) {
         urls.push(urlEntry(abs(`/${locale}/games/${slug}/tutorial/`)));
       }
+      if (hasFile(slug, "rankings.json")) {
+        urls.push(urlEntry(abs(`/${locale}/games/${slug}/rankings/`)));
+      }
       if (hasFile(slug, "calculator.json")) {
         urls.push(
           urlEntry(abs(`/${locale}/games/${slug}/calculator/`), { priority: "0.5" })

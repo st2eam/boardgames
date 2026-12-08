@@ -5,6 +5,7 @@ import type {
   CalculatorConfig,
   PlayConfig,
 } from "@/types/game";
+import type { Rankings } from "@/types/rankings";
 import { loadJson, loadMarkdown, fileExists } from "./markdown";
 
 const metaCache = new Map<string, GameMeta>();
@@ -32,6 +33,14 @@ export class GameRepository {
 
   static getTutorial(slug: string, locale: string): string | null {
     return this.hasTutorial(slug, locale) ? loadMarkdown(slug, locale, "tutorial.md") : null;
+  }
+
+  static hasRankings(slug: string): boolean {
+    return fileExists(slug, "rankings.json");
+  }
+
+  static getRankings(slug: string): Rankings | null {
+    return this.hasRankings(slug) ? loadJson<Rankings>(slug, "rankings.json") : null;
   }
 
   static async getScoreConfig(slug: string): Promise<ScoreConfig | null> {

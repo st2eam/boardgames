@@ -1,3 +1,5 @@
+import { rankingCopy } from "@/features/rankings/copy";
+import type { RankingLocale } from "@/types/rankings";
 import { MarkdownRenderer } from "@/features/rules/MarkdownRenderer";
 import { RulesToc } from "@/features/rules/RulesToc";
 import { stripRuleDocumentMarkers } from "@/lib/content/ruleMarkers";
@@ -7,14 +9,15 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 interface Props {
-  locale: string;
+  locale: RankingLocale;
   gameName: string;
   markdown: string;
   coverSrc?: string;
+  rankingsHref?: string;
   games: { slug: string; name: string }[];
 }
 
-export async function TutorialReader({ locale, gameName, markdown, coverSrc, games }: Props) {
+export async function TutorialReader({ locale, gameName, markdown, coverSrc, rankingsHref, games }: Props) {
   const t = await getTranslations({ locale, namespace: "game" });
   const [firstLesson] = extractToc(markdown);
 
@@ -39,14 +42,21 @@ export async function TutorialReader({ locale, gameName, markdown, coverSrc, gam
             <span className="mt-1 block text-lg font-medium tracking-normal text-accent-light sm:mt-2 sm:text-2xl">{gameName}</span>
           </h1>
           <p className="mt-4 max-w-prose text-pretty text-base leading-relaxed text-primary-light sm:pr-14">{t("tutorialDescription")}</p>
-          {firstLesson && (
-            <a href={`#${firstLesson.id}`} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent-light px-4 text-sm font-bold text-primary-dark hover:bg-white">
-              {t("tutorialStart")}
-              <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 5v14m-5-5 5 5 5-5" />
-              </svg>
-            </a>
-          )}
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {firstLesson && (
+              <a href={`#${firstLesson.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent-light px-4 text-sm font-bold text-primary-dark hover:bg-white">
+                {t("tutorialStart")}
+                <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 5v14m-5-5 5 5 5-5" />
+                </svg>
+              </a>
+            )}
+            {rankingsHref && (
+              <Link href={rankingsHref} className="inline-flex min-h-11 items-center rounded-lg border border-primary-light/55 px-4 text-sm font-semibold text-white hover:bg-white/10">
+                {rankingCopy[locale].title}
+              </Link>
+            )}
+          </div>
         </div>
         {coverSrc && (
           <Image

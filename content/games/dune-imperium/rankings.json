@@ -1,0 +1,1501 @@
+{
+  "cards": [
+    {
+      "id": "25",
+      "tier": "S",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/25/uprising-spy-network",
+      "zh": {
+        "name": "间谍网络（Spy Network）",
+        "note": "取得时派间谍，揭示有 2 说服力和 1 剑；场上至少两枚间谍时还能收一枚换密谋牌。适合间谍转议席或密谋。"
+      },
+      "en": {
+        "name": "Spy Network",
+        "note": "Places a Spy on acquisition and reveals for two Persuasion and a sword. At two or more Spies, one can be recalled for Intrigue. An efficient spy, Council, or Intrigue buy."
+      },
+      "style": "spies"
+    },
+    {
+      "id": "28",
+      "tier": "S",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/28/uprising-undercover-asset",
+      "zh": {
+        "name": "卧底线人（Undercover Asset）",
+        "note": "三种常用入口，特使行动可跳过地点的影响力门槛。适合抢先做运输、进穴地或帝国特权；水、香料和宇宙索费用照付。"
+      },
+      "en": {
+        "name": "Undercover Asset",
+        "note": "Three useful icons and permission to bypass an influence requirement can bring forward Shipping, Sietch Tabr, or Imperial Privilege. Normal space costs still apply."
+      },
+      "style": "alliances"
+    },
+    {
+      "id": "48",
+      "tier": "S",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/48/uprising-shishakli",
+      "zh": {
+        "name": "希沙克利（Shishakli）",
+        "note": "特使面删牌换摸牌，揭示两剑，弗雷曼羁绊还推影响力。适合薄牌库、弗雷曼沙虫，也能靠揭示争关键战。"
+      },
+      "en": {
+        "name": "Shishakli",
+        "note": "Trash and draw on an Agent turn, or reveal for two swords and a Fremen Bond influence bump. Fits thin decks, worms, and key fights."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "80",
+      "tier": "S",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/80/bloodlines-quash-rebellion",
+      "zh": {
+        "name": "镇压叛乱（Quash Rebellion）",
+        "note": "特使面给 2 宇宙索，揭示两剑，萨多卡在冲突时再给 2 说服力。适合早三特使、萨多卡和命令。"
+      },
+      "en": {
+        "name": "Quash Rebellion",
+        "note": "Two Solari as an Agent card and two swords on Reveal, plus two Persuasion with a commander in the Conflict. Great for Swordmaster and Sardaukar Command."
+      },
+      "style": "command"
+    },
+    {
+      "id": "184",
+      "tier": "S",
+      "cost": 7,
+      "source": "https://dunecardshub.com/cards/184/uprising-interstellar-trade",
+      "module": "choam",
+      "zh": {
+        "name": "星际贸易（Interstellar Trade）",
+        "note": "入手给合约，特使面推进任意派系，揭示说服力随已完成合约数量增长。适合合约议席买分，先检查合约真的完得成。"
+      },
+      "en": {
+        "name": "Interstellar Trade",
+        "note": "Provides a contract, flexible influence, and Persuasion per completed contract. A premium CHOAM engine when the contracts are already flowing."
+      },
+      "style": "contracts"
+    },
+    {
+      "id": "537",
+      "tier": "S",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/537/uprising-prepare-the-way",
+      "module": "reserve",
+      "zh": {
+        "name": "暗中准备（Prepare the Way）",
+        "note": "储备牌常驻，2 说服力兼具城市与兰兹拉德入口，姐妹会到 2 后特使面还能抽牌。适合薄牌库和议席购牌。"
+      },
+      "en": {
+        "name": "Prepare the Way",
+        "note": "Always-available two Persuasion with City and Landsraad access; at two Bene Gesserit influence it also draws on an Agent visit. A strong thin-deck buy."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "538",
+      "tier": "S",
+      "cost": 9,
+      "source": "https://dunecardshub.com/cards/538/uprising-the-spice-must-flow",
+      "module": "reserve",
+      "zh": {
+        "name": "香料永流传（The Spice Must Flow）",
+        "note": "取得立即给 1 分，即使本局再也摸不到它也能兑现。适合终局冲分和议席购牌；开局还可多次洗牌时留意成长牌。"
+      },
+      "en": {
+        "name": "The Spice Must Flow",
+        "note": "An immediate point even when you will never draw it. A Council endgame staple, with a real opportunity cost early when an engine card could cycle several times."
+      },
+      "style": "council"
+    },
+    {
+      "id": "14",
+      "tier": "A",
+      "cost": 1,
+      "source": "https://dunecardshub.com/cards/14/uprising-weirding-woman",
+      "zh": {
+        "name": "秘术女子（Weirding Woman）",
+        "note": "另一张姐妹会牌在场时，派完特使还能回手再用或留下揭示。适合姐妹会过牌与薄牌库。单独拿也有城市、贸易和揭示战力。"
+      },
+      "en": {
+        "name": "Weirding Woman",
+        "note": "Another Bene Gesserit card in play lets it return to hand after placing an Agent. Great for Bene Gesserit cycling, with two useful icons and a sword even before the synergy is online."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "27",
+      "tier": "A",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/27/uprising-desert-survival",
+      "zh": {
+        "name": "沙漠求生（Desert Survival）",
+        "note": "便宜的贸易入口加删牌，适合买来精简牌库，顺手打采香料格。留作揭示也有说服力与剑。"
+      },
+      "en": {
+        "name": "Desert Survival",
+        "note": "Cheap Spice Trade access and trashing can improve a thin deck while visiting the desert. Reveal still gives a sword and Persuasion."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "30",
+      "tier": "A",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/30/uprising-bene-gesserit-operative",
+      "zh": {
+        "name": "姐妹会特工（Bene Gesserit Operative）",
+        "note": "打出时派间谍，场上已有两枚间谍则揭示额外给 2 说服力。适合姐妹会间谍和议席购牌，不宜把全部间谍太早收光。"
+      },
+      "en": {
+        "name": "Bene Gesserit Operative",
+        "note": "Place a Spy as an Agent action, or reveal for two extra Persuasion when two Spies are already out. A natural fit for Bene Gesserit and Council buying."
+      },
+      "style": "council"
+    },
+    {
+      "id": "32",
+      "tier": "A",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/32/uprising-maula-pistol",
+      "zh": {
+        "name": "毛拉手枪（Maula Pistol）",
+        "note": "城市与贸易入口附带摸牌，打完还能维持手牌规模。适合薄牌库与弗雷曼标签，特使和揭示两面都可用。"
+      },
+      "en": {
+        "name": "Maula Pistol",
+        "note": "City or Spice Trade access with a draw keeps your options open. A flexible cantrip for thin decks and Fremen tags."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "34",
+      "tier": "A",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/34/uprising-northern-watermaster",
+      "zh": {
+        "name": "北方水务官（Northern Watermaster）",
+        "note": "派特使直接补水，揭示羁绊能给 2 香料。适合沙虫、研究站和弗雷曼构筑，水已充足时按羁绊价值估算。"
+      },
+      "en": {
+        "name": "Northern Watermaster",
+        "note": "Direct water on an Agent turn and two spice from Fremen Bond support worms or Research Station. With plenty of water, buy for the Bond."
+      },
+      "style": "fremen"
+    },
+    {
+      "id": "35",
+      "tier": "A",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/35/uprising-covert-operation",
+      "zh": {
+        "name": "秘密行动（Covert Operation）",
+        "note": "当特使面让每个对手弃一张牌，揭示可一次派两枚间谍。适合间谍铺网，早揭示能给后续行动留通路。"
+      },
+      "en": {
+        "name": "Covert Operation",
+        "note": "The Agent side makes each opponent discard, while Reveal places two Spies. Best for building a Spy network you will actually use."
+      },
+      "style": "spies"
+    },
+    {
+      "id": "37",
+      "tier": "A",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/37/uprising-double-agent",
+      "zh": {
+        "name": "双面间谍（Double Agent）",
+        "note": "派特使顺便在去过的地点布间谍，对手有间谍也能布。适合重复踩同一关键城市或贸易格。"
+      },
+      "en": {
+        "name": "Double Agent",
+        "note": "Leaves a Spy connected to your destination even at an observation post with an opposing Spy. Good for repeatedly accessing a contested City or Spice Trade space."
+      },
+      "style": "spies"
+    },
+    {
+      "id": "38",
+      "tier": "A",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/38/uprising-guild-envoy",
+      "zh": {
+        "name": "宇航公会使节（Guild Envoy）",
+        "note": "四派系入口很全，弃公会牌可换两张。适合多线同盟和公会弃牌，没法付弃牌成本时别只数图标。"
+      },
+      "en": {
+        "name": "Guild Envoy",
+        "note": "Four faction icons plus a two-card payoff when discarding Guild make it useful for alliances and Guild cycling. The discard is a real cost."
+      },
+      "style": "guild"
+    },
+    {
+      "id": "43",
+      "tier": "A",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/43/uprising-guild-spy",
+      "zh": {
+        "name": "宇航公会间谍（Guild Spy）",
+        "note": "取得派间谍，买到香料永流传的揭示回合可顺便推进间谍所在派系。适合间谍加议席买分，9 说服力难到时价值下降。"
+      },
+      "en": {
+        "name": "Guild Spy",
+        "note": "Places a Spy and turns a Spice Must Flow purchase into influence with factions you are spying on. Powerful in Council scoring with a planned network."
+      },
+      "style": "council"
+    },
+    {
+      "id": "44",
+      "tier": "A",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/44/uprising-dangerous-rhetoric",
+      "zh": {
+        "name": "危险言辞（Dangerous Rhetoric）",
+        "note": "打出可立刻推进任意派系，随后销毁自己。适合补最后一级影响力或抢同盟，也可留作普通揭示。"
+      },
+      "en": {
+        "name": "Dangerous Rhetoric",
+        "note": "One use of flexible influence followed by trashing itself is excellent for a threshold or an Alliance swing. Keep the ordinary Reveal when the faction bump can wait."
+      },
+      "style": "alliances"
+    },
+    {
+      "id": "47",
+      "tier": "A",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/47/uprising-smuggler-s-haven",
+      "zh": {
+        "name": "走私者庇护所（Smuggler’s Haven）",
+        "note": "能把 4 香料直接变成 1 分，监视造物主格时揭示又能补香料。适合间谍香料买分。"
+      },
+      "en": {
+        "name": "Smuggler’s Haven",
+        "note": "Converts four spice into a point and can refill spice on Reveal with a Spy on a Maker space. Use it as a payoff for a sustainable spice engine."
+      },
+      "style": "tech"
+    },
+    {
+      "id": "49",
+      "tier": "A",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/49/uprising-paracompass",
+      "zh": {
+        "name": "罗盘（Paracompass）",
+        "note": "特使面给 2 宇宙索，已有议席并拿到剑术大师后揭示说服力更高。适合双升级后的高费购牌，尚未升级时回报偏低。"
+      },
+      "en": {
+        "name": "Paracompass",
+        "note": "Two Solari on the Agent side, with stronger Reveal Persuasion after Council and Swordmaster. Fits a double-upgrade buying deck."
+      },
+      "style": "council"
+    },
+    {
+      "id": "51",
+      "tier": "A",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/51/uprising-sardaukar-coordination",
+      "zh": {
+        "name": "萨多卡协同（Sardaukar Coordination）",
+        "note": "能把本回合新征兵送进冲突，揭示按皇帝牌数量加剑。适合皇帝军事；部署效果只写了新兵，别把它当成可额外调军营的战斗图标。"
+      },
+      "en": {
+        "name": "Sardaukar Coordination",
+        "note": "Deploys troops recruited that turn and scales Reveal swords with Emperor cards. Good for Emperor combat. This effect does not itself grant extra garrison deployment."
+      },
+      "style": "command"
+    },
+    {
+      "id": "53",
+      "tier": "A",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/53/uprising-truthtrance",
+      "zh": {
+        "name": "真言出神（Truthtrance）",
+        "note": "覆盖四派系，能让缺外交入口的牌库继续推进同盟。适合多线派系，买前点名接下来真正会去的格。"
+      },
+      "en": {
+        "name": "Truthtrance",
+        "note": "All four faction icons solve an access gap for alliance play. Buy when you can name the spaces the extra flexibility will open."
+      },
+      "style": "alliances"
+    },
+    {
+      "id": "58",
+      "tier": "A",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/58/uprising-tread-in-darkness",
+      "zh": {
+        "name": "潜行暗处（Tread in Darkness）",
+        "note": "预先打出另一张姐妹会牌后能删牌摸牌，揭示也有 2 说服力和剑。适合姐妹会过牌和议席购牌。"
+      },
+      "en": {
+        "name": "Tread in Darkness",
+        "note": "With another Bene Gesserit card in play it trashes and draws; Reveal gives two Persuasion and a sword. Fits cycling and Council purchases."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "60",
+      "tier": "A",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/60/uprising-spacing-guild-s-favor",
+      "zh": {
+        "name": "宇航公会的青睐（Spacing Guild’s Favor）",
+        "note": "被弃置时给 2 香料，揭示还能花香料换影响力。适合公会弃牌经济接同盟，有稳定弃牌手段时最值。"
+      },
+      "en": {
+        "name": "Spacing Guild’s Favor",
+        "note": "Discarding it creates two spice, and Reveal can spend spice on flexible influence. Best in a Guild discard deck that can trigger it deliberately."
+      },
+      "style": "guild"
+    },
+    {
+      "id": "62",
+      "tier": "A",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/62/uprising-subversive-advisor",
+      "zh": {
+        "name": "颠覆顾问（Subversive Advisor）",
+        "note": "取得时派间谍，走准派系格可把通常一级推进变成两级，随后销毁牌。适合抢同盟；先选能真正转为分数的派系。"
+      },
+      "en": {
+        "name": "Subversive Advisor",
+        "note": "Places a Spy, then turns a faction visit into two influence before trashing itself. A targeted alliance swing when the double bump scores."
+      },
+      "style": "alliances"
+    },
+    {
+      "id": "63",
+      "tier": "A",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/63/uprising-leadership",
+      "zh": {
+        "name": "领导力（Leadership）",
+        "note": "战场已有沙虫时特使面能随虫摸牌，揭示把多张剑牌凑成爆发。适合沙虫争战、剑牌构筑。"
+      },
+      "en": {
+        "name": "Leadership",
+        "note": "Draws for worms already in the Conflict or amplifies a sword-heavy Reveal. Fits active worm play and a genuinely combat-oriented deck."
+      },
+      "style": "fremen"
+    },
+    {
+      "id": "64",
+      "tier": "A",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/64/uprising-in-high-places",
+      "zh": {
+        "name": "高层人脉（In High Places）",
+        "note": "取得时派间谍；姐妹会联动能摸牌并派间谍，揭示时可收两枚换 3 说服力。适合间谍议席购牌。"
+      },
+      "en": {
+        "name": "In High Places",
+        "note": "A Spy on acquisition, a Bene Gesserit draw-and-Spy combo, and a two-Spy conversion into three extra Persuasion. Strong for Council buying with spare Spies."
+      },
+      "style": "council"
+    },
+    {
+      "id": "65",
+      "tier": "A",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/65/uprising-strike-fleet",
+      "zh": {
+        "name": "突击舰队（Strike Fleet）",
+        "note": "召回过间谍就立刻征三兵，揭示有三剑。适合间谍军争，选战斗格能把征到的兵当轮投进去。"
+      },
+      "en": {
+        "name": "Strike Fleet",
+        "note": "A Spy recall enables three recruits and Reveal offers three swords. Strong for spy combat, especially when the Agent lands on a Combat space."
+      },
+      "style": "combat"
+    },
+    {
+      "id": "69",
+      "tier": "A",
+      "cost": 6,
+      "source": "https://dunecardshub.com/cards/69/uprising-corrinth-city",
+      "zh": {
+        "name": "科林斯城（Corrinth City）",
+        "note": "揭示给 5 宇宙索或花 5 直接入议席，之后还能把手牌和宇宙索转成分。适合经济与议席；接近终局才买时小心摸不到。"
+      },
+      "en": {
+        "name": "Corrinth City",
+        "note": "Reveal yields five Solari or lets you buy the Council seat directly; its Agent side can convert hand cards and cash into a point. Buy with time to cycle it."
+      },
+      "style": "council"
+    },
+    {
+      "id": "70",
+      "tier": "A",
+      "cost": 6,
+      "source": "https://dunecardshub.com/cards/70/uprising-stilgar-the-devoted",
+      "zh": {
+        "name": "虔诚的斯蒂尔格（Stilgar, the Devoted）",
+        "note": "特使面征两兵，揭示说服力随场上弗雷曼牌数量增长。适合弗雷曼羁绊转高费购牌，缺同族牌时六费偏贵。"
+      },
+      "en": {
+        "name": "Stilgar, the Devoted",
+        "note": "Recruits twice or generates Persuasion per Fremen card in play. Strong Fremen high-cost buying after you have built the tags."
+      },
+      "style": "council"
+    },
+    {
+      "id": "73",
+      "tier": "A",
+      "cost": 6,
+      "source": "https://dunecardshub.com/cards/73/uprising-price-is-no-object",
+      "zh": {
+        "name": "不计代价（Price Is No Object）",
+        "note": "取得时先返宇宙索，特使面可用钱买牌进手。适合经济转即时构筑，前提是不会因此错过必要的议席或剑术大师。"
+      },
+      "en": {
+        "name": "Price Is No Object",
+        "note": "Refunds Solari on acquisition and can spend cash to buy a card into hand. Strong for fast cycling once your key upgrades are funded."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "74",
+      "tier": "A",
+      "cost": 7,
+      "source": "https://dunecardshub.com/cards/74/uprising-long-live-the-fighters",
+      "zh": {
+        "name": "战士万岁（Long Live the Fighters）",
+        "note": "从牌库顶三张里分别摸、弃、删来加速薄牌库，揭示还有高战力。适合弗雷曼军争和删牌，牌库不足三张时特使效果落空。"
+      },
+      "en": {
+        "name": "Long Live the Fighters",
+        "note": "Draws, discards, and trashes across the top three cards, with a strong combat Reveal. A premium Fremen thinner when the deck still has three cards."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "75",
+      "tier": "A",
+      "cost": 8,
+      "source": "https://dunecardshub.com/cards/75/uprising-overthrow",
+      "zh": {
+        "name": "推翻统治（Overthrow）",
+        "note": "拿牌立即摸密谋，四派系入口可每次多推进一级。适合终局多线同盟，若买完来不及再摸，按立即所得与直接 1 分比较。"
+      },
+      "en": {
+        "name": "Overthrow",
+        "note": "An immediate Intrigue and double faction moves on four icons make a strong alliance engine. Compare its immediate value with a guaranteed point late."
+      },
+      "style": "alliances"
+    },
+    {
+      "id": "76",
+      "tier": "A",
+      "cost": 8,
+      "source": "https://dunecardshub.com/cards/76/uprising-steersman",
+      "zh": {
+        "name": "领航员（Steersman）",
+        "note": "取得就推公会，特使面摸牌并召回另一名已在版图上的特使，揭示又补香料。适合公会经济和晚进战；先算昂贵的买入还能在本局摸到几次。"
+      },
+      "en": {
+        "name": "Steersman",
+        "note": "Acquisition advances the Guild. Playing it draws a card and recalls another Agent already on the board, while Reveal yields spice. Useful for Guild economy and late placement if it will cycle."
+      },
+      "style": "guild"
+    },
+    {
+      "id": "77",
+      "tier": "A",
+      "cost": 6,
+      "source": "https://dunecardshub.com/cards/77/bloodlines-pointing-the-way",
+      "zh": {
+        "name": "指明道路（Pointing the Way）",
+        "note": "沙虫在场时特使面给密谋，命令揭示还能推进任意派系。适合沙虫转同盟、议席命令。两个门槛都不稳定时，费用偏高。"
+      },
+      "en": {
+        "name": "Pointing the Way",
+        "note": "Turns an existing worm into Intrigue and a Command Reveal into flexible influence. Strong when worms or Council Command are already reliable."
+      },
+      "style": "fremen"
+    },
+    {
+      "id": "78",
+      "tier": "A",
+      "cost": 8,
+      "source": "https://dunecardshub.com/cards/78/bloodlines-possible-futures",
+      "zh": {
+        "name": "可能的未来（Possible Futures）",
+        "note": "取得就给水，特使面能选影响力或两兵，姐妹会联动可兼得。适合高说服力的双派系构筑；终局买不到再摸机会时先算立即收益。"
+      },
+      "en": {
+        "name": "Possible Futures",
+        "note": "An immediate water and a choice of influence or two recruits become both with Bene Gesserit support. A premium dual-faction buy with time to cycle."
+      },
+      "style": "combat"
+    },
+    {
+      "id": "82",
+      "tier": "A",
+      "cost": 1,
+      "source": "https://dunecardshub.com/cards/82/bloodlines-sandwalk",
+      "zh": {
+        "name": "踏沙（Sandwalk）",
+        "note": "能把当回合至少两香料的采集转成一次额外摸牌，弗雷曼羁绊还补说服力。适合造物主采香料和薄弗雷曼牌库。"
+      },
+      "en": {
+        "name": "Sandwalk",
+        "note": "Draws when the turn produces at least two spice and adds Persuasion through Fremen Bond. Cheap support for Maker visits or a lean Fremen deck."
+      },
+      "style": "tech"
+    },
+    {
+      "id": "83",
+      "tier": "A",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/83/bloodlines-sardaukar-standard",
+      "zh": {
+        "name": "萨多卡制式（Sardaukar Standard）",
+        "note": "销毁时可从公共供应拿备用指挥官和技能。适合萨多卡；先确认备用仍在，并且手上有可靠的删牌入口。"
+      },
+      "en": {
+        "name": "Sardaukar Standard",
+        "note": "Trashing it recruits the banked commander and grants a skill. Strong for Sardaukar if the bank still has its piece and you can reliably trash the card."
+      },
+      "style": "command"
+    },
+    {
+      "id": "86",
+      "tier": "A",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/86/bloodlines-shrouded-counsel",
+      "zh": {
+        "name": "计中计（Shrouded Counsel）",
+        "note": "间谍入口可摸密谋，命令揭示又能删牌。适合间谍加高说服力薄牌库；别在命令很少触发时按稳定删牌估价。"
+      },
+      "en": {
+        "name": "Shrouded Counsel",
+        "note": "Spy access provides Intrigue, and Command at Reveal provides trashing. Strong for high-Persuasion Spy decks, weaker below the Command threshold."
+      },
+      "style": "council"
+    },
+    {
+      "id": "87",
+      "tier": "A",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/87/bloodlines-southern-faith",
+      "zh": {
+        "name": "南方信仰（Southern Faith）",
+        "note": "可摸牌，已有姐妹会联动时也可推动姐妹会影响力；命令揭示补香料。适合姐妹会与弗雷曼双标签、命令经济。"
+      },
+      "en": {
+        "name": "Southern Faith",
+        "note": "Offers a draw or Bene Gesserit influence with the right setup, while Command Reveal adds spice. Fits dual-faction cycling and Command economy."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "88",
+      "tier": "A",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/88/bloodlines-arrakis-observer",
+      "zh": {
+        "name": "厄拉科斯观察站（Arrakis Observer）",
+        "note": "弃牌派潜伏间谍，弃公会牌再补 2 香料；揭示可收间谍换三剑。适合公会间谍，先保住关键格的通行。"
+      },
+      "en": {
+        "name": "Arrakis Observer",
+        "note": "Discard for Deep Cover, with two spice on a Guild discard; recall a Spy for three swords at Reveal. Use in a Guild spy deck with spare placements."
+      },
+      "style": "guild"
+    },
+    {
+      "id": "90",
+      "tier": "A",
+      "cost": 6,
+      "source": "https://dunecardshub.com/cards/90/bloodlines-choam-demands",
+      "module": "choam",
+      "zh": {
+        "name": "宇联商会的要求（CHOAM Demands）",
+        "note": "特使面可完成一个合约，累计四个后可把牌换成四派系影响力。适合高周转合约经济，合约进度慢时别提前囤。"
+      },
+      "en": {
+        "name": "CHOAM Demands",
+        "note": "Completes a contract and can cash out for broad influence after four completions. Strong in fast CHOAM play with real contract throughput."
+      },
+      "style": "contracts"
+    },
+    {
+      "id": "95",
+      "tier": "A",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/95/bloodlines-disruption-tactics",
+      "zh": {
+        "name": "扰乱战术（Disruption Tactics）",
+        "note": "特使面逼退敌方一兵，揭示可销毁换部署窗口。适合晚进战或萨多卡，把一次性部署留给能改变名次的轮次。"
+      },
+      "en": {
+        "name": "Disruption Tactics",
+        "note": "Forces an enemy retreat or trashes at Reveal for a deployment window. A cheap option for late combat or Sardaukar activation."
+      },
+      "style": "command"
+    },
+    {
+      "id": "97",
+      "tier": "A",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/97/bloodlines-elite-forces",
+      "zh": {
+        "name": "精锐部队（Elite Forces）",
+        "note": "能删手牌，删皇帝牌时还能摸密谋、征兵并获得部署。适合皇帝牌偏多的萨多卡构筑。"
+      },
+      "en": {
+        "name": "Elite Forces",
+        "note": "Trashes a hand card and turns a spare Emperor card into Intrigue, a recruit, and deployment. A flexible tool for Emperor Sardaukar."
+      },
+      "style": "command"
+    },
+    {
+      "id": "99",
+      "tier": "A",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/99/bloodlines-fremen-war-name",
+      "zh": {
+        "name": "弗雷曼战名（Fremen War Name）",
+        "note": "本回合已拿足香料时特使面征兵摸牌，揭示有 2 说服力和羁绊剑。适合采香料、弗雷曼议席军争。"
+      },
+      "en": {
+        "name": "Fremen War Name",
+        "note": "A productive spice turn adds a recruit and draw, and Reveal gives two Persuasion plus Bond swords. Good in active Fremen spice decks."
+      },
+      "style": "fremen"
+    },
+    {
+      "id": "100",
+      "tier": "A",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/100/bloodlines-holy-war",
+      "zh": {
+        "name": "圣战（Holy War）",
+        "note": "特使面消耗对手的部队并挪走相关间谍，弗雷曼羁绊揭示还能部署。适合主动军争与拆对手通行。"
+      },
+      "en": {
+        "name": "Holy War",
+        "note": "Pressures opposing troops and displaces Spies watching your destination; Fremen Bond adds a deployment window at Reveal. Useful for active combat disruption."
+      },
+      "style": "combat"
+    },
+    {
+      "id": "102",
+      "tier": "A",
+      "cost": 7,
+      "source": "https://dunecardshub.com/cards/102/bloodlines-imperial-throneship",
+      "zh": {
+        "name": "帝国王座舰（Imperial Throneship）",
+        "note": "取得推皇帝，特使面摸密谋，军营四单位时揭示还多给说服力和宇宙索。适合皇帝同盟及军营威慑。"
+      },
+      "en": {
+        "name": "Imperial Throneship",
+        "note": "Immediate Emperor influence, Intrigue on an Agent turn, and extra money and Persuasion with four garrisoned units. Strong at keeping a standing military threat."
+      },
+      "style": "command"
+    },
+    {
+      "id": "104",
+      "tier": "A",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/104/bloodlines-intelligence-training",
+      "zh": {
+        "name": "谍报训练（Intelligence Training）",
+        "note": "取得就派间谍，命令揭示能再派一枚。适合议席间谍引擎，先给每枚间谍找后续目的地。"
+      },
+      "en": {
+        "name": "Intelligence Training",
+        "note": "Spies on acquisition and on a Command Reveal build a cheap network. Best with Council Persuasion and destinations already in mind."
+      },
+      "style": "spies"
+    },
+    {
+      "id": "107",
+      "tier": "A",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/107/bloodlines-litany-against-fear",
+      "zh": {
+        "name": "无惧祷文（Litany Against Fear）",
+        "note": "回合开始可以用它先摸一张并跳过这次行动，保留特使再观察一圈。适合晚揭示或晚进战，关键格快被抢时直接落子。"
+      },
+      "en": {
+        "name": "Litany Against Fear",
+        "note": "Draws and passes from the start of your turn without spending an Agent. Useful for observing the table before a late reveal or deployment."
+      },
+      "style": "combat"
+    },
+    {
+      "id": "108",
+      "tier": "A",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/108/bloodlines-mercantile-affairs",
+      "module": "choam",
+      "zh": {
+        "name": "商业事务（Mercantile Affairs）",
+        "note": "取得时拿合约，刚完成合约的特使回合还能摸密谋。适合姐妹会合约路线，已有容易完成的合约时更强。"
+      },
+      "en": {
+        "name": "Mercantile Affairs",
+        "note": "Gets a contract on acquisition and adds Intrigue to an Agent turn that completes a contract. Strong in active Bene Gesserit contract play."
+      },
+      "style": "contracts"
+    },
+    {
+      "id": "183",
+      "tier": "A",
+      "cost": 6,
+      "source": "https://dunecardshub.com/cards/183/uprising-priority-contracts",
+      "module": "choam",
+      "zh": {
+        "name": "优先合约（Priority Contracts）",
+        "note": "特使面直接拿合约，已完成四个时可在揭示销毁换分，也可先拿香料。适合成熟合约经济。"
+      },
+      "en": {
+        "name": "Priority Contracts",
+        "note": "Sources contracts on placement and can convert itself into a point at four completions, with spice as an alternate Reveal. A mature CHOAM payoff."
+      },
+      "style": "contracts"
+    },
+    {
+      "id": "11",
+      "tier": "B",
+      "cost": 1,
+      "source": "https://dunecardshub.com/cards/11/uprising-unswerving-loyalty",
+      "zh": {
+        "name": "矢志不渝（Unswerving Loyalty）",
+        "note": "从揭示拿兵和 1 说服力，弗雷曼羁绊还能调一支已在军营或冲突中的部队。适合低费弗雷曼铺兵。没有羁绊时缺少派特使的用途。"
+      },
+      "en": {
+        "name": "Unswerving Loyalty",
+        "note": "Reveal adds a recruit and one Persuasion, and Fremen Bond can deploy or retreat a troop. Fit it into a cheap Fremen deck, where the lack of Agent access hurts less."
+      },
+      "style": "fremen"
+    },
+    {
+      "id": "12",
+      "tier": "B",
+      "cost": 1,
+      "source": "https://dunecardshub.com/cards/12/uprising-space-time-folding",
+      "zh": {
+        "name": "折叠时空（Space-Time Folding）",
+        "note": "低价补公会入口，弃公会牌时能多摸一张。适合公会弃牌过牌，手牌很紧时不必硬开。"
+      },
+      "en": {
+        "name": "Space-Time Folding",
+        "note": "Cheap Guild access with better cycling when you discard a Guild card. Use it in a Guild discard deck, where you can afford the card spent."
+      },
+      "style": "guild"
+    },
+    {
+      "id": "15",
+      "tier": "B",
+      "cost": 1,
+      "source": "https://dunecardshub.com/cards/15/uprising-sardaukar-soldier",
+      "zh": {
+        "name": "萨多卡士兵（Sardaukar Soldier）",
+        "note": "销毁后换密谋牌。适合低费城市、皇帝标签或删牌收益，后期单拿常来不及兑现。"
+      },
+      "en": {
+        "name": "Sardaukar Soldier",
+        "note": "Trashing it yields Intrigue. A cheap fit for City access, Emperor tags, or a trashing engine. A late purchase may never pay."
+      },
+      "style": "command"
+    },
+    {
+      "id": "17",
+      "tier": "B",
+      "cost": 1,
+      "source": "https://dunecardshub.com/cards/17/uprising-smuggler-s-harvester",
+      "zh": {
+        "name": "走私者采集机（Smuggler’s Harvester）",
+        "note": "低价给贸易入口，踩造物主格再补香料。适合香料转技术或加工厂，缺水时先确保有可进的造物主格。"
+      },
+      "en": {
+        "name": "Smuggler’s Harvester",
+        "note": "A low-cost Spice Trade icon with an extra spice on Maker visits. Use for Tech or Refinery money when Maker access is reliable."
+      },
+      "style": "tech"
+    },
+    {
+      "id": "19",
+      "tier": "B",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/19/uprising-maker-keeper",
+      "zh": {
+        "name": "造物主守护者（Maker Keeper）",
+        "note": "双标签且有 2 说服力；推进对应派系后，特使面补水或香料。适合姐妹会／弗雷曼双线，派系未动时按揭示牌估价。"
+      },
+      "en": {
+        "name": "Maker Keeper",
+        "note": "Two tags and two Persuasion are the floor. Faction progress unlocks water or spice on the Agent side, making it fit Bene Gesserit–Fremen hybrids."
+      },
+      "style": "fremen"
+    },
+    {
+      "id": "20",
+      "tier": "B",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/20/uprising-reliable-informant",
+      "zh": {
+        "name": "可靠线人（Reliable Informant）",
+        "note": "补公会入口并可给几个派系铺间谍，揭示还给宇宙索。适合公会起步和派系渗透。"
+      },
+      "en": {
+        "name": "Reliable Informant",
+        "note": "Guild access, a spy on one of several factions, and Solari on Reveal suit early Guild play and faction infiltration."
+      },
+      "style": "guild"
+    },
+    {
+      "id": "21",
+      "tier": "B",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/21/uprising-hidden-missive",
+      "zh": {
+        "name": "秘密信函（Hidden Missive）",
+        "note": "姐妹会到 2 后，一个兰兹拉德行动能同时征兵和摸牌。适合委员会购牌和萨多卡补兵；没到门槛前只算基础入口与揭示。"
+      },
+      "en": {
+        "name": "Hidden Missive",
+        "note": "At two Bene Gesserit influence, a Landsraad visit also recruits and draws. Useful for Council buying and Sardaukar support once the prerequisite is met."
+      },
+      "style": "command"
+    },
+    {
+      "id": "22",
+      "tier": "B",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/22/uprising-wheels-within-wheels",
+      "zh": {
+        "name": "环环相扣（Wheels Within Wheels）",
+        "note": "皇帝、公会达标后，能把间谍入口变成宇宙索或香料，揭示也能布间谍。适合多派系间谍经济。"
+      },
+      "en": {
+        "name": "Wheels Within Wheels",
+        "note": "Turns Spy access into Solari or spice after Emperor or Guild progress and can place a Spy on Reveal. Fits mixed-faction spy economy."
+      },
+      "style": "spies"
+    },
+    {
+      "id": "23",
+      "tier": "B",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/23/uprising-fedaykin-stilltent",
+      "zh": {
+        "name": "费达金蒸馏帐篷（Fedaykin Stilltent）",
+        "note": "采香料时补兵，揭示则直接给水。适合沙虫供水和贸易部署，水已经够用时看别的牌。"
+      },
+      "en": {
+        "name": "Fedaykin Stilltent",
+        "note": "Maker visits recruit, while Reveal gives water. It supports worms or Spice Trade combat, with less upside once water is plentiful."
+      },
+      "style": "fremen"
+    },
+    {
+      "id": "24",
+      "tier": "B",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/24/uprising-imperial-spymaster",
+      "zh": {
+        "name": "帝国情报总管（Imperial Spymaster）",
+        "note": "收回间谍的回合能顺手摸密谋牌。适合皇帝入口和间谍转密谋，间谍太少时触发不稳定。"
+      },
+      "en": {
+        "name": "Imperial Spymaster",
+        "note": "Converts a Spy recall into Intrigue on its Agent turn. Good for Emperor access or spy-to-Intrigue play with a replenishable Spy supply."
+      },
+      "style": "spies"
+    },
+    {
+      "id": "40",
+      "tier": "B",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/40/uprising-rebel-supplier",
+      "zh": {
+        "name": "叛军补给商（Rebel Supplier）",
+        "note": "收回间谍的那次城市行动补两支部队，揭示还给香料。适合间谍转争战，没打算召回时不宜按两兵估价。"
+      },
+      "en": {
+        "name": "Rebel Supplier",
+        "note": "A City turn that recalls a Spy recruits twice, and Reveal yields spice. Use it for spy-assisted combat when you have a recall planned."
+      },
+      "style": "spies"
+    },
+    {
+      "id": "42",
+      "tier": "B",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/42/uprising-calculus-of-power",
+      "zh": {
+        "name": "权力算计（Calculus of Power）",
+        "note": "能删弱牌，揭示还能销毁场上另一张皇帝牌换三剑。适合皇帝薄牌库和终局抢战，别为三剑随手烧掉关键入口。"
+      },
+      "en": {
+        "name": "Calculus of Power",
+        "note": "Provides trashing and can convert another Emperor card in play into three swords. Fits Emperor thinning or late combat when the sacrificed card is expendable."
+      },
+      "style": "command"
+    },
+    {
+      "id": "45",
+      "tier": "B",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/45/uprising-branching-path",
+      "zh": {
+        "name": "岔路（Branching Path）",
+        "note": "揭示有 2 说服力，姐妹会同盟能把放弃一张手中密谋牌变成新的密谋牌和香料。适合已有同盟的过牌经济。"
+      },
+      "en": {
+        "name": "Branching Path",
+        "note": "Two Persuasion is dependable, while a Bene Gesserit Alliance unlocks an Intrigue exchange with spice. Buy for a working Alliance, not a speculative one."
+      },
+      "style": "alliances"
+    },
+    {
+      "id": "55",
+      "tier": "B",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/55/uprising-public-spectacle",
+      "zh": {
+        "name": "公开表演（Public Spectacle）",
+        "note": "走间谍入口且本轮召回过间谍时能推进任意派系，揭示还可补间谍。适合间谍多线同盟。"
+      },
+      "en": {
+        "name": "Public Spectacle",
+        "note": "Spy access can turn a recall into flexible influence, while Reveal replenishes the network. Strong for spy-driven alliance play."
+      },
+      "style": "spies"
+    },
+    {
+      "id": "56",
+      "tier": "B",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/56/uprising-southern-elders",
+      "zh": {
+        "name": "南方长老（Southern Elders）",
+        "note": "另一张姐妹会牌在场可征两兵；揭示给水，弗雷曼羁绊还能给说服力。适合双标签构筑和沙虫。"
+      },
+      "en": {
+        "name": "Southern Elders",
+        "note": "A second Bene Gesserit card unlocks two recruits; Reveal gives water and Fremen Bond adds Persuasion. Strong in a true dual-faction deck."
+      },
+      "style": "fremen"
+    },
+    {
+      "id": "61",
+      "tier": "B",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/61/uprising-captured-mentat",
+      "zh": {
+        "name": "被俘的门泰特（Captured Mentat）",
+        "note": "弃牌换密谋牌和摸牌，揭示可搬动派系影响力。适合调整同盟分差，先算被减的影响力会不会害你丢分或门槛。"
+      },
+      "en": {
+        "name": "Captured Mentat",
+        "note": "Trades a discard for Intrigue and a draw, and can shift faction influence on Reveal. Use it to swing alliances after pricing what the lost influence costs."
+      },
+      "style": "alliances"
+    },
+    {
+      "id": "67",
+      "tier": "B",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/67/uprising-chani-clever-tactician",
+      "zh": {
+        "name": "智谋过人的契妮（Chani, Clever Tactician）",
+        "note": "冲突已有三单位时可摸密谋牌，揭示可撤两兵换四剑。适合低损耗军争；至少留下能让剑生效的单位，并算清被撤兵的原战力。"
+      },
+      "en": {
+        "name": "Chani, Clever Tactician",
+        "note": "Rewards a three-unit commitment with Intrigue and can retreat two troops for four swords on Reveal. Fits efficient combat if a unit remains to count swords."
+      },
+      "style": "combat"
+    },
+    {
+      "id": "71",
+      "tier": "B",
+      "cost": 6,
+      "source": "https://dunecardshub.com/cards/71/uprising-desert-power",
+      "zh": {
+        "name": "沙漠之力（Desert Power）",
+        "note": "能加速造物主格的香料收入，也能在有钩时从揭示用水叫虫。适合重沙虫；没钩、没水或关键战场仍被墙挡时别追高价。"
+      },
+      "en": {
+        "name": "Desert Power",
+        "note": "Accelerates Maker spice and can summon worms at Reveal with hooks and water. Buy for heavy worms when the wall and water budget allow."
+      },
+      "style": "fremen"
+    },
+    {
+      "id": "89",
+      "tier": "B",
+      "cost": 1,
+      "source": "https://dunecardshub.com/cards/89/bloodlines-bombast",
+      "zh": {
+        "name": "夸夸其谈（Bombast）",
+        "note": "便宜的兰兹拉德入口，命令揭示给 3 宇宙索并自删。适合议席后补钱；很难到 6 说服力时只买来补入口。"
+      },
+      "en": {
+        "name": "Bombast",
+        "note": "Cheap Landsraad access with a Command cash-out for three Solari that trashes the card. Buy for Council economy or a real icon shortage."
+      },
+      "style": "council"
+    },
+    {
+      "id": "92",
+      "tier": "B",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/92/bloodlines-corrupt-bureaucrat",
+      "module": "choam",
+      "zh": {
+        "name": "腐败官员（Corrupt Bureaucrat）",
+        "note": "被弃置时给 3 宇宙索，召回间谍的回合可拿合约。适合合约加弃牌和间谍，少了任一环都会变慢。"
+      },
+      "en": {
+        "name": "Corrupt Bureaucrat",
+        "note": "A discard gives three Solari and a Spy recall can enable a contract. It works best in CHOAM decks already set up to discard and recall."
+      },
+      "style": "contracts"
+    },
+    {
+      "id": "94",
+      "tier": "B",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/94/bloodlines-delivery-logistics",
+      "module": "choam",
+      "zh": {
+        "name": "交运物流（Delivery Logistics）",
+        "note": "入口跟着尚未完成的合约变动，揭示可选拿合约。适合低费合约周转。没有合约时别依赖它进关键格。"
+      },
+      "en": {
+        "name": "Delivery Logistics",
+        "note": "Agent icons come from your unfinished contracts and Reveal can source a contract. Cheap CHOAM support with unreliable access when the folder is empty."
+      },
+      "style": "contracts"
+    },
+    {
+      "id": "96",
+      "tier": "B",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/96/bloodlines-eliminate-allies",
+      "zh": {
+        "name": "盟友陨落（Eliminate Allies）",
+        "note": "自己提供销毁手段，销毁时征两兵。适合薄牌库、冲突前集结；从非战斗格去时先确认如何部署。"
+      },
+      "en": {
+        "name": "Eliminate Allies",
+        "note": "Can trash itself to recruit twice. Useful for thinning and combat preparation, with a separate deployment plan if needed."
+      },
+      "style": "command"
+    },
+    {
+      "id": "98",
+      "tier": "B",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/98/bloodlines-engineered-miracle",
+      "zh": {
+        "name": "精心设计的奇迹（Engineered Miracle）",
+        "note": "弃牌可补水，命令揭示时能销毁这张牌换市场上一张牌。适合议席命令、低费换高价值市场牌。"
+      },
+      "en": {
+        "name": "Engineered Miracle",
+        "note": "Turns a discard into water or a Command Reveal into a one-time market acquisition. Buy early enough to fetch a card you can use."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "101",
+      "tier": "B",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/101/bloodlines-i-believe",
+      "zh": {
+        "name": "信念（I Believe）",
+        "note": "命令揭示能征两兵，适合议席高说服力和弗雷曼。没战斗图标时让它补下轮军营。"
+      },
+      "en": {
+        "name": "I Believe",
+        "note": "A six-Persuasion Reveal recruits two. Use with Council Command or Fremen; the troops stock the garrison unless you can deploy."
+      },
+      "style": "council"
+    },
+    {
+      "id": "106",
+      "tier": "B",
+      "cost": 4,
+      "source": "https://dunecardshub.com/cards/106/bloodlines-ixian-ambassador",
+      "module": "tech",
+      "zh": {
+        "name": "伊克斯大使（Ixian Ambassador）",
+        "note": "特使面补香料，有两块技术后揭示可推进任意派系。适合技术转同盟；没有稳定购买窗口时比较普通经济牌。"
+      },
+      "en": {
+        "name": "Ixian Ambassador",
+        "note": "Spice on placement and flexible influence at Reveal with two Tech tiles. Buy after establishing a workable technology route."
+      },
+      "style": "tech"
+    },
+    {
+      "id": "181",
+      "tier": "B",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/181/uprising-cargo-runner",
+      "module": "choam",
+      "zh": {
+        "name": "货运商（Cargo Runner）",
+        "note": "已完成合约越多，特使面越能补过牌。适合前两轮已确定能连续交合约的牌库。"
+      },
+      "en": {
+        "name": "Cargo Runner",
+        "note": "Agent draws scale with completed contracts. Buy when the early sequence already supports repeated fulfillment."
+      },
+      "style": "contracts"
+    },
+    {
+      "id": "182",
+      "tier": "B",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/182/uprising-delivery-agreement",
+      "module": "choam",
+      "zh": {
+        "name": "交付协议（Delivery Agreement）",
+        "note": "可弃牌拿合约，完成四个后有一次性直接得分出口。适合合约数量快达标的牌库，成交慢时五费过重。"
+      },
+      "en": {
+        "name": "Delivery Agreement",
+        "note": "Discards for a contract and offers a one-shot point once four contracts are done. Good near the threshold, expensive before it."
+      },
+      "style": "contracts"
+    },
+    {
+      "id": "46",
+      "tier": "C",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/46/uprising-ecological-testing-station",
+      "zh": {
+        "name": "生态试验站（Ecological Testing Station）",
+        "note": "可用两水换两张，揭示弗雷曼羁绊能补一水。适合水溢出的弗雷曼；若水是叫虫预算，优先留给沙虫。"
+      },
+      "en": {
+        "name": "Ecological Testing Station",
+        "note": "Turns two water into two draws and can refund water through Fremen Bond on Reveal. Favor a water surplus, since worms and research compete for the same resource."
+      },
+      "style": "fremen"
+    },
+    {
+      "id": "66",
+      "tier": "C",
+      "cost": 5,
+      "source": "https://dunecardshub.com/cards/66/uprising-treacherous-maneuver",
+      "zh": {
+        "name": "背叛谋略（Treacherous Maneuver）",
+        "note": "要销毁自己和手里的另一张皇帝牌，才换派系双推进。适合终局夺同盟。要是为此毁掉两个高质量入口，回报经常不够。"
+      },
+      "en": {
+        "name": "Treacherous Maneuver",
+        "note": "Trashes itself and a second Emperor card for a double faction bump. Save it for a decisive alliance swing with a spare Emperor card."
+      },
+      "style": "alliances"
+    },
+    {
+      "id": "68",
+      "tier": "C",
+      "cost": 6,
+      "source": "https://dunecardshub.com/cards/68/uprising-junction-headquarters",
+      "zh": {
+        "name": "航运枢纽总部（Junction Headquarters）",
+        "note": "已有公会同盟时能把密谋牌和香料转成分，揭示面也供水和兵。适合公会同盟兑现，没拿到盟约时优先别的六费牌。"
+      },
+      "en": {
+        "name": "Junction Headquarters",
+        "note": "Converts Intrigue and spice into points with a Guild Alliance, and gives water and a recruit on Reveal. Best once the Alliance is secure."
+      },
+      "style": "alliances"
+    },
+    {
+      "id": "85",
+      "tier": "C",
+      "cost": 2,
+      "source": "https://dunecardshub.com/cards/85/bloodlines-urgent-shigawire",
+      "zh": {
+        "name": "紧急晶丝传讯（Urgent Shigawire）",
+        "note": "让本轮下一张姐妹会牌拥有所有特使图标且自带摸牌。适合有第三特使、能先后打出两张牌的姐妹会构筑。"
+      },
+      "en": {
+        "name": "Urgent Shigawire",
+        "note": "Gives your next Bene Gesserit card every Agent icon and a draw. Useful with a third Agent and a realistic two-card sequence."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "91",
+      "tier": "C",
+      "cost": 3,
+      "source": "https://dunecardshub.com/cards/91/bloodlines-command-center",
+      "zh": {
+        "name": "指挥中心（Command Center）",
+        "note": "皇帝到 2 时特使面征兵，揭示可撤两兵换 2 额外说服力。适合皇帝军事或用小战转购牌，别丢掉有把握的战斗分。"
+      },
+      "en": {
+        "name": "Command Center",
+        "note": "Emperor access recruits at two influence; Reveal can trade two retreats for extra Persuasion. Useful only when the placement or rank is expendable."
+      },
+      "style": "command"
+    }
+  ],
+  "leaders": [
+    {
+      "id": "197",
+      "tier": "S",
+      "source": "https://dunecardshub.com/cards/197/uprising-staban-tuek",
+      "zh": {
+        "name": "斯塔班·图克（Staban Tuek）",
+        "note": "开局少一张外交，买来的关键牌较快进入小牌库。别人往他有间谍的造物主格派特使时，会给他 1 香料。玩**间谍经济、技术转议席**，先用间谍守住有真实来客的香料格。若全桌绕开该格，及时换位。"
+      },
+      "en": {
+        "name": "Staban Tuek",
+        "note": "Starting without Diplomacy makes it faster to cycle new purchases. Other players visiting your watched Maker spaces generate spice for you. Play **spy economy into Tech or Council**. Watch a space opponents will actually use and move the network when they stop visiting."
+      },
+      "style": "spies"
+    },
+    {
+      "id": "188",
+      "tier": "S",
+      "source": "https://dunecardshub.com/cards/188/bloodlines-esmar-tuek",
+      "zh": {
+        "name": "埃斯马·图克（Esmar Tuek）",
+        "note": "自己去图克的穴地拿宇宙索，对手进去则让他摸密谋牌。印戒还能调动版图上的奖励香料。玩**香料转技术、密谋牌经济**，先把下一笔香料的去处想好，能花在加工厂或技术上才真正赚到。"
+      },
+      "en": {
+        "name": "Esmar Tuek",
+        "note": "Tuek’s Sietch gives you Solari on your own visits and Intrigue on opposing visits. His ring can also shift bonus spice. Play **spice into Tech and Intrigue**. Identify the Refinery or Tech purchase where your extra spice will turn into useful tempo."
+      },
+      "style": "tech"
+    },
+    {
+      "id": "189",
+      "tier": "S",
+      "source": "https://dunecardshub.com/cards/189/bloodlines-count-hasimir-fenring",
+      "zh": {
+        "name": "哈西米尔·芬伦伯爵（Count Hasimir Fenring）",
+        "note": "删牌给宇宙索，印戒还可删一张已打出的牌并在皇帝派系哨站派潜伏间谍。玩**删牌经济、皇帝同盟**，先删有替代品的弱牌。销毁密谋牌不会给这笔钱。"
+      },
+      "en": {
+        "name": "Count Hasimir Fenring",
+        "note": "Trashing cards gives Solari. His ring can trash a card in your play area and place an Emperor Deep Cover Spy. Play **thin-deck economy into Emperor alliances**. Replace the Agent icons you cut. Trashing Intrigue does not earn Solari."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "191",
+      "tier": "S",
+      "source": "https://dunecardshub.com/cards/191/bloodlines-kota-odax-of-ix",
+      "module": "tech",
+      "zh": {
+        "name": "伊克斯人科塔·奥达克斯（Kota Odax of Ix）",
+        "note": "开局能保留一块私藏折扣技术，印戒可补香料。玩**低费技术接最高委员会**，先选付得起且近期就能用的技术。关闭技术模组时不入选。"
+      },
+      "en": {
+        "name": "Kota Odax of Ix",
+        "note": "A discounted private Tech option and spice on the ring ease the first purchase. Play **early Tech into High Council**, aiming for an affordable private tile with a quick payoff. She is unavailable with Tech off."
+      },
+      "style": "tech"
+    },
+    {
+      "id": "192",
+      "tier": "A",
+      "source": "https://dunecardshub.com/cards/192/bloodlines-duncan-idaho",
+      "zh": {
+        "name": "邓肯·艾达荷（Duncan Idaho）",
+        "note": "剑术大师少付 2 宇宙索，拿到后印戒派进冲突的特使有 3 战力。玩**早三特使、萨多卡冲突**。若少兰兹拉德图标，优先补入口，再谈抢先升级。"
+      },
+      "en": {
+        "name": "Duncan Idaho",
+        "note": "His two-Solari Swordmaster discount brings the third Agent forward, and his ring unit reaches three strength afterward. Play **early Swordmaster and Sardaukar combat**. Fix thin Landsraad access before banking everything on the upgrade."
+      },
+      "style": "command"
+    },
+    {
+      "id": "190",
+      "tier": "A",
+      "source": "https://dunecardshub.com/cards/190/bloodlines-chani",
+      "zh": {
+        "name": "契妮（Chani）",
+        "note": "撤退或失去冲突中的部队会推进战术轨，战后回供应区的部队也算。玩**低投入参战、弗雷曼军事**，用小战换资源。别为了推进轨道把萨多卡全撤走，丢掉未触发的技能收益。"
+      },
+      "en": {
+        "name": "Chani",
+        "note": "Retreating or losing troops from the Conflict advances her Tactics track, including troops returned to supply at combat resolution. Play **cheap participation and Fremen combat**. Leave a commander in the Conflict if you still need its skills."
+      },
+      "style": "combat"
+    },
+    {
+      "id": "193",
+      "tier": "A",
+      "source": "https://dunecardshub.com/cards/193/bloodlines-liet-kynes",
+      "zh": {
+        "name": "列特·凯恩斯（Liet Kynes）",
+        "note": "进入泰布穴地不受弗雷曼影响力门槛限制，召虫改拿领袖牌上的资源和征兵收益。玩**早进穴地、香料科技、萨多卡**，用转换出的资源追击，算战力时别把它换算成沙虫翻倍。"
+      },
+      "en": {
+        "name": "Liet Kynes",
+        "note": "Bypasses the Fremen gate at Sietch Tabr and replaces summoned worms with spice and recruitment. Play **early Sietch access into spice, Tech, and Sardaukar**. Count the units and resources you actually get when valuing combat."
+      },
+      "style": "tech"
+    },
+    {
+      "id": "187",
+      "tier": "A",
+      "source": "https://dunecardshub.com/cards/187/bloodlines-piter-de-vries",
+      "zh": {
+        "name": "彼得·德伏莱（Piter De Vries）",
+        "note": "每轮开始摸扭曲密谋牌，能持续拿到额外选择。玩**密谋找分、伺机打冲突**，按摸到的牌改变路线。印戒征来的部队本回合不能部署。"
+      },
+      "en": {
+        "name": "Piter De Vries",
+        "note": "A Twisted Intrigue each round offers extra scoring or tactical lines. Play **Intrigue scoring and opportunistic combat**, adjusting to what you draw. The troop recruited by his ring cannot deploy on that turn."
+      },
+      "style": "combat"
+    },
+    {
+      "id": "185",
+      "tier": "A",
+      "source": "https://dunecardshub.com/cards/185/bloodlines-gaius-helen-mohiam",
+      "zh": {
+        "name": "圣母海伦·莫希阿姆（Gaius Helen Mohiam）",
+        "note": "打出的牌能用间谍图标派特使，印戒能补间谍。玩**间谍通行、多线同盟**。满足收集情报条件时必须召回间谍，所以先排好最关键的进格顺序。"
+      },
+      "en": {
+        "name": "Gaius Helen Mohiam",
+        "note": "Her cards can send Agents via the Spy icon, and her ring replenishes the network. Play **Spy access and multi-faction alliances**. Gathering Intelligence is mandatory when available, so plan the sequence before spending a Spy you need for a later visit."
+      },
+      "style": "spies"
+    },
+    {
+      "id": "200",
+      "tier": "A",
+      "source": "https://dunecardshub.com/cards/200/uprising-lady-jessica",
+      "zh": {
+        "name": "杰西卡夫人（Lady Jessica）",
+        "note": "可先用印戒积累记忆，再去姐妹会集中摸牌并翻到圣母面。之后用水重复指定派系格印刷的效果。玩**姐妹会过牌、弗雷曼或水资源**。水紧张时，准备好替代收益再翻面。"
+      },
+      "en": {
+        "name": "Lady Jessica",
+        "note": "Bank memories with her ring, then draw from them when visiting the Bene Gesserit and flip to the Reverend Mother side. After flipping, water can repeat printed effects on suitable spaces. Play **Bene Gesserit cycling with water or Fremen support**, keeping another source of value when water runs short."
+      },
+      "style": "cycling"
+    },
+    {
+      "id": "196",
+      "tier": "A",
+      "source": "https://dunecardshub.com/cards/196/uprising-princess-irulan",
+      "zh": {
+        "name": "伊勒琅公主（Princess Irulan）",
+        "note": "到 2 皇帝影响力时摸密谋牌，印戒可把合适的低费牌直接拿到手上，或删手牌。玩**皇帝两格、低费薄牌库**。优先找市场上能马上补图标或改变揭示门槛的牌。"
+      },
+      "en": {
+        "name": "Princess Irulan",
+        "note": "Her Emperor threshold gives Intrigue, and the ring can put a cheap buy into hand or trash a card. Play **early Emperor influence and cheap deck building**. Favor buys that fix an icon gap now or change the coming Reveal."
+      },
+      "style": "alliances"
+    },
+    {
+      "id": "195",
+      "tier": "B",
+      "source": "https://dunecardshub.com/cards/195/uprising-feyd-rautha-harkonnen",
+      "zh": {
+        "name": "菲德-罗萨·哈克南（Feyd-Rautha Harkonnen）",
+        "note": "印戒推进训练，揭示时还能召回间谍换 2 剑。玩**训练、间谍换战力**。如果间谍负责保障下轮唯一的关键格，这 2 剑要能改变名次才值得收。"
+      },
+      "en": {
+        "name": "Feyd-Rautha Harkonnen",
+        "note": "The ring advances training, and a Spy recall can buy two Reveal swords. Play **training and spy-to-combat conversion**. Keep the Spy if it is your only dependable route to a critical space and the swords would not change rank."
+      },
+      "style": "combat"
+    },
+    {
+      "id": "199",
+      "tier": "B",
+      "source": "https://dunecardshub.com/cards/199/uprising-gurney-halleck",
+      "zh": {
+        "name": "格尼·哈莱克（Gurney Halleck）",
+        "note": "揭示时冲突战力达到 6 就多 1 说服力，印戒补兵。玩**稳定部署、军购两用**。别为了 1 说服力在没价值的战斗过量投兵。"
+      },
+      "en": {
+        "name": "Gurney Halleck",
+        "note": "Six conflict strength at Reveal grants one Persuasion, and his ring recruits. Play **steady combat and deck buying**. Avoid paying for several extra troops merely to gain one Persuasion."
+      },
+      "style": "combat"
+    },
+    {
+      "id": "194",
+      "tier": "B",
+      "source": "https://dunecardshub.com/cards/194/uprising-lady-amber-metulli",
+      "zh": {
+        "name": "安珀·梅图莉夫人（Lady Amber Metulli）",
+        "note": "揭示可以撤一支兵，印戒在已有同盟时额外产香料。玩**先拿同盟、低投入争名次**。同盟迟迟拿不到时，印戒的回报会比较朴素。"
+      },
+      "en": {
+        "name": "Lady Amber Metulli",
+        "note": "Retreat one troop at Reveal, and her ring adds spice once an Alliance is secured. Play **early Alliance and low-cost combat placements**. A long wait for that Alliance delays the economy."
+      },
+      "style": "alliances"
+    },
+    {
+      "id": "198",
+      "tier": "B",
+      "source": "https://dunecardshub.com/cards/198/uprising-lady-margot-fenring",
+      "zh": {
+        "name": "玛戈·芬伦夫人（Lady Margot Fenring）",
+        "note": "到 2 姐妹会影响力时拿 2 香料，印戒能给城市入口布置间谍。玩**姐妹会两格、早香料与城市渗透**。先把那 2 香料安排给能够立即兑现的技术或地点。"
+      },
+      "en": {
+        "name": "Lady Margot Fenring",
+        "note": "Two Bene Gesserit influence gives two spice, and her ring places a Spy on a City post. Play **early Bene Gesserit into spice and City infiltration**. Plan an immediate use for that spice."
+      },
+      "style": "tech"
+    },
+    {
+      "id": "180",
+      "tier": "B",
+      "source": "https://dunecardshub.com/cards/180/uprising-muad-dib",
+      "zh": {
+        "name": "穆阿迪布（Muad’Dib，标准局）",
+        "note": "印戒摸牌，有沙虫在冲突中时揭示摸密谋牌。玩**弗雷曼沙虫、战斗密谋**。缺水或护盾墙封着关键战场时，靠印戒维持构筑，等下一张有回报的冲突。"
+      },
+      "en": {
+        "name": "Muad’Dib, standard-game leader",
+        "note": "The ring draws a card, and revealing with a worm in the Conflict earns Intrigue. Play **Fremen worms and combat Intrigue**. Use the draw to keep your deck moving when water is scarce or the shield wall protects the valuable fight."
+      },
+      "style": "fremen"
+    },
+    {
+      "id": "186",
+      "tier": "B",
+      "source": "https://dunecardshub.com/cards/186/bloodlines-steersman-y-rkoon",
+      "zh": {
+        "name": "领航员亚孔（Steersman Y’rkoon）",
+        "note": "单个回合收获足量香料可以摸牌，达到各派系的 2 影响力会依次执行预排的导航牌。玩**大额采香料、多派系两格**。起手没有水也没有印戒，先规划第一个水源与第一段导航。"
+      },
+      "en": {
+        "name": "Steersman Y’rkoon",
+        "note": "Big spice turns draw cards, and reaching two influence with each faction triggers your ordered Navigation cards. Play **big harvests and multiple faction thresholds**. With no starting water or ring, plan the first water and Navigation payoff early."
+      },
+      "style": "tech"
+    },
+    {
+      "id": "202",
+      "tier": "A",
+      "source": "https://dunecardshub.com/cards/202/uprising-shaddam-corrino-iv",
+      "module": "choam",
+      "zh": {
+        "name": "沙达姆·科瑞诺四世（Shaddam Corrino IV）",
+        "note": "印戒能带来资源，但发动的回合不能部署单位。把另一个能进冲突的行动留给主战。"
+      },
+      "en": {
+        "name": "Shaddam Corrino IV",
+        "note": "Your Signet Ring yields resources, but units cannot deploy on its turn. Save another action for entering the Conflict."
+      },
+      "style": "contracts"
+    }
+  ]
+}

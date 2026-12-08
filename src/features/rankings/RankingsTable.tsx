@@ -1,9 +1,11 @@
 "use client";
 
+import { AnimatePresence } from "motion/react";
 import Image from "next/image";
-import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RankingEntry, RankingLocale, Rankings, RankingTier } from "@/types/rankings";
 import { rankingCopy } from "./copy";
+import { RankingsPreview } from "./RankingsPreview";
 
 const tiers: RankingTier[] = ["S", "A", "B", "C"];
 const tierColors = {
@@ -18,6 +20,7 @@ interface Detail {
   anchor: HTMLButtonElement;
   pinned: boolean;
   keyboard?: boolean;
+  showEffects?: boolean;
 }
 
 function subscribeToHash(onChange: () => void) {
@@ -39,10 +42,13 @@ export function RankingsTable({ rankings, locale, imageBase }: {
   const detailId = useId();
   const [query, setQuery] = useState("");
   const [detail, setDetail] = useState<Detail | null>(null);
+  const previewTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const panel = useRef<HTMLElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const skipFocus = useRef(false);
+  const mousePosition = useRef<{ x: number; y: number }>(undefined);
+  const hoverDismissedAt = useRef<typeof mousePosition.current>(undefined);
   const needle = query.trim().toLocaleLowerCase();
   const entries = rankings[category].filter((entry) => {
     return entry.zh.name.toLocaleLowerCase().includes(needle) || entry.en.name.toLocaleLowerCase().includes(needle);
@@ -51,6 +57,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
 
   function cancelClose() {
     clearTimeout(closeTimer.current);
+    clearTimeout(previewTimer.current);
   }
 
   function scheduleClose() {
@@ -60,12 +67,30 @@ export function RankingsTable({ rankings, locale, imageBase }: {
     }, 150);
   }
 
-  function preview(entry: RankingEntry, anchor: HTMLButtonElement) {
+  function preview(entry: RankingEntry, anchor: HTMLButtonElement, delay = 0) {
     cancelClose();
-    setDetail((current) => current?.pinned ? current : { entry, anchor, pinned: false });
+    const show = () => setDetail((current) => current?.pinned ? current : { entry, anchor, pinned: false });
+    if (delay) {
+      previewTimer.current = setTimeout(show, delay);
+    } else {
+      show();
+    }
   }
 
-  useEffect(() => () => clearTimeout(closeTimer.current), []);
+  useEffect(() => {
+    function resetPreview() {
+      clearTimeout(closeTimer.current);
+      clearTimeout(previewTimer.current);
+      setDetail(null);
+    }
+
+    window.addEventListener("hashchange", resetPreview);
+    return () => {
+      clearTimeout(closeTimer.current);
+      clearTimeout(previewTimer.current);
+      window.removeEventListener("hashchange", resetPreview);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (!detail || !panel.current) return;
@@ -73,17 +98,18 @@ export function RankingsTable({ rankings, locale, imageBase }: {
     const anchor = detail.anchor;
 
     function position() {
-      const box = anchor.getBoundingClientRect();
+      const box = (anchor.closest("li") ?? anchor).getBoundingClientRect();
       const margin = 12;
       const { offsetWidth: width, offsetHeight: height } = popover;
-      const left = box.right + width + margin <= window.innerWidth
-        ? box.right
-        : Math.max(margin, box.left - width);
+      const opensRight = box.right + width + margin <= window.innerWidth;
+      const left = opensRight ? box.right : Math.max(margin, box.left - width);
+      popover.style.setProperty("--detail-origin", opensRight ? "top left" : "top right");
       popover.style.setProperty("--detail-x", `${left}px`);
       popover.style.setProperty("--detail-y", `${Math.max(margin, Math.min(box.top, window.innerHeight - height - margin))}px`);
     }
 
     function dismiss(restoreFocus: boolean) {
+      cancelClose();
       if (restoreFocus) {
         skipFocus.current = true;
         anchor.focus({ preventScroll: true });
@@ -93,7 +119,13 @@ export function RankingsTable({ rankings, locale, imageBase }: {
     }
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") dismiss(popover.contains(document.activeElement));
+      if (event.key !== "Escape") return;
+      hoverDismissedAt.current = mousePosition.current;
+      dismiss(popover.contains(document.activeElement));
+    }
+
+    function onPointerMove(event: PointerEvent) {
+      if (event.pointerType === "mouse") mousePosition.current = { x: event.clientX, y: event.clientY };
     }
 
     function onPointerDown(event: PointerEvent) {
@@ -119,14 +151,19 @@ export function RankingsTable({ rankings, locale, imageBase }: {
     if (detail.keyboard) closeButton.current?.focus({ preventScroll: true });
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("pointermove", onPointerMove, { passive: true });
     popover.addEventListener("focusout", onFocusOut);
+    const observer = new ResizeObserver(position);
+    observer.observe(popover);
     window.addEventListener("resize", position);
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("pointermove", onPointerMove);
       popover.removeEventListener("focusout", onFocusOut);
+      observer.disconnect();
       window.removeEventListener("resize", position);
       window.removeEventListener("scroll", onScroll);
     };
@@ -189,16 +226,22 @@ export function RankingsTable({ rankings, locale, imageBase }: {
                       {row.map((entry) => {
                         const name = entry[locale].name.split("（")[0];
                         const active = detail?.entry.id === entry.id;
+                        const showEffects = active && detail?.showEffects === true;
                         return (
                           <li key={entry.id} className="min-w-0">
                             <button
                               type="button"
                               className="group flex w-full flex-col gap-1.5 rounded-md text-left text-primary-dark focus-visible:outline-offset-4"
-                              aria-expanded={active}
+                              aria-expanded={active && !showEffects}
                               aria-controls={active ? detailId : undefined}
-                              aria-describedby={active ? `${detailId}-text` : undefined}
+                              aria-describedby={active && !showEffects ? `${detailId}-text` : undefined}
                               onPointerEnter={(event) => {
-                                if (event.pointerType === "mouse") preview(entry, event.currentTarget);
+                                if (event.pointerType !== "mouse") return;
+                                const dismissedAt = hoverDismissedAt.current;
+                                if (dismissedAt?.x === event.clientX && dismissedAt.y === event.clientY) return;
+                                hoverDismissedAt.current = undefined;
+                                mousePosition.current = { x: event.clientX, y: event.clientY };
+                                preview(entry, event.currentTarget, 90);
                               }}
                               onPointerLeave={(event) => {
                                 if (event.pointerType === "mouse" && !event.currentTarget.matches(":focus-visible")) scheduleClose();
@@ -230,6 +273,29 @@ export function RankingsTable({ rankings, locale, imageBase }: {
                               </span>
                               <span className="block w-full break-words text-xs font-semibold leading-tight">{name}</span>
                             </button>
+                            {entry.details && (
+                              <button
+                                type="button"
+                                aria-expanded={showEffects}
+                                aria-controls={showEffects ? detailId : undefined}
+                                aria-label={`${copy.details} · ${name}`}
+                                className="flex min-h-8 items-center gap-0.5 rounded px-0.5 text-[0.6875rem] font-semibold text-primary underline-offset-2 hover:underline aria-expanded:text-accent-dark pointer-coarse:min-h-11"
+                                onClick={(event) => {
+                                  cancelClose();
+                                  const anchor = event.currentTarget;
+                                  const keyboard = event.detail === 0;
+                                  setDetail((current) => current?.showEffects && current.entry.id === entry.id
+                                    ? null
+                                    : { entry, anchor, pinned: true, showEffects: true, keyboard });
+                                }}
+                              >
+                                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="size-3 shrink-0">
+                                  <path d="M3.5 8h9" />
+                                  {!showEffects && <path d="M8 3.5v9" />}
+                                </svg>
+                                {copy.details}
+                              </button>
+                            )}
                           </li>
                         );
                       })}
@@ -245,56 +311,34 @@ export function RankingsTable({ rankings, locale, imageBase }: {
         </table>
       </div>
 
-      {detail && (
-        <aside
-          id={detailId}
-          ref={panel}
-          aria-labelledby={`${detailId}-title`}
-          onPointerEnter={cancelClose}
-          onPointerLeave={scheduleClose}
-          className="fixed inset-x-3 bottom-3 z-50 max-h-[65dvh] overflow-y-auto rounded-xl border border-border bg-white p-4 text-primary-dark shadow-dialog sm:inset-auto sm:left-[var(--detail-x)] sm:top-[var(--detail-y)] sm:w-[20rem]"
-        >
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <p className="mb-1 text-xs font-semibold text-primary">
-                {[detail.entry.tier, detail.entry.cost !== undefined && `${detail.entry.cost} ${copy.cost}`, detail.entry.module && copy.modules[detail.entry.module]].filter(Boolean).join(" · ")}
-              </p>
-              <h2 id={`${detailId}-title`} className="break-words text-base font-bold leading-snug">{detail.entry[locale].name}</h2>
-            </div>
-            <button
-              ref={closeButton}
-              type="button"
-              aria-label={copy.close}
-              className="-mr-1 -mt-2 grid size-11 shrink-0 place-items-center rounded-md hover:bg-primary-light"
-              onClick={() => {
-                skipFocus.current = true;
-                detail.anchor.focus({ preventScroll: true });
-                skipFocus.current = false;
-                setDetail(null);
-              }}
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className="size-4">
-                <path d="m6 6 12 12M18 6 6 18" />
-              </svg>
-            </button>
-          </div>
-          <div id={`${detailId}-text`} className="mt-3 text-sm leading-relaxed">
-            <p><span className="mr-2 font-bold">{copy.strategy}</span>{copy.styles[detail.entry.style]}</p>
-            <p className="mt-2 text-stone-700">
-              <span className="mr-2 font-bold text-primary-dark">{copy.strength}</span>
-              {detail.entry[locale].note.split("**").map((part, index) =>
-                index % 2 === 1 ? <strong key={index}>{part}</strong> : <Fragment key={index}>{part}</Fragment>,
-              )}
-            </p>
-          </div>
-          <a href={detail.entry.source} className="mt-3 inline-flex min-h-8 items-center gap-1 text-xs font-semibold underline underline-offset-2">
-            {copy.source}
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-3.5">
-              <path d="M7 17 17 7M8 7h9v9" />
-            </svg>
-          </a>
-        </aside>
-      )}
+      <AnimatePresence>
+        {detail && (
+          <RankingsPreview
+            id={detailId}
+            entry={detail.entry}
+            locale={locale}
+            showEffects={detail.showEffects === true}
+            showFace={detail.pinned && !detail.showEffects}
+            imageSrc={`${imageBase}/${detail.entry.id}.webp`}
+            panel={panel}
+            closeButton={closeButton}
+            onPointerEnter={cancelClose}
+            onPointerLeave={scheduleClose}
+            onToggle={() => {
+              cancelClose();
+              setDetail({ ...detail, pinned: true, showEffects: !detail.showEffects, keyboard: false });
+            }}
+            onClose={() => {
+              cancelClose();
+              hoverDismissedAt.current = mousePosition.current;
+              skipFocus.current = true;
+              detail.anchor.focus({ preventScroll: true });
+              skipFocus.current = false;
+              setDetail(null);
+            }}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }

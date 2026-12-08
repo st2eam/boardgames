@@ -12,6 +12,7 @@ export interface RankingEntry {
   cost?: number;
   module?: RankingModule;
   style: RankingStyle;
+  details?: RankingCardDetails;
   en: { name: string; note: string };
   zh: { name: string; note: string };
 }
@@ -19,4 +20,16 @@ export interface RankingEntry {
 export interface Rankings {
   cards: RankingEntry[];
   leaders: RankingEntry[];
+}
+
+export type RankingFaction = "emperor" | "guild" | "sisterhood" | "fremen";
+export type RankingAccess = RankingFaction | "landsraad" | "city" | "spiceTrade" | "spy";
+export type RankingEffectTiming = "acquire" | "passive" | "agent" | "reveal" | "setup" | "leader" | "signet" | "reverse";
+
+export interface RankingCardDetails {
+  factions?: RankingFaction[];
+  access?: RankingAccess[];
+  persuasion?: number;
+  swords?: number;
+  effects: { timing: RankingEffectTiming; en: string; zh: string }[];
 }

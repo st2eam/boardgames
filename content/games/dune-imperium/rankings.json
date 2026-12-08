@@ -13,7 +13,27 @@
         "name": "Spy Network",
         "note": "Places a Spy on acquisition and reveals for two Persuasion and a sword. At two or more Spies, one can be recalled for Intrigue. An efficient spy, Council, or Intrigue buy."
       },
-      "style": "spies"
+      "style": "spies",
+      "details": {
+        "factions": [
+          "emperor",
+          "guild"
+        ],
+        "persuasion": 2,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Place 1 Spy.",
+            "zh": "放置 1 名间谍。"
+          },
+          {
+            "timing": "reveal",
+            "en": "With at least 2 of your Spies on the board, you may recall 1 to gain 1 Intrigue.",
+            "zh": "版图上至少有 2 名自己的间谍时，可以召回 1 名以获得 1 张密谋牌。"
+          }
+        ]
+      }
     },
     {
       "id": "28",
@@ -28,7 +48,30 @@
         "name": "Undercover Asset",
         "note": "Three useful icons and permission to bypass an influence requirement can bring forward Shipping, Sietch Tabr, or Imperial Privilege. Normal space costs still apply."
       },
-      "style": "alliances"
+      "style": "alliances",
+      "details": {
+        "factions": [
+          "emperor",
+          "guild"
+        ],
+        "access": [
+          "landsraad",
+          "city",
+          "spiceTrade"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Ignore the destination's influence requirement for this Agent placement.",
+            "zh": "这次派遣特使时忽略目的地的影响力门槛。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Choose between placing 1 Spy and gaining 2 swords.",
+            "zh": "选择放置 1 名间谍或获得 2 剑。"
+          }
+        ]
+      }
     },
     {
       "id": "48",
@@ -43,7 +86,29 @@
         "name": "Shishakli",
         "note": "Trash and draw on an Agent turn, or reveal for two swords and a Fremen Bond influence bump. Fits thin decks, worms, and key fights."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "city",
+          "spiceTrade"
+        ],
+        "swords": 2,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "You may trash 1 card to draw 1.",
+            "zh": "可以销毁 1 张牌来抽 1 张牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Fremen Bond grants 1 Fremen influence.",
+            "zh": "弗雷曼联结：获得 1 弗雷曼影响力。"
+          }
+        ]
+      }
     },
     {
       "id": "80",
@@ -58,7 +123,30 @@
         "name": "Quash Rebellion",
         "note": "Two Solari as an Agent card and two swords on Reveal, plus two Persuasion with a commander in the Conflict. Great for Swordmaster and Sardaukar Command."
       },
-      "style": "command"
+      "style": "command",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "emperor",
+          "guild",
+          "landsraad"
+        ],
+        "swords": 2,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 2 Solari.",
+            "zh": "获得 2 宇宙索。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 2 Persuasion if you have a Sardaukar Commander in the Conflict.",
+            "zh": "冲突区有自己的萨多卡指挥官时，获得 2 说服力。"
+          }
+        ]
+      }
     },
     {
       "id": "184",
@@ -74,7 +162,34 @@
         "name": "Interstellar Trade",
         "note": "Provides a contract, flexible influence, and Persuasion per completed contract. A premium CHOAM engine when the contracts are already flowing."
       },
-      "style": "contracts"
+      "style": "contracts",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "landsraad",
+          "city",
+          "spiceTrade"
+        ],
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Gain 1 contract.",
+            "zh": "获得 1 份合约。"
+          },
+          {
+            "timing": "agent",
+            "en": "Gain 1 influence with a faction of your choice.",
+            "zh": "在任选的一个派系获得 1 影响力。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 1 Persuasion for each contract you have completed.",
+            "zh": "每完成 1 份合约，获得 1 说服力。"
+          }
+        ]
+      }
     },
     {
       "id": "537",
@@ -90,7 +205,24 @@
         "name": "Prepare the Way",
         "note": "Always-available two Persuasion with City and Landsraad access; at two Bene Gesserit influence it also draws on an Agent visit. A strong thin-deck buy."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "factions": [
+          "sisterhood"
+        ],
+        "access": [
+          "landsraad",
+          "city"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Draw 1 card at 2 Bene Gesserit influence.",
+            "zh": "姐妹会影响力达到 2 时抽 1 张牌。"
+          }
+        ]
+      }
     },
     {
       "id": "538",
@@ -106,7 +238,24 @@
         "name": "The Spice Must Flow",
         "note": "An immediate point even when you will never draw it. A Council endgame staple, with a real opportunity cost early when an engine card could cycle several times."
       },
-      "style": "council"
+      "style": "council",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Score 1 victory point.",
+            "zh": "获得 1 胜利点。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 1 spice.",
+            "zh": "获得 1 香料。"
+          }
+        ]
+      }
     },
     {
       "id": "14",
@@ -121,7 +270,25 @@
         "name": "Weirding Woman",
         "note": "Another Bene Gesserit card in play lets it return to hand after placing an Agent. Great for Bene Gesserit cycling, with two useful icons and a sword even before the synergy is online."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "factions": [
+          "sisterhood"
+        ],
+        "access": [
+          "city",
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "If you have another Bene Gesserit card in play, return this card to your hand.",
+            "zh": "若场上已有另一张姐妹会牌，把本牌收回手牌。"
+          }
+        ]
+      }
     },
     {
       "id": "27",
@@ -136,7 +303,24 @@
         "name": "Desert Survival",
         "note": "Cheap Spice Trade access and trashing can improve a thin deck while visiting the desert. Reveal still gives a sword and Persuasion."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Trash 1 card.",
+            "zh": "销毁 1 张牌。"
+          }
+        ]
+      }
     },
     {
       "id": "30",
@@ -151,7 +335,28 @@
         "name": "Bene Gesserit Operative",
         "note": "Place a Spy as an Agent action, or reveal for two extra Persuasion when two Spies are already out. A natural fit for Bene Gesserit and Council buying."
       },
-      "style": "council"
+      "style": "council",
+      "details": {
+        "factions": [
+          "sisterhood"
+        ],
+        "access": [
+          "sisterhood"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Place 1 Spy.",
+            "zh": "放置 1 名间谍。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 2 additional Persuasion if at least 2 of your Spies are on the board.",
+            "zh": "版图上至少有 2 名自己的间谍时，额外获得 2 说服力。"
+          }
+        ]
+      }
     },
     {
       "id": "32",
@@ -166,7 +371,25 @@
         "name": "Maula Pistol",
         "note": "City or Spice Trade access with a draw keeps your options open. A flexible cantrip for thin decks and Fremen tags."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "city",
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Draw 1 card.",
+            "zh": "抽 1 张牌。"
+          }
+        ]
+      }
     },
     {
       "id": "34",
@@ -181,7 +404,28 @@
         "name": "Northern Watermaster",
         "note": "Direct water on an Agent turn and two spice from Fremen Bond support worms or Research Station. With plenty of water, buy for the Bond."
       },
-      "style": "fremen"
+      "style": "fremen",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "city"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 1 water.",
+            "zh": "获得 1 水。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Fremen Bond grants 2 spice.",
+            "zh": "弗雷曼联结：获得 2 香料。"
+          }
+        ]
+      }
     },
     {
       "id": "35",
@@ -196,7 +440,24 @@
         "name": "Covert Operation",
         "note": "The Agent side makes each opponent discard, while Reveal places two Spies. Best for building a Spy network you will actually use."
       },
-      "style": "spies"
+      "style": "spies",
+      "details": {
+        "access": [
+          "spy"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Each opponent discards 1 card.",
+            "zh": "每位对手各弃 1 张牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Place 2 Spies.",
+            "zh": "放置 2 名间谍。"
+          }
+        ]
+      }
     },
     {
       "id": "37",
@@ -211,7 +472,27 @@
         "name": "Double Agent",
         "note": "Leaves a Spy connected to your destination even at an observation post with an opposing Spy. Good for repeatedly accessing a contested City or Spice Trade space."
       },
-      "style": "spies"
+      "style": "spies",
+      "details": {
+        "factions": [
+          "emperor",
+          "guild"
+        ],
+        "access": [
+          "landsraad",
+          "city",
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Place 1 Spy watching the space you visited this turn. That post may already hold another player's Spy.",
+            "zh": "在本回合所到地点的哨站放置 1 名间谍，该哨站可以已有其他玩家的间谍。"
+          }
+        ]
+      }
     },
     {
       "id": "38",
@@ -226,7 +507,26 @@
         "name": "Guild Envoy",
         "note": "Four faction icons plus a two-card payoff when discarding Guild make it useful for alliances and Guild cycling. The discard is a real cost."
       },
-      "style": "guild"
+      "style": "guild",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "emperor",
+          "guild",
+          "sisterhood",
+          "fremen"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Discard 1 card. Draw 2 cards if it belongs to the Spacing Guild.",
+            "zh": "弃 1 张牌。若弃掉的是宇航公会牌，抽 2 张。"
+          }
+        ]
+      }
     },
     {
       "id": "43",
@@ -241,7 +541,33 @@
         "name": "Guild Spy",
         "note": "Places a Spy and turns a Spice Must Flow purchase into influence with factions you are spying on. Powerful in Council scoring with a planned network."
       },
-      "style": "council"
+      "style": "council",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "spy"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Place 1 Spy.",
+            "zh": "放置 1 名间谍。"
+          },
+          {
+            "timing": "agent",
+            "en": "Discard 1 card to draw 1. If you discarded a Spacing Guild card, also gain 1 Intrigue.",
+            "zh": "弃 1 张牌可抽 1 张。若弃掉的是宇航公会牌，再获得 1 张密谋牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "If you buy The Spice Must Flow this turn, gain 1 influence with each faction you are spying on.",
+            "zh": "本回合若购买「香料永流传」，在你有间谍监视的每个派系各获得 1 影响力。"
+          }
+        ]
+      }
     },
     {
       "id": "44",
@@ -256,7 +582,22 @@
         "name": "Dangerous Rhetoric",
         "note": "One use of flexible influence followed by trashing itself is excellent for a threshold or an Alliance swing. Keep the ordinary Reveal when the faction bump can wait."
       },
-      "style": "alliances"
+      "style": "alliances",
+      "details": {
+        "access": [
+          "landsraad",
+          "spy"
+        ],
+        "persuasion": 1,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 1 influence with a faction of your choice, then trash this card.",
+            "zh": "在任选的一个派系获得 1 影响力，然后销毁本牌。"
+          }
+        ]
+      }
     },
     {
       "id": "47",
@@ -271,7 +612,29 @@
         "name": "Smuggler’s Haven",
         "note": "Converts four spice into a point and can refill spice on Reveal with a Spy on a Maker space. Use it as a payoff for a sustainable spice engine."
       },
-      "style": "tech"
+      "style": "tech",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "guild",
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "You may spend 4 spice for 1 victory point.",
+            "zh": "可以花费 4 香料获得 1 胜利点。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 2 spice if you have a Spy watching a Maker space.",
+            "zh": "若有自己的间谍监视造物主格，获得 2 香料。"
+          }
+        ]
+      }
     },
     {
       "id": "49",
@@ -286,7 +649,24 @@
         "name": "Paracompass",
         "note": "Two Solari on the Agent side, with stronger Reveal Persuasion after Council and Swordmaster. Fits a double-upgrade buying deck."
       },
-      "style": "council"
+      "style": "council",
+      "details": {
+        "access": [
+          "city"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 2 Solari.",
+            "zh": "获得 2 宇宙索。"
+          },
+          {
+            "timing": "reveal",
+            "en": "With a High Council seat, gain 2 Persuasion. If you also have a Swordmaster, gain 1 more.",
+            "zh": "拥有最高委员会席位时获得 2 说服力。若同时还有剑术大师，再获得 1 说服力。"
+          }
+        ]
+      }
     },
     {
       "id": "51",
@@ -301,7 +681,29 @@
         "name": "Sardaukar Coordination",
         "note": "Deploys troops recruited that turn and scales Reveal swords with Emperor cards. Good for Emperor combat. This effect does not itself grant extra garrison deployment."
       },
-      "style": "command"
+      "style": "command",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "emperor",
+          "landsraad"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "You may deploy any troops you recruit this turn to the Conflict.",
+            "zh": "可以把本回合征召的任意数量部队部署到冲突区。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 1 sword for each Emperor card you reveal, counting this one.",
+            "zh": "每揭示 1 张皇帝牌获得 1 剑，本牌也计入。"
+          }
+        ]
+      }
     },
     {
       "id": "53",
@@ -316,7 +718,20 @@
         "name": "Truthtrance",
         "note": "All four faction icons solve an access gap for alliance play. Buy when you can name the spaces the extra flexibility will open."
       },
-      "style": "alliances"
+      "style": "alliances",
+      "details": {
+        "factions": [
+          "sisterhood"
+        ],
+        "access": [
+          "emperor",
+          "guild",
+          "sisterhood",
+          "fremen"
+        ],
+        "persuasion": 1,
+        "effects": []
+      }
     },
     {
       "id": "58",
@@ -331,7 +746,26 @@
         "name": "Tread in Darkness",
         "note": "With another Bene Gesserit card in play it trashes and draws; Reveal gives two Persuasion and a sword. Fits cycling and Council purchases."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "factions": [
+          "sisterhood"
+        ],
+        "access": [
+          "landsraad",
+          "city",
+          "spiceTrade"
+        ],
+        "persuasion": 2,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "If another Bene Gesserit card is in your play area, trash 1 card and draw 1.",
+            "zh": "场上已有另一张自己的姐妹会牌时，销毁 1 张牌并抽 1 张。"
+          }
+        ]
+      }
     },
     {
       "id": "60",
@@ -346,7 +780,34 @@
         "name": "Spacing Guild’s Favor",
         "note": "Discarding it creates two spice, and Reveal can spend spice on flexible influence. Best in a Guild discard deck that can trigger it deliberately."
       },
-      "style": "guild"
+      "style": "guild",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "guild",
+          "spiceTrade"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "passive",
+            "en": "Gain 2 spice when this card is discarded.",
+            "zh": "本牌被弃掉时，获得 2 香料。"
+          },
+          {
+            "timing": "agent",
+            "en": "Draw 1 card.",
+            "zh": "抽 1 张牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "You may spend 3 spice to gain 1 influence with a faction of your choice.",
+            "zh": "可以花费 3 香料，在任选的一个派系获得 1 影响力。"
+          }
+        ]
+      }
     },
     {
       "id": "62",
@@ -361,7 +822,25 @@
         "name": "Subversive Advisor",
         "note": "Places a Spy, then turns a faction visit into two influence before trashing itself. A targeted alliance swing when the double bump scores."
       },
-      "style": "alliances"
+      "style": "alliances",
+      "details": {
+        "access": [
+          "spy"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Place 1 Spy.",
+            "zh": "放置 1 名间谍。"
+          },
+          {
+            "timing": "agent",
+            "en": "If your Agent visited a faction space this turn, gain 2 influence there instead of 1 and trash this card.",
+            "zh": "本回合若派特使去了派系格，该派系的影响力改为增加 2 而非 1，然后销毁本牌。"
+          }
+        ]
+      }
     },
     {
       "id": "63",
@@ -376,7 +855,30 @@
         "name": "Leadership",
         "note": "Draws for worms already in the Conflict or amplifies a sword-heavy Reveal. Fits active worm play and a genuinely combat-oriented deck."
       },
-      "style": "fremen"
+      "style": "fremen",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "fremen",
+          "spiceTrade"
+        ],
+        "persuasion": 2,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Draw 1 card for each of your sandworms in the Conflict.",
+            "zh": "冲突区每有 1 条自己的沙虫，抽 1 张牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 1 sword for each other card you revealed this turn that grants at least 1 sword.",
+            "zh": "本回合每有另一张揭示的牌提供至少 1 剑，本牌额外提供 1 剑。"
+          }
+        ]
+      }
     },
     {
       "id": "64",
@@ -391,7 +893,35 @@
         "name": "In High Places",
         "note": "A Spy on acquisition, a Bene Gesserit draw-and-Spy combo, and a two-Spy conversion into three extra Persuasion. Strong for Council buying with spare Spies."
       },
-      "style": "council"
+      "style": "council",
+      "details": {
+        "factions": [
+          "emperor",
+          "sisterhood"
+        ],
+        "access": [
+          "emperor",
+          "sisterhood"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Place 1 Spy.",
+            "zh": "放置 1 名间谍。"
+          },
+          {
+            "timing": "agent",
+            "en": "If another Bene Gesserit card is in your play area, draw 1 card and place 1 Spy.",
+            "zh": "场上已有另一张自己的姐妹会牌时，抽 1 张牌并放置 1 名间谍。"
+          },
+          {
+            "timing": "reveal",
+            "en": "You may recall 2 Spies for 3 additional Persuasion.",
+            "zh": "可以召回 2 名间谍，以额外获得 3 说服力。"
+          }
+        ]
+      }
     },
     {
       "id": "65",
@@ -406,7 +936,26 @@
         "name": "Strike Fleet",
         "note": "A Spy recall enables three recruits and Reveal offers three swords. Strong for spy combat, especially when the Agent lands on a Combat space."
       },
-      "style": "combat"
+      "style": "combat",
+      "details": {
+        "access": [
+          "spy"
+        ],
+        "persuasion": 1,
+        "swords": 3,
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Place 1 Spy.",
+            "zh": "放置 1 名间谍。"
+          },
+          {
+            "timing": "agent",
+            "en": "Recruit 3 troops if you recalled a Spy this turn.",
+            "zh": "本回合若召回过间谍，征召 3 支部队。"
+          }
+        ]
+      }
     },
     {
       "id": "69",
@@ -421,7 +970,28 @@
         "name": "Corrinth City",
         "note": "Reveal yields five Solari or lets you buy the Council seat directly; its Agent side can convert hand cards and cash into a point. Buy with time to cycle it."
       },
-      "style": "council"
+      "style": "council",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "emperor",
+          "landsraad"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "You may discard 2 cards and spend 5 Solari to score 1 victory point.",
+            "zh": "可以弃 2 张牌并花费 5 宇宙索，获得 1 胜利点。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Take 5 Solari or spend 5 Solari to claim a High Council seat if you do not already have one.",
+            "zh": "选择获得 5 宇宙索，或在尚未入席时花费 5 宇宙索取得最高委员会席位。"
+          }
+        ]
+      }
     },
     {
       "id": "70",
@@ -436,7 +1006,29 @@
         "name": "Stilgar, the Devoted",
         "note": "Recruits twice or generates Persuasion per Fremen card in play. Strong Fremen high-cost buying after you have built the tags."
       },
-      "style": "council"
+      "style": "council",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "fremen",
+          "city",
+          "spiceTrade"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Recruit 2 troops.",
+            "zh": "征召 2 支部队。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 2 Persuasion for each Fremen card in your play area, including this one.",
+            "zh": "自己场上每有 1 张弗雷曼牌，获得 2 说服力，本牌也计入。"
+          }
+        ]
+      }
     },
     {
       "id": "73",
@@ -451,7 +1043,35 @@
         "name": "Price Is No Object",
         "note": "Refunds Solari on acquisition and can spend cash to buy a card into hand. Strong for fast cycling once your key upgrades are funded."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "factions": [
+          "emperor",
+          "sisterhood"
+        ],
+        "access": [
+          "emperor",
+          "sisterhood"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Gain 2 Solari.",
+            "zh": "获得 2 宇宙索。"
+          },
+          {
+            "timing": "agent",
+            "en": "You may pay for a card with Solari in place of Persuasion and acquire it directly into your hand.",
+            "zh": "可以用宇宙索代替说服力购买 1 张牌，并直接放入手中。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 2 Solari.",
+            "zh": "获得 2 宇宙索。"
+          }
+        ]
+      }
     },
     {
       "id": "74",
@@ -466,7 +1086,25 @@
         "name": "Long Live the Fighters",
         "note": "Draws, discards, and trashes across the top three cards, with a strong combat Reveal. A premium Fremen thinner when the deck still has three cards."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "fremen",
+          "city"
+        ],
+        "persuasion": 2,
+        "swords": 3,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "If your deck contains at least 3 cards, look at its top 3. Draw one, discard one, and trash one.",
+            "zh": "牌库至少有 3 张牌时，查看顶上 3 张，选择 1 张抽入手中、1 张弃掉、1 张销毁。"
+          }
+        ]
+      }
     },
     {
       "id": "75",
@@ -481,7 +1119,34 @@
         "name": "Overthrow",
         "note": "An immediate Intrigue and double faction moves on four icons make a strong alliance engine. Compare its immediate value with a guaranteed point late."
       },
-      "style": "alliances"
+      "style": "alliances",
+      "details": {
+        "access": [
+          "emperor",
+          "guild",
+          "sisterhood",
+          "fremen"
+        ],
+        "persuasion": 2,
+        "swords": 2,
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Gain 1 Intrigue.",
+            "zh": "获得 1 张密谋牌。"
+          },
+          {
+            "timing": "agent",
+            "en": "Gain 2 influence instead of 1.",
+            "zh": "本次获得的 1 影响力改为 2。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Recruit 1 troop.",
+            "zh": "征召 1 支部队。"
+          }
+        ]
+      }
     },
     {
       "id": "76",
@@ -496,7 +1161,36 @@
         "name": "Steersman",
         "note": "Acquisition advances the Guild. Playing it draws a card and recalls another Agent already on the board, while Reveal yields spice. Useful for Guild economy and late placement if it will cycle."
       },
-      "style": "guild"
+      "style": "guild",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "guild",
+          "landsraad",
+          "city",
+          "spiceTrade"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Gain 1 Spacing Guild influence.",
+            "zh": "获得 1 宇航公会影响力。"
+          },
+          {
+            "timing": "agent",
+            "en": "Draw 1 card and recall 1 Agent.",
+            "zh": "抽 1 张牌并召回 1 名特使。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 2 spice.",
+            "zh": "获得 2 香料。"
+          }
+        ]
+      }
     },
     {
       "id": "77",
@@ -511,7 +1205,31 @@
         "name": "Pointing the Way",
         "note": "Turns an existing worm into Intrigue and a Command Reveal into flexible influence. Strong when worms or Council Command are already reliable."
       },
-      "style": "fremen"
+      "style": "fremen",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "fremen",
+          "city",
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "swords": 2,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 1 Intrigue if you have a sandworm in the Conflict.",
+            "zh": "冲突区有自己的沙虫时，获得 1 张密谋牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Command (6+ total Persuasion) grants 1 influence with a faction of your choice.",
+            "zh": "指挥（总说服力至少为 6）：在任选的一个派系获得 1 影响力。"
+          }
+        ]
+      }
     },
     {
       "id": "78",
@@ -526,7 +1244,36 @@
         "name": "Possible Futures",
         "note": "An immediate water and a choice of influence or two recruits become both with Bene Gesserit support. A premium dual-faction buy with time to cycle."
       },
-      "style": "combat"
+      "style": "combat",
+      "details": {
+        "factions": [
+          "sisterhood",
+          "fremen"
+        ],
+        "access": [
+          "landsraad",
+          "city",
+          "spiceTrade"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Gain 1 water.",
+            "zh": "获得 1 水。"
+          },
+          {
+            "timing": "agent",
+            "en": "Choose 1 influence with any faction or recruit 2 troops. Get both if another Bene Gesserit card is in your play area.",
+            "zh": "选择在任选的一个派系获得 1 影响力，或征召 2 支部队。场上已有另一张自己的姐妹会牌时，两项都获得。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 1 water.",
+            "zh": "获得 1 水。"
+          }
+        ]
+      }
     },
     {
       "id": "82",
@@ -541,7 +1288,29 @@
         "name": "Sandwalk",
         "note": "Draws when the turn produces at least two spice and adds Persuasion through Fremen Bond. Cheap support for Maker visits or a lean Fremen deck."
       },
-      "style": "tech"
+      "style": "tech",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Draw 1 card if you gained at least 2 spice this turn.",
+            "zh": "本回合若已获得至少 2 香料，抽 1 张牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Fremen Bond adds 1 Persuasion.",
+            "zh": "弗雷曼联结：额外获得 1 说服力。"
+          }
+        ]
+      }
     },
     {
       "id": "83",
@@ -556,7 +1325,29 @@
         "name": "Sardaukar Standard",
         "note": "Trashing it recruits the banked commander and grants a skill. Strong for Sardaukar if the bank still has its piece and you can reliably trash the card."
       },
-      "style": "command"
+      "style": "command",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "emperor",
+          "city"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "passive",
+            "en": "When this card is trashed, acquire and recruit the bank's Sardaukar Commander.",
+            "zh": "本牌被销毁时，取得并征召公共供应区预留的萨多卡指挥官。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Recruit 1 troop.",
+            "zh": "征召 1 支部队。"
+          }
+        ]
+      }
     },
     {
       "id": "86",
@@ -571,7 +1362,28 @@
         "name": "Shrouded Counsel",
         "note": "Spy access provides Intrigue, and Command at Reveal provides trashing. Strong for high-Persuasion Spy decks, weaker below the Command threshold."
       },
-      "style": "council"
+      "style": "council",
+      "details": {
+        "factions": [
+          "sisterhood"
+        ],
+        "access": [
+          "spy"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 1 Intrigue.",
+            "zh": "获得 1 张密谋牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Command (6+ total Persuasion) lets you trash 1 card.",
+            "zh": "指挥（总说服力至少为 6）：可以销毁 1 张牌。"
+          }
+        ]
+      }
     },
     {
       "id": "87",
@@ -586,7 +1398,31 @@
         "name": "Southern Faith",
         "note": "Offers a draw or Bene Gesserit influence with the right setup, while Command Reveal adds spice. Fits dual-faction cycling and Command economy."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "factions": [
+          "sisterhood",
+          "fremen"
+        ],
+        "access": [
+          "fremen",
+          "city"
+        ],
+        "persuasion": 1,
+        "swords": 2,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Draw 1 card, or gain 1 Bene Gesserit influence if you have another Bene Gesserit card in play.",
+            "zh": "抽 1 张牌；若场上已有另一张自己的姐妹会牌，也可改选获得 1 姐妹会影响力。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Command (6+ total Persuasion) grants 2 spice.",
+            "zh": "指挥（总说服力至少为 6）：获得 2 香料。"
+          }
+        ]
+      }
     },
     {
       "id": "88",
@@ -601,7 +1437,29 @@
         "name": "Arrakis Observer",
         "note": "Discard for Deep Cover, with two spice on a Guild discard; recall a Spy for three swords at Reveal. Use in a Guild spy deck with spare placements."
       },
-      "style": "guild"
+      "style": "guild",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "city",
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "You may discard 1 card to place 1 Deep Cover Spy. If it was a Spacing Guild card, also gain 2 spice.",
+            "zh": "可以弃 1 张牌放置 1 名潜伏间谍。若弃掉的是宇航公会牌，再获得 2 香料。"
+          },
+          {
+            "timing": "reveal",
+            "en": "You may recall 1 Spy to gain 3 swords.",
+            "zh": "可以召回 1 名间谍以获得 3 剑。"
+          }
+        ]
+      }
     },
     {
       "id": "90",
@@ -617,7 +1475,29 @@
         "name": "CHOAM Demands",
         "note": "Completes a contract and can cash out for broad influence after four completions. Strong in fast CHOAM play with real contract throughput."
       },
-      "style": "contracts"
+      "style": "contracts",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "landsraad",
+          "city",
+          "spiceTrade"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Complete one of your contracts.",
+            "zh": "完成自己的一份合约。"
+          },
+          {
+            "timing": "reveal",
+            "en": "After completing at least 4 contracts, you may trash this card for 1 influence with each faction.",
+            "zh": "已完成至少 4 份合约时，可以销毁本牌，在四个派系各获得 1 影响力。"
+          }
+        ]
+      }
     },
     {
       "id": "95",
@@ -632,7 +1512,29 @@
         "name": "Disruption Tactics",
         "note": "Forces an enemy retreat or trashes at Reveal for a deployment window. A cheap option for late combat or Sardaukar activation."
       },
-      "style": "command"
+      "style": "command",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "fremen",
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Force 1 enemy troop to retreat.",
+            "zh": "令对手的 1 支部队撤退。"
+          },
+          {
+            "timing": "reveal",
+            "en": "You may trash this card to gain a deployment opportunity.",
+            "zh": "可以销毁本牌来获得一次部署机会。"
+          }
+        ]
+      }
     },
     {
       "id": "97",
@@ -647,7 +1549,26 @@
         "name": "Elite Forces",
         "note": "Trashes a hand card and turns a spare Emperor card into Intrigue, a recruit, and deployment. A flexible tool for Emperor Sardaukar."
       },
-      "style": "command"
+      "style": "command",
+      "details": {
+        "factions": [
+          "emperor",
+          "guild"
+        ],
+        "access": [
+          "emperor",
+          "guild"
+        ],
+        "persuasion": 1,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "You may trash 1 card from your hand. If it is an Emperor card, gain 1 Intrigue, recruit 1 troop and gain a deployment opportunity.",
+            "zh": "可以销毁手中 1 张牌。若销毁的是皇帝牌，获得 1 张密谋牌、征召 1 支部队，并获得一次部署机会。"
+          }
+        ]
+      }
     },
     {
       "id": "99",
@@ -662,7 +1583,29 @@
         "name": "Fremen War Name",
         "note": "A productive spice turn adds a recruit and draw, and Reveal gives two Persuasion plus Bond swords. Good in active Fremen spice decks."
       },
-      "style": "fremen"
+      "style": "fremen",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "fremen",
+          "spiceTrade"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "If you gained at least 2 spice this turn, recruit 1 troop and draw 1 card.",
+            "zh": "本回合若已获得至少 2 香料，征召 1 支部队并抽 1 张牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Fremen Bond grants 2 swords.",
+            "zh": "弗雷曼联结：获得 2 剑。"
+          }
+        ]
+      }
     },
     {
       "id": "100",
@@ -677,7 +1620,31 @@
         "name": "Holy War",
         "note": "Pressures opposing troops and displaces Spies watching your destination; Fremen Bond adds a deployment window at Reveal. Useful for active combat disruption."
       },
-      "style": "combat"
+      "style": "combat",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "emperor",
+          "guild",
+          "sisterhood",
+          "landsraad"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Each opponent loses 1 troop. Each opponent with a Spy watching your destination this turn must move that Spy.",
+            "zh": "每位对手失去 1 支部队。监视你本回合所到地点的对手必须移动那名间谍。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Recruit 1 troop. With Fremen Bond, gain a deployment opportunity.",
+            "zh": "征召 1 支部队。弗雷曼联结：获得一次部署机会。"
+          }
+        ]
+      }
     },
     {
       "id": "102",
@@ -692,7 +1659,38 @@
         "name": "Imperial Throneship",
         "note": "Immediate Emperor influence, Intrigue on an Agent turn, and extra money and Persuasion with four garrisoned units. Strong at keeping a standing military threat."
       },
-      "style": "command"
+      "style": "command",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "emperor",
+          "guild",
+          "sisterhood",
+          "landsraad",
+          "city",
+          "spiceTrade"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Gain 1 Emperor influence.",
+            "zh": "获得 1 皇帝影响力。"
+          },
+          {
+            "timing": "agent",
+            "en": "Gain 1 Intrigue.",
+            "zh": "获得 1 张密谋牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "With at least 4 units in your garrison, gain 1 additional Persuasion and 3 Solari.",
+            "zh": "军营至少有 4 个自己的单位时，额外获得 1 说服力和 3 宇宙索。"
+          }
+        ]
+      }
     },
     {
       "id": "104",
@@ -707,7 +1705,30 @@
         "name": "Intelligence Training",
         "note": "Spies on acquisition and on a Command Reveal build a cheap network. Best with Council Persuasion and destinations already in mind."
       },
-      "style": "spies"
+      "style": "spies",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "landsraad",
+          "city"
+        ],
+        "persuasion": 1,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Place 1 Spy.",
+            "zh": "放置 1 名间谍。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Command (6+ total Persuasion) lets you place 1 Spy.",
+            "zh": "指挥（总说服力至少为 6）：放置 1 名间谍。"
+          }
+        ]
+      }
     },
     {
       "id": "107",
@@ -722,7 +1743,20 @@
         "name": "Litany Against Fear",
         "note": "Draws and passes from the start of your turn without spending an Agent. Useful for observing the table before a late reveal or deployment."
       },
-      "style": "combat"
+      "style": "combat",
+      "details": {
+        "factions": [
+          "sisterhood"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "passive",
+            "en": "At the start of your turn, you may put this card into play to draw 1 card and pass the turn.",
+            "zh": "回合开始时，可以把本牌放入出牌区，抽 1 张牌，然后跳过本回合。"
+          }
+        ]
+      }
     },
     {
       "id": "108",
@@ -738,7 +1772,31 @@
         "name": "Mercantile Affairs",
         "note": "Gets a contract on acquisition and adds Intrigue to an Agent turn that completes a contract. Strong in active Bene Gesserit contract play."
       },
-      "style": "contracts"
+      "style": "contracts",
+      "details": {
+        "factions": [
+          "sisterhood"
+        ],
+        "access": [
+          "sisterhood",
+          "city",
+          "spiceTrade",
+          "spy"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "acquire",
+            "en": "Gain 1 contract.",
+            "zh": "获得 1 份合约。"
+          },
+          {
+            "timing": "agent",
+            "en": "Gain 1 Intrigue if you completed a contract this turn.",
+            "zh": "本回合若已完成一份合约，获得 1 张密谋牌。"
+          }
+        ]
+      }
     },
     {
       "id": "183",
@@ -754,7 +1812,28 @@
         "name": "Priority Contracts",
         "note": "Sources contracts on placement and can convert itself into a point at four completions, with spice as an alternate Reveal. A mature CHOAM payoff."
       },
-      "style": "contracts"
+      "style": "contracts",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "landsraad",
+          "spiceTrade"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 1 contract.",
+            "zh": "获得 1 份合约。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Take 2 spice, or, after finishing at least 4 contracts, trash this card for 1 victory point.",
+            "zh": "选择获得 2 香料，或在已完成至少 4 份合约时销毁本牌，获得 1 胜利点。"
+          }
+        ]
+      }
     },
     {
       "id": "11",
@@ -769,7 +1848,20 @@
         "name": "Unswerving Loyalty",
         "note": "Reveal adds a recruit and one Persuasion, and Fremen Bond can deploy or retreat a troop. Fit it into a cheap Fremen deck, where the lack of Agent access hurts less."
       },
-      "style": "fremen"
+      "style": "fremen",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "reveal",
+            "en": "Recruit 1 troop. With Fremen Bond, you may deploy or retreat 1 of your troops.",
+            "zh": "征召 1 支部队。弗雷曼联结：可以部署或撤退自己的 1 支部队。"
+          }
+        ]
+      }
     },
     {
       "id": "12",
@@ -784,7 +1876,23 @@
         "name": "Space-Time Folding",
         "note": "Cheap Guild access with better cycling when you discard a Guild card. Use it in a Guild discard deck, where you can afford the card spent."
       },
-      "style": "guild"
+      "style": "guild",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "guild"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Discard 1 card to draw 1. If the discarded card belongs to the Spacing Guild, draw 1 more.",
+            "zh": "弃 1 张牌可抽 1 张。若弃掉的是宇航公会牌，再抽 1 张。"
+          }
+        ]
+      }
     },
     {
       "id": "15",
@@ -799,7 +1907,24 @@
         "name": "Sardaukar Soldier",
         "note": "Trashing it yields Intrigue. A cheap fit for City access, Emperor tags, or a trashing engine. A late purchase may never pay."
       },
-      "style": "command"
+      "style": "command",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "city"
+        ],
+        "persuasion": 1,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "passive",
+            "en": "Gain 1 Intrigue when this card is trashed.",
+            "zh": "本牌被销毁时，获得 1 张密谋牌。"
+          }
+        ]
+      }
     },
     {
       "id": "17",
@@ -814,7 +1939,23 @@
         "name": "Smuggler’s Harvester",
         "note": "A low-cost Spice Trade icon with an extra spice on Maker visits. Use for Tech or Refinery money when Maker access is reliable."
       },
-      "style": "tech"
+      "style": "tech",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 1 spice if you sent an Agent to a Maker space this turn.",
+            "zh": "本回合若派特使前往造物主格，获得 1 香料。"
+          }
+        ]
+      }
     },
     {
       "id": "19",
@@ -829,7 +1970,24 @@
         "name": "Maker Keeper",
         "note": "Two tags and two Persuasion are the floor. Faction progress unlocks water or spice on the Agent side, making it fit Bene Gesserit–Fremen hybrids."
       },
-      "style": "fremen"
+      "style": "fremen",
+      "details": {
+        "factions": [
+          "sisterhood",
+          "fremen"
+        ],
+        "access": [
+          "city"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "At 2 Bene Gesserit influence, gain 1 water. At 2 Fremen influence, gain 1 spice.",
+            "zh": "姐妹会影响力达到 2 时获得 1 水。弗雷曼影响力达到 2 时获得 1 香料。"
+          }
+        ]
+      }
     },
     {
       "id": "20",
@@ -844,7 +2002,28 @@
         "name": "Reliable Informant",
         "note": "Guild access, a spy on one of several factions, and Solari on Reveal suit early Guild play and faction infiltration."
       },
-      "style": "guild"
+      "style": "guild",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "guild"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Place 1 Spy at an Emperor, Bene Gesserit or Fremen observation post.",
+            "zh": "在皇帝、姐妹会或弗雷曼的哨站放置 1 名间谍。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 1 Solari.",
+            "zh": "获得 1 宇宙索。"
+          }
+        ]
+      }
     },
     {
       "id": "21",
@@ -859,7 +2038,24 @@
         "name": "Hidden Missive",
         "note": "At two Bene Gesserit influence, a Landsraad visit also recruits and draws. Useful for Council buying and Sardaukar support once the prerequisite is met."
       },
-      "style": "command"
+      "style": "command",
+      "details": {
+        "factions": [
+          "sisterhood"
+        ],
+        "access": [
+          "landsraad"
+        ],
+        "persuasion": 1,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "At 2 Bene Gesserit influence, recruit 1 troop and draw 1 card.",
+            "zh": "姐妹会影响力达到 2 时，征召 1 支部队并抽 1 张牌。"
+          }
+        ]
+      }
     },
     {
       "id": "22",
@@ -874,7 +2070,29 @@
         "name": "Wheels Within Wheels",
         "note": "Turns Spy access into Solari or spice after Emperor or Guild progress and can place a Spy on Reveal. Fits mixed-faction spy economy."
       },
-      "style": "spies"
+      "style": "spies",
+      "details": {
+        "factions": [
+          "emperor",
+          "guild"
+        ],
+        "access": [
+          "spy"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "At 2 Emperor influence, gain 2 Solari. At 2 Spacing Guild influence, gain 1 spice.",
+            "zh": "皇帝影响力达到 2 时获得 2 宇宙索。宇航公会影响力达到 2 时获得 1 香料。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Place 1 Spy.",
+            "zh": "放置 1 名间谍。"
+          }
+        ]
+      }
     },
     {
       "id": "23",
@@ -889,7 +2107,27 @@
         "name": "Fedaykin Stilltent",
         "note": "Maker visits recruit, while Reveal gives water. It supports worms or Spice Trade combat, with less upside once water is plentiful."
       },
-      "style": "fremen"
+      "style": "fremen",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "spiceTrade"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Recruit 1 troop if you sent an Agent to a Maker space this turn.",
+            "zh": "本回合若派特使前往造物主格，征召 1 支部队。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 1 water.",
+            "zh": "获得 1 水。"
+          }
+        ]
+      }
     },
     {
       "id": "24",
@@ -904,7 +2142,25 @@
         "name": "Imperial Spymaster",
         "note": "Converts a Spy recall into Intrigue on its Agent turn. Good for Emperor access or spy-to-Intrigue play with a replenishable Spy supply."
       },
-      "style": "spies"
+      "style": "spies",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "emperor",
+          "spy"
+        ],
+        "persuasion": 1,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 1 Intrigue if you recalled a Spy this turn.",
+            "zh": "本回合若召回过间谍，获得 1 张密谋牌。"
+          }
+        ]
+      }
     },
     {
       "id": "40",
@@ -919,7 +2175,28 @@
         "name": "Rebel Supplier",
         "note": "A City turn that recalls a Spy recruits twice, and Reveal yields spice. Use it for spy-assisted combat when you have a recall planned."
       },
-      "style": "spies"
+      "style": "spies",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "city"
+        ],
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Recruit 2 troops if you recalled a Spy this turn.",
+            "zh": "本回合若召回过间谍，征召 2 支部队。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 1 spice.",
+            "zh": "获得 1 香料。"
+          }
+        ]
+      }
     },
     {
       "id": "42",
@@ -934,7 +2211,29 @@
         "name": "Calculus of Power",
         "note": "Provides trashing and can convert another Emperor card in play into three swords. Fits Emperor thinning or late combat when the sacrificed card is expendable."
       },
-      "style": "command"
+      "style": "command",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "city",
+          "spy"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Trash 1 card.",
+            "zh": "销毁 1 张牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "You may trash another Emperor card you have in play for 3 swords.",
+            "zh": "可以销毁场上另一张自己的皇帝牌，以获得 3 剑。"
+          }
+        ]
+      }
     },
     {
       "id": "45",
@@ -949,7 +2248,24 @@
         "name": "Branching Path",
         "note": "Two Persuasion is dependable, while a Bene Gesserit Alliance unlocks an Intrigue exchange with spice. Buy for a working Alliance, not a speculative one."
       },
-      "style": "alliances"
+      "style": "alliances",
+      "details": {
+        "factions": [
+          "sisterhood"
+        ],
+        "access": [
+          "sisterhood",
+          "city"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "With the Bene Gesserit Alliance, you may trash 1 Intrigue to gain 1 Intrigue and 2 spice.",
+            "zh": "拥有姐妹会同盟时，可以销毁 1 张密谋牌，以获得 1 张密谋牌和 2 香料。"
+          }
+        ]
+      }
     },
     {
       "id": "55",
@@ -964,7 +2280,28 @@
         "name": "Public Spectacle",
         "note": "Spy access can turn a recall into flexible influence, while Reveal replenishes the network. Strong for spy-driven alliance play."
       },
-      "style": "spies"
+      "style": "spies",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "spy"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 1 influence with a faction of your choice if you recalled a Spy this turn.",
+            "zh": "本回合若召回过间谍，在任选的一个派系获得 1 影响力。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Place 1 Spy.",
+            "zh": "放置 1 名间谍。"
+          }
+        ]
+      }
     },
     {
       "id": "56",
@@ -979,7 +2316,29 @@
         "name": "Southern Elders",
         "note": "A second Bene Gesserit card unlocks two recruits; Reveal gives water and Fremen Bond adds Persuasion. Strong in a true dual-faction deck."
       },
-      "style": "fremen"
+      "style": "fremen",
+      "details": {
+        "factions": [
+          "sisterhood",
+          "fremen"
+        ],
+        "access": [
+          "sisterhood",
+          "fremen"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Recruit 2 troops if another Bene Gesserit card is in your play area.",
+            "zh": "场上已有另一张自己的姐妹会牌时，征召 2 支部队。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 1 water. Fremen Bond adds 2 Persuasion.",
+            "zh": "获得 1 水。弗雷曼联结：额外获得 2 说服力。"
+          }
+        ]
+      }
     },
     {
       "id": "61",
@@ -994,7 +2353,26 @@
         "name": "Captured Mentat",
         "note": "Trades a discard for Intrigue and a draw, and can shift faction influence on Reveal. Use it to swing alliances after pricing what the lost influence costs."
       },
-      "style": "alliances"
+      "style": "alliances",
+      "details": {
+        "access": [
+          "landsraad",
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "You may discard 1 card to gain 1 Intrigue and draw 1 card.",
+            "zh": "可以弃 1 张牌，获得 1 张密谋牌并抽 1 张牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "You may lose 1 influence with a faction to gain 1 influence with a faction of your choice.",
+            "zh": "可以失去某个派系的 1 影响力，以在任选的一个派系获得 1 影响力。"
+          }
+        ]
+      }
     },
     {
       "id": "67",
@@ -1009,7 +2387,29 @@
         "name": "Chani, Clever Tactician",
         "note": "Rewards a three-unit commitment with Intrigue and can retreat two troops for four swords on Reveal. Fits efficient combat if a unit remains to count swords."
       },
-      "style": "combat"
+      "style": "combat",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "fremen",
+          "city",
+          "spiceTrade"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 1 Intrigue if you have at least 3 units in the Conflict.",
+            "zh": "冲突区至少有 3 个自己的单位时，获得 1 张密谋牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "You may retreat 2 of your troops for 4 swords. Fremen Bond grants 2 Persuasion.",
+            "zh": "可以撤退自己的 2 支部队，获得 4 剑。弗雷曼联结：获得 2 说服力。"
+          }
+        ]
+      }
     },
     {
       "id": "71",
@@ -1024,7 +2424,27 @@
         "name": "Desert Power",
         "note": "Accelerates Maker spice and can summon worms at Reveal with hooks and water. Buy for heavy worms when the wall and water budget allow."
       },
-      "style": "fremen"
+      "style": "fremen",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "spiceTrade"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 2 spice if you sent an Agent to a Maker space this turn.",
+            "zh": "本回合若派特使前往造物主格，获得 2 香料。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Take 2 Persuasion, or, with Maker Hooks, spend 1 water to summon 1 sandworm.",
+            "zh": "选择获得 2 说服力，或在拥有造物主钩时花费 1 水召唤 1 条沙虫。"
+          }
+        ]
+      }
     },
     {
       "id": "89",
@@ -1039,7 +2459,23 @@
         "name": "Bombast",
         "note": "Cheap Landsraad access with a Command cash-out for three Solari that trashes the card. Buy for Council economy or a real icon shortage."
       },
-      "style": "council"
+      "style": "council",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "landsraad"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "reveal",
+            "en": "With Command (6+ total Persuasion), gain 3 Solari and trash this card.",
+            "zh": "指挥（总说服力至少为 6）：获得 3 宇宙索并销毁本牌。"
+          }
+        ]
+      }
     },
     {
       "id": "92",
@@ -1055,7 +2491,30 @@
         "name": "Corrupt Bureaucrat",
         "note": "A discard gives three Solari and a Spy recall can enable a contract. It works best in CHOAM decks already set up to discard and recall."
       },
-      "style": "contracts"
+      "style": "contracts",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "guild",
+          "landsraad",
+          "spy"
+        ],
+        "persuasion": 2,
+        "effects": [
+          {
+            "timing": "passive",
+            "en": "Gain 3 Solari when this card is discarded.",
+            "zh": "本牌被弃掉时，获得 3 宇宙索。"
+          },
+          {
+            "timing": "agent",
+            "en": "Gain 1 contract if you recalled a Spy this turn.",
+            "zh": "本回合若召回过间谍，获得 1 份合约。"
+          }
+        ]
+      }
     },
     {
       "id": "94",
@@ -1071,7 +2530,24 @@
         "name": "Delivery Logistics",
         "note": "Agent icons come from your unfinished contracts and Reveal can source a contract. Cheap CHOAM support with unreliable access when the folder is empty."
       },
-      "style": "contracts"
+      "style": "contracts",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Use the Agent icons on all of your incomplete contracts.",
+            "zh": "本牌拥有自己所有未完成合约上印刷的派遣图标。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Choose 1 Persuasion or 1 contract.",
+            "zh": "选择获得 1 说服力或 1 份合约。"
+          }
+        ]
+      }
     },
     {
       "id": "96",
@@ -1086,7 +2562,29 @@
         "name": "Eliminate Allies",
         "note": "Can trash itself to recruit twice. Useful for thinning and combat preparation, with a separate deployment plan if needed."
       },
-      "style": "command"
+      "style": "command",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "spy"
+        ],
+        "persuasion": 1,
+        "swords": 1,
+        "effects": [
+          {
+            "timing": "passive",
+            "en": "Recruit 2 troops when this card is trashed.",
+            "zh": "本牌被销毁时，征召 2 支部队。"
+          },
+          {
+            "timing": "agent",
+            "en": "Trash 1 card.",
+            "zh": "销毁 1 张牌。"
+          }
+        ]
+      }
     },
     {
       "id": "98",
@@ -1101,7 +2599,29 @@
         "name": "Engineered Miracle",
         "note": "Turns a discard into water or a Command Reveal into a one-time market acquisition. Buy early enough to fetch a card you can use."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "factions": [
+          "sisterhood"
+        ],
+        "access": [
+          "fremen",
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "You may discard 1 card for 1 water.",
+            "zh": "可以弃 1 张牌以获得 1 水。"
+          },
+          {
+            "timing": "reveal",
+            "en": "With Command (6+ total Persuasion), you may trash this card to acquire a card from the Imperium Row.",
+            "zh": "指挥（总说服力至少为 6）：可以销毁本牌，获取帝国牌列中的 1 张牌。"
+          }
+        ]
+      }
     },
     {
       "id": "101",
@@ -1116,7 +2636,29 @@
         "name": "I Believe",
         "note": "A six-Persuasion Reveal recruits two. Use with Council Command or Fremen; the troops stock the garrison unless you can deploy."
       },
-      "style": "council"
+      "style": "council",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "fremen",
+          "city"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "You may discard 1 card to draw 1.",
+            "zh": "可以弃 1 张牌来抽 1 张。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Command (6+ total Persuasion) lets you recruit 2 troops.",
+            "zh": "指挥（总说服力至少为 6）：征召 2 支部队。"
+          }
+        ]
+      }
     },
     {
       "id": "106",
@@ -1132,7 +2674,25 @@
         "name": "Ixian Ambassador",
         "note": "Spice on placement and flexible influence at Reveal with two Tech tiles. Buy after establishing a workable technology route."
       },
-      "style": "tech"
+      "style": "tech",
+      "details": {
+        "access": [
+          "landsraad"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Gain 1 spice.",
+            "zh": "获得 1 香料。"
+          },
+          {
+            "timing": "reveal",
+            "en": "With at least 2 Tech tiles, gain 1 influence with a faction of your choice.",
+            "zh": "拥有至少 2 块技术板块时，在任选的一个派系获得 1 影响力。"
+          }
+        ]
+      }
     },
     {
       "id": "181",
@@ -1148,7 +2708,25 @@
         "name": "Cargo Runner",
         "note": "Agent draws scale with completed contracts. Buy when the early sequence already supports repeated fulfillment."
       },
-      "style": "contracts"
+      "style": "contracts",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "landsraad",
+          "city",
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Draw 1 card if you have finished at least 2 contracts. Draw another if you have finished at least 4.",
+            "zh": "已完成至少 2 份合约时抽 1 张牌，完成至少 4 份时再抽 1 张。"
+          }
+        ]
+      }
     },
     {
       "id": "182",
@@ -1164,7 +2742,27 @@
         "name": "Delivery Agreement",
         "note": "Discards for a contract and offers a one-shot point once four contracts are done. Good near the threshold, expensive before it."
       },
-      "style": "contracts"
+      "style": "contracts",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "city"
+        ],
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "You may discard 1 card for 1 contract.",
+            "zh": "可以弃 1 张牌以获得 1 份合约。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Take 1 spice, or, after finishing at least 4 contracts, trash this card for 1 victory point.",
+            "zh": "选择获得 1 香料，或在已完成至少 4 份合约时销毁本牌，获得 1 胜利点。"
+          }
+        ]
+      }
     },
     {
       "id": "46",
@@ -1179,7 +2777,29 @@
         "name": "Ecological Testing Station",
         "note": "Turns two water into two draws and can refund water through Fremen Bond on Reveal. Favor a water surplus, since worms and research compete for the same resource."
       },
-      "style": "fremen"
+      "style": "fremen",
+      "details": {
+        "factions": [
+          "fremen"
+        ],
+        "access": [
+          "fremen",
+          "city"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "You may spend 2 water to draw 2 cards.",
+            "zh": "可以花费 2 水抽 2 张牌。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Fremen Bond grants 1 water.",
+            "zh": "弗雷曼联结：获得 1 水。"
+          }
+        ]
+      }
     },
     {
       "id": "66",
@@ -1194,7 +2814,31 @@
         "name": "Treacherous Maneuver",
         "note": "Trashes itself and a second Emperor card for a double faction bump. Save it for a decisive alliance swing with a spare Emperor card."
       },
-      "style": "alliances"
+      "style": "alliances",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "emperor",
+          "guild",
+          "sisterhood",
+          "fremen"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "You may trash this card and an Emperor card from your hand to gain 2 influence instead of 1.",
+            "zh": "可以销毁本牌和手中 1 张皇帝牌，把本次获得的 1 影响力改为 2。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 1 Intrigue.",
+            "zh": "获得 1 张密谋牌。"
+          }
+        ]
+      }
     },
     {
       "id": "68",
@@ -1209,7 +2853,30 @@
         "name": "Junction Headquarters",
         "note": "Converts Intrigue and spice into points with a Guild Alliance, and gives water and a recruit on Reveal. Best once the Alliance is secure."
       },
-      "style": "alliances"
+      "style": "alliances",
+      "details": {
+        "factions": [
+          "guild"
+        ],
+        "access": [
+          "landsraad",
+          "city",
+          "spiceTrade"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "With the Spacing Guild Alliance, you may trash 1 Intrigue and spend 2 spice to score 1 victory point.",
+            "zh": "拥有宇航公会同盟时，可以销毁 1 张密谋牌并花费 2 香料，获得 1 胜利点。"
+          },
+          {
+            "timing": "reveal",
+            "en": "Gain 1 water and recruit 1 troop.",
+            "zh": "获得 1 水并征召 1 支部队。"
+          }
+        ]
+      }
     },
     {
       "id": "85",
@@ -1224,7 +2891,24 @@
         "name": "Urgent Shigawire",
         "note": "Gives your next Bene Gesserit card every Agent icon and a draw. Useful with a third Agent and a realistic two-card sequence."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "factions": [
+          "sisterhood"
+        ],
+        "access": [
+          "sisterhood",
+          "city"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "The next Bene Gesserit card you play this round has every Agent icon and draws 1 extra card on its Agent turn.",
+            "zh": "本轮你打出的下一张姐妹会牌拥有所有派遣图标，且其特使效果额外抽 1 张牌。"
+          }
+        ]
+      }
     },
     {
       "id": "91",
@@ -1239,7 +2923,29 @@
         "name": "Command Center",
         "note": "Emperor access recruits at two influence; Reveal can trade two retreats for extra Persuasion. Useful only when the placement or rank is expendable."
       },
-      "style": "command"
+      "style": "command",
+      "details": {
+        "factions": [
+          "emperor"
+        ],
+        "access": [
+          "emperor",
+          "city"
+        ],
+        "persuasion": 1,
+        "effects": [
+          {
+            "timing": "agent",
+            "en": "Recruit 1 troop at 2 Emperor influence.",
+            "zh": "皇帝影响力达到 2 时，征召 1 支部队。"
+          },
+          {
+            "timing": "reveal",
+            "en": "You may retreat 2 troops for 2 additional Persuasion.",
+            "zh": "可以撤退自己的 2 支部队，额外获得 2 说服力。"
+          }
+        ]
+      }
     }
   ],
   "leaders": [
@@ -1255,7 +2961,26 @@
         "name": "Staban Tuek",
         "note": "Starting without Diplomacy makes it faster to cycle new purchases. Other players visiting your watched Maker spaces generate spice for you. Play **spy economy into Tech or Council**. Watch a space opponents will actually use and move the network when they stop visiting."
       },
-      "style": "spies"
+      "style": "spies",
+      "details": {
+        "effects": [
+          {
+            "timing": "setup",
+            "en": "Remove Diplomacy from your starting deck.",
+            "zh": "从起始牌库移除「外交」。"
+          },
+          {
+            "timing": "leader",
+            "en": "Gain 1 spice whenever another player visits a Maker space you are spying on.",
+            "zh": "其他玩家前往你有间谍监视的造物主格时，获得 1 香料。"
+          },
+          {
+            "timing": "signet",
+            "en": "Place 1 Spy. At a Landsraad post, you may exchange 1 spice for 3 Solari. At a faction post, you may exchange 2 Solari for 1 Intrigue.",
+            "zh": "放置 1 名间谍。若放在兰兹拉德哨站，可以用 1 香料换 3 宇宙索；若放在派系哨站，可以用 2 宇宙索换 1 张密谋牌。"
+          }
+        ]
+      }
     },
     {
       "id": "188",
@@ -1269,7 +2994,26 @@
         "name": "Esmar Tuek",
         "note": "Tuek’s Sietch gives you Solari on your own visits and Intrigue on opposing visits. His ring can also shift bonus spice. Play **spice into Tech and Intrigue**. Identify the Refinery or Tech purchase where your extra spice will turn into useful tempo."
       },
-      "style": "tech"
+      "style": "tech",
+      "details": {
+        "effects": [
+          {
+            "timing": "setup",
+            "en": "Put the Tuek’s Sietch tile beside the board. Bonus spice accumulates there as on other Maker spaces.",
+            "zh": "将图克的穴地放到版图旁。它是造物主格，按同样规则累积额外香料。"
+          },
+          {
+            "timing": "leader",
+            "en": "Gain 1 Solari when you visit Tuek’s Sietch (or when your teammate visits in a six-player game). Gain 1 Intrigue when an opponent visits.",
+            "zh": "你前往图克的穴地时获得 1 宇宙索，六人局中队友前往也算。对手前往时，获得 1 张密谋牌。"
+          },
+          {
+            "timing": "signet",
+            "en": "Put 1 bonus spice on Tuek’s Sietch, or take 1 bonus spice from a Maker space.",
+            "zh": "选择在图克的穴地放置 1 额外香料，或从造物主格拿走 1 额外香料。"
+          }
+        ]
+      }
     },
     {
       "id": "189",
@@ -1277,13 +3021,27 @@
       "source": "https://dunecardshub.com/cards/189/bloodlines-count-hasimir-fenring",
       "zh": {
         "name": "哈西米尔·芬伦伯爵（Count Hasimir Fenring）",
-        "note": "删牌给宇宙索，印戒还可删一张已打出的牌并在皇帝派系哨站派潜伏间谍。玩**删牌经济、皇帝同盟**，先删有替代品的弱牌。销毁密谋牌不会给这笔钱。"
+        "note": "删牌给宇宙索。印戒可以删一张已打出的牌，或在皇帝派系哨站派潜伏间谍。玩**删牌经济、皇帝同盟**，先删有替代品的弱牌。销毁密谋牌不会给这笔钱。"
       },
       "en": {
         "name": "Count Hasimir Fenring",
-        "note": "Trashing cards gives Solari. His ring can trash a card in your play area and place an Emperor Deep Cover Spy. Play **thin-deck economy into Emperor alliances**. Replace the Agent icons you cut. Trashing Intrigue does not earn Solari."
+        "note": "Trashing cards gives Solari. His ring can trash a card in your play area or place an Emperor Deep Cover Spy. Play **thin-deck economy into Emperor alliances**. Replace the Agent icons you cut. Trashing Intrigue does not earn Solari."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "effects": [
+          {
+            "timing": "leader",
+            "en": "Gain 1 Solari whenever you trash a card other than an Intrigue.",
+            "zh": "每当你销毁 1 张非密谋牌，获得 1 宇宙索。"
+          },
+          {
+            "timing": "signet",
+            "en": "Choose between trashing a card in your play area and placing a Deep Cover Spy at an Emperor post.",
+            "zh": "选择销毁自己出牌区的 1 张牌，或在皇帝派系哨站放置 1 名潜伏间谍。"
+          }
+        ]
+      }
     },
     {
       "id": "191",
@@ -1298,7 +3056,26 @@
         "name": "Kota Odax of Ix",
         "note": "A discounted private Tech option and spice on the ring ease the first purchase. Play **early Tech into High Council**, aiming for an affordable private tile with a quick payoff. She is unavailable with Tech off."
       },
-      "style": "tech"
+      "style": "tech",
+      "details": {
+        "effects": [
+          {
+            "timing": "setup",
+            "en": "Look at the bottom Tech tile of each stack and set one of them aside face down.",
+            "zh": "查看每叠最底下的技术板块，选 1 块面朝下留在自己这里。"
+          },
+          {
+            "timing": "leader",
+            "en": "Whenever you could take a Tech tile, you may choose your reserved one at a discount of 1 spice.",
+            "zh": "每次可以获取技术板块时，可以改选自己预留的板块，少付 1 香料。"
+          },
+          {
+            "timing": "signet",
+            "en": "Gain 1 spice, or trash a Tech tile you own to gain 1 Intrigue and draw 1 card.",
+            "zh": "选择获得 1 香料，或销毁自己的 1 块技术板块，获得 1 张密谋牌并抽 1 张牌。"
+          }
+        ]
+      }
     },
     {
       "id": "192",
@@ -1312,7 +3089,21 @@
         "name": "Duncan Idaho",
         "note": "His two-Solari Swordmaster discount brings the third Agent forward, and his ring unit reaches three strength afterward. Play **early Swordmaster and Sardaukar combat**. Fix thin Landsraad access before banking everything on the upgrade."
       },
-      "style": "command"
+      "style": "command",
+      "details": {
+        "effects": [
+          {
+            "timing": "leader",
+            "en": "Pay 2 fewer Solari at the Swordmaster space.",
+            "zh": "进入剑术大师格时少付 2 宇宙索。"
+          },
+          {
+            "timing": "signet",
+            "en": "You may deploy the Agent you sent this turn as a 2-strength unit that cannot retreat. It has 3 strength if you have a Swordmaster, or its equivalent bonus token in six-player games.",
+            "zh": "可以把本回合派出的特使部署为 1 个不能撤退的 2 战力单位。拥有剑术大师时改为 3 战力，六人局使用对应的奖励标记。"
+          }
+        ]
+      }
     },
     {
       "id": "190",
@@ -1326,7 +3117,26 @@
         "name": "Chani",
         "note": "Retreating or losing troops from the Conflict advances her Tactics track, including troops returned to supply at combat resolution. Play **cheap participation and Fremen combat**. Leave a commander in the Conflict if you still need its skills."
       },
-      "style": "combat"
+      "style": "combat",
+      "details": {
+        "effects": [
+          {
+            "timing": "setup",
+            "en": "Place your Tactics marker on the printed start for your player count.",
+            "zh": "按玩家人数，把战术标记放到卡面对应的起点。"
+          },
+          {
+            "timing": "leader",
+            "en": "Advance your Tactics marker once for each troop that retreats or is lost from your side of the Conflict. Take the printed spice and water as you reach their spaces, and reset to your starting space after reaching the end. Ignore steps beyond the end.",
+            "zh": "自己的部队每有 1 支从冲突区撤退或损失，战术标记前进 1 格，到达奖励格时取得卡面印刷的香料或水，抵达终点后回到起点，超出的步数忽略。"
+          },
+          {
+            "timing": "signet",
+            "en": "Retreat any number of your troops, or, at 2 Fremen influence, spend 1 water to draw 2 cards.",
+            "zh": "选择撤退任意数量的自己的部队，或在弗雷曼影响力达到 2 时，花费 1 水抽 2 张牌。"
+          }
+        ]
+      }
     },
     {
       "id": "193",
@@ -1334,13 +3144,27 @@
       "source": "https://dunecardshub.com/cards/193/bloodlines-liet-kynes",
       "zh": {
         "name": "列特·凯恩斯（Liet Kynes）",
-        "note": "进入泰布穴地不受弗雷曼影响力门槛限制，召虫改拿领袖牌上的资源和征兵收益。玩**早进穴地、香料科技、萨多卡**，用转换出的资源追击，算战力时别把它换算成沙虫翻倍。"
+        "note": "列特可以提前进泰布穴地。每条沙虫改结算为销毁牌、香料和密谋牌，适合**精简牌库、香料科技、密谋得分**。如果仍想争夺冲突奖励，记得另留兵力。"
       },
       "en": {
         "name": "Liet Kynes",
-        "note": "Bypasses the Fremen gate at Sietch Tabr and replaces summoned worms with spice and recruitment. Play **early Sietch access into spice, Tech, and Sardaukar**. Count the units and resources you actually get when valuing combat."
+        "note": "Liet can reach Sietch Tabr early. Replacing a sandworm with trashing, spice, and Intrigue supports **thin decks, Tech, and Intrigue scoring**. Save enough troops for fights you still intend to win."
       },
-      "style": "tech"
+      "style": "tech",
+      "details": {
+        "effects": [
+          {
+            "timing": "leader",
+            "en": "Ignore Sietch Tabr's influence threshold. Instead of each sandworm you would summon, trash 1 card and gain 1 spice and 1 Intrigue, even when the Shield Wall protects the Conflict.",
+            "zh": "进入泰布穴地时忽略影响力门槛。每次原本要召唤 1 条沙虫时，改为销毁 1 张牌、获得 1 香料与 1 张密谋牌，即使护盾墙保护冲突区也可结算。"
+          },
+          {
+            "timing": "signet",
+            "en": "A Landsraad visit grants 1 water if you have 2 Emperor influence. A City visit grants 1 Solari. A Spice Trade visit grants 1 spice.",
+            "zh": "本回合前往兰兹拉德且皇帝影响力达到 2，获得 1 水；前往城市获得 1 宇宙索；前往香料贸易格获得 1 香料。"
+          }
+        ]
+      }
     },
     {
       "id": "187",
@@ -1354,7 +3178,26 @@
         "name": "Piter De Vries",
         "note": "A Twisted Intrigue each round offers extra scoring or tactical lines. Play **Intrigue scoring and opportunistic combat**, adjusting to what you draw. The troop recruited by his ring cannot deploy on that turn."
       },
-      "style": "combat"
+      "style": "combat",
+      "details": {
+        "effects": [
+          {
+            "timing": "setup",
+            "en": "Shuffle the Twisted Intrigue deck and keep it face down nearby.",
+            "zh": "洗混扭曲密谋牌，面朝下放在旁边。"
+          },
+          {
+            "timing": "leader",
+            "en": "Draw 1 Twisted Intrigue at the start of each round. It counts as an Intrigue card and can be stolen.",
+            "zh": "每轮开始抽 1 张扭曲密谋牌。它视为密谋牌，也可被偷走。"
+          },
+          {
+            "timing": "signet",
+            "en": "Recruit 1 troop. This troop cannot be deployed to the Conflict this turn.",
+            "zh": "征召 1 支部队，这支部队本回合不能部署到冲突区。"
+          }
+        ]
+      }
     },
     {
       "id": "185",
@@ -1368,7 +3211,21 @@
         "name": "Gaius Helen Mohiam",
         "note": "Her cards can send Agents via the Spy icon, and her ring replenishes the network. Play **Spy access and multi-faction alliances**. Gathering Intelligence is mandatory when available, so plan the sequence before spending a Spy you need for a later visit."
       },
-      "style": "spies"
+      "style": "spies",
+      "details": {
+        "effects": [
+          {
+            "timing": "leader",
+            "en": "Every card you play has the Spy icon. If you can recall a Spy to Gather Intelligence, you must do so.",
+            "zh": "你打出的每张牌都有间谍图标。若可召回间谍来收集情报，则必须召回。"
+          },
+          {
+            "timing": "signet",
+            "en": "Place 1 Spy at a Landsraad post, or spend 1 spice to place a Spy without the Landsraad restriction.",
+            "zh": "选择在兰兹拉德的哨站放置 1 名间谍，或花费 1 香料放置 1 名不受兰兹拉德限制的间谍。"
+          }
+        ]
+      }
     },
     {
       "id": "200",
@@ -1382,7 +3239,26 @@
         "name": "Lady Jessica",
         "note": "Bank memories with her ring, then draw from them when visiting the Bene Gesserit and flip to the Reverend Mother side. After flipping, water can repeat printed effects on suitable spaces. Play **Bene Gesserit cycling with water or Fremen support**, keeping another source of value when water runs short."
       },
-      "style": "cycling"
+      "style": "cycling",
+      "details": {
+        "effects": [
+          {
+            "timing": "leader",
+            "en": "When you visit a Bene Gesserit space, you may return all memories to your supply and draw 1 card per memory, then flip the leader.",
+            "zh": "前往姐妹会格时，可以把所有记忆收回供应区，每收回 1 枚抽 1 张牌，然后将领袖翻面。"
+          },
+          {
+            "timing": "signet",
+            "en": "You may spend 1 spice for 1 Intrigue and move a troop from supply to the Bene Gesserit area as a memory.",
+            "zh": "可以花费 1 香料，获得 1 张密谋牌，并从供应区移 1 支部队到姐妹会区域作为记忆。"
+          },
+          {
+            "timing": "reverse",
+            "en": "As Reverend Mother Jessica, once each turn when you visit a Bene Gesserit or Fremen space, you may spend 1 water to repeat its printed effects. Her Signet Ring then lets you exchange 1 spice for 1 water.",
+            "zh": "翻为圣母杰西卡后，每回合一次，派特使到姐妹会或弗雷曼格时，可以花费 1 水重复该地点印刷的效果。翻面后的印戒可以用 1 香料换 1 水。"
+          }
+        ]
+      }
     },
     {
       "id": "196",
@@ -1396,7 +3272,21 @@
         "name": "Princess Irulan",
         "note": "Her Emperor threshold gives Intrigue, and the ring can put a cheap buy into hand or trash a card. Play **early Emperor influence and cheap deck building**. Favor buys that fix an icon gap now or change the coming Reveal."
       },
-      "style": "alliances"
+      "style": "alliances",
+      "details": {
+        "effects": [
+          {
+            "timing": "leader",
+            "en": "Gain 1 Intrigue when you reach 2 Emperor influence.",
+            "zh": "皇帝影响力达到 2 时，获得 1 张密谋牌。"
+          },
+          {
+            "timing": "signet",
+            "en": "Either acquire a card costing 1 Persuasion directly to hand or trash a card from hand. If the trashed card costs at least 1 Persuasion, gain 2 spice.",
+            "zh": "选择把费用为 1 说服力的牌直接拿到手中，或销毁 1 张手牌。若销毁的牌费用至少为 1 说服力，获得 2 香料。"
+          }
+        ]
+      }
     },
     {
       "id": "195",
@@ -1410,7 +3300,21 @@
         "name": "Feyd-Rautha Harkonnen",
         "note": "The ring advances training, and a Spy recall can buy two Reveal swords. Play **training and spy-to-combat conversion**. Keep the Spy if it is your only dependable route to a critical space and the swords would not change rank."
       },
-      "style": "combat"
+      "style": "combat",
+      "details": {
+        "effects": [
+          {
+            "timing": "leader",
+            "en": "On Reveal, you may recall a Spy to add 2 strength.",
+            "zh": "揭示时，可以召回 1 名间谍以增加 2 战力。"
+          },
+          {
+            "timing": "signet",
+            "en": "Advance 1 step on the Training track. First choose a Spy or spend 1 Solari to trash a card. The next space trashes a card. The third offers a trash or a Spy and 2 spice. The final space gives 1 troop and 1 Spy.",
+            "zh": "训练标记向右移动 1 格。第一步可放置 1 名间谍，或花费 1 宇宙索销毁 1 张牌；第二步销毁 1 张牌；第三步可销毁 1 张牌，或放置 1 名间谍并获得 2 香料；终点征召 1 支部队并放置 1 名间谍。"
+          }
+        ]
+      }
     },
     {
       "id": "199",
@@ -1424,7 +3328,21 @@
         "name": "Gurney Halleck",
         "note": "Six conflict strength at Reveal grants one Persuasion, and his ring recruits. Play **steady combat and deck buying**. Avoid paying for several extra troops merely to gain one Persuasion."
       },
-      "style": "combat"
+      "style": "combat",
+      "details": {
+        "effects": [
+          {
+            "timing": "leader",
+            "en": "On Reveal, gain 1 Persuasion if you have at least 6 strength in the Conflict. The threshold is 10 in six-player games.",
+            "zh": "揭示时，冲突区战力达到 6 可获得 1 说服力；六人局的门槛是 10 战力。"
+          },
+          {
+            "timing": "signet",
+            "en": "Recruit 1 troop.",
+            "zh": "征召 1 支部队。"
+          }
+        ]
+      }
     },
     {
       "id": "194",
@@ -1438,7 +3356,21 @@
         "name": "Lady Amber Metulli",
         "note": "Retreat one troop at Reveal, and her ring adds spice once an Alliance is secured. Play **early Alliance and low-cost combat placements**. A long wait for that Alliance delays the economy."
       },
-      "style": "alliances"
+      "style": "alliances",
+      "details": {
+        "effects": [
+          {
+            "timing": "leader",
+            "en": "On Reveal, you may retreat 1 of your troops.",
+            "zh": "揭示时，可以撤退自己的 1 支部队。"
+          },
+          {
+            "timing": "signet",
+            "en": "Gain 1 Solari, plus 1 spice if you hold an Alliance.",
+            "zh": "获得 1 宇宙索；拥有任一同盟时，再获得 1 香料。"
+          }
+        ]
+      }
     },
     {
       "id": "198",
@@ -1452,7 +3384,21 @@
         "name": "Lady Margot Fenring",
         "note": "Two Bene Gesserit influence gives two spice, and her ring places a Spy on a City post. Play **early Bene Gesserit into spice and City infiltration**. Plan an immediate use for that spice."
       },
-      "style": "tech"
+      "style": "tech",
+      "details": {
+        "effects": [
+          {
+            "timing": "leader",
+            "en": "Gain 2 spice when you reach 2 Bene Gesserit influence.",
+            "zh": "姐妹会影响力达到 2 时，获得 2 香料。"
+          },
+          {
+            "timing": "signet",
+            "en": "Place 1 Spy at a City observation post.",
+            "zh": "在任一城市哨站放置 1 名间谍。"
+          }
+        ]
+      }
     },
     {
       "id": "180",
@@ -1466,7 +3412,21 @@
         "name": "Muad’Dib, standard-game leader",
         "note": "The ring draws a card, and revealing with a worm in the Conflict earns Intrigue. Play **Fremen worms and combat Intrigue**. Use the draw to keep your deck moving when water is scarce or the shield wall protects the valuable fight."
       },
-      "style": "fremen"
+      "style": "fremen",
+      "details": {
+        "effects": [
+          {
+            "timing": "leader",
+            "en": "On Reveal, gain 1 Intrigue if you have a sandworm in the Conflict.",
+            "zh": "揭示时，若冲突区有自己的沙虫，获得 1 张密谋牌。"
+          },
+          {
+            "timing": "signet",
+            "en": "Draw 1 card.",
+            "zh": "抽 1 张牌。"
+          }
+        ]
+      }
     },
     {
       "id": "186",
@@ -1480,7 +3440,21 @@
         "name": "Steersman Y’rkoon",
         "note": "Big spice turns draw cards, and reaching two influence with each faction triggers your ordered Navigation cards. Play **big harvests and multiple faction thresholds**. With no starting water or ring, plan the first water and Navigation payoff early."
       },
-      "style": "tech"
+      "style": "tech",
+      "details": {
+        "effects": [
+          {
+            "timing": "setup",
+            "en": "Start without water or a Signet Ring. Shuffle Navigation cards, draw 5, choose 4 and arrange them face down in order. Return the rest to the box.",
+            "zh": "开局没有水，起始牌库也没有印戒。洗混导航牌并抽 5 张，选 4 张按指定顺序面朝下排列，其余放回盒中。"
+          },
+          {
+            "timing": "leader",
+            "en": "Draw 1 card when you gain at least 3 spice in a single turn. Whenever you reach 2 influence with a faction, resolve the next Navigation card from left to right.",
+            "zh": "单个回合获得至少 3 香料时抽 1 张牌。每当一个派系的影响力达到 2，从左到右结算下一张导航牌。"
+          }
+        ]
+      }
     },
     {
       "id": "202",
@@ -1495,7 +3469,21 @@
         "name": "Shaddam Corrino IV",
         "note": "Your Signet Ring yields resources, but units cannot deploy on its turn. Save another action for entering the Conflict."
       },
-      "style": "contracts"
+      "style": "contracts",
+      "details": {
+        "effects": [
+          {
+            "timing": "setup",
+            "en": "Set aside the two Sardaukar contracts. Only you may acquire those contracts.",
+            "zh": "预留两份萨多卡合约，只有你可以获取它们。"
+          },
+          {
+            "timing": "signet",
+            "en": "You cannot deploy units to the Conflict this turn. Choose 1 Solari and 1 troop, or spend 3 Solari for 1 influence with a faction of your choice.",
+            "zh": "本回合不能将单位部署到冲突区。选择获得 1 宇宙索和 1 支部队，或花费 3 宇宙索，在任选的一个派系获得 1 影响力。"
+          }
+        ]
+      }
     }
   ]
 }

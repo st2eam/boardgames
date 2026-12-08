@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const brass = "/boardgames/en/games/brass-birmingham/";
 
-test("Brass tabs keep keyboard focus and the localized poster opens at readable width", async ({ page }) => {
+test("Brass tabs keep keyboard focus and quick reference is text-only", async ({ page }) => {
   await page.goto(brass);
   const turn = page.getByRole("tab", { name: "Your turn", exact: true });
   const round = page.getByRole("tab", { name: "End of round", exact: true });
@@ -14,24 +14,12 @@ test("Brass tabs keep keyboard focus and the localized poster opens at readable 
   await expect(page.getByRole("tabpanel", { name: "End of round" })).toBeVisible();
   await expect(page).toHaveURL(/#rule-end-of-round$/);
 
-  await page.getByRole("link", { name: "View the one-page guide" }).click();
+  await page.getByRole("link", { name: "Jump to quick reference" }).click();
   await expect(page).toHaveURL(/#rule-topic-guide$/);
   const reference = page.locator("#rule-sidebar-topic-guide");
-  const figure = reference.getByRole("button", { name: /detailed one-page guide/i });
-  await figure.click();
-  const lightbox = page.getByRole("dialog");
-  const poster = lightbox.getByRole("img");
-  await expect(poster).toHaveAttribute("src", /quickstart-guide-en\.png$/);
-  const scroller = lightbox.getByTestId("image-lightbox-backdrop");
-  await expect(scroller).toHaveClass(/overflow-auto/);
-  const height = await poster.evaluate((element) => element.getBoundingClientRect().height);
-  await lightbox.getByRole("button", { name: "Zoom in" }).click();
-  await expect.poll(() => poster.evaluate((element) => element.getBoundingClientRect().height)).toBeGreaterThan(height);
-  await scroller.evaluate((element) => { element.scrollTop = 400; });
-  await expect.poll(() => scroller.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
-  await page.keyboard.press("Escape");
-  await expect(lightbox).toBeHidden();
-  await expect(figure).toBeFocused();
+  await expect(reference.getByRole("heading")).toHaveText("Game at a glance");
+  await expect(reference.getByRole("link", { name: "Learn a turn and all six actions" })).toBeVisible();
+  await expect(page.locator('img[src*="quickstart-guide"]')).toHaveCount(0);
 
   await page.goto(brass + "#rule-flow-setup");
   await expect(page.locator("#rule-flow-setup")).toHaveAttribute("aria-current", "location");
@@ -67,13 +55,14 @@ test("the full rules remain readable without JavaScript", async ({ browser, base
     await page.goto(brass);
     const rules = page.locator("noscript article");
     await expect(rules.getByRole("heading", { name: "End of Era", exact: true })).toBeVisible();
-    await expect(rules.getByAltText(/detailed one-page guide/i)).toHaveAttribute("src", /quickstart-guide-en\.png$/);
+    await expect(rules.locator('img[src$="/turn-flow.svg"]').first()).toBeVisible();
+    await expect(rules.locator('img[src*="quickstart-guide"]')).toHaveCount(0);
   } finally {
     await context.close();
   }
 });
 
-test("Markdown and print exports include full rules and the localized poster", async ({ page }) => {
+test("Markdown and print exports include full rules and the rule diagrams", async ({ page }) => {
   await page.goto(brass);
   const exportButton = page.getByRole("button", { name: "Export", exact: true });
   await exportButton.click();
@@ -83,7 +72,8 @@ test("Markdown and print exports include full rules and the localized poster", a
   ]);
   const markdown = await readFile((await download.path())!, "utf8");
   expect(markdown).toContain("## End of Era");
-  expect(markdown).toContain("/boardgames/images/rules/brass-birmingham/quickstart-guide-en.png");
+  expect(markdown).toContain("/boardgames/images/rules/brass-birmingham/turn-flow.svg");
+  expect(markdown).not.toContain("quickstart-guide");
 
   await exportButton.click();
   const [printPage] = await Promise.all([
@@ -92,8 +82,7 @@ test("Markdown and print exports include full rules and the localized poster", a
   ]);
   await expect(printPage.getByRole("heading", { name: "End of Era", exact: true })).toBeVisible();
   await printPage.emulateMedia({ media: "print" });
-  const poster = printPage.locator('img[src$="/quickstart-guide-en.png"]');
-  await expect(poster).toBeVisible();
-  await expect.poll(() => poster.evaluate((image) => image.getBoundingClientRect().height)).toBeLessThan(780);
+  await expect(printPage.locator('img[src$="/turn-flow.svg"]').first()).toBeVisible();
+  await expect(printPage.locator('img[src*="quickstart-guide"]')).toHaveCount(0);
   await printPage.close();
 });

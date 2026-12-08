@@ -1504,6 +1504,29 @@
   },
   {
     "name": {
+      "en": "Dune: Imperium – Bloodlines",
+      "zh": "沙丘：帝国：血脉永续"
+    },
+    "players": "1-6",
+    "duration": "60-120 min",
+    "difficulty": "hard",
+    "tags": [
+      "strategy",
+      "deck-building",
+      "worker-placement",
+      "conflict",
+      "science-fiction",
+      "expansion"
+    ],
+    "category": "board",
+    "family": "dune-imperium",
+    "familyOrder": 2,
+    "variantType": "expansion",
+    "requiresBase": true,
+    "slug": "dune-imperium-bloodlines"
+  },
+  {
+    "name": {
       "en": "Bloody Poker",
       "zh": "血色牌局"
     },

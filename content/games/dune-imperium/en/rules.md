@@ -5,6 +5,8 @@
 
 *Dune: Imperium* combines **deck-building** with **worker placement**. Cards in your hand decide which board spaces your Agents may visit; the cards left over then fuel your Reveal turn. The game is for 1–4 players; this guide covers the competitive 3–4 player game.
 
+When adding Bloodlines, see the [original-game compatibility rules](../dune-imperium-bloodlines/#rule-original) for commander placement and card exclusions.
+
 <!-- rule-section: game-objective -->
 ## Game Objective
 

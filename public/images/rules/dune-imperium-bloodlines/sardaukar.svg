@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img">
+  <title>萨多卡指挥官 / Sardaukar Commanders</title>
+  <style>
+    text { fill: #5d4037; font: 19px "PingFang SC", "Microsoft YaHei", sans-serif; text-anchor: middle }
+    .zh { fill: #795c51; font-size: 17px }
+    .lift { fill: #f5e8ca; stroke: #a27523; stroke-width: 2 }
+  </style>
+  <rect width="720" height="260" rx="16" fill="#fafaf5"/>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#a27523"/>
+    </marker>
+  </defs>
+
+  <defs>
+    <g id="unit" fill="#5d4037">
+      <circle cx="0" cy="-14" r="9"/>
+      <path d="M-13 14v-8a13 13 0 0 1 26 0v8z"/>
+      <rect x="-17" y="14" width="34" height="5" rx="2"/>
+    </g>
+  </defs>
+  <g fill="#fff" stroke="#dbccbe" stroke-width="2">
+    <rect x="22" y="35" width="196" height="190" rx="14"/>
+    <rect x="262" y="35" width="196" height="190" rx="14"/>
+    <rect x="502" y="35" width="196" height="190" rx="14"/>
+  </g>
+  <g stroke="#a27523" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M224 111h29"/><path d="M464 111h29"/>
+  </g>
+  <rect class="lift" x="53" y="76" width="82" height="64" rx="8"/>
+  <use href="#unit" x="94" y="107"/>
+  <rect class="lift" x="148" y="87" width="40" height="42" rx="5"/>
+  <path d="m168 95 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#a27523"/>
+  <circle cx="360" cy="107" r="35" fill="#f5e8ca" stroke="#a27523" stroke-width="2"/>
+  <use href="#unit" x="360" y="106"/>
+  <rect class="lift" x="558" y="76" width="84" height="64" rx="8"/>
+  <use href="#unit" x="600" y="107"/>
+  <text x="120" y="169">Acquire + skill</text>
+  <text x="120" y="196" class="zh">首次取得并选技能</text>
+  <text x="360" y="169">Fight · 2 strength</text>
+  <text x="360" y="196" class="zh">进入冲突 · 2 战力</text>
+  <text x="600" y="169">Back to supply</text>
+  <text x="600" y="196" class="zh">战后回个人供应区</text>
+</svg>

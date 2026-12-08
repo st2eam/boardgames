@@ -386,6 +386,9 @@ function toAbsoluteExportUrl(href: string): string {
   const path = withBasePath(href);
   if (isExternalHref(path) || path.startsWith("#")) return path;
   if (typeof window === "undefined") return path;
+  if (path.startsWith("../") || path.startsWith("./")) {
+    return new URL(path, window.location.href).href;
+  }
   return `${window.location.origin}${path}`;
 }
 

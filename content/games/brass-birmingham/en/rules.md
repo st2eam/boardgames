@@ -8,7 +8,7 @@ Develop, build, and network your industries to exploit low or high demand. The g
 
 Each round, take turns in turn-order-track order. You get **two actions** (the first Canal round: **one action**). You may take the same action twice.
 
-![Chinese detailed one-page guide: eras, turn loop, six actions, resources, flipping, income, and era scoring](/images/rules/brass-birmingham/quickstart-guide.png)
+[View the one-page guide](#rule-topic-guide)
 
 | # | Action | Needs a matching card? |
 |---|--------|------------------------|
@@ -288,7 +288,7 @@ Jump directly to the rule topic you need.
   
   Use the paths below to turn each box into its exact rule. You can always jump to a topic from the outline.
 
-  ![A detailed one-page guide to setup, turn order, the six actions, resources, selling, and era scoring.](/images/rules/brass-birmingham/quickstart-guide.png)
+  ![A detailed one-page guide to setup, turn order, the six actions, resources, selling, and era scoring.](/images/rules/brass-birmingham/quickstart-guide-en.png)
 
   Related topics: 
   - [Set up and start from the beginning](#flow-setup)

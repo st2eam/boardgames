@@ -79,7 +79,10 @@ export function ExportButton({ markdown, gameName, slug }: Props) {
   figure { margin: 1.2em 0; text-align: center; break-inside: avoid; }
   figure img { max-width: 100%; height: auto; border: 1px solid #e7e5e4; border-radius: 12px; background: #fafaf5; }
   figcaption { margin-top: 0.4em; font-size: 0.85em; color: #78716c; }
-  @media print { body { padding: 0; } }
+  @media print {
+    body { padding: 0; }
+    figure img { max-height: 20cm; width: auto; }
+  }
 </style>
 </head>
 <body id="content"></body>

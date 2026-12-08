@@ -254,7 +254,10 @@ function validateImages(slug) {
       validateImage(src);
     }
   }
-  assert(JSON.stringify(images.en) === JSON.stringify(images.zh), `${slug}: English and Chinese rule image order differs`);
+  const sameIllustrations = images.zh.length === images.en.length && images.zh.every((src, index) =>
+    src === images.en[index] || (src.endsWith(".png") && src.replace(/\.png$/, "-en.png") === images.en[index]),
+  );
+  assert(sameIllustrations, `${slug}: English and Chinese rule image order differs`);
 }
 
 function validateQuickReference(markdown, context) {

@@ -96,12 +96,12 @@ export function MarkdownRenderer({ content, tocContent }: Props) {
           <thead className="bg-amber-50/50">{children}</thead>
         ),
         th: ({ children }) => (
-          <th className="border-b border-border px-4 py-2.5 text-left font-semibold text-stone-800">
+          <th className="border-b border-border px-4 py-2.5 text-left font-semibold text-stone-800 first:min-w-16">
             {children}
           </th>
         ),
         td: ({ children }) => (
-          <td className="border-b border-border px-4 py-2.5 text-stone-700">
+          <td className="border-b border-border px-4 py-2.5 text-stone-700 first:min-w-16">
             {children}
           </td>
         ),
@@ -111,7 +111,7 @@ export function MarkdownRenderer({ content, tocContent }: Props) {
         a: ({ href, children }) => (
           <a
             href={href}
-            className="text-accent hover:text-accent/80 underline decoration-accent/30 hover:decoration-accent transition-colors"
+            className="text-accent-dark underline decoration-current underline-offset-4 transition-colors hover:text-primary-dark focus-visible:outline-2 focus-visible:outline-primary"
             target={href?.startsWith("http") ? "_blank" : undefined}
             rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
           >

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import type { RuleDocument, RuleSection, RuleSidebar } from "@/types/game";
 import { stripRuleDocumentMarkers } from "@/lib/content/ruleMarkers";
 import { MarkdownRenderer } from "./MarkdownRenderer";
@@ -51,6 +51,17 @@ function canonicalHashId(): string | null {
   return null;
 }
 
+const controlFocus = "outline-offset-4 focus-visible:outline-2 focus-visible:outline-primary";
+const currentControl = "bg-primary-dark font-semibold text-white";
+const idleControl = "text-primary-dark hover:bg-primary-light";
+
+function revealInRail(rail: HTMLElement, item: HTMLElement) {
+  const railBounds = rail.getBoundingClientRect();
+  const itemBounds = item.getBoundingClientRect();
+  if (itemBounds.left < railBounds.left) rail.scrollLeft += itemBounds.left - railBounds.left;
+  if (itemBounds.right > railBounds.right) rail.scrollLeft += itemBounds.right - railBounds.right;
+}
+
 function setRuleHash(id: string) {
   window.history.replaceState(null, "", `#rule-${id}`);
 }
@@ -89,7 +100,7 @@ function RuleMarkdown({ content, lang }: { content: string; lang: Lang }) {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="mb-3 min-h-11 rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold text-primary-dark transition-colors hover:bg-amber-50 focus:outline-none focus:ring-2 focus:ring-accent/40"
+        className={`mb-3 min-h-11 rounded-lg border border-primary bg-white px-3 py-2 text-sm font-semibold ${controlFocus} ${idleControl}`}
       >
         {open ? t.hideDetails : t.showDetails}
       </button>
@@ -98,15 +109,16 @@ function RuleMarkdown({ content, lang }: { content: string; lang: Lang }) {
   );
 }
 
-function SidebarView({ sidebar, sectionId, lang }: { sidebar: RuleSidebar; sectionId: string; lang: Lang }) {
+function SidebarView({ sidebar, sectionId, sectionLabel, lang }: { sidebar: RuleSidebar; sectionId: string; sectionLabel: string; lang: Lang }) {
   const t = labels[lang];
-  const ids = sidebar.items.map((item) => item.id);
+  const ids = useMemo(() => sidebar.items.map((item) => item.id), [sidebar.items]);
+  const railRef = useRef<HTMLUListElement>(null);
   const [activeId, setActiveId] = useState(sidebar.defaultId ?? ids[0]);
 
   useEffect(() => {
     const onHashChange = () => {
-      const next = canonicalHashId();
-      if (next && ids.includes(next)) setActiveId(next);
+      const next = canonicalHashId() ?? window.location.hash.slice(1);
+      if (ids.includes(next)) setActiveId(next);
     };
     onHashChange();
     window.addEventListener("hashchange", onHashChange);
@@ -120,48 +132,63 @@ function SidebarView({ sidebar, sectionId, lang }: { sidebar: RuleSidebar; secti
   const activeIndex = Math.max(0, ids.indexOf(activeId));
   const active = sidebar.items[activeIndex];
 
+  useEffect(() => {
+    const rail = railRef.current;
+    const selected = document.getElementById(`rule-${active.id}`);
+    if (sidebar.ordered && rail && selected) revealInRail(rail, selected);
+  }, [active.id, sidebar.ordered]);
+
+  const panelId = `rule-sidebar-${sectionId}`;
   return (
-    <div className="mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(11rem,15rem)_minmax(0,1fr)] lg:items-start lg:gap-5">
-      <nav aria-label={sectionId} className="rounded-2xl border border-border bg-white p-2 shadow-card lg:sticky lg:top-24">
-        <ul className="flex max-h-[min(55vh,32rem)] flex-col gap-1 overflow-y-auto">
+    <div className="mt-5 grid min-w-0 gap-4 lg:grid-cols-[minmax(11rem,14rem)_minmax(0,1fr)] lg:items-start lg:gap-6">
+      <nav aria-label={sectionLabel} className="min-w-0 lg:sticky lg:top-24">
+        <ul ref={railRef} className={sidebar.ordered
+          ? "flex gap-2 overflow-x-auto px-1 py-2 lg:max-h-[55vh] lg:flex-col lg:overflow-y-auto"
+          : "grid gap-1.5 min-[480px]:grid-cols-2 lg:max-h-[55vh] lg:grid-cols-1 lg:overflow-y-auto lg:p-1"}>
           {sidebar.items.map((item, index) => {
             const activeItem = item.id === active.id;
             return (
-              <li key={item.id}>
+              <li key={item.id} className={sidebar.ordered ? "w-40 shrink-0 lg:w-auto" : "min-w-0"}>
                 <button
                   type="button"
+                  id={`rule-${item.id}`}
                   aria-current={activeItem ? (sidebar.ordered ? "step" : "location") : undefined}
-                  aria-expanded={activeItem}
+                  aria-controls={panelId}
                   onClick={() => select(item.id)}
-                  className={`flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-accent/40 ${activeItem ? "bg-amber-50 font-semibold text-primary-dark" : "text-stone-700 hover:bg-stone-50"}`}
+                  className={`flex min-h-11 w-full items-start gap-2 rounded-lg px-3 py-2.5 text-left text-sm leading-5 ${controlFocus} ${activeItem ? currentControl : idleControl}`}
                 >
-                  {sidebar.ordered ? <span className="font-mono text-[10px] font-bold text-accent-dark">{String(index + 1).padStart(2, "0")}</span> : null}
-                  <span className="min-w-0 flex-1 truncate">{inlineLabel(item.labelMd)}</span>
+                  {sidebar.ordered && <span className="shrink-0 tabular-nums" aria-hidden="true">{index + 1}.</span>}
+                  <span className="min-w-0 wrap-break-word">{inlineLabel(item.labelMd)}</span>
                 </button>
               </li>
             );
           })}
         </ul>
       </nav>
-      <div className="rounded-2xl border border-border bg-white p-5 shadow-card sm:p-7" aria-live="polite">
-        <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-widest text-accent-dark">
-          {sidebar.ordered ? `${activeIndex + 1} / ${sidebar.items.length}` : t.guide}
-        </p>
-        <MarkdownRenderer content={active.labelMd} />
-        <RuleMarkdown content={active.contentMd} lang={lang} />
-        {sidebar.ordered ? (
-          <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
-            <button type="button" disabled={activeIndex === 0} onClick={() => select(ids[activeIndex - 1])} className="min-h-11 rounded-lg px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-accent/40">{t.previous}</button>
-            <button type="button" disabled={activeIndex === ids.length - 1} onClick={() => select(ids[activeIndex + 1])} className="min-h-11 rounded-lg px-3 py-2 text-sm font-semibold text-accent-dark hover:bg-accent/5 disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-accent/40">{t.next}</button>
+      <section id={panelId} aria-labelledby={`${panelId}-heading`} className="min-w-0 rounded-2xl border border-border bg-white p-4 sm:p-6">
+        <h3 id={`${panelId}-heading`} className="mb-3 scroll-mt-24 text-lg font-semibold text-primary-dark" aria-live="polite">
+          {inlineLabel(active.labelMd)}
+        </h3>
+        {sidebar.ordered && (
+          <p className="mb-3 text-sm tabular-nums text-primary">
+            {lang === "zh" ? `第 ${activeIndex + 1} 步，共 ${ids.length} 步` : `Step ${activeIndex + 1} of ${ids.length}`}
+          </p>
+        )}
+        <RuleMarkdown key={active.id} content={active.contentMd} lang={lang} />
+        {sidebar.ordered && (
+          <div className="mt-5 flex flex-wrap justify-between gap-2 border-t border-border pt-3">
+            <button type="button" disabled={activeIndex === 0} onClick={() => select(ids[activeIndex - 1])} className={`min-h-11 rounded-lg px-3 text-sm font-semibold ${controlFocus} ${idleControl} disabled:opacity-45`}>{t.previous}</button>
+            <button type="button" disabled={activeIndex === ids.length - 1} onClick={() => select(ids[activeIndex + 1])} className={`min-h-11 rounded-lg px-3 text-sm ${controlFocus} ${currentControl} disabled:opacity-45`}>{t.next}</button>
           </div>
-        ) : null}
-      </div>
+        )}
+      </section>
     </div>
   );
 }
 
 function TabsView({ section, lang }: { section: RuleSection; lang: Lang }) {
-  const ids = section.children.map((child) => child.id);
+  const ids = useMemo(() => section.children.map((child) => child.id), [section.children]);
+  const railRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState(section.ui?.type === "tabs" ? section.ui.defaultId ?? ids[0] : ids[0]);
   const activeIndex = Math.max(0, ids.indexOf(activeId));
   const active = section.children[activeIndex];
@@ -176,10 +203,16 @@ function TabsView({ section, lang }: { section: RuleSection; lang: Lang }) {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [ids]);
 
+  useEffect(() => {
+    const rail = railRef.current;
+    const selected = document.getElementById(`rule-tab-${active.id}`);
+    if (rail && selected) revealInRail(rail, selected);
+  }, [active.id]);
+
   const select = useCallback((id: string, focus = false) => {
     setActiveId(id);
     setRuleHash(id);
-    if (focus) document.getElementById(`rule-tab-${id}`)?.focus();
+    if (focus) document.getElementById(`rule-tab-${id}`)?.focus({ preventScroll: true });
   }, [setActiveId]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -197,8 +230,8 @@ function TabsView({ section, lang }: { section: RuleSection; lang: Lang }) {
 
   return (
     <div className="mt-4">
-      <div role="tablist" aria-label={section.heading} className="flex gap-1.5 overflow-x-auto rounded-2xl border border-border bg-white p-2 print:hidden">
-        {section.children.map((child, index) => (
+      <div ref={railRef} role="tablist" aria-label={section.heading} className="flex min-w-0 items-stretch gap-2 overflow-x-auto border-b border-border px-2 py-2 print:hidden">
+        {section.children.map((child) => (
           <button
             key={child.id}
             id={`rule-tab-${child.id}`}
@@ -206,21 +239,28 @@ function TabsView({ section, lang }: { section: RuleSection; lang: Lang }) {
             role="tab"
             aria-selected={child.id === active.id}
             aria-controls={`rule-panel-${child.id}`}
-            aria-current={child.id === active.id ? "step" : undefined}
             tabIndex={child.id === active.id ? 0 : -1}
             onClick={() => select(child.id)}
             onKeyDown={onKeyDown}
-            className={`flex min-h-11 shrink-0 max-w-[18rem] items-center gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-accent/40 ${child.id === active.id ? "bg-amber-50 font-semibold text-primary-dark" : "text-stone-700 hover:bg-stone-50"}`}
+            className={`min-h-11 max-w-[min(14rem,75vw)] shrink-0 wrap-break-word rounded-lg px-3 py-2 text-left text-sm leading-5 ${controlFocus} ${child.id === active.id ? currentControl : idleControl}`}
           >
-            <span className="font-mono text-[10px] font-bold text-accent-dark">{String(index + 1).padStart(2, "0")}</span>
-            <span className="truncate">{child.heading}</span>
+            {child.heading}
           </button>
         ))}
       </div>
-      <div id={`rule-panel-${active.id}`} role="tabpanel" aria-labelledby={`rule-tab-${active.id}`} className="mt-4 rounded-2xl border border-border bg-white p-5 shadow-card sm:p-7">
-        <RuleHeading section={active} />
-        <SectionBody section={active} lang={lang} />
-      </div>
+      {section.children.map((child) => (
+        <div
+          key={child.id}
+          id={`rule-panel-${child.id}`}
+          role="tabpanel"
+          aria-labelledby={`rule-tab-${child.id}`}
+          hidden={child.id !== active.id}
+          tabIndex={0}
+          className={`mt-3 min-w-0 rounded-xl bg-white p-4 sm:p-6 ${controlFocus}`}
+        >
+          {child.id === active.id && <><RuleHeading section={active} /><SectionBody section={active} lang={lang} /></>}
+        </div>
+      ))}
     </div>
   );
 }
@@ -231,6 +271,8 @@ function DecisionView({ section, lang }: { section: RuleSection; lang: Lang }) {
   const startId = section.ui?.type === "decision" ? section.ui.startId : section.children[0]?.id;
   const [currentId, setCurrentId] = useState(startId);
   const [history, setHistory] = useState<string[]>([]);
+  const conditionRef = useRef<HTMLDivElement>(null);
+  const focusCondition = useRef(false);
 
   const syncHash = useCallback(() => {
     const initial = canonicalHashId();
@@ -243,10 +285,17 @@ function DecisionView({ section, lang }: { section: RuleSection; lang: Lang }) {
     return () => window.removeEventListener("hashchange", syncHash);
   }, [syncHash]);
 
+  useEffect(() => {
+    if (!focusCondition.current) return;
+    focusCondition.current = false;
+    conditionRef.current?.focus();
+  }, [currentId]);
+
   const node = nodes.get(currentId);
   if (!node) return null;
 
   const navigate = (id: string) => {
+    focusCondition.current = id !== currentId;
     setHistory((items) => [...items, currentId]);
     setCurrentId(id);
     setRuleHash(id);
@@ -254,37 +303,39 @@ function DecisionView({ section, lang }: { section: RuleSection; lang: Lang }) {
   const back = () => {
     const previous = history[history.length - 1];
     if (!previous) return;
+    focusCondition.current = previous !== currentId;
     setHistory((items) => items.slice(0, -1));
     setCurrentId(previous);
     setRuleHash(previous);
   };
   const restart = () => {
+    focusCondition.current = startId !== currentId;
     setHistory([]);
     setCurrentId(startId);
     setRuleHash(startId);
   };
 
   return (
-    <div className="mt-4 overflow-hidden rounded-2xl border border-border bg-white shadow-card">
-      <div className="border-b border-border px-5 py-4 sm:px-7">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-accent-dark">{t.chooseNext}</p>
+    <section aria-labelledby={`rule-${node.id}`} className="mt-5 min-w-0 rounded-2xl border border-border bg-white">
+      <div ref={conditionRef} tabIndex={-1} className={`scroll-mt-24 rounded-t-2xl px-4 pb-2 pt-3 sm:px-6 ${controlFocus}`}>
         <RuleHeading section={node} />
+        <SectionBody section={node} lang={lang} />
       </div>
-      <div className="px-5 py-5 sm:px-7"><SectionBody section={node} lang={lang} /></div>
       {node.choices?.length ? (
-        <div className="border-t border-border bg-stone-50/60 px-5 py-4 sm:px-7">
+        <fieldset className="min-w-0 px-4 pb-5 sm:px-6">
+          <legend className="mb-2 text-sm font-semibold text-primary-dark">{t.chooseNext}</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {node.choices.map((choice) => (
-              <button key={choice.targetId} type="button" onClick={() => navigate(choice.targetId)} className="min-h-11 rounded-xl border border-border bg-white px-4 py-3 text-left text-sm font-medium text-primary-dark shadow-sm transition-colors hover:border-amber-300 hover:bg-amber-50 focus:outline-none focus:ring-2 focus:ring-accent/40">{choice.labelMd}</button>
+              <button key={choice.targetId} type="button" onClick={() => navigate(choice.targetId)} className={`min-h-11 min-w-0 wrap-break-word rounded-lg border border-primary bg-primary-light px-3 py-2 text-left text-sm font-semibold ${controlFocus} ${idleControl} hover:bg-white`}>{choice.labelMd}</button>
             ))}
           </div>
-        </div>
+        </fieldset>
       ) : null}
-      <div className="flex items-center gap-2 border-t border-border px-5 py-3 sm:px-7">
-        {history.length > 0 ? <button type="button" onClick={back} className="min-h-11 rounded-lg bg-stone-100 px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-200 focus:outline-none focus:ring-2 focus:ring-accent/40">{t.back}</button> : null}
-        <button type="button" onClick={restart} className="min-h-11 rounded-lg px-3 py-2 text-sm font-medium text-stone-400 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-accent/40">{t.startOver}</button>
+      <div className="flex flex-wrap items-center gap-2 border-t border-border px-4 py-2 sm:px-6">
+        {history.length > 0 && <button type="button" onClick={back} className={`min-h-11 rounded-lg bg-primary-light px-3 text-sm font-semibold ${controlFocus} ${idleControl}`}>{t.back}</button>}
+        <button type="button" onClick={restart} className={`min-h-11 rounded-lg px-3 text-sm font-medium ${controlFocus} ${idleControl}`}>{t.startOver}</button>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -292,7 +343,7 @@ function SectionBody({ section, lang }: { section: RuleSection; lang: Lang }) {
   return (
     <>
       <RuleMarkdown content={section.contentMd} lang={lang} />
-      {section.sidebar ? <SidebarView sidebar={section.sidebar} sectionId={section.id} lang={lang} /> : null}
+      {section.sidebar ? <SidebarView sidebar={section.sidebar} sectionId={section.id} sectionLabel={section.heading} lang={lang} /> : null}
       {section.ui?.type === "tabs" ? <TabsView section={section} lang={lang} /> : null}
       {section.ui?.type === "decision" ? <DecisionView section={section} lang={lang} /> : null}
       {!section.ui ? section.children.map((child) => <SectionView key={child.id} section={child} lang={lang} />) : null}
@@ -347,8 +398,8 @@ export function RuleDocumentExperience({ locale, rulesMd, document }: { locale: 
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 print:hidden">
         <div className="flex rounded-xl border border-border bg-white p-1" role="group" aria-label={lang === "zh" ? "规则阅读模式" : "Rules reading mode"}>
-          <button type="button" aria-pressed={mode === "guide"} onClick={() => changeMode("guide")} className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent/40 ${mode === "guide" ? "bg-amber-50 text-primary-dark" : "text-stone-700 hover:bg-stone-50"}`}>{t.guide}</button>
-          <button type="button" aria-pressed={mode === "full"} onClick={() => changeMode("full")} className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent/40 ${mode === "full" ? "bg-amber-50 text-primary-dark" : "text-stone-700 hover:bg-stone-50"}`}>{t.full}</button>
+          <button type="button" aria-pressed={mode === "guide"} onClick={() => changeMode("guide")} className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold ${controlFocus} ${mode === "guide" ? currentControl : idleControl}`}>{t.guide}</button>
+          <button type="button" aria-pressed={mode === "full"} onClick={() => changeMode("full")} className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold ${controlFocus} ${mode === "full" ? currentControl : idleControl}`}>{t.full}</button>
         </div>
         <p className="text-sm text-stone-600">{mode === "guide" ? t.guideHint : t.fullHint}</p>
       </div>
@@ -361,7 +412,7 @@ export function RuleDocumentExperience({ locale, rulesMd, document }: { locale: 
           {document.sections.map((section) => <SectionView key={section.id} section={section} lang={lang} />)}
         </div>
       )}
-      <noscript><article className="mt-10 rounded-xl border border-border bg-white p-6 sm:p-8"><MarkdownRenderer content={stripRuleDocumentMarkers(rulesMd)} /></article></noscript>
+      <noscript><article className="mt-10 rounded-xl border border-border bg-white p-6 sm:p-8"><MarkdownRenderer content={stripRuleDocumentMarkers(rulesMd)} tocContent={rulesMd} /></article></noscript>
     </>
   );
 }

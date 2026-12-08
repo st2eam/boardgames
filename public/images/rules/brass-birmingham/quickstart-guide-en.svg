@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 6261" width="768" height="6261" role="img" aria-labelledby="title description" xml:lang="en">
+  <title id="title">Brass: Birmingham</title>
+  <desc id="description">2018 base-game reference for setup, turns, actions, resources and final scoring.</desc>
+  <style>
+    text { font-family: "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+    .hero, .hero-copy { fill: #fffdf7; }
+    .hero, .heading, .subhead, .number { font-weight: 700; }
+    .strap { fill: #ecd6ae; font-weight: 700; letter-spacing: .4px; }
+    .heading { fill: #3e2723; }
+    .subhead { fill: #79561a; }
+    .body { font-size: 28px; fill: #3e2723; }
+    .meta { fill: #5d4037; }
+    .number { fill: #fffdf7; }
+  </style>
+  <rect width="768" height="6261" fill="#faf7ee"/>
+  <rect width="768" height="330" fill="#3e2723"/>
+  <path d="M44 47h96m12 0h23" stroke="#e3bd72" stroke-width="4" stroke-linecap="round"/>
+  <text x="44" y="122" class="hero" font-size="59">Brass: Birmingham</text>
+  <text x="46" y="169" class="strap" font-size="23">2018 BASE GAME  ·  2–4 PLAYERS  ·  60–120 MIN</text>
+  <text x="46" y="224" class="hero-copy" font-size="28">Build industries and links. Have the most</text>
+  <text x="46" y="263" class="hero-copy" font-size="28">victory points after the Rail Era.</text>
+  <rect x="44" y="305" width="680" height="135" rx="14" fill="#f5e8ce"/>
+  <path d="M100 339h245" stroke="#79561a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M421 339h242m-242 9h242m-226-16v23m36-23v23m36-23v23m36-23v23m36-23v23m36-23v23m36-23v23" stroke="#35605d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M360 380h49m-12-12 12 12-12 12" fill="none" stroke="#79561a" stroke-width="3"/>
+  <text x="223" y="391" class="heading" font-size="33" text-anchor="middle">Canal Era</text>
+  <text x="542" y="391" class="heading" font-size="33" text-anchor="middle">Rail Era</text>
+  <text x="223" y="422" class="meta" font-size="23" text-anchor="middle">1770–1830</text>
+  <text x="542" y="422" class="meta" font-size="23" text-anchor="middle">1830–1870</text>
+  <g id="section-1">
+  <path d="M44 469h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="522" class="heading" font-size="40">Setup</text>
+  <text x="44" y="577" class="subhead" font-size="31">Board and markets</text>
+  <text x="44" y="622" class="body">Remove cards and merchants above the</text>
+  <text x="44" y="662" class="body">player count. At 2 players remove blue and</text>
+  <text x="44" y="702" class="body">teal location cards and use no merchant at</text>
+  <text x="44" y="742" class="body">Warrington or Nottingham. At 3, remove teal</text>
+  <text x="44" y="782" class="body">and use no merchant at Nottingham. Put 1</text>
+  <text x="44" y="822" class="body">beer by each nonblank merchant. Leave one</text>
+  <text x="44" y="862" class="body">£1 coal space and two £1 iron spaces empty.</text>
+  <text x="44" y="902" class="body">Keep both wild decks face up and separate.</text>
+  <text x="44" y="956" class="subhead" font-size="31">Each player</text>
+  <text x="44" y="1001" class="body">Start with £17, income 10 and 0 VP. Draw 8</text>
+  <text x="44" y="1041" class="body">cards, plus 1 face down to start your discard</text>
+  <text x="44" y="1081" class="body">pile. Set up industry stacks unflipped and</text>
+  <text x="44" y="1121" class="body">randomize initial turn order.</text>
+  </g>
+  <g id="section-2">
+  <path d="M44 1156h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="1209" class="heading" font-size="40">Turn and round</text>
+  <text x="44" y="1264" class="subhead" font-size="31">Act → refill → resolve the round</text>
+  <text x="44" y="1309" class="body">Take 2 actions per turn, except 1 in the first</text>
+  <text x="44" y="1349" class="body">Canal round. You may repeat an action.</text>
+  <text x="44" y="1389" class="body">Discard 1 card per action, even when passing.</text>
+  <text x="44" y="1429" class="body">Return wilds to their decks. Refill to 8 if</text>
+  <text x="44" y="1469" class="body">possible.</text>
+  <text x="44" y="1523" class="subhead" font-size="31">Spending determines order</text>
+  <text x="44" y="1568" class="body">Put spent cash on your character tile. At</text>
+  <text x="44" y="1608" class="body">round end the lowest spender goes first, with</text>
+  <text x="44" y="1648" class="body">ties kept in relative order. Return the cash,</text>
+  <text x="44" y="1688" class="body">then collect or pay income. Skip income after</text>
+  <text x="44" y="1728" class="body">the last round of the game. Each era has</text>
+  <text x="44" y="1768" class="body">8/9/10 rounds at 4/3/2 players.</text>
+  </g>
+  <g id="section-3">
+  <path d="M44 1803h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="1856" class="heading" font-size="40">Six actions</text>
+  <circle cx="60" cy="1901" r="16" fill="#79561a"/>
+  <text x="60" y="1909" class="number" font-size="21" text-anchor="middle">1</text>
+  <text x="88" y="1911" class="subhead" font-size="31">Build</text>
+  <text x="88" y="1956" class="body">Discard a matching card, place your</text>
+  <text x="88" y="1996" class="body">lowest-level tile of that industry in a legal</text>
+  <text x="88" y="2036" class="body">slot and pay the printed cost and</text>
+  <text x="88" y="2076" class="body">resources. A location card names the city.</text>
+  <text x="88" y="2116" class="body">An industry card requires your network</text>
+  <text x="88" y="2156" class="body">unless you have no tiles on the map. Wild</text>
+  <text x="88" y="2196" class="body">locations cannot build farm breweries.</text>
+  <text x="88" y="2236" class="body">Wild industries can.</text>
+  <text x="88" y="2290" class="body">In Canal, you can own one industry per</text>
+  <text x="88" y="2330" class="body">location and build only canal-marked tiles.</text>
+  <text x="88" y="2370" class="body">In Rail you can own several; canal-marked</text>
+  <text x="88" y="2410" class="body">tiles cannot be built. Level 1 pottery has no</text>
+  <text x="88" y="2450" class="body">canal mark. Stock coal and iron as shown</text>
+  <text x="88" y="2490" class="body">and breweries with 1 beer in Canal or 2 in</text>
+  <text x="88" y="2530" class="body">Rail.</text>
+  <text x="88" y="2584" class="body">On construction, a coal mine connected to</text>
+  <text x="88" y="2624" class="body">any merchant space or an iron works</text>
+  <text x="88" y="2664" class="body">anywhere can fill its market, starting at the</text>
+  <text x="88" y="2704" class="body">highest price. You may overbuild an</text>
+  <text x="88" y="2744" class="body">opponent’s coal mine or iron works only</text>
+  <text x="88" y="2784" class="body">when none of that resource remains on the</text>
+  <text x="88" y="2824" class="body">map or in its market.</text>
+  <path d="M44 2847h680" stroke="#d7c6ac" stroke-width="1.5"/>
+  <circle cx="60" cy="2880" r="16" fill="#79561a"/>
+  <text x="60" y="2888" class="number" font-size="21" text-anchor="middle">2</text>
+  <text x="88" y="2890" class="subhead" font-size="31">Network</text>
+  <text x="88" y="2935" class="body">Discard any card and extend your network</text>
+  <text x="88" y="2975" class="body">unless you have no tiles on the map. One</text>
+  <text x="88" y="3015" class="body">canal costs £3. One rail costs £5 + 1 coal.</text>
+  <text x="88" y="3055" class="body">Two cost £15 + 1 coal per link + 1</text>
+  <text x="88" y="3095" class="body">brewery beer. Place and connect each rail</text>
+  <text x="88" y="3135" class="body">to coal in order. Opponent beer must</text>
+  <text x="88" y="3175" class="body">connect to the second rail.</text>
+  <path d="M44 3198h680" stroke="#d7c6ac" stroke-width="1.5"/>
+  <circle cx="60" cy="3231" r="16" fill="#79561a"/>
+  <text x="60" y="3239" class="number" font-size="21" text-anchor="middle">3</text>
+  <text x="88" y="3241" class="subhead" font-size="31">Develop</text>
+  <text x="88" y="3286" class="body">Discard any card and remove 1 or 2 tiles</text>
+  <text x="88" y="3326" class="body">from your mat, each the lowest available</text>
+  <text x="88" y="3366" class="body">of its industry. Spend 1 iron per tile.</text>
+  <text x="88" y="3406" class="body">Lightbulb pottery must be built.</text>
+  <path d="M44 3429h680" stroke="#d7c6ac" stroke-width="1.5"/>
+  <circle cx="60" cy="3462" r="16" fill="#79561a"/>
+  <text x="60" y="3470" class="number" font-size="21" text-anchor="middle">4</text>
+  <text x="88" y="3472" class="subhead" font-size="31">Sell</text>
+  <text x="88" y="3517" class="body">Discard any card. Connect unflipped</text>
+  <text x="88" y="3557" class="body">cotton, manufactured goods or pottery to</text>
+  <text x="88" y="3597" class="body">a matching merchant. Spend the printed</text>
+  <text x="88" y="3637" class="body">beer, flip and gain income. You may use</text>
+  <text x="88" y="3677" class="body">that merchant’s beer for their bonus and</text>
+  <text x="88" y="3717" class="body">sell more than one tile in the same action.</text>
+  <path d="M44 3740h680" stroke="#d7c6ac" stroke-width="1.5"/>
+  <circle cx="60" cy="3773" r="16" fill="#79561a"/>
+  <text x="60" y="3781" class="number" font-size="21" text-anchor="middle">5</text>
+  <text x="88" y="3783" class="subhead" font-size="31">Loan</text>
+  <text x="88" y="3828" class="body">Discard any card and take £30. Drop 3</text>
+  <text x="88" y="3868" class="body">income levels to the highest space of the</text>
+  <text x="88" y="3908" class="body">new level. There is no repayment. You</text>
+  <text x="88" y="3948" class="body">cannot go below −10 income.</text>
+  <path d="M44 3971h680" stroke="#d7c6ac" stroke-width="1.5"/>
+  <circle cx="60" cy="4004" r="16" fill="#79561a"/>
+  <text x="60" y="4012" class="number" font-size="21" text-anchor="middle">6</text>
+  <text x="88" y="4014" class="subhead" font-size="31">Scout</text>
+  <text x="88" y="4059" class="body">Discard 3 cards total for 1 wild location</text>
+  <text x="88" y="4099" class="body">and 1 wild industry. You cannot scout</text>
+  <text x="88" y="4139" class="body">while holding a wild.</text>
+  </g>
+  <g id="section-4">
+  <path d="M44 4174h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="4227" class="heading" font-size="40">Resources and networks</text>
+  <text x="44" y="4282" class="subhead" font-size="31">Network and connection</text>
+  <text x="44" y="4327" class="body">Your network includes locations with your</text>
+  <text x="44" y="4367" class="body">industry or touching your links. A connection</text>
+  <text x="44" y="4407" class="body">can use any player’s links.</text>
+  <text x="44" y="4461" class="subhead" font-size="31">Coal</text>
+  <text x="44" y="4506" class="body">Take from the nearest connected unflipped</text>
+  <text x="44" y="4546" class="body">mine first, for free. Otherwise buy the</text>
+  <text x="44" y="4586" class="body">cheapest available coal via a connected</text>
+  <text x="44" y="4626" class="body">coal-market merchant. An empty market</text>
+  <text x="44" y="4666" class="body">costs £8 per coal.</text>
+  <text x="44" y="4720" class="subhead" font-size="31">Iron</text>
+  <text x="44" y="4765" class="body">Take from any unflipped iron works for free,</text>
+  <text x="44" y="4805" class="body">with no connection. Otherwise buy the</text>
+  <text x="44" y="4845" class="body">cheapest iron. An empty market costs £6 per</text>
+  <text x="44" y="4885" class="body">iron.</text>
+  <text x="44" y="4939" class="subhead" font-size="31">Beer</text>
+  <text x="44" y="4984" class="body">Your brewery needs no connection. An</text>
+  <text x="44" y="5024" class="body">opponent’s must connect to where you</text>
+  <text x="44" y="5064" class="body">spend it. Merchant beer is only for selling to</text>
+  <text x="44" y="5104" class="body">that merchant.</text>
+  </g>
+  <g id="section-5">
+  <path d="M44 5139h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="5192" class="heading" font-size="40">Flipping, income and scoring</text>
+  <text x="44" y="5247" class="subhead" font-size="31">Flip industries</text>
+  <text x="44" y="5292" class="body">Cotton, manufactured goods and pottery flip</text>
+  <text x="44" y="5332" class="body">on sale. Coal, iron and brewery tiles flip when</text>
+  <text x="44" y="5372" class="body">their last resource is taken. Move by the</text>
+  <text x="44" y="5412" class="body">printed income spaces, up to level 30.</text>
+  <text x="44" y="5466" class="subhead" font-size="31">Score each era</text>
+  <text x="44" y="5511" class="body">After the round when hands run out, score 1</text>
+  <text x="44" y="5551" class="body">VP per industry icon at either end of each link,</text>
+  <text x="44" y="5591" class="body">then remove the link. Flipped industries score</text>
+  <text x="44" y="5631" class="body">the lower-left value. Unflipped tiles score zero.</text>
+  <text x="44" y="5685" class="subhead" font-size="31">Move into Rail</text>
+  <text x="44" y="5730" class="body">Remove all level 1 industries from the map,</text>
+  <text x="44" y="5770" class="body">leaving tiles on player mats. Level 2 and up</text>
+  <text x="44" y="5810" class="body">stay and can score again. Refill eligible</text>
+  <text x="44" y="5850" class="body">merchant beer, shuffle the discards and draw</text>
+  <text x="44" y="5890" class="body">8 cards each.</text>
+  </g>
+  <g id="section-6">
+  <path d="M44 5925h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="5978" class="heading" font-size="40">Winning and ties</text>
+  <text x="44" y="6033" class="body">Most VP after Rail wins. Break ties by higher</text>
+  <text x="44" y="6073" class="body">income, then more cash. If still tied, share the</text>
+  <text x="44" y="6113" class="body">win.</text>
+  </g>
+  <path d="M44 6189h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="6229" class="meta" font-size="22">The Game Shelf  ·  Full rules and examples on the game page.</text>
+</svg>

@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 4701" width="768" height="4701" role="img" aria-labelledby="title description" xml:lang="zh">
+  <title id="title">工业革命：伯明翰</title>
+  <desc id="description">2018 基础版速查：准备、回合、六种行动、资源、两次计分与胜负。</desc>
+  <style>
+    text { font-family: "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+    .hero, .hero-copy { fill: #fffdf7; }
+    .hero, .heading, .subhead, .number { font-weight: 700; }
+    .strap { fill: #ecd6ae; font-weight: 700; letter-spacing: .4px; }
+    .heading { fill: #3e2723; }
+    .subhead { fill: #79561a; }
+    .body { font-size: 28px; fill: #3e2723; }
+    .meta { fill: #5d4037; }
+    .number { fill: #fffdf7; }
+  </style>
+  <rect width="768" height="4701" fill="#faf7ee"/>
+  <rect width="768" height="330" fill="#3e2723"/>
+  <path d="M44 47h96m12 0h23" stroke="#e3bd72" stroke-width="4" stroke-linecap="round"/>
+  <text x="44" y="122" class="hero" font-size="62">工业革命：伯明翰</text>
+  <text x="46" y="169" class="strap" font-size="23">2018 基础版 · 2–4 人 · 60–120 分钟</text>
+  <text x="46" y="224" class="hero-copy" font-size="28">扩张产业、连接城镇，争取在铁路时代结算后拿到最</text>
+  <text x="46" y="263" class="hero-copy" font-size="28">多胜利分。</text>
+  <rect x="44" y="305" width="680" height="135" rx="14" fill="#f5e8ce"/>
+  <path d="M100 339h245" stroke="#79561a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M421 339h242m-242 9h242m-226-16v23m36-23v23m36-23v23m36-23v23m36-23v23m36-23v23m36-23v23" stroke="#35605d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M360 380h49m-12-12 12 12-12 12" fill="none" stroke="#79561a" stroke-width="3"/>
+  <text x="223" y="391" class="heading" font-size="33" text-anchor="middle">运河时代</text>
+  <text x="542" y="391" class="heading" font-size="33" text-anchor="middle">铁路时代</text>
+  <text x="223" y="422" class="meta" font-size="23" text-anchor="middle">1770–1830</text>
+  <text x="542" y="422" class="meta" font-size="23" text-anchor="middle">1830–1870</text>
+  <g id="section-1">
+  <path d="M44 469h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="522" class="heading" font-size="40">准备</text>
+  <text x="44" y="577" class="subhead" font-size="31">地图与供给</text>
+  <text x="44" y="622" class="body">按人数移除人数标记过高的牌和商人：2 人移除蓝、</text>
+  <text x="44" y="662" class="body">青地点卡，沃灵顿和诺丁汉不放商人；3 人移除青</text>
+  <text x="44" y="702" class="body">卡，诺丁汉不放商人。非空商人旁放 1 桶啤酒。煤</text>
+  <text x="44" y="742" class="body">市留 1 个 £1 格，铁市留 2 个。两叠万能牌面朝上</text>
+  <text x="44" y="782" class="body">单放。</text>
+  <text x="44" y="836" class="subhead" font-size="31">每位玩家</text>
+  <text x="44" y="881" class="body">带 £17 入场，收入 10、胜利分 0。抽 8 张手牌，</text>
+  <text x="44" y="921" class="body">并将另 1 张牌面朝下放在弃牌堆底。产业叠未翻面</text>
+  <text x="44" y="961" class="body">摆放，起始顺序随机。</text>
+  </g>
+  <g id="section-2">
+  <path d="M44 996h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="1049" class="heading" font-size="40">回合与轮末</text>
+  <text x="44" y="1104" class="subhead" font-size="31">行动 → 补牌 → 轮末结算</text>
+  <text x="44" y="1149" class="body">每回合做 2 次行动，运河时代首轮仅 1 次。同一行</text>
+  <text x="44" y="1189" class="body">动可重复。每次弃 1 张，跳过也要弃；万能牌归回</text>
+  <text x="44" y="1229" class="body">各自牌堆。行动后能补则补到 8 张。</text>
+  <text x="44" y="1283" class="subhead" font-size="31">花费决定下轮顺序</text>
+  <text x="44" y="1328" class="body">把本回合花费放在人物板块上。轮末花费最少者先</text>
+  <text x="44" y="1368" class="body">行，平手保持相对顺序，然后把钱送回银行并结算</text>
+  <text x="44" y="1408" class="body">收入。全盘最后一轮不收收入。4／3／2 人每时代</text>
+  <text x="44" y="1448" class="body">为 8／9／10 轮。</text>
+  </g>
+  <g id="section-3">
+  <path d="M44 1483h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="1536" class="heading" font-size="40">六种行动</text>
+  <circle cx="60" cy="1581" r="16" fill="#79561a"/>
+  <text x="60" y="1589" class="number" font-size="21" text-anchor="middle">1</text>
+  <text x="88" y="1591" class="subhead" font-size="31">建造</text>
+  <text x="88" y="1636" class="body">弃合适的牌，取该产业最低级板块，放入合法格，</text>
+  <text x="88" y="1676" class="body">支付现金和资源。地点牌可越过网络限制；产业</text>
+  <text x="88" y="1716" class="body">牌要求地点在你的网络（空板例外）。万能地点</text>
+  <text x="88" y="1756" class="body">牌不能建农场酒厂，万能产业牌可以。</text>
+  <text x="88" y="1810" class="body">运河时代每地点最多 1 块你的产业，只建带运河</text>
+  <text x="88" y="1850" class="body">图标的板块。铁路时代可同城多建，不能建带运</text>
+  <text x="88" y="1890" class="body">河图标的板块；1 级陶器没有运河图标。煤矿放</text>
+  <text x="88" y="1930" class="body">煤、铁厂放铁；酒厂在运河／铁路时代放 1／2</text>
+  <text x="88" y="1970" class="body">桶。</text>
+  <text x="88" y="2024" class="body">仅在建成当下，连到任意商人栏的煤矿、或无需</text>
+  <text x="88" y="2064" class="body">连通的铁厂，可向市场从高价格开始填货并收钱。</text>
+  <text x="88" y="2104" class="body">覆盖对手产业仅限煤矿或铁厂，且全图与市场都</text>
+  <text x="88" y="2144" class="body">没有该资源。</text>
+  <path d="M44 2167h680" stroke="#d7c6ac" stroke-width="1.5"/>
+  <circle cx="60" cy="2200" r="16" fill="#79561a"/>
+  <text x="60" y="2208" class="number" font-size="21" text-anchor="middle">2</text>
+  <text x="88" y="2210" class="subhead" font-size="31">连接</text>
+  <text x="88" y="2255" class="body">弃任意牌，新线贴着你的网络，空板例外。运河</text>
+  <text x="88" y="2295" class="body">1 条 £3；铁路 1 条 £5 + 1 煤，或 2 条 £15</text>
+  <text x="88" y="2335" class="body">+ 每条 1 煤 + 1 桶酒厂啤酒。铁路逐条放置并</text>
+  <text x="88" y="2375" class="body">分别连到煤源；双铺若用对手啤酒，须连通第二</text>
+  <text x="88" y="2415" class="body">条铁路。</text>
+  <path d="M44 2438h680" stroke="#d7c6ac" stroke-width="1.5"/>
+  <circle cx="60" cy="2471" r="16" fill="#79561a"/>
+  <text x="60" y="2479" class="number" font-size="21" text-anchor="middle">3</text>
+  <text x="88" y="2481" class="subhead" font-size="31">研发</text>
+  <text x="88" y="2526" class="body">弃任意牌，从玩家垫移除 1 或 2 块当前最低级</text>
+  <text x="88" y="2566" class="body">板块，每块用 1 铁。带灯泡的陶器只能建造。</text>
+  <path d="M44 2589h680" stroke="#d7c6ac" stroke-width="1.5"/>
+  <circle cx="60" cy="2622" r="16" fill="#79561a"/>
+  <text x="60" y="2630" class="number" font-size="21" text-anchor="middle">4</text>
+  <text x="88" y="2632" class="subhead" font-size="31">出售</text>
+  <text x="88" y="2677" class="body">弃任意牌，选与对应商人连通的未翻面棉纺厂、</text>
+  <text x="88" y="2717" class="body">制造厂或陶器。消耗印出的啤酒，翻面并提升收</text>
+  <text x="88" y="2757" class="body">入。可用该商人的 1 桶啤酒并拿奖励。一次行动</text>
+  <text x="88" y="2797" class="body">可以重复出售多块。</text>
+  <path d="M44 2820h680" stroke="#d7c6ac" stroke-width="1.5"/>
+  <circle cx="60" cy="2853" r="16" fill="#79561a"/>
+  <text x="60" y="2861" class="number" font-size="21" text-anchor="middle">5</text>
+  <text x="88" y="2863" class="subhead" font-size="31">贷款</text>
+  <text x="88" y="2908" class="body">弃任意牌，拿 £30。收入退 3 级，停在新级别</text>
+  <text x="88" y="2948" class="body">最高格。无需偿还；不得降至 −10 以下。</text>
+  <path d="M44 2971h680" stroke="#d7c6ac" stroke-width="1.5"/>
+  <circle cx="60" cy="3004" r="16" fill="#79561a"/>
+  <text x="60" y="3012" class="number" font-size="21" text-anchor="middle">6</text>
+  <text x="88" y="3014" class="subhead" font-size="31">勘察</text>
+  <text x="88" y="3059" class="body">共弃 3 张牌，拿 1 张万能地点、1 张万能产业。</text>
+  <text x="88" y="3099" class="body">手上已有万能牌时不能勘察。</text>
+  </g>
+  <g id="section-4">
+  <path d="M44 3134h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="3187" class="heading" font-size="40">资源与网络</text>
+  <text x="44" y="3242" class="subhead" font-size="31">你的网络与连通</text>
+  <text x="44" y="3287" class="body">有你的产业或邻接你的连接的地点属于你的网络。</text>
+  <text x="44" y="3327" class="body">连通可沿任何人的连接找路径。</text>
+  <text x="44" y="3381" class="subhead" font-size="31">煤</text>
+  <text x="44" y="3426" class="body">优先免费拿最近的已连通未翻面煤矿。否则连通煤</text>
+  <text x="44" y="3466" class="body">市场商人，从最低价购物；煤市场空了每颗 £8。</text>
+  <text x="44" y="3520" class="subhead" font-size="31">铁</text>
+  <text x="44" y="3565" class="body">任意未翻面铁厂可免费拿，无需连通。否则从铁市</text>
+  <text x="44" y="3605" class="body">场最低价买；市场空了每颗 £6。</text>
+  <text x="44" y="3659" class="subhead" font-size="31">啤酒</text>
+  <text x="44" y="3704" class="body">自己的酒厂无需连通，对手酒厂须连到使用处。商</text>
+  <text x="44" y="3744" class="body">人啤酒只限向该商人出售，不能用来双铺。</text>
+  </g>
+  <g id="section-5">
+  <path d="M44 3779h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="3832" class="heading" font-size="40">翻面、收入与时代计分</text>
+  <text x="44" y="3887" class="subhead" font-size="31">翻面与收入</text>
+  <text x="44" y="3932" class="body">棉纺厂、制造厂、陶器在出售后翻面；煤矿、铁厂、</text>
+  <text x="44" y="3972" class="body">酒厂在最后一份资源耗尽时翻面。按印出的格数提</text>
+  <text x="44" y="4012" class="body">升收入，最高 30 级。</text>
+  <text x="44" y="4066" class="subhead" font-size="31">两次结算</text>
+  <text x="44" y="4111" class="body">手牌用尽的那轮结束后计分。每条连接为两端地点</text>
+  <text x="44" y="4151" class="body">的每个产业图标计 1 分，然后拿走连接。已翻面产</text>
+  <text x="44" y="4191" class="body">业按左下角计分，未翻面不计分。</text>
+  <text x="44" y="4245" class="subhead" font-size="31">从运河进入铁路</text>
+  <text x="44" y="4290" class="body">移除地图上所有 1 级产业，玩家垫上的保留；地图</text>
+  <text x="44" y="4330" class="body">上 2 级及以上留下并可再次计分。非空商人补酒，</text>
+  <text x="44" y="4370" class="body">弃牌重洗，每人抽 8 张。</text>
+  </g>
+  <g id="section-6">
+  <path d="M44 4405h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="4458" class="heading" font-size="40">获胜与平手</text>
+  <text x="44" y="4513" class="body">铁路时代结算后，胜利分最高者获胜。平手先比收</text>
+  <text x="44" y="4553" class="body">入，再比手上剩余现金；仍平则并列。</text>
+  </g>
+  <path d="M44 4629h680" stroke="#d7c6ac" stroke-width="2"/>
+  <text x="44" y="4669" class="meta" font-size="22">The Game Shelf  ·  完整规则与示例见游戏规则页</text>
+</svg>

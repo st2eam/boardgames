@@ -31,7 +31,7 @@ export function RuleIllustration({ src, alt, className = "" }: Props) {
         type="button"
         aria-label={alt ? `${t("viewImage")}: ${alt}` : t("viewImage")}
         onClick={() => setIsOpen(true)}
-        className="group relative mx-auto block w-full max-w-2xl cursor-zoom-in overflow-hidden rounded-2xl focus:outline-none"
+        className="group relative mx-auto block w-full max-w-2xl cursor-zoom-in overflow-hidden rounded-2xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-primary"
       >
         <img
           src={href}

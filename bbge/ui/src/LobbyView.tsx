@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useState } from "react";
 import type { LobbyState } from "@bbge/runtime";
 
 export type LobbyEditionOption = {
@@ -12,7 +13,8 @@ interface Props {
   locale: string;
   lobby: LobbyState | null;
   shareUrl: string;
-  roomReady?: boolean;
+  roomStatus?: "connecting" | "open" | "disconnected" | "failed";
+  lan?: boolean;
   displayName: string;
   onDisplayName: (v: string) => void;
   onDisplayNameCommit?: () => void;
@@ -135,7 +137,8 @@ export function LobbyView({
   locale,
   lobby,
   shareUrl,
-  roomReady = true,
+  roomStatus = "open",
+  lan = false,
   displayName,
   onDisplayName,
   onDisplayNameCommit,
@@ -155,6 +158,30 @@ export function LobbyView({
   lobbyNotice,
 }: Props) {
   const zh = locale === "zh";
+  const inviteRef = useRef<HTMLInputElement>(null);
+  const [copyResult, setCopyResult] = useState<{ url: string; copied: boolean }>();
+  const roomReady = roomStatus === "open" && Boolean(shareUrl);
+  const copyInvite = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopyResult({ url: shareUrl, copied: true });
+    } catch {
+      inviteRef.current?.focus();
+      inviteRef.current?.select();
+      setCopyResult({ url: shareUrl, copied: false });
+    }
+  };
+  const inviteStatus = roomStatus === "connecting"
+    ? (zh ? "正在创建联机房间…" : "Creating the room…")
+    : roomStatus === "disconnected"
+      ? (zh ? "房间连接已断开。" : "Room connection lost.")
+      : roomStatus === "failed"
+        ? (zh ? "联机房间不可用。" : "The room is unavailable.")
+        : lan && !shareUrl
+          ? (zh ? "请用启动终端里显示的局域网地址打开游戏，再分享链接。" : "Open the game using the LAN address printed in your terminal to share it.")
+          : lan
+            ? (zh ? "同一局域网的玩家可通过邀请链接加入。" : "Players on your local network can join through the invite link.")
+            : (zh ? "其他玩家可通过邀请链接加入。" : "Players can join through the invite link.");
   const hostId = lobby?.hostPlayerId;
   const seatCount = lobby?.seats.length ?? 0;
   const atCap = maxSeats != null && seatCount >= maxSeats;
@@ -193,13 +220,8 @@ export function LobbyView({
             {zh ? "房主浏览器主持本局" : "The host browser runs this match"}
           </p>
           <p className="text-emerald-800/80">
-            {roomReady
-              ? zh
-                ? "其他玩家通过邀请链接直连房主；房主关闭页面后房间会结束。"
-                : "Players join directly through the invite link; closing the host page ends the room."
-              : zh
-                ? "正在创建房间，完成后即可复制邀请链接。"
-                : "Creating the room; the invite link will be available when ready."}
+            {inviteStatus}
+            {roomReady && (zh ? " 房主关闭页面后，房间会结束。" : " Closing the host page ends the room.")}
           </p>
         </div>
       </div>
@@ -342,20 +364,30 @@ export function LobbyView({
               </span>
               <div className="flex gap-2">
                 <input
+                  ref={inviteRef}
+                  aria-label={zh ? "邀请链接" : "Invite link"}
                   readOnly
                   disabled={!roomReady}
                   className="min-w-0 flex-1 truncate rounded-lg border border-border bg-surface px-3 py-2.5 text-xs text-stone-600"
-                  value={roomReady ? shareUrl : zh ? "正在创建安全邀请链接…" : "Creating secure invite link…"}
+                  value={roomReady ? shareUrl : ""}
+                  placeholder={inviteStatus}
                 />
                 <button
                   type="button"
                   disabled={!roomReady}
                   className="cursor-pointer shrink-0 rounded-lg bg-accent px-3 py-2.5 font-heading text-xs font-bold text-white hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-45"
-                  onClick={() => void navigator.clipboard.writeText(shareUrl)}
+                  onClick={() => void copyInvite()}
                 >
                   {zh ? "复制" : "Copy"}
                 </button>
               </div>
+              {copyResult?.url === shareUrl && (
+                <p role="status" className="mt-1 text-xs text-stone-600">
+                  {copyResult.copied
+                    ? (zh ? "已复制邀请链接" : "Invite copied")
+                    : (zh ? "链接已选中，可以手动复制。" : "Link selected. Copy it manually.")}
+                </p>
+              )}
             </div>
           </div>
 

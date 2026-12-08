@@ -5,10 +5,6 @@ export {
   type RoomStateSync,
   type WireMessage,
 } from "./messages";
-export {
-  createPeerRoomHost,
-  createPeerRoomGuest,
-  type PeerConnectionStatus,
-  type PeerRoomHost,
-  type PeerRoomGuest,
-} from "./peer-transport";
+export { createPeerRoomHost, createPeerRoomGuest } from "./peer-transport";
+export { createLanRoomHost, createLanRoomGuest, detectLanServer } from "./lan-transport";
+export type { RoomHostTransport, RoomGuestTransport, RoomConnectionStatus } from "./room-transport";

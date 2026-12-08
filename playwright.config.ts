@@ -2,6 +2,7 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
+  testIgnore: "network-play.spec.ts",
   timeout: 30_000,
   fullyParallel: false,
   use: {

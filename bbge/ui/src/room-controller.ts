@@ -1,5 +1,5 @@
 import type { Action, Event, PlayerId } from "@bbge/core";
-import type { PeerRoomHost } from "@bbge/network";
+import type { RoomHostTransport } from "@bbge/network";
 import { ROOM_PROTOCOL_VERSION, type RoomStateSync, type WireMessage } from "@bbge/network";
 import {
   HostSession,
@@ -23,7 +23,7 @@ function token(prefix: string): string {
 
 export type HostRoomControllerOptions = {
   session: HostSession;
-  transport: PeerRoomHost;
+  transport: RoomHostTransport;
   /** Read on every join so a lobby edition change updates the room cap. */
   maxSeats: number | (() => number);
   onLobbyChanged?: () => void;
@@ -45,8 +45,8 @@ export class HostRoomController {
   private readonly disconnectTimers = new Map<PlayerId, number>();
 
   constructor(private readonly opts: HostRoomControllerOptions) {
-    opts.transport.onMessage((message, peerId) => this.onMessage(message, peerId));
     opts.transport.onPeerLeft((peerId) => this.onPeerLeft(peerId));
+    opts.transport.onMessage((message, peerId) => this.onMessage(message, peerId));
   }
 
   private maxSeats(): number {
@@ -121,6 +121,8 @@ export class HostRoomController {
   }
 
   private onJoin(peerId: string, message: Extract<WireMessage, { type: "joinRequest" }>): void {
+    // Each transport connection can be bound to only one seat.
+    if (this.peers.has(peerId)) return;
     const rawName = message.payload.name.trim();
     const name = rawName || "Player";
     const resumeToken = message.payload.resumeToken;

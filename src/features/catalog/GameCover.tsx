@@ -1,71 +1,32 @@
-"use client";
-
-import { useState, useEffect } from "react";
+import type { CatalogCover } from "@/lib/content/catalogCovers";
 
 interface Props {
-  slug: string;
+  cover?: CatalogCover;
+  sizes: string;
+  priority?: boolean;
   gradient: string;
   className?: string;
   children?: React.ReactNode;
   fallbackIcon?: React.ReactNode;
 }
 
-const basePath = process.env.__NEXT_ROUTER_BASEPATH || "/boardgames";
-
-let cachedManifest: Record<string, string> | null = null;
-let fetchPromise: Promise<Record<string, string>> | null = null;
-
-function fetchManifest(): Promise<Record<string, string>> {
-  if (cachedManifest) return Promise.resolve(cachedManifest);
-  if (fetchPromise) return fetchPromise;
-  fetchPromise = fetch(`${basePath}/data/cover-manifest.json`, { cache: "no-store" })
-    .then(r => r.json())
-    .then(m => {
-      cachedManifest = m;
-      return m;
-    })
-    .catch(() => ({}));
-  return fetchPromise;
-}
-
-export function GameCover({ slug, gradient, className = "", children, fallbackIcon }: Props) {
-  const [imgLoaded, setImgLoaded] = useState(false);
-  const [ext, setExt] = useState<string | null>(null);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    fetchManifest().then(m => {
-      setExt(m[slug] ?? null);
-      setLoaded(true);
-    });
-  }, [slug]);
-
-  // Still loading manifest — show fallback, no 404
-  if (!loaded) {
-    return (
-      <div className={`relative overflow-hidden bg-gradient-to-br ${gradient} ${className}`}>
-        <GradientFallback fallbackIcon={fallbackIcon} />
-        {children}
-      </div>
-    );
-  }
-
-  const hasCover = ext !== null;
-  const src = hasCover ? `${basePath}/images/games/${slug}.${ext}` : "";
-
+export function GameCover({ cover, sizes, priority, gradient, className = "", children, fallbackIcon }: Props) {
   return (
     <div className={`relative overflow-hidden bg-gradient-to-br ${gradient} ${className}`}>
-      {hasCover && (
+      <GradientFallback fallbackIcon={fallbackIcon} />
+      {cover && (
         <img
-          src={src}
+          src={cover.src}
+          srcSet={cover.srcSet}
+          sizes={cover.srcSet ? sizes : undefined}
           alt=""
-          onLoad={() => setImgLoaded(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-500 ease-out group-hover:scale-105 ${imgLoaded ? "opacity-100" : "opacity-0"}`}
-          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          onError={(event) => { event.currentTarget.hidden = true; }}
           draggable={false}
         />
       )}
-      {!imgLoaded && <GradientFallback fallbackIcon={fallbackIcon} />}
       {children}
     </div>
   );

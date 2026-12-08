@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import type { GameSummary } from "@/types/game";
@@ -10,7 +10,16 @@ interface Props {
   games: GameSummary[];
 }
 
+const subscribeToHydration = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export function RecentGames({ games }: Props) {
+  const hydrated = useSyncExternalStore(subscribeToHydration, getClientSnapshot, getServerSnapshot);
+  return hydrated ? <RecentGameList games={games} /> : null;
+}
+
+function RecentGameList({ games }: Props) {
   const locale = useLocale();
   const t = useTranslations("home");
   const [slugs, setSlugs] = useState<string[]>(() => getRecentGameSlugs());

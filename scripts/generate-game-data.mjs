@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { validateGameContent } from "./validate-game-content.mjs";
+import { generateCoverThumbnails } from "./generate-cover-thumbnails.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -38,7 +39,7 @@ function preserveRuleNewlines(markdown, previous) {
   return markdown.replace(/\r\n|\n/g, newline);
 }
 
-function main() {
+async function main() {
   validateGameContent();
   fs.mkdirSync(PUBLIC, { recursive: true });
   fs.mkdirSync(path.join(PUBLIC, "rules"), { recursive: true });
@@ -104,6 +105,7 @@ function main() {
   if (missing.length > 0) {
     console.log(`  Missing: ${missing.join(", ")}`);
   }
+  await generateCoverThumbnails(index, coverManifest, IMAGES, PUBLIC);
 }
 
-main();
+await main();

@@ -1,8 +1,26 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Same rules, different art / 规则相同，插画不同</text>
-<rect x="80" y="50" width="120" height="110" rx="12" fill="#C62828" opacity="0.85"/><text x="140" y="110" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#fff">红盒</text><text x="140" y="180" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">基础规则</text><rect x="300" y="50" width="120" height="110" rx="12" fill="#5D4037"/><text x="360" y="110" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#fff">黑盒</text><text x="360" y="180" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">成人插画</text><text x="560" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#5D4037">可混组</text><text x="560" y="122" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">最多 9 人</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">规则相同；黑盒是成人插画；两盒混在一起最多 9 人</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Same rules; Black Box is adult art; mix up to 9 players</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 363" role="img" aria-labelledby="title description">
+  <title id="title">规则相同，插画不同 / Same rules, different art</title>
+  <desc id="description">规则相同；黑盒为成人插画；可混组最多 9 人 / Same rules; Black Box is adult art; mix up to 9 players</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="361" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">规则相同，插画不同</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Same rules, different art</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="50" width="120" height="110" rx="12" fill="#C62828" opacity="0.85" />
+    <text xmlns="http://www.w3.org/2000/svg" x="140" y="110" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#fffdf7">红盒</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="140" y="180" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">基础规则</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="300" y="50" width="120" height="110" rx="12" fill="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="110" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#fffdf7">黑盒</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="180" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">成人插画</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="560" y="100" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#5d4037">可混组</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="560" y="122" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">最多 9 人</text>
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">规则相同；黑盒为成人插画；可混组最多 9 人</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">Same rules; Black Box is adult art; mix up to 9 players</text>
+  </g>
 </svg>

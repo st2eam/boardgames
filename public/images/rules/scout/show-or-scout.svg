@@ -1,27 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title desc">
-  <title id="title">SCOUT Show or Scout action</title>
-  <desc id="desc">A stronger run captures the active set, while the alternate action removes one end card and inserts it into a hand.</desc>
-  <rect width="720" height="320" fill="#FAFAF5"/>
-  <text x="34" y="38" fill="#5D4037" font-family="Georgia,serif" font-size="24" font-weight="700">Show or Scout / 出牌或星探</text>
-  <g transform="translate(34 64)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
-    <rect width="304" height="204" rx="16" fill="#fff" stroke="#D7C8B3" stroke-width="2"/>
-    <text x="18" y="30" fill="#8D6E63" font-size="15">ACTIVE SET / 桌面组合</text>
-    <g transform="translate(43 53)" fill="#F8EFD9" stroke="#5D4037" stroke-width="2"><rect width="52" height="74" rx="8"/><rect x="57" width="52" height="74" rx="8"/><rect x="114" width="52" height="74" rx="8"/></g>
-    <g fill="#5D4037" font-family="Georgia,serif" font-size="26" font-weight="700" text-anchor="middle"><text x="69" y="101">3</text><text x="126" y="101">4</text><text x="183" y="101">5</text></g>
-    <text x="18" y="159" fill="#8D6E63" font-size="15">YOUR ADJACENT RUN / 相邻顺子</text>
-    <g transform="translate(43 170)" fill="#fff" stroke="#C4952A" stroke-width="4"><rect width="52" height="74" rx="8"/><rect x="57" width="52" height="74" rx="8"/><rect x="114" width="52" height="74" rx="8"/><rect x="171" width="52" height="74" rx="8"/></g>
-    <g fill="#C4952A" font-family="Georgia,serif" font-size="26" font-weight="700" text-anchor="middle"><text x="69" y="218">6</text><text x="126" y="218">7</text><text x="183" y="218">8</text><text x="240" y="218">9</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 471" role="img" aria-labelledby="title description">
+  <title id="title">出牌或星探 / Show or Scout</title>
+  <desc id="description">更强的相邻组合可以收走桌面组合；否则从任一端 Scout 一张牌并插入手牌 / A stronger adjacent combination can capture the active set; otherwise Scout one end card and insert it into your hand</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="469" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">出牌或星探</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Show or Scout</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(34 64)" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect width="304" height="204" rx="10" fill="#fffdf7" stroke="#D7C8B3" stroke-width="1.5" />
+    <text x="18" y="30" fill="#735448" font-size="16">ACTIVE SET / 桌面组合</text>
+    <g transform="translate(43 53)" fill="#F8EFD9" stroke="#5d4037" stroke-width="2"><rect width="52" height="74" rx="8" stroke-width="2.2" /><path d="M7 15v-6h6 M45 59v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="57" width="52" height="74" rx="8" stroke-width="2.2" /><path d="M64 15v-6h6 M102 59v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="114" width="52" height="74" rx="8" stroke-width="2.2" /><path d="M121 15v-6h6 M159 59v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /></g>
+    <g fill="#5d4037" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle"><text x="69" y="101">3</text><text x="126" y="101">4</text><text x="183" y="101">5</text></g>
+    <text x="18" y="159" fill="#735448" font-size="16">YOUR ADJACENT RUN / 相邻顺子</text>
+    <g transform="translate(43 170)" fill="#fffdf7" stroke="#79561a" stroke-width="4"><rect width="52" height="74" rx="8" stroke-width="2.2" /><path d="M7 15v-6h6 M45 59v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="57" width="52" height="74" rx="8" stroke-width="2.2" /><path d="M64 15v-6h6 M102 59v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="114" width="52" height="74" rx="8" stroke-width="2.2" /><path d="M121 15v-6h6 M159 59v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="171" width="52" height="74" rx="8" stroke-width="2.2" /><path d="M178 15v-6h6 M216 59v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /></g>
+    <g fill="#79561a" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle"><text x="69" y="218">6</text><text x="126" y="218">7</text><text x="183" y="218">8</text><text x="240" y="218">9</text></g>
   </g>
-  <path d="M354 129 H402" stroke="#C4952A" stroke-width="5" stroke-linecap="round"/><path d="M390 118 L405 129 L390 140" fill="none" stroke="#C4952A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="381" y="106" fill="#C4952A" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" text-anchor="middle">SHOW / 压过</text>
-  <g transform="translate(422 64)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
-    <rect width="264" height="204" rx="16" fill="#fff" stroke="#D7C8B3" stroke-width="2"/>
-    <text x="17" y="30" fill="#8D6E63" font-size="15">SCOUT / 从端点拿牌</text>
-    <g transform="translate(34 48)" fill="#F8EFD9" stroke="#5D4037" stroke-width="2"><rect width="46" height="66" rx="8"/><rect x="50" width="46" height="66" rx="8"/><rect x="100" width="46" height="66" rx="8"/></g>
-    <g fill="#5D4037" font-family="Georgia,serif" font-size="23" font-weight="700" text-anchor="middle"><text x="57" y="88">3</text><text x="107" y="88">4</text><text x="157" y="88">5</text></g>
-    <path d="M58 125 C58 148 110 146 120 162" fill="none" stroke="#C4952A" stroke-width="4" stroke-linecap="round"/><path d="M111 151 L121 164 L105 163" fill="none" stroke="#C4952A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <g transform="translate(36 169)" fill="#fff" stroke="#5D4037" stroke-width="2"><rect width="40" height="55" rx="7"/><rect x="44" width="40" height="55" rx="7"/><rect x="88" width="40" height="55" rx="7"/><rect x="132" width="40" height="55" rx="7"/></g>
-    <g fill="#5D4037" font-family="Georgia,serif" font-size="20" font-weight="700" text-anchor="middle"><text x="56" y="204">7</text><text x="100" y="204">3</text><text x="144" y="204">7</text><text x="188" y="204">8</text></g>
-    <text x="210" y="211" fill="#C4952A" font-size="13">insert / 插入</text>
+
+    <path xmlns="http://www.w3.org/2000/svg" d="M354 129 H402" stroke="#79561a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M390 118 L405 129 L390 140" fill="none" stroke="#79561a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <text xmlns="http://www.w3.org/2000/svg" x="381" y="106" fill="#79561a" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">SHOW / 压过</text>
+
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(422 64)" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect width="264" height="204" rx="10" fill="#fffdf7" stroke="#D7C8B3" stroke-width="1.5" />
+    <text x="17" y="30" fill="#735448" font-size="16">SCOUT / 从端点拿牌</text>
+    <g transform="translate(34 48)" fill="#F8EFD9" stroke="#5d4037" stroke-width="2"><rect width="46" height="66" rx="8" stroke-width="2.2" /><path d="M7 15v-6h6 M39 51v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="50" width="46" height="66" rx="8" stroke-width="2.2" /><path d="M57 15v-6h6 M89 51v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="100" width="46" height="66" rx="8" stroke-width="2.2" /><path d="M107 15v-6h6 M139 51v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /></g>
+    <g fill="#5d4037" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle"><text x="57" y="88">3</text><text x="107" y="88">4</text><text x="157" y="88">5</text></g>
+    <path d="M58 125 C58 148 110 146 120 162" fill="none" stroke="#79561a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M111 151 L121 164 L105 163" fill="none" stroke="#79561a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(36 169)" fill="#fffdf7" stroke="#5d4037" stroke-width="2"><rect width="40" height="55" rx="8" stroke-width="2.2" /><path d="M7 15v-6h6 M33 40v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="44" width="40" height="55" rx="8" stroke-width="2.2" /><path d="M51 15v-6h6 M77 40v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="88" width="40" height="55" rx="8" stroke-width="2.2" /><path d="M95 15v-6h6 M121 40v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="132" width="40" height="55" rx="8" stroke-width="2.2" /><path d="M139 15v-6h6 M165 40v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /></g>
+    <g fill="#5d4037" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle"><text x="56" y="204">7</text><text x="100" y="204">3</text><text x="144" y="204">7</text><text x="188" y="204">8</text></g>
+    <text x="210" y="211" fill="#79561a" font-size="15">insert / 插入</text>
+  </g>
+
+    </g>
+    <path d="M26 350L694 350" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="374" fill="#3e2723" font-size="20">更强的相邻组合可以收走桌面组合；否则从任一端 Scout 一张牌并插入手</text>
+    <text x="27" y="400" fill="#3e2723" font-size="20">牌</text>
+    <text x="27" y="426" fill="#5d4037" font-size="18">A stronger adjacent combination can capture the active set; otherwise</text>
+    <text x="27" y="450" fill="#5d4037" font-size="18">Scout one end card and insert it into your hand</text>
   </g>
 </svg>

@@ -1,8 +1,27 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Shields each Age · science as left / 每时代比盾，科学另算</text>
-<path d="M100 60 l30 8 v28 c0 22 -30 36 -30 36 s-30-14 -30-36 v-28z" fill="#fff" stroke="#5D4037" stroke-width="2"/><text x="100" y="145" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">盾 3</text><path d="M230 70 l22 6 v20 c0 16 -22 26 -22 26 s-22-10 -22-26 v-20z" fill="#fff" stroke="#8D6E63" stroke-width="2"/><text x="230" y="145" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">盾 1</text><text x="165" y="175" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">盾多者赢军事</text><circle cx="480" cy="90" r="14" fill="#fff" stroke="#5D4037"/><rect x="510" y="76" width="28" height="28" rx="3" fill="#fff" stroke="#C4952A"/><polygon points="560,76 574,104 546,104" fill="#fff" stroke="#00897B"/><text x="530" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">科学仍按平方</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">每个时代比盾牌，多的一方得分；科学按同符号平方再加套装 +7</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Compare shields each Age; science scores n² plus 7 per complete set</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 363" role="img" aria-labelledby="title description">
+  <title id="title">science as left / 每时代比盾，科学另算 / Shields each Age</title>
+  <desc id="description">每时代比较盾牌；科学按同符号平方再加每套三种 +7 / Compare shields each Age; science scores n² plus 7 per complete set</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="361" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">science as left / 每时代比盾，科学另算</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Shields each Age</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <path xmlns="http://www.w3.org/2000/svg" d="M100 60 l30 8 v28 c0 22 -30 36 -30 36 s-30-14 -30-36 v-28z" fill="#fffdf7" stroke="#5d4037" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="100" y="145" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">盾 3</text>
+    <path xmlns="http://www.w3.org/2000/svg" d="M230 70 l22 6 v20 c0 16 -22 26 -22 26 s-22-10 -22-26 v-20z" fill="#fffdf7" stroke="#735a4b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="230" y="145" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">盾 1</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="165" y="175" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">盾多者赢军事</text>
+    <circle xmlns="http://www.w3.org/2000/svg" cx="480" cy="90" r="14" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="510" y="76" width="28" height="28" rx="3" fill="#fffdf7" stroke="#79561a" />
+    <polygon xmlns="http://www.w3.org/2000/svg" points="560,76 574,104 546,104" fill="#fffdf7" stroke="#00897B" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="530" y="125" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">科学仍按平方</text>
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">每时代比较盾牌；科学按同符号平方再加每套三种 +7</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">Compare shields each Age; science scores n² plus 7 per complete set</text>
+  </g>
 </svg>

@@ -1,7 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="title desc">
-  <title id="title">Magical Athlete racer selection</title><desc id="desc">Players secretly choose one unused racer, reveal together, and place the tokens at Start.</desc>
-  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#C4952A"/></marker></defs><rect width="720" height="260" rx="18" fill="#FAFAF5"/>
-  <text x="360" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#5D4037">Choose one unused racer for this race</text>
-  <g font-family="Arial,sans-serif" text-anchor="middle"><g fill="#fff" stroke="#5D4037" stroke-width="2"><rect x="58" y="76" width="130" height="110" rx="12"/><rect x="295" y="76" width="130" height="110" rx="12"/><rect x="532" y="76" width="130" height="110" rx="12"/></g><text x="123" y="111" font-size="16" font-weight="700" fill="#5D4037">Secret hand</text><text x="123" y="148" font-size="30">? ? ? ?</text><path d="M205 131L278 131" stroke="#C4952A" stroke-width="4" marker-end="url(#a)"/><text x="360" y="110" font-size="16" font-weight="700" fill="#5D4037">Reveal together</text><text x="360" y="151" font-size="28">🐘</text><path d="M443 131L515 131" stroke="#C4952A" stroke-width="4" marker-end="url(#a)"/><text x="597" y="110" font-size="16" font-weight="700" fill="#5D4037">Start space</text><circle cx="597" cy="148" r="25" fill="#C4952A"/><text x="597" y="154" font-size="14" fill="#fff">START</text></g>
-  <text x="360" y="230" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#5D4037">Each racer races only once, so save a useful power for a later track if you dare.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title description">
+  <title id="title">每位玩家在比赛开始前派出一名未使用的运动员 / Choose one unused racer for this race</title>
+  <desc id="description">每位玩家在比赛开始前派出一名未使用的运动员 / Each player commits one unused racer before the race begins</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="318" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">每位玩家在比赛开始前派出一名未使用的运动员</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Choose one unused racer for this race</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#79561a" /></marker></defs>
+    <g xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" text-anchor="middle"><g fill="#fffdf7" stroke="#5d4037" stroke-width="2"><rect x="58" y="76" width="130" height="110" rx="12" /><rect x="295" y="76" width="130" height="110" rx="12" /><rect x="532" y="76" width="130" height="110" rx="12" /></g><text x="123" y="111" font-size="17" font-weight="700" fill="#5d4037">Secret hand</text><text x="123" y="148" font-size="30" fill="#3e2723">? ? ? ?</text><path d="M205 131L278 131" stroke="#79561a" stroke-width="4" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round" /><text x="360" y="110" font-size="17" font-weight="700" fill="#5d4037">Reveal together</text><text x="360" y="151" font-size="28" fill="#3e2723">🐘</text><path d="M443 131L515 131" stroke="#79561a" stroke-width="4" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round" /><text x="597" y="110" font-size="17" font-weight="700" fill="#5d4037">Start space</text><circle cx="597" cy="148" r="25" fill="#79561a" /><text x="597" y="154" font-size="15" fill="#fffdf7">START</text></g>
+
+    </g>
+    <path d="M26 275L694 275" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="299" fill="#5d4037" font-size="18">Each player commits one unused racer before the race begins</text>
+  </g>
 </svg>

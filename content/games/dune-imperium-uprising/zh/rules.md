@@ -1,7 +1,5 @@
 # 沙丘：帝国：起义规则
 
-![一图看懂：特工、揭示、冲突、轮末与 10 分终局](/images/rules/dune-imperium-uprising/round-at-a-glance.svg)
-
 <!-- rule-section: overview -->
 ## 概览
 
@@ -42,7 +40,7 @@
 <!-- rule-section: spies -->
 ### 间谍
 
-![现在放置间谍；日后即使敌人占点，也能让特工进到这里。](/images/rules/dune-imperium-uprising/spy-access.svg)
+![从相连观察哨召回间谍，派特工进入对手已占地点](/images/rules/dune-imperium-uprising/spy-access.svg)
 
 部分效果会把你的**间谍**放到某个地点。之后，当你将特工派往有自己间谍的地点时，可以使用该间谍：移走它，即使地点已被占用也可把特工放进去。不使用则保留间谍，留待之后回合。间谍本身不提供地点收益。
 

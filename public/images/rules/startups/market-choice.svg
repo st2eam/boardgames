@@ -1,24 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="title desc">
-  <title id="title">Startups deck and Market choice</title>
-  <desc id="desc">A deck draw adds capital to every Market card, while taking a Market card collects its capital.</desc>
-  <rect width="720" height="280" fill="#FAFAF5"/>
-  <text x="34" y="38" fill="#5D4037" font-family="Georgia,serif" font-size="24" font-weight="700">Choose a share / 选择股份</text>
-  <g transform="translate(42 70)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
-    <rect width="132" height="158" rx="14" fill="#fff" stroke="#5D4037" stroke-width="2"/>
-    <text x="66" y="29" fill="#5D4037" font-size="16" font-weight="700" text-anchor="middle">DECK / 牌堆</text>
-    <rect x="39" y="48" width="54" height="72" rx="7" fill="#E95478" stroke="#5D4037" stroke-width="2"/>
-    <text x="66" y="92" fill="#fff" font-family="Georgia,serif" font-size="18" font-weight="700" text-anchor="middle">?</text>
-    <text x="66" y="145" fill="#8D6E63" font-size="13" text-anchor="middle">draw 1 / 抽 1 张</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 434" role="img" aria-labelledby="title description">
+  <title id="title">选择股份 / Choose a share</title>
+  <desc id="description">从牌堆抽牌时须在市场每张牌上放一枚资本；从市场拿牌时可连同其上所有资本一起获得 / Drawing from the deck costs one Capital chip on every Market card; taking a Market card collects all Capital chips on it</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="432" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">选择股份</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Choose a share</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(42 70)" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect width="132" height="158" rx="14" fill="#fffdf7" stroke="#5d4037" stroke-width="2" />
+    <text x="66" y="29" fill="#5d4037" font-size="17" font-weight="700" text-anchor="middle">DECK / 牌堆</text>
+    <rect x="39" y="48" width="54" height="72" rx="8" fill="#E95478" stroke="#5d4037" stroke-width="2.2" />
+    <path d="M46 63v-6h6 M86 105v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><text x="66" y="92" fill="#251910" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">?</text>
+    <text x="66" y="145" fill="#735448" font-size="15" text-anchor="middle">draw 1 / 抽 1 张</text>
   </g>
-  <path d="M189 145 H249" stroke="#C4952A" stroke-width="5" stroke-linecap="round"/><path d="M238 134 L253 145 L238 156" fill="none" stroke="#C4952A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="221" y="118" fill="#C4952A" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" text-anchor="middle">pay / 付费</text>
-  <g transform="translate(270 70)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
-    <rect width="250" height="158" rx="14" fill="#fff" stroke="#D7C8B3" stroke-width="2"/>
-    <text x="125" y="29" fill="#5D4037" font-size="16" font-weight="700" text-anchor="middle">MARKET / 市场</text>
-    <g transform="translate(32 49)" fill="#F7D6DF" stroke="#5D4037" stroke-width="2"><rect width="47" height="68" rx="7"/><rect x="57" width="47" height="68" rx="7"/><rect x="114" width="47" height="68" rx="7"/></g>
-    <g fill="#C4952A" stroke="#8D6E63" stroke-width="1"><circle cx="55" cy="132" r="12"/><circle cx="112" cy="132" r="12"/><circle cx="169" cy="132" r="12"/></g>
-    <g fill="#5D4037" font-family="Georgia,serif" font-size="14" font-weight="700" text-anchor="middle"><text x="55" y="137">1</text><text x="112" y="137">1</text><text x="169" y="137">1</text></g>
+
+    <path xmlns="http://www.w3.org/2000/svg" d="M189 145 H249" stroke="#79561a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M238 134 L253 145 L238 156" fill="none" stroke="#79561a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <text xmlns="http://www.w3.org/2000/svg" x="221" y="118" fill="#79561a" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">pay / 付费</text>
+
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(270 70)" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect width="250" height="158" rx="10" fill="#fffdf7" stroke="#D7C8B3" stroke-width="1.5" />
+    <text x="125" y="29" fill="#5d4037" font-size="17" font-weight="700" text-anchor="middle">MARKET / 市场</text>
+    <g transform="translate(32 49)" fill="#F7D6DF" stroke="#5d4037" stroke-width="2"><rect width="47" height="68" rx="8" stroke-width="2.2" /><path d="M7 15v-6h6 M40 53v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="57" width="47" height="68" rx="8" stroke-width="2.2" /><path d="M64 15v-6h6 M97 53v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="114" width="47" height="68" rx="8" stroke-width="2.2" /><path d="M121 15v-6h6 M154 53v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /></g>
+    <g fill="#79561a" stroke="#735a4b" stroke-width="1"><circle cx="55" cy="132" r="12" /><circle cx="112" cy="132" r="12" /><circle cx="169" cy="132" r="12" /></g>
+    <g fill="#5d4037" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle"><text x="55" y="137" fill="#fffdf7">1</text><text x="112" y="137" fill="#fffdf7">1</text><text x="169" y="137" fill="#fffdf7">1</text></g>
   </g>
-  <path d="M546 145 H602" stroke="#C4952A" stroke-width="5" stroke-linecap="round"/><path d="M590 134 L605 145 L590 156" fill="none" stroke="#C4952A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <g transform="translate(620 83)" font-family="'PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle"><text x="28" y="25" fill="#5D4037" font-size="15" font-weight="700">TAKE / 拿走</text><rect x="4" y="41" width="48" height="68" rx="7" fill="#F7D6DF" stroke="#5D4037" stroke-width="2"/><circle cx="28" cy="128" r="12" fill="#C4952A" stroke="#8D6E63"/><text x="28" y="133" fill="#5D4037" font-family="Georgia,serif" font-size="14" font-weight="700">1</text></g>
+
+    <path xmlns="http://www.w3.org/2000/svg" d="M546 145 H602" stroke="#79561a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M590 134 L605 145 L590 156" fill="none" stroke="#79561a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(620 83)" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" text-anchor="middle"><text x="28" y="25" fill="#5d4037" font-size="16" font-weight="700">TAKE / 拿走</text><rect x="4" y="41" width="48" height="68" rx="8" fill="#F7D6DF" stroke="#5d4037" stroke-width="2.2" /><path d="M11 56v-6h6 M45 94v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><circle cx="28" cy="128" r="12" fill="#79561a" stroke="#735a4b" /><text x="28" y="133" fill="#fffdf7" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="700">1</text></g>
+
+    </g>
+    <path d="M26 313L694 313" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="337" fill="#3e2723" font-size="20">从牌堆抽牌时须在市场每张牌上放一枚资本；从市场拿牌时可连同其上所</text>
+    <text x="27" y="363" fill="#3e2723" font-size="20">有资本一起获得</text>
+    <text x="27" y="389" fill="#5d4037" font-size="18">Drawing from the deck costs one Capital chip on every Market card;</text>
+    <text x="27" y="413" fill="#5d4037" font-size="18">taking a Market card collects all Capital chips on it</text>
+  </g>
 </svg>

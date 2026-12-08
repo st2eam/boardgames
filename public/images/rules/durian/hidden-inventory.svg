@@ -1,16 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="title desc">
-  <title id="title">Durian hidden inventory</title>
-  <desc id="desc">Three fruit inventory cards stand facing their owners, so each player can see the other cards but not their own.</desc>
-  <rect width="720" height="280" fill="#FAFAF5"/>
-  <text x="34" y="39" fill="#5D4037" font-family="Georgia,serif" font-size="24" font-weight="700">Other people see it — you do not / 别人看得见，你看不见</text>
-  <g transform="translate(68 70)" font-family="'PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
-    <text x="71" y="20" fill="#8D6E63" font-size="15">OTHER CLERK / 别的店员</text><rect x="25" y="32" width="92" height="108" rx="10" fill="#F7D6DF" stroke="#5D4037" stroke-width="2"/><circle cx="52" cy="67" r="14" fill="#F2C94C"/><circle cx="89" cy="100" r="14" fill="#9B4DCA"/><text x="71" y="164" fill="#5D4037" font-size="14">you can see / 你看得见</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" role="img" aria-labelledby="title description">
+  <title id="title">别人看得见，你看不见 / Other people see it — you do not</title>
+  <desc id="description">每位店员有一张库存牌；你能看见其他所有人的牌，却永远看不见自己的牌 / Every clerk has one inventory card; you can see all other cards but never your own card</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="422" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">别人看得见，你看不见</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Other people see it — you do not</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(68 70)" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" text-anchor="middle">
+    <text x="71" y="20" fill="#735448" font-size="16">OTHER CLERK / 别的店员</text><rect x="25" y="32" width="92" height="108" rx="10" fill="#F7D6DF" stroke="#5d4037" stroke-width="2" /><circle cx="52" cy="67" r="14" fill="#F2C94C" /><circle cx="89" cy="100" r="14" fill="#9B4DCA" /><text x="71" y="164" fill="#5d4037" font-size="15">you can see / 你看得见</text>
   </g>
-  <g transform="translate(300 70)" font-family="'PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
-    <text x="71" y="20" fill="#C4952A" font-size="15" font-weight="700">YOUR CARD / 你的库存</text><rect x="25" y="32" width="92" height="108" rx="10" fill="#0B9C80" stroke="#5D4037" stroke-width="2"/><path d="M40 57 L102 115 M102 57 L40 115" stroke="#fff" stroke-width="5"/><text x="71" y="164" fill="#C4952A" font-size="14" font-weight="700">hidden from you / 你看不见</text>
+
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(300 70)" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" text-anchor="middle">
+    <text x="71" y="20" fill="#79561a" font-size="16" font-weight="700">YOUR CARD / 你的库存</text><rect x="25" y="32" width="92" height="108" rx="10" fill="#0B9C80" stroke="#5d4037" stroke-width="2" /><path d="M40 57 L102 115 M102 57 L40 115" stroke="#fffdf7" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><text x="71" y="164" fill="#79561a" font-size="15" font-weight="700">hidden from you / 你看不见</text>
   </g>
-  <g transform="translate(532 70)" font-family="'PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
-    <text x="71" y="20" fill="#8D6E63" font-size="15">OTHER CLERK / 别的店员</text><rect x="25" y="32" width="92" height="108" rx="10" fill="#F7D6DF" stroke="#5D4037" stroke-width="2"/><circle cx="52" cy="67" r="14" fill="#EF6B73"/><circle cx="89" cy="100" r="14" fill="#7EC850"/><text x="71" y="164" fill="#5D4037" font-size="14">you can see / 你看得见</text>
+
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(532 70)" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" text-anchor="middle">
+    <text x="71" y="20" fill="#735448" font-size="16">OTHER CLERK / 别的店员</text><rect x="25" y="32" width="92" height="108" rx="10" fill="#F7D6DF" stroke="#5d4037" stroke-width="2" /><circle cx="52" cy="67" r="14" fill="#EF6B73" /><circle cx="89" cy="100" r="14" fill="#7EC850" /><text x="71" y="164" fill="#5d4037" font-size="15">you can see / 你看得见</text>
   </g>
-  <text x="360" y="260" fill="#8D6E63" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle">All three cards are the shop’s stock / 三张牌加起来才是库存</text>
+
+    </g>
+    <path d="M26 303L694 303" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="327" fill="#3e2723" font-size="20">每位店员有一张库存牌；你能看见其他所有人的牌，却永远看不见自己的</text>
+    <text x="27" y="353" fill="#3e2723" font-size="20">牌</text>
+    <text x="27" y="379" fill="#5d4037" font-size="18">Every clerk has one inventory card; you can see all other cards but</text>
+    <text x="27" y="403" fill="#5d4037" font-size="18">never your own card</text>
+  </g>
 </svg>

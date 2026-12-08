@@ -1,7 +1,25 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img">
-  <rect width="720" height="260" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Both of your cards must match / 两张都要能接上</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<g><rect x="80" y="70" width="70" height="100" rx="8" fill="#fff" stroke="#C62828" stroke-width="1.6"/><text x="88" y="92" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#C62828">5</text><rect x="88" y="156" width="54" height="7" rx="2" fill="#C62828"/></g><text x="115" y="190" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">弃牌</text><g><rect x="280" y="70" width="52" height="74" rx="8" fill="#fff" stroke="#C4952A" stroke-width="3"/><text x="288" y="92" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#1565C0">5</text><rect x="288" y="130" width="36" height="7" rx="2" fill="#1565C0"/></g><g><rect x="360" y="70" width="52" height="74" rx="8" fill="#fff" stroke="#C4952A" stroke-width="3"/><text x="368" y="92" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#C62828">9</text><rect x="368" y="130" width="36" height="7" rx="2" fill="#C62828"/></g><text x="346" y="190" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#C4952A">一张同数字，一张同颜色</text><text x="360" y="220" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">一次出两张：每张都得单独接得上弃牌</text>
-  <text x="360" y="238" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Play two cards; each one must match the discard</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 353" role="img" aria-labelledby="title description">
+  <title id="title">两张都要能接上 / Both of your cards must match</title>
+  <desc id="description">一次出两张，每张都要接得上弃牌 / Play two cards; each must match the discard</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="351" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">两张都要能接上</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Both of your cards must match</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="80" y="70" width="70" height="100" rx="8" fill="#fffdf7" stroke="#C62828" stroke-width="2.2" /><path d="M87 85v-6h6 M143 155v6h-6" fill="none" stroke="#C62828" stroke-width="1.4" stroke-linecap="round" /><text x="88" y="92" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#902f24">5</text><rect x="88" y="156" width="54" height="7" rx="2" fill="#C62828" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="115" y="190" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">弃牌</text>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="280" y="70" width="52" height="74" rx="8" fill="#fffdf7" stroke="#79561a" stroke-width="2.2" /><path d="M287 85v-6h6 M325 129v6h-6" fill="none" stroke="#79561a" stroke-width="1.4" stroke-linecap="round" /><text x="288" y="92" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#244e6c">5</text><rect x="288" y="130" width="36" height="7" rx="2" fill="#1565C0" /></g>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="360" y="70" width="52" height="74" rx="8" fill="#fffdf7" stroke="#79561a" stroke-width="2.2" /><path d="M367 85v-6h6 M405 129v6h-6" fill="none" stroke="#79561a" stroke-width="1.4" stroke-linecap="round" /><text x="368" y="92" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#902f24">9</text><rect x="368" y="130" width="36" height="7" rx="2" fill="#C62828" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="346" y="190" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#79561a">一张同数字，一张同颜色</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="220" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">一次出两张：每张都得单独接得上弃牌</text>
+
+    </g>
+    <path d="M26 282L694 282" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="306" fill="#3e2723" font-size="20">一次出两张，每张都要接得上弃牌</text>
+    <text x="27" y="332" fill="#5d4037" font-size="18">Play two cards; each must match the discard</text>
+  </g>
+</svg>

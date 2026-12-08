@@ -1,7 +1,32 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img">
-  <rect width="720" height="280" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Four ways to sell / 四种拍卖怎么出价</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<rect x="40" y="50" width="150" height="150" rx="12" fill="#fff" stroke="#C4952A" stroke-width="1.6"/><text x="115" y="95" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#5D4037" font-weight="700">公开</text><text x="115" y="140" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">大家一起喊价</text><rect x="210" y="50" width="150" height="150" rx="12" fill="#fff" stroke="#C4952A" stroke-width="1.6"/><text x="285" y="95" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#5D4037" font-weight="700">轮流一次</text><text x="285" y="140" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">每人只出一次</text><rect x="380" y="50" width="150" height="150" rx="12" fill="#fff" stroke="#C4952A" stroke-width="1.6"/><text x="455" y="95" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#5D4037" font-weight="700">暗标</text><text x="455" y="140" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">同时盖住出价</text><rect x="550" y="50" width="150" height="150" rx="12" fill="#fff" stroke="#C4952A" stroke-width="1.6"/><text x="625" y="95" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#5D4037" font-weight="700">定价</text><text x="625" y="140" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">牌上写多少就是多少</text><text x="360" y="230" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">看左上角图标决定这一张怎么卖</text>
-  <text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">The icon on the painting picks the auction</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 363" role="img" aria-labelledby="title description">
+  <title id="title">四种拍卖怎么出价 / Four ways to sell</title>
+  <desc id="description">看画上图标决定公开、轮流、暗标还是定价 / The icon picks open, once-around, sealed, or fixed</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="361" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">四种拍卖怎么出价</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Four ways to sell</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="40" y="50" width="150" height="150" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="115" y="95" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#5d4037" font-weight="700">公开</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="115" y="140" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">大家一起喊价</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="210" y="50" width="150" height="150" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="285" y="95" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#5d4037" font-weight="700">轮流一次</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="285" y="140" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">每人只出一次</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="380" y="50" width="150" height="150" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="455" y="95" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#5d4037" font-weight="700">暗标</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="455" y="140" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">同时盖住出价</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="550" y="50" width="150" height="150" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="625" y="95" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#5d4037" font-weight="700">定价</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="625" y="140" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">牌上写多少就是多少</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="230" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">看左上角图标决定这一张怎么卖</text>
+
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">看画上图标决定公开、轮流、暗标还是定价</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">The icon picks open, once-around, sealed, or fixed</text>
+  </g>
+</svg>

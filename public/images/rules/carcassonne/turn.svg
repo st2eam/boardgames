@@ -1,7 +1,31 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Edges must match / 边必须对上</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<rect x="80" y="70" width="110" height="110" rx="6" fill="#E8F5E9" stroke="#5D4037" stroke-width="1.5"/><rect x="148.2" y="70" width="41.8" height="110" fill="#D7CCC8"/><rect x="80" y="121.0" width="110" height="8" fill="#BCAAA4"/><rect x="80" y="70" width="110" height="110" rx="6" fill="none" stroke="#5D4037" stroke-width="1.5"/><rect x="190" y="70" width="110" height="110" rx="6" fill="#E8F5E9" stroke="#5D4037" stroke-width="1.5"/><path d="M190 70 h110 v41.8 Q245.0 130.5 190 111.8 Z" fill="#D7CCC8"/><rect x="190" y="70" width="41.8" height="110" fill="#D7CCC8"/><rect x="190" y="70" width="110" height="110" rx="6" fill="none" stroke="#5D4037" stroke-width="1.5"/><circle cx="245" cy="95" r="6.6000000000000005" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><path d="M233 121.4 Q245 99.8 257 121.4 Z" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><text x="190" y="210" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5D4037">城市边对城市边，然后可以放米宝</text><text x="360" y="245" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">新板块贴上去，城对城、路对路，再决定跟人</text>
-  <text x="360" y="263" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Slide the tile on: city to city, then maybe a meeple</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 377" role="img" aria-labelledby="title description">
+  <title id="title">边必须对上 / Edges must match</title>
+  <desc id="description">城对城放板块，然后可以放米宝 / City edge to city edge, then maybe a meeple</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="375" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">边必须对上</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Edges must match</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="70" width="110" height="110" rx="6" fill="#dfece8" stroke="#5d4037" stroke-width="1.5" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="148.2" y="70" width="41.8" height="110" fill="#d7c6ac" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="121.0" width="110" height="8" fill="#BCAAA4" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="70" width="110" height="110" rx="6" fill="none" stroke="#5d4037" stroke-width="1.5" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="190" y="70" width="110" height="110" rx="6" fill="#dfece8" stroke="#5d4037" stroke-width="1.5" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M190 70 h110 v41.8 Q245.0 130.5 190 111.8 Z" fill="#d7c6ac" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="190" y="70" width="41.8" height="110" fill="#d7c6ac" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="190" y="70" width="110" height="110" rx="6" fill="none" stroke="#5d4037" stroke-width="1.5" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="245" cy="95" r="6.6000000000000005" fill="#79561a" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M233 121.4 Q245 99.8 257 121.4 Z" fill="#79561a" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="190" y="210" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">城市边对城市边，然后可以放米宝</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="245" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">新板块贴上去，城对城、路对路，再决定跟人</text>
+
+    </g>
+    <path d="M26 306L694 306" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="330" fill="#3e2723" font-size="20">城对城放板块，然后可以放米宝</text>
+    <text x="27" y="356" fill="#5d4037" font-size="18">City edge to city edge, then maybe a meeple</text>
+  </g>
+</svg>

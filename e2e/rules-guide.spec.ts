@@ -86,3 +86,12 @@ test("Markdown and print exports include full rules and the rule diagrams", asyn
   await expect(printPage.locator('img[src*="quickstart-guide"]')).toHaveCount(0);
   await printPage.close();
 });
+
+test("long unlabelled code diagrams scroll inside a narrow rule page", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("/boardgames/en/games/legends-of-the-three-kingdoms/");
+  const diagram = page.locator(".rules-guide-experience pre").first();
+  await expect(diagram).toBeVisible();
+  await expect(diagram).toHaveCSS("overflow-x", "auto");
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

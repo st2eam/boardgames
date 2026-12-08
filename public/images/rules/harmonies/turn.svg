@@ -1,7 +1,30 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img">
-  <rect width="720" height="260" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Tokens must match the animal / 标记要和动物卡图案一致</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<rect x="80" y="80" width="36" height="36" rx="6" fill="#A5D6A7" stroke="#5D4037"/><rect x="120" y="80" width="36" height="36" rx="6" fill="#90CAF9" stroke="#5D4037"/><rect x="160" y="80" width="36" height="36" rx="6" fill="#A5D6A7" stroke="#5D4037"/><rect x="280" y="60" width="140" height="90" rx="10" fill="#fff" stroke="#C4952A" stroke-width="2.5"/><text x="350" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">动物卡</text><rect x="300" y="110" width="20" height="20" fill="#A5D6A7"/><rect x="325" y="110" width="20" height="20" fill="#90CAF9"/><rect x="350" y="110" width="20" height="20" fill="#A5D6A7"/><circle cx="520" cy="90" r="7.700000000000001" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><path d="M506 120.80000000000001 Q520 95.6 534 120.80000000000001 Z" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><text x="360" y="200" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">板上的地形排列对上了，才能放下这只动物</text>
-  <text x="360" y="218" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Place the animal only when the habitat pattern matches</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 335" role="img" aria-labelledby="title description">
+  <title id="title">标记要和动物卡图案一致 / Tokens must match the animal</title>
+  <desc id="description">地形排列对上动物卡才能放动物 / Match the habitat pattern, then place the animal</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="333" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">标记要和动物卡图案一致</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Tokens must match the animal</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="80" width="36" height="36" rx="6" fill="#A5D6A7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="120" y="80" width="36" height="36" rx="6" fill="#90CAF9" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="160" y="80" width="36" height="36" rx="6" fill="#A5D6A7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="280" y="60" width="140" height="90" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="2.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="350" y="100" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">动物卡</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="300" y="110" width="20" height="20" fill="#A5D6A7" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="325" y="110" width="20" height="20" fill="#90CAF9" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="350" y="110" width="20" height="20" fill="#A5D6A7" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="520" cy="90" r="7.700000000000001" fill="#79561a" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M506 120.80000000000001 Q520 95.6 534 120.80000000000001 Z" fill="#79561a" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="200" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">板上的地形排列对上了，才能放下这只动物</text>
+
+    </g>
+    <path d="M26 264L694 264" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="288" fill="#3e2723" font-size="20">地形排列对上动物卡才能放动物</text>
+    <text x="27" y="314" fill="#5d4037" font-size="18">Match the habitat pattern, then place the animal</text>
+  </g>
+</svg>

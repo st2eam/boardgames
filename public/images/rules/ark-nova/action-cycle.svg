@@ -1,3 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img"><rect width="720" height="300" rx="18" fill="#FAFAF5"/><style>text{font-family:'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;fill:#5D4037}.title{font-family:Georgia,'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;font-size:23px;font-weight:700}.label{font-size:16px;font-weight:700}.body{font-size:14px;fill:#8D6E63}.small{font-size:12px;fill:#8D6E63}.box{fill:#fff;stroke:#5D4037;stroke-width:2}.gold{fill:#C4952A}.green{fill:#DCE8C5;stroke:#5D4037;stroke-width:2}</style><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#C4952A"/></marker></defs>
-<text x="360" y="34" text-anchor="middle" class="title">行动卡循环：选卡 → 结算 → 回到 1</text>
-<g text-anchor="middle"><rect x="55" y="82" width="92" height="76" rx="12" class="gold"/><rect x="177" y="82" width="92" height="76" rx="12" class="box"/><rect x="299" y="82" width="92" height="76" rx="12" class="box"/><rect x="421" y="82" width="92" height="76" rx="12" class="box"/><rect x="543" y="82" width="92" height="76" rx="12" class="box"/><text x="101" y="115" font-size="28" font-weight="700" fill="#fff">1</text><text x="101" y="142" font-size="13" fill="#fff">本次使用</text><text x="223" y="115" font-size="28" font-weight="700">2</text><text x="345" y="115" font-size="28" font-weight="700">3</text><text x="467" y="115" font-size="28" font-weight="700">4</text><text x="589" y="115" font-size="28" font-weight="700">5</text><text x="589" y="142" class="small">最强</text></g><path d="M590 175 C590 225 101 225 101 175" fill="none" stroke="#C4952A" stroke-width="4" marker-end="url(#arrow)"/><text x="360" y="266" text-anchor="middle" class="body">所选卡左侧的卡依次右移；已用卡放到强度 1。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" role="img" aria-labelledby="title description">
+  <title id="title">所选行动卡结算后回到强度 1 / Return the resolved card to strength 1</title>
+  <desc id="description">原本在所选卡左侧的卡依次右移。 / Cards to the left of the selected card move right one space.</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="348" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="26" y="37" fill="#3e2723" font-size="27" font-weight="700">所选行动卡结算后回到强度 1</text>
+    <text x="26" y="65" fill="#5d4037" font-size="20">Return the resolved card to strength 1</text>
+    <path d="M26 77L694 77" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <path d="M26 285L694 285" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="26" y="312" fill="#3e2723" font-size="20" font-weight="700">原本在所选卡左侧的卡依次右移。</text>
+    <text x="26" y="336" fill="#5d4037" font-size="18">Cards to the left of the selected card move right one space.</text>
+    <text x="28" y="116" fill="#3e2723" font-size="20" font-weight="700">移动前</text>
+    <text x="28" y="140" fill="#5d4037" font-size="17">Before</text>
+    <rect x="162" y="96" width="50" height="65" rx="7" fill="#fffdf7" stroke="#3e2723" stroke-width="2"/>
+    <path d="M171 105L183 105" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="187" y="140" fill="#3e2723" font-size="23" font-weight="700" text-anchor="middle">A</text>
+    <path d="M191 152L203 152" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="187" y="178" fill="#5d4037" font-size="16" text-anchor="middle">1</text>
+    <rect x="263" y="96" width="50" height="65" rx="7" fill="#dfece8" stroke="#3e2723" stroke-width="2"/>
+    <path d="M272 105L284 105" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="288" y="140" fill="#3e2723" font-size="23" font-weight="700" text-anchor="middle">B</text>
+    <path d="M292 152L304 152" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="288" y="178" fill="#5d4037" font-size="16" text-anchor="middle">2</text>
+    <rect x="364" y="96" width="50" height="65" rx="7" fill="#fffdf7" stroke="#3e2723" stroke-width="2"/>
+    <path d="M373 105L385 105" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="389" y="140" fill="#3e2723" font-size="23" font-weight="700" text-anchor="middle">C</text>
+    <path d="M393 152L405 152" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="389" y="178" fill="#5d4037" font-size="16" text-anchor="middle">3</text>
+    <rect x="465" y="96" width="50" height="65" rx="7" fill="#f5e8ce" stroke="#79561a" stroke-width="2"/>
+    <path d="M474 105L486 105" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round"/>
+    <text x="490" y="140" fill="#79561a" font-size="23" font-weight="700" text-anchor="middle">D</text>
+    <path d="M494 152L506 152" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round"/>
+    <text x="490" y="178" fill="#5d4037" font-size="16" text-anchor="middle">4</text>
+    <rect x="566" y="96" width="50" height="65" rx="7" fill="#fffdf7" stroke="#3e2723" stroke-width="2"/>
+    <path d="M575 105L587 105" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="591" y="140" fill="#3e2723" font-size="23" font-weight="700" text-anchor="middle">E</text>
+    <path d="M595 152L607 152" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="591" y="178" fill="#5d4037" font-size="16" text-anchor="middle">5</text>
+    <text x="28" y="207" fill="#3e2723" font-size="20" font-weight="700">移动后</text>
+    <text x="28" y="231" fill="#5d4037" font-size="17">After</text>
+    <rect x="162" y="187" width="50" height="65" rx="7" fill="#f5e8ce" stroke="#79561a" stroke-width="2"/>
+    <path d="M171 196L183 196" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round"/>
+    <text x="187" y="231" fill="#79561a" font-size="23" font-weight="700" text-anchor="middle">D</text>
+    <path d="M191 243L203 243" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round"/>
+    <text x="187" y="269" fill="#5d4037" font-size="16" text-anchor="middle">1</text>
+    <rect x="263" y="187" width="50" height="65" rx="7" fill="#fffdf7" stroke="#3e2723" stroke-width="2"/>
+    <path d="M272 196L284 196" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="288" y="231" fill="#3e2723" font-size="23" font-weight="700" text-anchor="middle">A</text>
+    <path d="M292 243L304 243" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="288" y="269" fill="#5d4037" font-size="16" text-anchor="middle">2</text>
+    <rect x="364" y="187" width="50" height="65" rx="7" fill="#dfece8" stroke="#3e2723" stroke-width="2"/>
+    <path d="M373 196L385 196" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="389" y="231" fill="#3e2723" font-size="23" font-weight="700" text-anchor="middle">B</text>
+    <path d="M393 243L405 243" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="389" y="269" fill="#5d4037" font-size="16" text-anchor="middle">3</text>
+    <rect x="465" y="187" width="50" height="65" rx="7" fill="#fffdf7" stroke="#3e2723" stroke-width="2"/>
+    <path d="M474 196L486 196" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="490" y="231" fill="#3e2723" font-size="23" font-weight="700" text-anchor="middle">C</text>
+    <path d="M494 243L506 243" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="490" y="269" fill="#5d4037" font-size="16" text-anchor="middle">4</text>
+    <rect x="566" y="187" width="50" height="65" rx="7" fill="#fffdf7" stroke="#3e2723" stroke-width="2"/>
+    <path d="M575 196L587 196" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="591" y="231" fill="#3e2723" font-size="23" font-weight="700" text-anchor="middle">E</text>
+    <path d="M595 243L607 243" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <text x="591" y="269" fill="#5d4037" font-size="16" text-anchor="middle">5</text>
+  </g>
+</svg>

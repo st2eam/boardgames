@@ -1,7 +1,5 @@
 # Dune: Imperium – Uprising Rules
 
-![At-a-glance Chinese round flow: Agents, Reveal, Combat, round end, and the 10-VP endgame](/images/rules/dune-imperium-uprising/round-at-a-glance.svg)
-
 <!-- rule-section: overview -->
 ## Overview
 
@@ -42,7 +40,7 @@ Every round is **Start → Agent turns → Reveal turns → Combat → Makers �
 <!-- rule-section: spies -->
 ### Spies
 
-![Place a Spy now; later send an Agent there even if an opponent occupies that space.](/images/rules/dune-imperium-uprising/spy-access.svg)
+![Recall a Spy from a connected observation post to send an Agent to an occupied space](/images/rules/dune-imperium-uprising/spy-access.svg)
 
 Some effects place one of your **Spies** on a board space. Later, when you send an Agent to a space holding your Spy, you may use that Spy: remove it and place your Agent there even if the space is occupied. If you do not use the Spy, it stays for a later turn. A Spy never itself grants the location's reward.
 

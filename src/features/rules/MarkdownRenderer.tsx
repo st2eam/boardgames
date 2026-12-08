@@ -118,25 +118,24 @@ export function MarkdownRenderer({ content, tocContent }: Props) {
             {children}
           </a>
         ),
+        pre: ({ children }) => (
+          <pre className="mb-4 max-w-full overflow-x-auto rounded-lg bg-stone-900 p-4 text-sm text-amber-50">
+            {children}
+          </pre>
+        ),
         code: ({ children, className }) => {
-          const isInline = !className;
-          if (isInline) {
-            const text = typeof children === "string" ? children : String(children ?? "");
-            if (text.startsWith("mj:")) {
-              const code = text.slice(3);
-              const tile = parseShortcode(code);
-              if (tile) return <InlineTile tile={tile} />;
-            }
-            return (
-              <code className="rounded-md bg-amber-50 px-1.5 py-0.5 text-sm font-mono text-primary-dark">
-                {children}
-              </code>
-            );
+          const text = typeof children === "string" ? children : String(children ?? "");
+          if (className || text.endsWith("\n")) {
+            return <code className={className}>{children}</code>;
+          }
+          if (text.startsWith("mj:")) {
+            const tile = parseShortcode(text.slice(3));
+            if (tile) return <InlineTile tile={tile} />;
           }
           return (
-            <pre className="mb-4 overflow-x-auto rounded-lg bg-stone-900 p-4 text-sm text-amber-50">
-              <code className={className}>{children}</code>
-            </pre>
+            <code className="rounded-md bg-amber-50 px-1.5 py-0.5 text-sm font-mono text-primary-dark">
+              {children}
+            </code>
           );
         },
         blockquote: ({ children }) => (

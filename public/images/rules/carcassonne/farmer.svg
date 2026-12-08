@@ -1,8 +1,33 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img">
-  <rect width="720" height="260" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Farmer scores cities on the field / 农夫按这块田连到的城计分</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<rect x="80" y="50" width="100" height="100" rx="6" fill="#E8F5E9" stroke="#5D4037" stroke-width="1.5"/><path d="M80 50 h100 v38.0 Q130.0 105.0 80 88.0 Z" fill="#D7CCC8"/><rect x="80" y="50" width="100" height="100" rx="6" fill="none" stroke="#5D4037" stroke-width="1.5"/><rect x="180" y="50" width="100" height="100" rx="6" fill="#E8F5E9" stroke="#5D4037" stroke-width="1.5"/><path d="M180 50 h100 v38.0 Q230.0 105.0 180 88.0 Z" fill="#D7CCC8"/><rect x="180" y="50" width="100" height="100" rx="6" fill="none" stroke="#5D4037" stroke-width="1.5"/><circle cx="210" cy="115" r="6.6000000000000005" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><path d="M198 141.4 Q210 119.8 222 141.4 Z" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><rect x="80" y="120" width="200" height="28" fill="#A5D6A7" opacity="0.85"/><text x="180" y="175" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5D4037">田连着两座城</text><text x="500" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">终局每座完成的城 3 分</text>
-  <text x="500" y="118" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">3 VP per completed city on that field</text><text x="360" y="220" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">农夫躺在田里，不在城上</text>
-  <text x="360" y="238" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">The farmer lies on the field, not on the city</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 353" role="img" aria-labelledby="title description">
+  <title id="title">农夫按这块田连到的城计分 / Farmer scores cities on the field</title>
+  <desc id="description">农夫躺田里，终局按连着的城计分 / Farmer on the field scores connected cities</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="351" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">农夫按这块田连到的城计分</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Farmer scores cities on the field</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="50" width="100" height="100" rx="6" fill="#dfece8" stroke="#5d4037" stroke-width="1.5" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M80 50 h100 v38.0 Q130.0 105.0 80 88.0 Z" fill="#d7c6ac" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="50" width="100" height="100" rx="6" fill="none" stroke="#5d4037" stroke-width="1.5" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="180" y="50" width="100" height="100" rx="6" fill="#dfece8" stroke="#5d4037" stroke-width="1.5" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M180 50 h100 v38.0 Q230.0 105.0 180 88.0 Z" fill="#d7c6ac" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="180" y="50" width="100" height="100" rx="6" fill="none" stroke="#5d4037" stroke-width="1.5" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="210" cy="115" r="6.6000000000000005" fill="#79561a" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M198 141.4 Q210 119.8 222 141.4 Z" fill="#79561a" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="120" width="200" height="28" fill="#A5D6A7" opacity="0.85" />
+    <text xmlns="http://www.w3.org/2000/svg" x="180" y="175" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">田连着两座城</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="500" y="100" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">终局每座完成的城 3 分</text>
+
+    <text xmlns="http://www.w3.org/2000/svg" x="500" y="118" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">3 VP per completed city on that field</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="220" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">农夫躺在田里，不在城上</text>
+
+    </g>
+    <path d="M26 282L694 282" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="306" fill="#3e2723" font-size="20">农夫躺田里，终局按连着的城计分</text>
+    <text x="27" y="332" fill="#5d4037" font-size="18">Farmer on the field scores connected cities</text>
+  </g>
+</svg>

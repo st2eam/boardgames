@@ -1,8 +1,28 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Back halves sum to the front / 背面两半加起来是正面</text>
-<g><rect x="80" y="50" width="70" height="100" rx="8" fill="#fff" stroke="#C4952A" stroke-width="3"/><text x="88" y="72" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#2E7D32">8</text><rect x="88" y="136" width="54" height="7" rx="2" fill="#2E7D32"/></g><text x="115" y="168" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">正面 8</text><rect x="300" y="50" width="70" height="100" rx="8" fill="#fff" stroke="#C4952A" stroke-width="3"/><line x1="300" y1="100" x2="370" y2="100" stroke="#8D6E63" stroke-width="1.5"/><text x="335" y="85" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700" fill="#1565C0">3</text><text x="335" y="130" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700" fill="#C62828">5</text><text x="335" y="168" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">3 + 5 = 8</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">背面上下两个数字相加，等于这张牌正面的点数</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">The two back numbers sum to the front value</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 379" role="img" aria-labelledby="title description">
+  <title id="title">背面两半加起来是正面 / Back halves sum to the front</title>
+  <desc id="description">背面两个数字相加等于正面点数 / The two back numbers sum to the front value</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="377" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">背面两半加起来是正面</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Back halves sum to the front</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="80" y="50" width="70" height="100" rx="8" fill="#fffdf7" stroke="#79561a" stroke-width="2.2" /><path d="M87 65v-6h6 M143 135v6h-6" fill="none" stroke="#79561a" stroke-width="1.4" stroke-linecap="round" /><text x="88" y="72" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#34604b">8</text><rect x="88" y="136" width="54" height="7" rx="2" fill="#34604b" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="115" y="168" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">正面 8</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="300" y="50" width="70" height="100" rx="8" fill="#fffdf7" stroke="#79561a" stroke-width="2.2" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M307 65v-6h6 M363 135v6h-6" fill="none" stroke="#79561a" stroke-width="1.4" stroke-linecap="round" />
+    <line xmlns="http://www.w3.org/2000/svg" x1="300" y1="100" x2="370" y2="100" stroke="#735a4b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="335" y="85" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#244e6c">3</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="335" y="130" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#902f24">5</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="335" y="168" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">3 + 5 = 8</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="248" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">背面上下两个数字相加，等于这张牌正面的点数</text>
+
+    </g>
+    <path d="M26 308L694 308" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="332" fill="#3e2723" font-size="20">背面两个数字相加等于正面点数</text>
+    <text x="27" y="358" fill="#5d4037" font-size="18">The two back numbers sum to the front value</text>
+  </g>
 </svg>

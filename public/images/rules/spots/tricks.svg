@@ -1,8 +1,29 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Flip the trick back / 把技能翻回来</text>
-<rect x="80" y="55" width="100" height="100" rx="12" fill="#EFEBE9" stroke="#5D4037"/><text x="130" y="110" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">已用</text><path d="M210 105 L270 105" stroke="#C4952A" stroke-width="2.5" marker-end="url(#arr)"/><rect x="290" y="55" width="100" height="100" rx="12" fill="#fff" stroke="#C4952A" stroke-width="3"/><rect x="320" y="85" width="40" height="40" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><circle cx="330.0" cy="95.0" r="3.4" fill="#5D4037"/><circle cx="340.0" cy="105.0" r="3.4" fill="#5D4037"/><circle cx="350.0" cy="115.0" r="3.4" fill="#5D4037"/><text x="340" y="175" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">时机到了翻回再用</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">技能用过会翻面；板块写着重置时再翻回来</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">When the tile says, flip the used trick back</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 379" role="img" aria-labelledby="title description">
+  <title id="title">把技能翻回来 / Flip the trick back</title>
+  <desc id="description">到时机把技能翻回再用 / When the tile says, flip it back</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="377" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">把技能翻回来</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Flip the trick back</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="55" width="100" height="100" rx="12" fill="#f0e5d8" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="130" y="110" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">已用</text>
+    <path xmlns="http://www.w3.org/2000/svg" d="M210 105 L270 105" stroke="#79561a" stroke-width="2.5" marker-end="url(#arr)" stroke-linejoin="round" stroke-linecap="round" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="290" y="55" width="100" height="100" rx="12" fill="#fffdf7" stroke="#79561a" stroke-width="3" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="320" y="85" width="40" height="40" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="330.0" cy="95.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="340.0" cy="105.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="350.0" cy="115.0" r="3.4" fill="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="340" y="175" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">时机到了翻回再用</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="248" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">技能用过会翻面；板块写着重置时再翻回来</text>
+
+    </g>
+    <path d="M26 308L694 308" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="332" fill="#3e2723" font-size="20">到时机把技能翻回再用</text>
+    <text x="27" y="358" fill="#5d4037" font-size="18">When the tile says, flip it back</text>
+  </g>
 </svg>

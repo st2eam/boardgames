@@ -33,7 +33,7 @@ In TRIO, you are a card sleuth remembering values at the ends of hands and in th
 <!-- rule-section: how-to-play -->
 ## How to Play
 
-![Ask for 7s only if you already have a 7](/images/rules/trio/ask-rank.svg)
+![Keep hands sorted and reveal only the smallest or largest card](/images/rules/trio/ask-rank.svg)
 Players take turns clockwise. On your turn, you reveal numbered cards **one at a time**, trying to find three cards showing the same number.
 <!-- rule-section: revealing-cards -->
 ### Revealing Cards
@@ -266,7 +266,7 @@ Jump directly to the rule topic you need.
   - Spicy: 2 connected trios as a team
   - 7s: still instant win
 
-  ![Ask for 7s only if you already have a 7](/images/rules/trio/ask-rank.svg)
+  ![Keep hands sorted and reveal only the smallest or largest card](/images/rules/trio/ask-rank.svg)
 
   Related topics: 
   - [Strategy Tips](#flow-strategy)

@@ -1,7 +1,33 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img">
-  <rect width="720" height="300" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Roll 6 → hex 6 pays / 掷出 6，写着 6 的地出产</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<polygon points="240.6,175.0 180.0,210.0 119.4,175.0 119.4,105.0 180.0,70.0 240.6,105.0" fill="#C5E1A5" stroke="#7CB342" stroke-width="2"/><circle cx="180" cy="140" r="22" fill="#fff" stroke="#5D4037"/><text x="180" y="146" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#5D4037">6</text><polygon points="130,88 114,104 146,104" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><rect x="117" y="104" width="26" height="11.2" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><polygon points="230,88 214,104 246,104" fill="#5D4037" stroke="#5D4037" stroke-width="1"/><rect x="217" y="104" width="26" height="11.2" fill="#5D4037" stroke="#5D4037" stroke-width="1"/><rect x="320" y="120" width="48" height="48" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><text x="344.0" y="151.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#5D4037">6</text><rect x="420" y="110" width="16" height="16" rx="3" fill="#F9A825" stroke="#5D4037" stroke-width="1"/><rect x="444" y="110" width="16" height="16" rx="3" fill="#F9A825" stroke="#5D4037" stroke-width="1"/><rect x="420" y="136" width="16" height="16" rx="3" fill="#8D6E63" stroke="#5D4037" stroke-width="1"/><path d="M250 140 L310 140" stroke="#C4952A" stroke-width="2.5" marker-end="url(#arr)"/><path d="M370 140 L410 140" stroke="#C4952A" stroke-width="2.5" marker-end="url(#arr)"/><text x="360" y="250" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">骰子是 6：这块地旁的房子各拿资源（城市拿 2）</text>
-  <text x="360" y="268" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Die shows 6: houses on this hex take resources</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 388" role="img" aria-labelledby="title description">
+  <title id="title">掷出 6，写着 6 的地出产 / Roll 6 → hex 6 pays</title>
+  <desc id="description">掷出 6：这块地旁的定居点各得 1 份资源，城市各得 2 份。 / Roll 6: each settlement on the hex earns one resource, each city earns two.</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="386" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">掷出 6，写着 6 的地出产</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Roll 6 → hex 6 pays</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <polygon xmlns="http://www.w3.org/2000/svg" points="240.6,175.0 180.0,210.0 119.4,175.0 119.4,105.0 180.0,70.0 240.6,105.0" fill="#C5E1A5" stroke="#7CB342" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="180" cy="140" r="22" fill="#fffdf7" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="180" y="146" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#5d4037">6</text>
+    <polygon xmlns="http://www.w3.org/2000/svg" points="130,88 114,104 146,104" fill="#79561a" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="117" y="104" width="26" height="11.2" fill="#79561a" stroke="#5d4037" stroke-width="1" />
+    <polygon xmlns="http://www.w3.org/2000/svg" points="230,88 214,104 246,104" fill="#5d4037" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="217" y="104" width="26" height="11.2" fill="#5d4037" stroke="#5d4037" stroke-width="1" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="320" y="120" width="48" height="48" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <text xmlns="http://www.w3.org/2000/svg" x="344.0" y="151.0" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#5d4037">6</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="420" y="110" width="16" height="16" rx="3" fill="#F9A825" stroke="#5d4037" stroke-width="1" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="444" y="110" width="16" height="16" rx="3" fill="#F9A825" stroke="#5d4037" stroke-width="1" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="420" y="136" width="16" height="16" rx="3" fill="#735a4b" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M250 140 L310 140" stroke="#79561a" stroke-width="2.5" marker-end="url(#arr)" stroke-linejoin="round" stroke-linecap="round" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M370 140 L410 140" stroke="#79561a" stroke-width="2.5" marker-end="url(#arr)" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    <path d="M26 293L694 293" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="317" fill="#3e2723" font-size="20">掷出 6：这块地旁的定居点各得 1 份资源，城市各得 2 份。</text>
+    <text x="27" y="343" fill="#5d4037" font-size="18">Roll 6: each settlement on the hex earns one resource, each city earns</text>
+    <text x="27" y="367" fill="#5d4037" font-size="18">two.</text>
+  </g>
+</svg>

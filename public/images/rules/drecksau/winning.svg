@@ -1,8 +1,35 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">All pigs dirty / 全部弄脏就赢</text>
-<ellipse cx="120" cy="90" rx="28" ry="16" fill="#6D4C41" stroke="#5D4037" stroke-width="1.4"/><circle cx="142" cy="86" r="8" fill="#6D4C41" stroke="#5D4037"/><circle cx="139" cy="84" r="1.6" fill="#5D4037"/><circle cx="145" cy="84" r="1.6" fill="#5D4037"/><ellipse cx="200" cy="90" rx="28" ry="16" fill="#6D4C41" stroke="#5D4037" stroke-width="1.4"/><circle cx="222" cy="86" r="8" fill="#6D4C41" stroke="#5D4037"/><circle cx="219" cy="84" r="1.6" fill="#5D4037"/><circle cx="225" cy="84" r="1.6" fill="#5D4037"/><ellipse cx="280" cy="90" rx="28" ry="16" fill="#6D4C41" stroke="#5D4037" stroke-width="1.4"/><circle cx="302" cy="86" r="8" fill="#6D4C41" stroke="#5D4037"/><circle cx="299" cy="84" r="1.6" fill="#5D4037"/><circle cx="305" cy="84" r="1.6" fill="#5D4037"/><text x="200" y="130" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">全是泥猪</text><text x="500" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#C4952A">WIN</text><text x="500" y="128" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">立即获胜</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">第一个把每头猪都弄脏的人立即获胜</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">First player with every pig dirty wins immediately</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 379" role="img" aria-labelledby="title description">
+  <title id="title">全部弄脏就赢 / All pigs dirty</title>
+  <desc id="description">第一个把每头猪都弄脏的人立即获胜 / First player with every pig dirty wins immediately</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="377" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">全部弄脏就赢</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">All pigs dirty</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <ellipse xmlns="http://www.w3.org/2000/svg" cx="120" cy="90" rx="28" ry="16" fill="#6D4C41" stroke="#5d4037" stroke-width="1.4" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="142" cy="86" r="8" fill="#6D4C41" stroke="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="139" cy="84" r="1.6" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="145" cy="84" r="1.6" fill="#5d4037" />
+    <ellipse xmlns="http://www.w3.org/2000/svg" cx="200" cy="90" rx="28" ry="16" fill="#6D4C41" stroke="#5d4037" stroke-width="1.4" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="222" cy="86" r="8" fill="#6D4C41" stroke="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="219" cy="84" r="1.6" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="225" cy="84" r="1.6" fill="#5d4037" />
+    <ellipse xmlns="http://www.w3.org/2000/svg" cx="280" cy="90" rx="28" ry="16" fill="#6D4C41" stroke="#5d4037" stroke-width="1.4" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="302" cy="86" r="8" fill="#6D4C41" stroke="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="299" cy="84" r="1.6" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="305" cy="84" r="1.6" fill="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="200" y="130" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">全是泥猪</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="500" y="100" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="22" font-weight="700" fill="#79561a">WIN</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="500" y="128" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">立即获胜</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="248" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">第一个把每头猪都弄脏的人立即获胜</text>
+
+    </g>
+    <path d="M26 308L694 308" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="332" fill="#3e2723" font-size="20">第一个把每头猪都弄脏的人立即获胜</text>
+    <text x="27" y="358" fill="#5d4037" font-size="18">First player with every pig dirty wins immediately</text>
+  </g>
 </svg>

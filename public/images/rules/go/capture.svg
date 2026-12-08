@@ -1,9 +1,37 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img">
-  <rect width="720" height="260" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">No liberties → take the stone / 没气就提子</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<line x1="120" y1="50" x2="220" y2="50" stroke="#5D4037" stroke-width="1.5"/><line x1="120" y1="50" x2="120" y2="150" stroke="#5D4037" stroke-width="1.5"/><line x1="120" y1="100" x2="220" y2="100" stroke="#5D4037" stroke-width="1.5"/><line x1="170" y1="50" x2="170" y2="150" stroke="#5D4037" stroke-width="1.5"/><line x1="120" y1="150" x2="220" y2="150" stroke="#5D4037" stroke-width="1.5"/><line x1="220" y1="50" x2="220" y2="150" stroke="#5D4037" stroke-width="1.5"/><circle cx="170" cy="100" r="16" fill="#fff" stroke="#90A4AE" stroke-width="2" stroke-dasharray="4 3"/><circle cx="120" cy="100" r="16" fill="#5D4037"/><circle cx="220" cy="100" r="16" fill="#5D4037"/><circle cx="170" cy="50" r="16" fill="#5D4037"/><circle cx="170" cy="150" r="16" fill="#5D4037"/><text x="480" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">白子四气都被占</text>
-  <text x="480" y="118" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">White had four liberties</text><text x="480" y="140" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">虚线 = 被提走</text>
-  <text x="480" y="158" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Dashed = captured and removed</text><text x="360" y="220" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">围住以后从棋盘拿掉</text>
-  <text x="360" y="238" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Surround it, then take it off</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 353" role="img" aria-labelledby="title description">
+  <title id="title">没气就提子 / No liberties → take the stone</title>
+  <desc id="description">白子被四面包围，提离棋盘 / White is surrounded and taken off</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="351" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">没气就提子</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">No liberties → take the stone</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <line xmlns="http://www.w3.org/2000/svg" x1="120" y1="50" x2="220" y2="50" stroke="#5d4037" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <line xmlns="http://www.w3.org/2000/svg" x1="120" y1="50" x2="120" y2="150" stroke="#5d4037" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <line xmlns="http://www.w3.org/2000/svg" x1="120" y1="100" x2="220" y2="100" stroke="#5d4037" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <line xmlns="http://www.w3.org/2000/svg" x1="170" y1="50" x2="170" y2="150" stroke="#5d4037" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <line xmlns="http://www.w3.org/2000/svg" x1="120" y1="150" x2="220" y2="150" stroke="#5d4037" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <line xmlns="http://www.w3.org/2000/svg" x1="220" y1="50" x2="220" y2="150" stroke="#5d4037" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="100" r="16" fill="#fffdf7" stroke="#90A4AE" stroke-width="2" stroke-dasharray="4 3" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="120" cy="100" r="16" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="220" cy="100" r="16" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="50" r="16" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="150" r="16" fill="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="480" y="100" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">白子四气都被占</text>
+
+    <text xmlns="http://www.w3.org/2000/svg" x="480" y="118" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">White had four liberties</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="480" y="140" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">虚线 = 被提走</text>
+
+    <text xmlns="http://www.w3.org/2000/svg" x="480" y="158" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">Dashed = captured and removed</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="220" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">围住以后从棋盘拿掉</text>
+
+    </g>
+    <path d="M26 282L694 282" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="306" fill="#3e2723" font-size="20">白子被四面包围，提离棋盘</text>
+    <text x="27" y="332" fill="#5d4037" font-size="18">White is surrounded and taken off</text>
+  </g>
+</svg>

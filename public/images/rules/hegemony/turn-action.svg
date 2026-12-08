@@ -1,25 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="title desc">
-  <title id="title">Your turn / 你的回合</title>
-  <desc id="desc">Optional free action, then play a card or discard for a basic action, then optional free action.</desc>
-  <rect width="720" height="260" fill="#FAFAF5"/>
-  <text x="360" y="30" text-anchor="middle" fill="#5D4037" font-family="Georgia, 'PingFang SC', sans-serif" font-size="20">Your turn / 你的回合</text>
-  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" text-anchor="middle">
-    <rect x="24" y="58" width="150" height="86" rx="12" fill="#fff" stroke="#8D6E63" stroke-width="2"/>
-    <text x="99" y="92" fill="#5D4037" font-size="15">Free action</text>
-    <text x="99" y="116" fill="#8D6E63" font-size="14">免费行动 · 可选</text>
-    <path d="M174 101 H236" stroke="#C4952A" stroke-width="4"/>
-    <path d="M236 101 l-12 -8 v16z" fill="#C4952A"/>
-    <rect x="244" y="50" width="232" height="102" rx="12" fill="#fff" stroke="#C4952A" stroke-width="2.5"/>
-    <text x="360" y="82" fill="#5D4037" font-size="16" font-weight="700">Main action</text>
-    <text x="360" y="106" fill="#5D4037" font-size="14">打 1 张牌</text>
-    <text x="360" y="128" fill="#8D6E63" font-size="13">或弃 1 张做基础行动</text>
-    <path d="M476 101 H538" stroke="#C4952A" stroke-width="4"/>
-    <path d="M538 101 l-12 -8 v16z" fill="#C4952A"/>
-    <rect x="546" y="58" width="150" height="86" rx="12" fill="#fff" stroke="#8D6E63" stroke-width="2"/>
-    <text x="621" y="92" fill="#5D4037" font-size="15">Free action</text>
-    <text x="621" y="116" fill="#8D6E63" font-size="14">免费行动 · 可选</text>
-    <rect x="160" y="178" width="400" height="54" rx="27" fill="#5D4037"/>
-    <text x="360" y="201" fill="#fff" font-size="15">At most 1 free action per turn</text>
-    <text x="360" y="221" fill="#F7E7BE" font-size="13">每回合最多 1 次免费行动 · 放前或放后</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title description">
+  <title id="title">一次主行动，免费行动可选 / One main action, optional free action</title>
+  <desc id="description">最多一次免费行动，可放在主行动之前或之后。 / Take at most one free action, before or after the main action.</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="318" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="26" y="37" fill="#3e2723" font-size="27" font-weight="700">一次主行动，免费行动可选</text>
+    <text x="26" y="65" fill="#5d4037" font-size="20">One main action, optional free action</text>
+    <path d="M26 77L694 77" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <path d="M26 255L694 255" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="26" y="282" fill="#3e2723" font-size="20" font-weight="700">最多一次免费行动，可放在主行动之前或之后。</text>
+    <text x="26" y="306" fill="#5d4037" font-size="18">Take at most one free action, before or after the main action.</text>
+    <rect x="274" y="95" width="174" height="103" rx="7" fill="#f5e8ce" stroke="#79561a" stroke-width="2"/>
+    <rect x="336" y="106" width="50" height="65" rx="7" fill="#fffdf7" stroke="#3e2723" stroke-width="2"/>
+    <path d="M345 115L357 115" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <rect x="349" y="129" width="24" height="21" rx="3" fill="none" stroke="#3e2723" stroke-width="1.8"/>
+    <path d="M365 162L377 162" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <rect x="45" y="117" width="144" height="59" rx="8" fill="#dfece8" stroke="#355c59" stroke-width="2.2" stroke-dasharray="6 5"/>
+    <text x="117" y="151" fill="#355c59" font-size="18" font-weight="700" text-anchor="middle">可选 / Optional</text>
+    <rect x="530" y="117" width="144" height="59" rx="8" fill="#dfece8" stroke="#355c59" stroke-width="2.2" stroke-dasharray="6 5"/>
+    <text x="602" y="151" fill="#355c59" font-size="18" font-weight="700" text-anchor="middle">可选 / Optional</text>
+    <path d="M205 147L256 147" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <path d="M462 147L514 147" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <text x="117" y="217" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">之前</text>
+    <text x="117" y="242" fill="#5d4037" font-size="18" text-anchor="middle">Before</text>
+    <text x="361" y="217" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">打牌或弃牌</text>
+    <text x="361" y="242" fill="#5d4037" font-size="18" text-anchor="middle">Play or discard</text>
+    <text x="602" y="217" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">之后</text>
+    <text x="602" y="242" fill="#5d4037" font-size="18" text-anchor="middle">After</text>
   </g>
 </svg>

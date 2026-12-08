@@ -1,8 +1,25 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Round ends / 一轮结束</text>
-<g><rect x="80" y="55" width="50" height="72" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="88" y="65" width="34" height="52" rx="4" fill="#EFEBE9"/></g><text x="105" y="145" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">牌库抽空</text><text x="220" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5D4037">或</text><g><rect x="300" y="55" width="56" height="80" rx="8" fill="#fff" stroke="#C4952A" stroke-width="3"/><text x="308" y="77" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#C4952A">8</text><rect x="308" y="121" width="40" height="7" rx="2" fill="#C4952A"/></g><g><rect x="380" y="65" width="56" height="80" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="388" y="75" width="40" height="60" rx="4" fill="#D7CCC8"/></g><g><rect x="410" y="75" width="56" height="80" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="418" y="85" width="40" height="60" rx="4" fill="#D7CCC8"/></g><text x="380" y="160" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">只剩一人还在</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">牌库抽完，或只剩一名玩家没出局，本轮立即比牌结束</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Round ends when the deck is empty or one player remains</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 363" role="img" aria-labelledby="title description">
+  <title id="title">一轮结束 / Round ends</title>
+  <desc id="description">牌库抽空或只剩一人时结束本轮 / Round ends when the deck is empty or one player remains</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="361" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">一轮结束</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Round ends</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="80" y="55" width="50" height="72" rx="8" fill="#f0e5d8" stroke="#5d4037" stroke-width="2.2" /><path d="M87 70v-6h6 M123 112v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="88" y="65" width="34" height="52" rx="4" fill="#f0e5d8" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="105" y="145" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">牌库抽空</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="220" y="100" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#5d4037">或</text>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="300" y="55" width="56" height="80" rx="8" fill="#fffdf7" stroke="#79561a" stroke-width="2.2" /><path d="M307 70v-6h6 M349 120v6h-6" fill="none" stroke="#79561a" stroke-width="1.4" stroke-linecap="round" /><text x="308" y="77" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#79561a">8</text><rect x="308" y="121" width="40" height="7" rx="2" fill="#79561a" /></g>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="380" y="65" width="56" height="80" rx="8" fill="#f0e5d8" stroke="#5d4037" stroke-width="2.2" /><path d="M387 80v-6h6 M429 130v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="388" y="75" width="40" height="60" rx="8" fill="#d7c6ac" stroke-width="2.2" /><path d="M395 90v-6h6 M421 120v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /></g>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="410" y="75" width="56" height="80" rx="8" fill="#f0e5d8" stroke="#5d4037" stroke-width="2.2" /><path d="M417 90v-6h6 M459 140v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="418" y="85" width="40" height="60" rx="8" fill="#d7c6ac" stroke-width="2.2" /><path d="M425 100v-6h6 M451 130v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="380" y="160" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">只剩一人还在</text>
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">牌库抽空或只剩一人时结束本轮</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">Round ends when the deck is empty or one player remains</text>
+  </g>
 </svg>

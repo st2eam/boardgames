@@ -1,7 +1,32 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img">
-  <rect width="720" height="280" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">One habitat action / 选一列做一次</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<rect x="50" y="50" width="200" height="150" rx="12" fill="#C5E1A5" stroke="#C4952A" stroke-width="2.5"/><text x="150" y="85" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#5D4037" font-weight="700">森林</text><text x="150" y="130" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#8D6E63">这一列 = 食物</text><rect x="120" y="145" width="16" height="16" rx="3" fill="#6D4C41" stroke="#5D4037" stroke-width="1"/><rect x="146" y="145" width="16" height="16" rx="3" fill="#C62828" stroke="#5D4037" stroke-width="1"/><rect x="172" y="145" width="16" height="16" rx="3" fill="#F9A825" stroke="#5D4037" stroke-width="1"/><rect x="270" y="50" width="200" height="150" rx="12" fill="#FFF9C4" stroke="#5D4037" stroke-width="1.5"/><text x="370" y="85" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#5D4037" font-weight="700">草原</text><text x="370" y="130" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#8D6E63">这一列 = 蛋</text><rect x="490" y="50" width="200" height="150" rx="12" fill="#BBDEFB" stroke="#5D4037" stroke-width="1.5"/><text x="590" y="85" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#5D4037" font-weight="700">湿地</text><text x="590" y="130" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#8D6E63">这一列 = 牌</text><text x="360" y="230" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">本回合只选一列：森林拿食物（鸟越多拿越多）</text>
-  <text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Pick one column this turn; forest here gains food</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 363" role="img" aria-labelledby="title description">
+  <title id="title">选一列做一次 / One habitat action</title>
+  <desc id="description">选森林列：按这一列的鸟拿食物 / Pick forest: gain food for birds in that column</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="361" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">选一列做一次</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">One habitat action</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="50" y="50" width="200" height="150" rx="12" fill="#C5E1A5" stroke="#79561a" stroke-width="2.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="150" y="85" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#5d4037" font-weight="700">森林</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="150" y="130" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">这一列 = 食物</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="120" y="145" width="16" height="16" rx="3" fill="#6D4C41" stroke="#5d4037" stroke-width="1" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="146" y="145" width="16" height="16" rx="3" fill="#C62828" stroke="#5d4037" stroke-width="1" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="172" y="145" width="16" height="16" rx="3" fill="#F9A825" stroke="#5d4037" stroke-width="1" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="270" y="50" width="200" height="150" rx="12" fill="#FFF9C4" stroke="#5d4037" stroke-width="1.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="370" y="85" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#5d4037" font-weight="700">草原</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="370" y="130" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">这一列 = 蛋</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="490" y="50" width="200" height="150" rx="12" fill="#BBDEFB" stroke="#5d4037" stroke-width="1.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="590" y="85" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#5d4037" font-weight="700">湿地</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="590" y="130" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">这一列 = 牌</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="230" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">本回合只选一列：森林拿食物（鸟越多拿越多）</text>
+
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">选森林列：按这一列的鸟拿食物</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">Pick forest: gain food for birds in that column</text>
+  </g>
+</svg>

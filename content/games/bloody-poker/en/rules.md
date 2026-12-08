@@ -82,6 +82,8 @@ Each round proceeds through the eight phases below.
 2. <!-- rule-item: turn-swap -->
    **Swap**
 
+   ![Draw to six; discard up to three on each exchange and refill](/images/rules/bloody-poker/draw-and-exchange.svg)
+
    Swap cards as many times as your character arrow shows; discard old, draw new.
 
    - Execute the number shown by your **character arrow** (normally 3 times).
@@ -102,6 +104,8 @@ Each round proceeds through the eight phases below.
 
 4. <!-- rule-item: turn-duel -->
    **Duel**
+
+   ![Compare hand types, then totals, then proximity to the Temporary Privilege Token](/images/rules/bloody-poker/duel-tie-break.svg)
 
    Compare hand types, then compare total values.
 

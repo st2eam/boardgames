@@ -1,8 +1,30 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">River instead of start tile / 河流取代起始板块</text>
-<rect x="60" y="55" width="70" height="70" rx="6" fill="#BBDEFB" stroke="#5D4037" stroke-width="1.5"/><path d="M70 90 Q95 70 120 90" fill="none" stroke="#1565C0" stroke-width="8"/><text x="95" y="145" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">源头先放</text><rect x="180" y="70" width="36" height="36" rx="6" fill="#E3F2FD" stroke="#5D4037" stroke-width="1.5"/><rect x="222" y="70" width="36" height="36" rx="6" fill="#E3F2FD" stroke="#5D4037" stroke-width="1.5"/><rect x="264" y="70" width="36" height="36" rx="6" fill="#E3F2FD" stroke="#5D4037" stroke-width="1.5"/><rect x="306" y="70" width="36" height="36" rx="6" fill="#E3F2FD" stroke="#5D4037" stroke-width="1.5"/><text x="264" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">洗河牌</text><rect x="480" y="55" width="70" height="70" rx="6" fill="#1565C0" stroke="#5D4037" stroke-width="1.5"/><ellipse cx="515" cy="90" rx="18" ry="12" fill="#0D47A1"/><text x="515" y="145" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">湖泊压在牌堆底</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">收起原起始板块；先放源头，洗其余河牌，湖泊放在牌堆最下面</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Remove the start tile; place the source, shuffle the river, lake on the bottom</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 387" role="img" aria-labelledby="title description">
+  <title id="title">河流取代起始板块 / River instead of start tile</title>
+  <desc id="description">收起起始板块；先放源头，洗河牌，湖泊放在牌堆底 / Remove the start tile; place the source, shuffle the river, lake on the bottom</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="385" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">河流取代起始板块</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">River instead of start tile</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="60" y="55" width="70" height="70" rx="6" fill="#BBDEFB" stroke="#5d4037" stroke-width="1.5" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M70 90 Q95 70 120 90" fill="none" stroke="#1565C0" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="95" y="145" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">源头先放</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="180" y="70" width="36" height="36" rx="6" fill="#E3F2FD" stroke="#5d4037" stroke-width="1.5" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="222" y="70" width="36" height="36" rx="6" fill="#E3F2FD" stroke="#5d4037" stroke-width="1.5" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="264" y="70" width="36" height="36" rx="6" fill="#E3F2FD" stroke="#5d4037" stroke-width="1.5" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="306" y="70" width="36" height="36" rx="6" fill="#E3F2FD" stroke="#5d4037" stroke-width="1.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="264" y="125" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">洗河牌</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="480" y="55" width="70" height="70" rx="6" fill="#1565C0" stroke="#5d4037" stroke-width="1.5" />
+    <ellipse xmlns="http://www.w3.org/2000/svg" cx="515" cy="90" rx="18" ry="12" fill="#0D47A1" />
+    <text xmlns="http://www.w3.org/2000/svg" x="515" y="145" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">湖泊压在牌堆底</text>
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">收起起始板块；先放源头，洗河牌，湖泊放在牌堆底</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">Remove the start tile; place the source, shuffle the river, lake on the</text>
+    <text x="27" y="366" fill="#5d4037" font-size="18">bottom</text>
+  </g>
 </svg>

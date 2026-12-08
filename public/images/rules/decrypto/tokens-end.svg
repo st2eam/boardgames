@@ -1,25 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="title desc">
-  <title id="title">Token outcomes and final round / 标记结果与最终轮</title>
-  <desc id="desc">Two white Interception tokens win the game. Two black Miscommunication tokens lose. After round eight, teams compare how many opposing keywords they identify.</desc>
-  <rect width="720" height="280" rx="24" fill="#FAFAF5"/>
-  <text x="360" y="34" text-anchor="middle" fill="#5D4037" font-family="Georgia, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700">Track both risks / 同时追踪两种风险</text>
-  <g transform="translate(74 78)">
-    <rect width="228" height="116" rx="18" fill="#fff" stroke="#C4952A" stroke-width="4"/>
-    <circle cx="70" cy="58" r="25" fill="#fff" stroke="#5D4037" stroke-width="4"/>
-    <circle cx="140" cy="58" r="25" fill="#fff" stroke="#5D4037" stroke-width="4"/>
-    <text x="184" y="48" fill="#5D4037" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700">2 white</text>
-    <text x="184" y="72" fill="#5D4037" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16">intercepts</text>
-    <text x="114" y="100" text-anchor="middle" fill="#C4952A" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700">WIN / 获胜</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" aria-labelledby="title description">
+  <title id="title">同时追踪两种风险 / Track both risks</title>
+  <desc id="description">拿到两枚白色截获标记获胜；拿到两枚黑色失误标记失败；第八轮后比较猜中的关键词 / Two white Interception tokens win; two black Miscommunication tokens lose; after round eight compare guessed keywords</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="390" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">同时追踪两种风险</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Track both risks</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(74 78)">
+    <rect width="228" height="116" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+    <circle cx="70" cy="58" r="25" fill="#fffdf7" stroke="#5d4037" stroke-width="4" />
+    <circle cx="140" cy="58" r="25" fill="#fffdf7" stroke="#5d4037" stroke-width="4" />
+    <text x="184" y="48" fill="#5d4037" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700">2 white</text>
+    <text x="184" y="72" fill="#5d4037" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17">intercepts</text>
+    <text x="114" y="100" text-anchor="middle" fill="#79561a" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700">WIN / 获胜</text>
   </g>
-  <g transform="translate(418 78)">
-    <rect width="228" height="116" rx="18" fill="#fff" stroke="#5D4037" stroke-width="4"/>
-    <circle cx="70" cy="58" r="25" fill="#253852"/>
-    <circle cx="140" cy="58" r="25" fill="#253852"/>
-    <text x="184" y="48" fill="#5D4037" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700">2 black</text>
-    <text x="184" y="72" fill="#5D4037" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16">errors</text>
-    <text x="114" y="100" text-anchor="middle" fill="#5D4037" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700">LOSE / 失败</text>
+
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(418 78)">
+    <rect width="228" height="116" rx="10" fill="#fffdf7" stroke="#5d4037" stroke-width="1.5" />
+    <circle cx="70" cy="58" r="25" fill="#253852" />
+    <circle cx="140" cy="58" r="25" fill="#253852" />
+    <text x="184" y="48" fill="#5d4037" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700">2 black</text>
+    <text x="184" y="72" fill="#5d4037" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17">errors</text>
+    <text x="114" y="100" text-anchor="middle" fill="#5d4037" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700">LOSE / 失败</text>
   </g>
-  <path d="M318 137h82" stroke="#8D6E63" stroke-width="3" stroke-dasharray="6 6"/>
-  <text x="360" y="226" text-anchor="middle" fill="#5D4037" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700">No result after Round 8? / 第 8 轮后仍未结束？</text>
-  <text x="360" y="252" text-anchor="middle" fill="#8D6E63" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15">Guess 4 opponent words; more correct wins / 猜对手 4 个词，更多正确者胜</text>
+
+    <path xmlns="http://www.w3.org/2000/svg" d="M318 137h82" stroke="#735a4b" stroke-width="3" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round" />
+
+    </g>
+    <path d="M26 271L694 271" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="295" fill="#3e2723" font-size="20">拿到两枚白色截获标记获胜；拿到两枚黑色失误标记失败；第八轮后比较</text>
+    <text x="27" y="321" fill="#3e2723" font-size="20">猜中的关键词</text>
+    <text x="27" y="347" fill="#5d4037" font-size="18">Two white Interception tokens win; two black Miscommunication tokens</text>
+    <text x="27" y="371" fill="#5d4037" font-size="18">lose; after round eight compare guessed keywords</text>
+  </g>
 </svg>

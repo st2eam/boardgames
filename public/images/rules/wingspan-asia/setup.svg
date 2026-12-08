@@ -1,8 +1,26 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Asia birds on the base mat / 亚洲鸟仍用基础板</text>
-<g><rect x="80" y="50" width="64" height="90" rx="8" fill="#fff" stroke="#2E7D32" stroke-width="1.6"/><text x="88" y="72" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#2E7D32">欧</text><rect x="88" y="126" width="48" height="7" rx="2" fill="#2E7D32"/></g><g><rect x="155" y="50" width="64" height="90" rx="8" fill="#fff" stroke="#C4952A" stroke-width="3"/><text x="163" y="72" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#C4952A">亚</text><rect x="163" y="126" width="48" height="7" rx="2" fill="#C4952A"/></g><text x="150" y="158" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">洗进同一牌堆</text><rect x="380" y="55" width="240" height="90" rx="12" fill="#C5E1A5" stroke="#5D4037"/><text x="500" y="95" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">森林 / 草原 / 湿地</text><text x="500" y="118" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">仍用基础玩家板</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">亚洲鸟洗进牌堆；玩家板仍用基础版三列栖息地</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Shuffle Asia birds in; keep the base board</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 379" role="img" aria-labelledby="title description">
+  <title id="title">亚洲鸟仍用基础板 / Asia birds on the base mat</title>
+  <desc id="description">亚洲鸟洗进，仍用基础板 / Shuffle Asia birds in; keep the base board</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="377" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">亚洲鸟仍用基础板</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Asia birds on the base mat</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="80" y="50" width="64" height="90" rx="8" fill="#fffdf7" stroke="#34604b" stroke-width="2.2" /><path d="M87 65v-6h6 M137 125v6h-6" fill="none" stroke="#34604b" stroke-width="1.4" stroke-linecap="round" /><text x="88" y="72" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#34604b">欧</text><rect x="88" y="126" width="48" height="7" rx="2" fill="#34604b" /></g>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="155" y="50" width="64" height="90" rx="8" fill="#fffdf7" stroke="#79561a" stroke-width="2.2" /><path d="M162 65v-6h6 M212 125v6h-6" fill="none" stroke="#79561a" stroke-width="1.4" stroke-linecap="round" /><text x="163" y="72" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#79561a">亚</text><rect x="163" y="126" width="48" height="7" rx="2" fill="#79561a" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="150" y="158" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">洗进同一牌堆</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="380" y="55" width="240" height="90" rx="12" fill="#C5E1A5" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="500" y="95" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">森林 / 草原 / 湿地</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="500" y="118" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">仍用基础玩家板</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="248" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">亚洲鸟洗进牌堆；玩家板仍用基础版三列栖息地</text>
+
+    </g>
+    <path d="M26 308L694 308" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="332" fill="#3e2723" font-size="20">亚洲鸟洗进，仍用基础板</text>
+    <text x="27" y="358" fill="#5d4037" font-size="18">Shuffle Asia birds in; keep the base board</text>
+  </g>
 </svg>

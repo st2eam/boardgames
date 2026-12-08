@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title description">
+  <title id="title">抽至六张，再按次数换牌 / Draw to six, then exchange cards</title>
+  <desc id="description">每次最多弃三张，再补到手牌上限。 / Each exchange discards up to three, then refills the hand.</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="318" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="26" y="37" fill="#3e2723" font-size="27" font-weight="700">抽至六张，再按次数换牌</text>
+    <text x="26" y="65" fill="#5d4037" font-size="20">Draw to six, then exchange cards</text>
+    <path d="M26 77L694 77" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <path d="M26 255L694 255" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="26" y="282" fill="#3e2723" font-size="20" font-weight="700">每次最多弃三张，再补到手牌上限。</text>
+    <text x="26" y="306" fill="#5d4037" font-size="18">Each exchange discards up to three, then refills the hand.</text>
+    <rect x="120" y="104" width="50" height="65" rx="7" fill="#dfece8" stroke="#355c59" stroke-width="2"/>
+    <path d="M129 113L141 113" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <rect x="133" y="127" width="24" height="21" rx="3" fill="none" stroke="#355c59" stroke-width="1.8"/>
+    <path d="M149 160L161 160" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <rect x="138" y="104" width="50" height="65" rx="7" fill="#dfece8" stroke="#355c59" stroke-width="2"/>
+    <path d="M147 113L159 113" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <rect x="151" y="127" width="24" height="21" rx="3" fill="none" stroke="#355c59" stroke-width="1.8"/>
+    <path d="M167 160L179 160" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <rect x="156" y="104" width="50" height="65" rx="7" fill="#dfece8" stroke="#355c59" stroke-width="2"/>
+    <path d="M165 113L177 113" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <rect x="169" y="127" width="24" height="21" rx="3" fill="none" stroke="#355c59" stroke-width="1.8"/>
+    <path d="M185 160L197 160" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <rect x="174" y="104" width="50" height="65" rx="7" fill="#dfece8" stroke="#355c59" stroke-width="2"/>
+    <path d="M183 113L195 113" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <rect x="187" y="127" width="24" height="21" rx="3" fill="none" stroke="#355c59" stroke-width="1.8"/>
+    <path d="M203 160L215 160" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <rect x="192" y="104" width="50" height="65" rx="7" fill="#dfece8" stroke="#355c59" stroke-width="2"/>
+    <path d="M201 113L213 113" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <rect x="205" y="127" width="24" height="21" rx="3" fill="none" stroke="#355c59" stroke-width="1.8"/>
+    <path d="M221 160L233 160" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <rect x="210" y="104" width="50" height="65" rx="7" fill="#dfece8" stroke="#355c59" stroke-width="2"/>
+    <path d="M219 113L231 113" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <rect x="223" y="127" width="24" height="21" rx="3" fill="none" stroke="#355c59" stroke-width="1.8"/>
+    <path d="M239 160L251 160" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <text x="190" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">抽至六张</text>
+    <text x="190" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Draw to six</text>
+    <path d="M269 139L450 139" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <rect x="477" y="106" width="50" height="65" rx="7" fill="#f5e8ce" stroke="#79561a" stroke-width="2"/>
+    <path d="M486 115L498 115" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round"/>
+    <rect x="490" y="129" width="24" height="21" rx="3" fill="none" stroke="#79561a" stroke-width="1.8"/>
+    <path d="M506 162L518 162" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round"/>
+    <rect x="505" y="106" width="50" height="65" rx="7" fill="#f5e8ce" stroke="#79561a" stroke-width="2"/>
+    <path d="M514 115L526 115" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round"/>
+    <rect x="518" y="129" width="24" height="21" rx="3" fill="none" stroke="#79561a" stroke-width="1.8"/>
+    <path d="M534 162L546 162" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round"/>
+    <rect x="533" y="106" width="50" height="65" rx="7" fill="#f5e8ce" stroke="#79561a" stroke-width="2"/>
+    <path d="M542 115L554 115" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round"/>
+    <rect x="546" y="129" width="24" height="21" rx="3" fill="none" stroke="#79561a" stroke-width="1.8"/>
+    <path d="M562 162L574 162" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M597 137L637 137" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <text x="530" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">每次最多弃三张</text>
+    <text x="530" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Exchange up to three</text>
+  </g>
+</svg>

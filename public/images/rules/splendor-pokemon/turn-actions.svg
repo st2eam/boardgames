@@ -1,21 +1,33 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img">
-  <rect width="720" height="300" fill="#FAFAF5"/>
-  <text x="360" y="28" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#5D4037" font-weight="700">Your Turn — One Action / 你的回合：选一项</text>
-  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="middle">
-    <rect x="24.0" y="58" width="329.0" height="72" rx="12" fill="#fff" stroke="#C4952A" stroke-width="1.5"/>
-    <text x="188.5" y="88" fill="#5D4037" font-weight="700">Take 3 tokens</text>
-    <text x="188.5" y="108" fill="#8D6E63">拿 3 种代币</text>
-    <path d="M353.0 94h14" stroke="#C4952A" stroke-width="2"/>
-    <rect x="367.0" y="58" width="329.0" height="72" rx="12" fill="#fff" stroke="#C4952A" stroke-width="1.5"/>
-    <text x="531.5" y="88" fill="#5D4037" font-weight="700">Take 2 same</text>
-    <text x="531.5" y="108" fill="#8D6E63">拿 2 枚同色</text>
-    <rect x="24.0" y="168" width="329.0" height="72" rx="12" fill="#fff" stroke="#C4952A" stroke-width="1.5"/>
-    <text x="188.5" y="198" fill="#5D4037" font-weight="700">Catch a Pokémon</text>
-    <text x="188.5" y="218" fill="#8D6E63">捕捉宝可梦</text>
-    <path d="M353.0 204h14" stroke="#C4952A" stroke-width="2"/>
-    <rect x="367.0" y="168" width="329.0" height="72" rx="12" fill="#fff" stroke="#C4952A" stroke-width="1.5"/>
-    <text x="531.5" y="198" fill="#5D4037" font-weight="700">Reserve + gold</text>
-    <text x="531.5" y="218" fill="#8D6E63">预留并拿金</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 403" role="img" aria-labelledby="title description">
+  <title id="title">你的回合：选一项 / Your Turn — One Action</title>
+  <desc id="description">每回合选一项：拿代币、捕捉宝可梦或预留 / One action: tokens, catch a Pokémon, or reserve</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="401" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">你的回合：选一项</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Your Turn — One Action</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <g xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="13" text-anchor="middle">
+    <rect x="24.0" y="58" width="329.0" height="72" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+    <text x="188.5" y="88" fill="#5d4037" font-weight="700">Take 3 tokens</text>
+    <text x="188.5" y="108" fill="#735448">拿 3 种代币</text>
+    <path d="M353.0 94h14" stroke="#79561a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="367.0" y="58" width="329.0" height="72" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+    <text x="531.5" y="88" fill="#5d4037" font-weight="700">Take 2 same</text>
+    <text x="531.5" y="108" fill="#735448">拿 2 枚同色</text>
+    <rect x="24.0" y="168" width="329.0" height="72" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+    <text x="188.5" y="198" fill="#5d4037" font-weight="700">Catch a Pokémon</text>
+    <text x="188.5" y="218" fill="#735448">捕捉宝可梦</text>
+    <path d="M353.0 204h14" stroke="#79561a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="367.0" y="168" width="329.0" height="72" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+    <text x="531.5" y="198" fill="#5d4037" font-weight="700">Reserve + gold</text>
+    <text x="531.5" y="218" fill="#735448">预留并拿金</text>
+  </g>
+
+    </g>
+    <path d="M26 332L694 332" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="356" fill="#3e2723" font-size="20">每回合选一项：拿代币、捕捉宝可梦或预留</text>
+    <text x="27" y="382" fill="#5d4037" font-size="18">One action: tokens, catch a Pokémon, or reserve</text>
   </g>
 </svg>

@@ -1,8 +1,30 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Red · blue · hidden / 红 · 蓝 · 隐藏</text>
-<circle cx="120" cy="80" r="7.919999999999999" fill="#C62828" stroke="#5D4037" stroke-width="1"/><path d="M105.6 111.2 Q120 87.2 134.4 111.2 Z" fill="#C62828" stroke="#5D4037" stroke-width="1"/><text x="120" y="130" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">红方传情报</text><circle cx="300" cy="80" r="7.919999999999999" fill="#1565C0" stroke="#5D4037" stroke-width="1"/><path d="M285.6 111.2 Q300 87.2 314.4 111.2 Z" fill="#1565C0" stroke="#5D4037" stroke-width="1"/><text x="300" y="130" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">蓝方传情报</text><circle cx="500" cy="80" r="7.919999999999999" fill="#90A4AE" stroke="#5D4037" stroke-width="1"/><path d="M485.6 111.2 Q500 87.2 514.4 111.2 Z" fill="#90A4AE" stroke="#5D4037" stroke-width="1"/><g><rect x="545" y="70" width="40" height="56" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="553" y="80" width="24" height="36" rx="4" fill="#D7CCC8"/></g><text x="520" y="145" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">身份可能隐藏</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">红蓝传递情报；有的身份始终盖着，不要提前翻开</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Red and blue pass intel; some identities stay hidden</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 379" role="img" aria-labelledby="title description">
+  <title id="title">blue · hidden / 红 · 蓝 · 隐藏 / Red</title>
+  <desc id="description">红蓝传情报；部分身份保持隐藏 / Red and blue pass intel; some identities stay hidden</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="377" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">blue · hidden / 红 · 蓝 · 隐藏</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Red</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <circle xmlns="http://www.w3.org/2000/svg" cx="120" cy="80" r="7.919999999999999" fill="#C62828" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M105.6 111.2 Q120 87.2 134.4 111.2 Z" fill="#C62828" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="120" y="130" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">红方传情报</text>
+    <circle xmlns="http://www.w3.org/2000/svg" cx="300" cy="80" r="7.919999999999999" fill="#1565C0" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M285.6 111.2 Q300 87.2 314.4 111.2 Z" fill="#1565C0" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="300" y="130" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">蓝方传情报</text>
+    <circle xmlns="http://www.w3.org/2000/svg" cx="500" cy="80" r="7.919999999999999" fill="#90A4AE" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M485.6 111.2 Q500 87.2 514.4 111.2 Z" fill="#90A4AE" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="545" y="70" width="40" height="56" rx="8" fill="#f0e5d8" stroke="#5d4037" stroke-width="2.2" /><path d="M552 85v-6h6 M578 111v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="553" y="80" width="24" height="36" rx="4" fill="#d7c6ac" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="520" y="145" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">身份可能隐藏</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="248" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">红蓝传递情报；有的身份始终盖着，不要提前翻开</text>
+
+    </g>
+    <path d="M26 308L694 308" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="332" fill="#3e2723" font-size="20">红蓝传情报；部分身份保持隐藏</text>
+    <text x="27" y="358" fill="#5d4037" font-size="18">Red and blue pass intel; some identities stay hidden</text>
+  </g>
 </svg>

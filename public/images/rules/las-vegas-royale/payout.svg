@@ -1,8 +1,62 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Most dice take the big bill / 骰子多拿大钞</text>
-<rect x="60" y="70" width="36" height="36" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><circle cx="70.0" cy="80.0" r="3.4" fill="#5D4037"/><circle cx="70.0" cy="88.0" r="3.4" fill="#5D4037"/><circle cx="70.0" cy="96.0" r="3.4" fill="#5D4037"/><circle cx="86.0" cy="80.0" r="3.4" fill="#5D4037"/><circle cx="86.0" cy="88.0" r="3.4" fill="#5D4037"/><circle cx="86.0" cy="96.0" r="3.4" fill="#5D4037"/><rect x="100" y="70" width="36" height="36" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><circle cx="110.0" cy="80.0" r="3.4" fill="#5D4037"/><circle cx="110.0" cy="88.0" r="3.4" fill="#5D4037"/><circle cx="110.0" cy="96.0" r="3.4" fill="#5D4037"/><circle cx="126.0" cy="80.0" r="3.4" fill="#5D4037"/><circle cx="126.0" cy="88.0" r="3.4" fill="#5D4037"/><circle cx="126.0" cy="96.0" r="3.4" fill="#5D4037"/><rect x="140" y="70" width="36" height="36" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><circle cx="150.0" cy="80.0" r="3.4" fill="#5D4037"/><circle cx="150.0" cy="88.0" r="3.4" fill="#5D4037"/><circle cx="150.0" cy="96.0" r="3.4" fill="#5D4037"/><circle cx="166.0" cy="80.0" r="3.4" fill="#5D4037"/><circle cx="166.0" cy="88.0" r="3.4" fill="#5D4037"/><circle cx="166.0" cy="96.0" r="3.4" fill="#5D4037"/><text x="118" y="130" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">3 颗</text><rect x="230" y="80" width="36" height="36" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><circle cx="240.0" cy="90.0" r="3.4" fill="#5D4037"/><circle cx="240.0" cy="98.0" r="3.4" fill="#5D4037"/><circle cx="240.0" cy="106.0" r="3.4" fill="#5D4037"/><circle cx="256.0" cy="90.0" r="3.4" fill="#5D4037"/><circle cx="256.0" cy="98.0" r="3.4" fill="#5D4037"/><circle cx="256.0" cy="106.0" r="3.4" fill="#5D4037"/><rect x="270" y="80" width="36" height="36" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><circle cx="280.0" cy="90.0" r="3.4" fill="#5D4037"/><circle cx="280.0" cy="98.0" r="3.4" fill="#5D4037"/><circle cx="280.0" cy="106.0" r="3.4" fill="#5D4037"/><circle cx="296.0" cy="90.0" r="3.4" fill="#5D4037"/><circle cx="296.0" cy="98.0" r="3.4" fill="#5D4037"/><circle cx="296.0" cy="106.0" r="3.4" fill="#5D4037"/><text x="268" y="135" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">2 颗</text><rect x="400" y="60" width="70" height="40" rx="6" fill="#C8E6C9" stroke="#5D4037"/><text x="435" y="85" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">$80</text><rect x="490" y="60" width="70" height="40" rx="6" fill="#FFF9C4" stroke="#5D4037"/><text x="525" y="85" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">$50</text><text x="480" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">最多拿大额，第二拿另一张</text><text x="480" y="145" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">平局空手离开</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">平局空手离开；骰子最多拿大额钞票，第二名拿另一张</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Ties leave empty-handed; most dice take the higher bill, second takes the other</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 387" role="img" aria-labelledby="title description">
+  <title id="title">骰子多拿大钞 / Most dice take the big bill</title>
+  <desc id="description">平局空手离开；骰子最多拿大额钞票，第二拿另一张 / Ties leave empty-handed; most dice take the higher bill, second takes the other</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="385" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">骰子多拿大钞</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Most dice take the big bill</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="60" y="70" width="36" height="36" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="70.0" cy="80.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="70.0" cy="88.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="70.0" cy="96.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="86.0" cy="80.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="86.0" cy="88.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="86.0" cy="96.0" r="3.4" fill="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="100" y="70" width="36" height="36" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="110.0" cy="80.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="110.0" cy="88.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="110.0" cy="96.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="126.0" cy="80.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="126.0" cy="88.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="126.0" cy="96.0" r="3.4" fill="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="140" y="70" width="36" height="36" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="150.0" cy="80.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="150.0" cy="88.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="150.0" cy="96.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="166.0" cy="80.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="166.0" cy="88.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="166.0" cy="96.0" r="3.4" fill="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="118" y="130" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">3 颗</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="230" y="80" width="36" height="36" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="240.0" cy="90.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="240.0" cy="98.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="240.0" cy="106.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="256.0" cy="90.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="256.0" cy="98.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="256.0" cy="106.0" r="3.4" fill="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="270" y="80" width="36" height="36" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="280.0" cy="90.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="280.0" cy="98.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="280.0" cy="106.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="296.0" cy="90.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="296.0" cy="98.0" r="3.4" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="296.0" cy="106.0" r="3.4" fill="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="268" y="135" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">2 颗</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="400" y="60" width="70" height="40" rx="6" fill="#C8E6C9" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="435" y="85" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">$80</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="490" y="60" width="70" height="40" rx="6" fill="#FFF9C4" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="525" y="85" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">$50</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="480" y="125" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">最多拿大额，第二拿另一张</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="480" y="145" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">平局空手离开</text>
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">平局空手离开；骰子最多拿大额钞票，第二拿另一张</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">Ties leave empty-handed; most dice take the higher bill, second takes</text>
+    <text x="27" y="366" fill="#5d4037" font-size="18">the other</text>
+  </g>
 </svg>

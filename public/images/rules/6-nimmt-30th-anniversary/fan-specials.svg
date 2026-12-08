@@ -1,8 +1,26 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Add one fan variant at a time / 粉丝牌一次只加一种</text>
-<g><rect x="80" y="50" width="70" height="90" rx="8" fill="#fff" stroke="#C4952A" stroke-width="3"/><text x="88" y="72" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#C4952A">×2</text><rect x="88" y="126" width="54" height="7" rx="2" fill="#C4952A"/></g><text x="115" y="158" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">这次只用这一种</text><g><rect x="280" y="70" width="50" height="64" rx="8" fill="#fff" stroke="#90A4AE" stroke-width="1.6"/><text x="288" y="92" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#90A4AE">跳</text><rect x="288" y="120" width="34" height="7" rx="2" fill="#90A4AE"/></g><g><rect x="350" y="70" width="50" height="64" rx="8" fill="#fff" stroke="#90A4AE" stroke-width="1.6"/><text x="358" y="92" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#90A4AE">换</text><rect x="358" y="120" width="34" height="7" rx="2" fill="#90A4AE"/></g><g><rect x="420" y="70" width="50" height="64" rx="8" fill="#fff" stroke="#90A4AE" stroke-width="1.6"/><text x="428" y="92" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#90A4AE">翻</text><rect x="428" y="120" width="34" height="7" rx="2" fill="#90A4AE"/></g><text x="375" y="155" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">先别混在一起</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">粉丝特殊牌每次只加入一种，熟悉了再加下一种</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Add only one fan variant at a time</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 379" role="img" aria-labelledby="title description">
+  <title id="title">粉丝牌一次只加一种 / Add one fan variant at a time</title>
+  <desc id="description">粉丝特殊牌每次只加一种 / Add only one fan variant at a time</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="377" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">粉丝牌一次只加一种</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Add one fan variant at a time</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="80" y="50" width="70" height="90" rx="8" fill="#fffdf7" stroke="#79561a" stroke-width="2.2" /><path d="M87 65v-6h6 M143 125v6h-6" fill="none" stroke="#79561a" stroke-width="1.4" stroke-linecap="round" /><text x="88" y="72" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#79561a">×2</text><rect x="88" y="126" width="54" height="7" rx="2" fill="#79561a" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="115" y="158" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">这次只用这一种</text>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="280" y="70" width="50" height="64" rx="8" fill="#fffdf7" stroke="#90A4AE" stroke-width="2.2" /><path d="M287 85v-6h6 M323 119v6h-6" fill="none" stroke="#90A4AE" stroke-width="1.4" stroke-linecap="round" /><text x="288" y="92" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#465f6d">跳</text><rect x="288" y="120" width="34" height="7" rx="2" fill="#90A4AE" /></g>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="350" y="70" width="50" height="64" rx="8" fill="#fffdf7" stroke="#90A4AE" stroke-width="2.2" /><path d="M357 85v-6h6 M393 119v6h-6" fill="none" stroke="#90A4AE" stroke-width="1.4" stroke-linecap="round" /><text x="358" y="92" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#465f6d">换</text><rect x="358" y="120" width="34" height="7" rx="2" fill="#90A4AE" /></g>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="420" y="70" width="50" height="64" rx="8" fill="#fffdf7" stroke="#90A4AE" stroke-width="2.2" /><path d="M427 85v-6h6 M463 119v6h-6" fill="none" stroke="#90A4AE" stroke-width="1.4" stroke-linecap="round" /><text x="428" y="92" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#465f6d">翻</text><rect x="428" y="120" width="34" height="7" rx="2" fill="#90A4AE" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="375" y="155" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">先别混在一起</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="248" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">粉丝特殊牌每次只加入一种，熟悉了再加下一种</text>
+
+    </g>
+    <path d="M26 308L694 308" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="332" fill="#3e2723" font-size="20">粉丝特殊牌每次只加一种</text>
+    <text x="27" y="358" fill="#5d4037" font-size="18">Add only one fan variant at a time</text>
+  </g>
 </svg>

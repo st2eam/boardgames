@@ -1,8 +1,36 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Mud, rain, barn / 泥、雨、猪圈</text>
-<ellipse cx="110" cy="90" rx="28" ry="16" fill="#6D4C41" stroke="#5D4037" stroke-width="1.4"/><circle cx="132" cy="86" r="8" fill="#6D4C41" stroke="#5D4037"/><circle cx="129" cy="84" r="1.6" fill="#5D4037"/><circle cx="135" cy="84" r="1.6" fill="#5D4037"/><text x="110" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">泥 → 弄脏</text><path d="M250 55 l8 30 l8-30" stroke="#1565C0" stroke-width="3" fill="none"/><path d="M270 55 l8 30 l8-30" stroke="#1565C0" stroke-width="3" fill="none"/><ellipse cx="280" cy="110" rx="28" ry="16" fill="#AD1457" stroke="#5D4037" stroke-width="1.4"/><circle cx="302" cy="106" r="8" fill="#AD1457" stroke="#5D4037"/><circle cx="299" cy="104" r="1.6" fill="#5D4037"/><circle cx="305" cy="104" r="1.6" fill="#5D4037"/><text x="280" y="145" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">雨冲干净猪</text><rect x="430" y="60" width="90" height="70" rx="8" fill="#EFEBE9" stroke="#5D4037"/><ellipse cx="475" cy="105" rx="28" ry="16" fill="#6D4C41" stroke="#5D4037" stroke-width="1.4"/><circle cx="497" cy="101" r="8" fill="#6D4C41" stroke="#5D4037"/><circle cx="494" cy="99" r="1.6" fill="#5D4037"/><circle cx="500" cy="99" r="1.6" fill="#5D4037"/><text x="475" y="155" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">猪圈挡雨</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">泥巴弄脏自己的猪；下雨冲洗没掩护的猪；猪圈挡住雨</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Mud dirties your pig; Rain washes unprotected pigs; Barns block rain</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 363" role="img" aria-labelledby="title description">
+  <title id="title">泥、雨、猪圈 / Mud, rain, barn</title>
+  <desc id="description">泥巴弄脏自己的猪，下雨冲洗，猪圈挡雨 / Mud dirties your pig; Rain washes unprotected pigs; Barns block rain</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="361" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">泥、雨、猪圈</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Mud, rain, barn</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <ellipse xmlns="http://www.w3.org/2000/svg" cx="110" cy="90" rx="28" ry="16" fill="#6D4C41" stroke="#5d4037" stroke-width="1.4" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="132" cy="86" r="8" fill="#6D4C41" stroke="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="129" cy="84" r="1.6" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="135" cy="84" r="1.6" fill="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="110" y="125" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">泥 → 弄脏</text>
+    <path xmlns="http://www.w3.org/2000/svg" d="M250 55 l8 30 l8-30" stroke="#1565C0" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M270 55 l8 30 l8-30" stroke="#1565C0" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <ellipse xmlns="http://www.w3.org/2000/svg" cx="280" cy="110" rx="28" ry="16" fill="#AD1457" stroke="#5d4037" stroke-width="1.4" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="302" cy="106" r="8" fill="#AD1457" stroke="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="299" cy="104" r="1.6" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="305" cy="104" r="1.6" fill="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="280" y="145" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">雨冲干净猪</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="430" y="60" width="90" height="70" rx="8" fill="#f0e5d8" stroke="#5d4037" />
+    <ellipse xmlns="http://www.w3.org/2000/svg" cx="475" cy="105" rx="28" ry="16" fill="#6D4C41" stroke="#5d4037" stroke-width="1.4" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="497" cy="101" r="8" fill="#6D4C41" stroke="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="494" cy="99" r="1.6" fill="#5d4037" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="500" cy="99" r="1.6" fill="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="475" y="155" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">猪圈挡雨</text>
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">泥巴弄脏自己的猪，下雨冲洗，猪圈挡雨</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">Mud dirties your pig; Rain washes unprotected pigs; Barns block rain</text>
+  </g>
 </svg>

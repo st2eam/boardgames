@@ -10,7 +10,6 @@ interface Props {
   entry: RankingEntry;
   locale: RankingLocale;
   showEffects: boolean;
-  showFace: boolean;
   imageSrc: string;
   panel: RefObject<HTMLElement | null>;
   closeButton: RefObject<HTMLButtonElement | null>;
@@ -21,16 +20,12 @@ interface Props {
 }
 
 export function RankingsPreview({
-  id, entry, locale, showEffects, showFace, imageSrc, panel, closeButton, onPointerEnter, onPointerLeave, onToggle, onClose,
+  id, entry, locale, showEffects, imageSrc, panel, closeButton, onPointerEnter, onPointerLeave, onToggle, onClose,
 }: Props) {
   const copy = rankingCopy[locale];
   const isPresent = useIsPresent();
   const reduceMotion = useReducedMotion();
-  const metadata = [
-    entry.tier,
-    !showEffects && entry.cost !== undefined && `${entry.cost} ${copy.cost}`,
-    entry.module && copy.modules[entry.module],
-  ].filter(Boolean).join(" · ");
+  const metadata = [entry.tier, entry.module && copy.modules[entry.module]].filter(Boolean).join(" · ");
 
   return (
     <motion.aside
@@ -63,32 +58,34 @@ export function RankingsPreview({
           </svg>
         </button>
       </div>
-      <div className="px-4 pb-3">
-        {showFace && (
-          <Image
-            src={imageSrc}
-            alt={entry[locale].name}
-            width={entry.cost === undefined ? 330 : 193}
-            height={entry.cost === undefined ? 231 : 272}
-            unoptimized
-            className={`mx-auto mt-3 h-auto rounded-md ${entry.cost === undefined ? "w-full" : "w-38"}`}
-          />
-        )}
-        {showEffects ? (
-          <div id={`${id}-effects`}>
-            <RankingCardEffects entry={entry} locale={locale} />
-          </div>
-        ) : (
-          <div id={`${id}-text`} className="mt-3 text-sm leading-relaxed">
-            <p><span className="mr-2 font-bold">{copy.strategy}</span>{copy.styles[entry.style]}</p>
-            <p className="mt-2 text-stone-700">
-              <span className="mr-2 font-bold text-primary-dark">{copy.strength}</span>
-              {entry[locale].note.split("**").map((part, index) =>
-                index % 2 === 1 ? <strong key={index}>{part}</strong> : <Fragment key={index}>{part}</Fragment>,
-              )}
-            </p>
-          </div>
-        )}
+      <div className="px-4 py-3">
+        <div id={`${id}-effects`} hidden={!showEffects}>
+          {showEffects && (
+            <>
+              <Image
+                src={imageSrc}
+                alt={entry[locale].name}
+                width={entry.cost === undefined ? 330 : 193}
+                height={entry.cost === undefined ? 231 : 272}
+                unoptimized
+                className={`mx-auto h-auto rounded-md ${entry.cost === undefined ? "w-56" : "w-28"}`}
+              />
+              <RankingCardEffects entry={entry} locale={locale} />
+            </>
+          )}
+        </div>
+        <div
+          id={`${id}-text`}
+          className={`text-sm leading-relaxed ${showEffects ? "mt-3 border-t border-border/70 pt-3" : ""}`}
+        >
+          <p><span className="mr-2 font-bold">{copy.strategy}</span>{copy.styles[entry.style]}</p>
+          <p className="mt-2 text-stone-700">
+            <span className="mr-2 font-bold text-primary-dark">{copy.strength}</span>
+            {entry[locale].note.split("**").map((part, index) =>
+              index % 2 === 1 ? <strong key={index}>{part}</strong> : <Fragment key={index}>{part}</Fragment>,
+            )}
+          </p>
+        </div>
       </div>
       <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-x-3 border-t border-border/70 bg-white px-4">
         {entry.details && (
@@ -96,7 +93,7 @@ export function RankingsPreview({
             type="button"
             onClick={onToggle}
             aria-expanded={showEffects}
-            aria-controls={showEffects ? `${id}-effects` : undefined}
+            aria-controls={`${id}-effects`}
             className="-ml-2 min-h-11 rounded-md px-2 text-xs font-bold text-primary hover:bg-primary-light"
           >
             {showEffects ? copy.hideDetails : copy.details}

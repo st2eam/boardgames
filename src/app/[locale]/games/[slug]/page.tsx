@@ -57,6 +57,8 @@ export default async function GamePage({ params }: Props) {
   const familyGames = game.meta.family
     ? await GameRepository.getFamilyGames(game.meta.family)
     : [];
+  const tutorialSlug = [slug, ...familyGames.filter((entry) => entry.variantType === "base").map((entry) => entry.slug)]
+    .find((entry) => GameRepository.hasTutorial(entry, locale));
   const gameName = game.meta.name[locale as "en" | "zh"] ?? game.meta.name.en;
 
   const trainerConfig = await GameRepository.getTrainerConfig(slug);
@@ -102,6 +104,7 @@ export default async function GamePage({ params }: Props) {
             playConfig={playConfig}
             hasScore={GameRepository.hasScoreConfig(slug)}
             hasTrainer={GameRepository.hasTrainerConfig(slug)}
+            tutorialSlug={tutorialSlug}
             hasCalculator={GameRepository.hasCalculatorConfig(slug)}
             trainerType={trainerConfig?.type}
             rules={game.rules}

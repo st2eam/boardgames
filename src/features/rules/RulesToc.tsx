@@ -48,7 +48,8 @@ export function RulesToc({ content, variant }: Props) {
             <a
               href={`#${item.id}`}
               onClick={() => setOpen(false)}
-              className={`block rounded-md py-1 text-sm transition-colors ${item.level === 3 ? "pl-3 text-[13px]" : "font-medium"} ${activeId === item.id ? "text-accent" : "text-stone-500 hover:text-primary"}`}
+              aria-current={activeId === item.id ? "location" : undefined}
+              className={`block rounded-md py-1 text-sm transition-colors ${item.level === 3 ? "pl-3 text-[13px]" : "font-medium"} ${activeId === item.id ? "text-accent-dark" : "text-stone-600 hover:text-primary"}`}
             >
               {item.text}
             </a>
@@ -68,7 +69,7 @@ export function RulesToc({ content, variant }: Props) {
           aria-expanded={open}
         >
           <span>{t("toc")}</span>
-          <svg className={`h-4 w-4 text-stone-400 transition-transform ${open ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <svg className={`h-4 w-4 text-stone-600 transition-transform ${open ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="m19 9-7 7-7-7" />
           </svg>
         </button>
@@ -80,7 +81,7 @@ export function RulesToc({ content, variant }: Props) {
   return (
     <aside className="h-full">
       <div className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl border border-border bg-white/80 p-4 backdrop-blur-sm">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-stone-400">{t("toc")}</p>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-stone-600">{t("toc")}</p>
         {list}
       </div>
     </aside>

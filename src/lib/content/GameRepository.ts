@@ -26,6 +26,14 @@ export class GameRepository {
     return loadMarkdown(slug, locale, "rules.md");
   }
 
+  static hasTutorial(slug: string, locale: string): boolean {
+    return fileExists(slug, locale, "tutorial.md");
+  }
+
+  static getTutorial(slug: string, locale: string): string | null {
+    return this.hasTutorial(slug, locale) ? loadMarkdown(slug, locale, "tutorial.md") : null;
+  }
+
   static async getScoreConfig(slug: string): Promise<ScoreConfig | null> {
     if (!fileExists(slug, "score.json")) {
       return null;

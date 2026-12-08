@@ -1,26 +1,40 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" role="img">
-  <rect width="720" height="240" fill="#FAFAF5"/>
-  <text x="360" y="28" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#5D4037" font-weight="700">Rotate solar system / 每次逆时针 1 扇区</text>
-  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="middle">
-    <rect x="36" y="52" width="200" height="140" rx="14" fill="#fff" stroke="#C4952A"/>
-    <circle cx="136" cy="100" r="28" fill="#FFF8E1" stroke="#C4952A" stroke-width="3"/>
-    <text x="136" y="104" fill="#5D4037" font-weight="700">1</text>
-    <text x="136" y="152" fill="#5D4037">1st: top disc</text>
-    <text x="136" y="172" fill="#8D6E63">第 1 次：只转顶层</text>
-    <rect x="260" y="52" width="200" height="140" rx="14" fill="#fff" stroke="#C4952A"/>
-    <circle cx="360" cy="100" r="36" fill="none" stroke="#BCAAA4" stroke-width="3"/>
-    <circle cx="360" cy="100" r="22" fill="#FFF8E1" stroke="#C4952A" stroke-width="3"/>
-    <text x="360" y="104" fill="#5D4037" font-weight="700">2</text>
-    <text x="360" y="152" fill="#5D4037">2nd: middle (+ top)</text>
-    <text x="360" y="172" fill="#8D6E63">第 2 次：中层带着顶层</text>
-    <rect x="484" y="52" width="200" height="140" rx="14" fill="#fff" stroke="#C4952A"/>
-    <circle cx="584" cy="100" r="42" fill="none" stroke="#BCAAA4" stroke-width="3"/>
-    <circle cx="584" cy="100" r="30" fill="none" stroke="#A1887F" stroke-width="3"/>
-    <circle cx="584" cy="100" r="18" fill="#FFF8E1" stroke="#C4952A" stroke-width="3"/>
-    <text x="584" y="104" fill="#5D4037" font-weight="700">3</text>
-    <text x="584" y="152" fill="#5D4037">3rd: bottom (all)</text>
-    <text x="584" y="172" fill="#8D6E63">第 3 次：三层一起转</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title description">
+  <title id="title">太阳系圆盘依次旋转 / Rotate the solar system discs</title>
+  <desc id="description">每次逆时针一扇区；中层带动顶层，底层带动三层。 / Rotate one sector counterclockwise. Lower discs carry those above.</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="318" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="26" y="37" fill="#3e2723" font-size="27" font-weight="700">太阳系圆盘依次旋转</text>
+    <text x="26" y="65" fill="#5d4037" font-size="20">Rotate the solar system discs</text>
+    <path d="M26 77L694 77" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <path d="M26 255L694 255" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="26" y="282" fill="#3e2723" font-size="20" font-weight="700">每次逆时针一扇区；中层带动顶层，底层带动三层。</text>
+    <text x="26" y="306" fill="#5d4037" font-size="18">Rotate one sector counterclockwise. Lower discs carry those above.</text>
+    <circle cx="119" cy="139" r="18" fill="#fffdf7" stroke="#355c59" stroke-width="3"/>
+    <circle cx="119" cy="139" r="34" fill="none" stroke="#8a7868" stroke-width="1.5"/>
+    <circle cx="119" cy="139" r="51" fill="none" stroke="#8a7868" stroke-width="1.5"/>
+    <path d="M119 121L111 124" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <path d="M150 110A39 39 0 0 0 102 102m2-8 -2 8 9 2" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="119" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">只转顶层</text>
+    <text x="119" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Top disc</text>
+    <path d="M198 139L280 139" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <circle cx="360" cy="139" r="18" fill="#fffdf7" stroke="#355c59" stroke-width="3"/>
+    <circle cx="360" cy="139" r="34" fill="none" stroke="#355c59" stroke-width="3"/>
+    <circle cx="360" cy="139" r="51" fill="none" stroke="#8a7868" stroke-width="1.5"/>
+    <path d="M360 121L352 124" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <path d="M360 105L352 108" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <path d="M391 110A39 39 0 0 0 343 102m2-8 -2 8 9 2" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="360" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">中层带动顶层</text>
+    <text x="360" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Middle and top</text>
+    <path d="M439 139L520 139" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <circle cx="600" cy="139" r="18" fill="#fffdf7" stroke="#355c59" stroke-width="3"/>
+    <circle cx="600" cy="139" r="34" fill="none" stroke="#355c59" stroke-width="3"/>
+    <circle cx="600" cy="139" r="51" fill="none" stroke="#355c59" stroke-width="3"/>
+    <path d="M600 121L592 124" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <path d="M600 105L592 108" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <path d="M600 88L592 91" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round"/>
+    <path d="M631 110A39 39 0 0 0 583 102m2-8 -2 8 9 2" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="600" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">三层一起转</text>
+    <text x="600" y="236" fill="#5d4037" font-size="18" text-anchor="middle">All three discs</text>
   </g>
-  <text x="360" y="220" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Research or first pass each round / 研发或每轮首位过牌时旋转</text>
 </svg>

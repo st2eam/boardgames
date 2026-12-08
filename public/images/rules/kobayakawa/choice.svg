@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240"><rect width="720" height="240" rx="18" fill="#FAFAF5"/><text x="360" y="32" text-anchor="middle" font-family="Georgia" font-size="22" fill="#5D4037">Choose one way to improve your hand</text><g font-family="Arial" text-anchor="middle"><rect x="70" y="75" width="230" height="100" rx="12" fill="#fff" stroke="#5D4037"/><text x="185" y="110" font-size="17" fill="#5D4037">Draw, keep one, discard one</text><text x="185" y="145" font-size="25">?  7  →  7</text><rect x="420" y="75" width="230" height="100" rx="12" fill="#fff" stroke="#5D4037"/><text x="535" y="110" font-size="17" fill="#5D4037">Replace Kobayakawa</text><text x="535" y="145" font-size="25">3  ⇄  ?</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 321" role="img" aria-labelledby="title description">
+  <title id="title">选择一次：重抽手牌或替换中央小早川 / Choose one way to improve your hand</title>
+  <desc id="description">选择一次：重抽手牌或替换中央小早川 / Choose once: redraw your hand or replace the central Kobayakawa card</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="319" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">选择一次：重抽手牌或替换中央小早川</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Choose one way to improve your hand</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <g xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" text-anchor="middle"><rect x="70" y="75" width="230" height="100" rx="10" fill="#fffdf7" stroke="#5d4037" stroke-width="1.5" /><text x="185" y="110" font-size="18" fill="#5d4037">Draw, keep one, discard one</text><text x="185" y="145" font-size="25" fill="#3e2723">?  7  →  7</text><rect x="420" y="75" width="230" height="100" rx="10" fill="#fffdf7" stroke="#5d4037" stroke-width="1.5" /><text x="535" y="110" font-size="18" fill="#5d4037">Replace Kobayakawa</text><text x="535" y="145" font-size="25" fill="#3e2723">3  ⇄  ?</text></g>
+    </g>
+    <path d="M26 276L694 276" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="300" fill="#5d4037" font-size="18">Choose once: redraw your hand or replace the central Kobayakawa card</text>
+  </g>
+</svg>

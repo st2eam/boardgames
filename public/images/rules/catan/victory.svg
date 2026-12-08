@@ -1,8 +1,31 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">10 VP on your turn / 自己回合到 10 点</text>
-<polygon points="90,55 77,71 103,71" fill="#C4952A" stroke="#5D4037"/><rect x="80" y="71" width="20" height="11" fill="#C4952A" stroke="#5D4037"/><text x="90" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">定居点 1</text><polygon points="170,48 154,64 186,64" fill="#5D4037" stroke="#5D4037"/><rect x="157" y="64" width="26" height="13" fill="#5D4037" stroke="#5D4037"/><text x="170" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">城市 2</text><rect x="250" y="50" width="90" height="50" rx="8" fill="#fff" stroke="#C4952A"/><text x="295" y="80" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">最长路 2</text><rect x="360" y="50" width="90" height="50" rx="8" fill="#fff" stroke="#5D4037"/><text x="405" y="80" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">最大军 2</text><g><rect x="480" y="45" width="56" height="70" rx="8" fill="#fff" stroke="#1565C0" stroke-width="1.6"/><text x="488" y="67" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#1565C0">发展</text><rect x="488" y="101" width="40" height="7" rx="2" fill="#1565C0"/></g><text x="620" y="85" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700" fill="#C4952A">10</text><text x="620" y="112" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">自己回合</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">定居点、城市、道路、军队、发展卡加起来，在自己回合先到 10 点获胜</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">First to 10 victory points on your turn wins</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 363" role="img" aria-labelledby="title description">
+  <title id="title">自己回合到 10 点 / 10 VP on your turn</title>
+  <desc id="description">在自己的回合率先达到 10 胜利点即获胜 / First to 10 victory points on your turn wins</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="361" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">自己回合到 10 点</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">10 VP on your turn</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <polygon xmlns="http://www.w3.org/2000/svg" points="90,55 77,71 103,71" fill="#79561a" stroke="#5d4037" stroke-linejoin="round" stroke-linecap="round" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="71" width="20" height="11" fill="#79561a" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="90" y="100" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">定居点 1</text>
+    <polygon xmlns="http://www.w3.org/2000/svg" points="170,48 154,64 186,64" fill="#5d4037" stroke="#5d4037" stroke-linejoin="round" stroke-linecap="round" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="157" y="64" width="26" height="13" fill="#5d4037" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="170" y="100" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">城市 2</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="250" y="50" width="90" height="50" rx="8" fill="#fffdf7" stroke="#79561a" />
+    <text xmlns="http://www.w3.org/2000/svg" x="295" y="80" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">最长路 2</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="360" y="50" width="90" height="50" rx="8" fill="#fffdf7" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="405" y="80" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">最大军 2</text>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="480" y="45" width="56" height="70" rx="8" fill="#fffdf7" stroke="#1565C0" stroke-width="2.2" /><path d="M487 60v-6h6 M529 100v6h-6" fill="none" stroke="#1565C0" stroke-width="1.4" stroke-linecap="round" /><text x="488" y="67" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#244e6c">发展</text><rect x="488" y="101" width="40" height="7" rx="2" fill="#1565C0" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="620" y="85" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="28" font-weight="700" fill="#79561a">10</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="620" y="112" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">自己回合</text>
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">在自己的回合率先达到 10 胜利点即获胜</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">First to 10 victory points on your turn wins</text>
+  </g>
 </svg>

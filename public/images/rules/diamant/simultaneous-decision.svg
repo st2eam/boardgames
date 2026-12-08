@@ -1,20 +1,36 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img">
-  <rect width="720" height="280" fill="#FAFAF5"/>
-  <text x="360" y="28" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#5D4037" font-weight="700">Choose together / 同时决定</text>
-  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
-    <text x="110" y="68" text-anchor="middle" font-size="13" fill="#8D6E63">玩家 A</text>
-    <rect x="72" y="82" width="76" height="92" rx="10" fill="#fff" stroke="#5D4037" stroke-width="1.5"/>
-    <text x="110" y="120" text-anchor="middle" font-size="14" fill="#5D4037" font-weight="700">继续</text><text x="110" y="146" text-anchor="middle" font-size="12" fill="#8D6E63">Continue</text>
-    <text x="360" y="68" text-anchor="middle" font-size="13" fill="#8D6E63">玩家 B</text>
-    <rect x="322" y="82" width="76" height="92" rx="10" fill="#fff" stroke="#C4952A" stroke-width="3"/>
-    <text x="360" y="120" text-anchor="middle" font-size="14" fill="#5D4037" font-weight="700">返回</text><text x="360" y="146" text-anchor="middle" font-size="12" fill="#8D6E63">Return</text>
-    <text x="610" y="68" text-anchor="middle" font-size="13" fill="#8D6E63">玩家 C</text>
-    <rect x="572" y="82" width="76" height="92" rx="10" fill="#fff" stroke="#5D4037" stroke-width="1.5"/>
-    <text x="610" y="120" text-anchor="middle" font-size="14" fill="#5D4037" font-weight="700">继续</text><text x="610" y="146" text-anchor="middle" font-size="12" fill="#8D6E63">Continue</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-labelledby="title description">
+  <title id="title">同时决定 / Choose together</title>
+  <desc id="description">探险家暗中选择继续或返回，再同时亮牌 / Explorers secretly choose Continue or Return and reveal simultaneously</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="382" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">同时决定</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Choose together</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <g xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <text x="110" y="68" text-anchor="middle" font-size="16" fill="#735448">玩家 A</text>
+    <rect x="72" y="82" width="76" height="92" rx="10" fill="#fffdf7" stroke="#5d4037" stroke-width="1.5" />
+    <text x="110" y="120" text-anchor="middle" font-size="16" fill="#5d4037" font-weight="700">继续</text><text x="110" y="146" text-anchor="middle" font-size="15" fill="#735448">Continue</text>
+    <text x="360" y="68" text-anchor="middle" font-size="16" fill="#735448">玩家 B</text>
+    <rect x="322" y="82" width="76" height="92" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="3" />
+    <text x="360" y="120" text-anchor="middle" font-size="16" fill="#5d4037" font-weight="700">返回</text><text x="360" y="146" text-anchor="middle" font-size="15" fill="#735448">Return</text>
+    <text x="610" y="68" text-anchor="middle" font-size="16" fill="#735448">玩家 C</text>
+    <rect x="572" y="82" width="76" height="92" rx="10" fill="#fffdf7" stroke="#5d4037" stroke-width="1.5" />
+    <text x="610" y="120" text-anchor="middle" font-size="16" fill="#5d4037" font-weight="700">继续</text><text x="610" y="146" text-anchor="middle" font-size="15" fill="#735448">Continue</text>
   </g>
-  <path d="M110 186 V214 M360 186 V214 M610 186 V214" stroke="#C4952A" stroke-width="2"/>
-  <path d="M110 214 H610" stroke="#C4952A" stroke-width="2"/>
-  <path d="M360 214 V232" stroke="#C4952A" stroke-width="2"/>
-  <text x="360" y="254" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">所有仍在洞穴的玩家同时亮牌，再结算返回者</text>
+
+    <path xmlns="http://www.w3.org/2000/svg" d="M110 186 V214 M360 186 V214 M610 186 V214" stroke="#79561a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+
+    <path xmlns="http://www.w3.org/2000/svg" d="M110 214 H610" stroke="#79561a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+
+    <path xmlns="http://www.w3.org/2000/svg" d="M360 214 V232" stroke="#79561a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="254" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">所有仍在洞穴的玩家同时亮牌，再结算返回者</text>
+
+    </g>
+    <path d="M26 313L694 313" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="337" fill="#3e2723" font-size="20">探险家暗中选择继续或返回，再同时亮牌</text>
+    <text x="27" y="363" fill="#5d4037" font-size="18">Explorers secretly choose Continue or Return and reveal simultaneously</text>
+  </g>
 </svg>

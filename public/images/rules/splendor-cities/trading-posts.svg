@@ -1,8 +1,29 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Coat of arms after a noble / 贵族来访后放纹章</text>
-<rect x="70" y="50" width="90" height="90" rx="12" fill="#fff" stroke="#5D4037"/><text x="115" y="95" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#5D4037">贵族</text><path d="M180 95 L240 95" stroke="#C4952A" stroke-width="2.5" marker-end="url(#arr)"/><polygon points="280,70 300,85 295,110 265,110 260,85" fill="#C4952A" stroke="#5D4037"/><text x="280" y="135" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">纹章</text><path d="M330 95 L390 95" stroke="#C4952A" stroke-width="2.5" marker-end="url(#arr)"/><rect x="410" y="55" width="220" height="80" rx="12" fill="#fff" stroke="#C4952A" stroke-width="2"/><text x="520" y="90" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#5D4037">商站能力</text><text x="520" y="112" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">持续到终局</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">贵族来访后放置纹章，对应商站能力一直留到终局</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">After a noble visit, place a coat of arms to keep a trade power</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 379" role="img" aria-labelledby="title description">
+  <title id="title">贵族来访后放纹章 / Coat of arms after a noble</title>
+  <desc id="description">贵族来访后放置纹章，获得持续到终局的商站能力 / After a noble visit, place a coat of arms to keep a trade power</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="377" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">贵族来访后放纹章</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Coat of arms after a noble</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="70" y="50" width="90" height="90" rx="12" fill="#fffdf7" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="115" y="95" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#5d4037">贵族</text>
+    <path xmlns="http://www.w3.org/2000/svg" d="M180 95 L240 95" stroke="#79561a" stroke-width="2.5" marker-end="url(#arr)" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon xmlns="http://www.w3.org/2000/svg" points="280,70 300,85 295,110 265,110 260,85" fill="#79561a" stroke="#5d4037" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="280" y="135" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">纹章</text>
+    <path xmlns="http://www.w3.org/2000/svg" d="M330 95 L390 95" stroke="#79561a" stroke-width="2.5" marker-end="url(#arr)" stroke-linejoin="round" stroke-linecap="round" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="410" y="55" width="220" height="80" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="520" y="90" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#5d4037">商站能力</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="520" y="112" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">持续到终局</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="248" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">贵族来访后放置纹章，对应商站能力一直留到终局</text>
+
+    </g>
+    <path d="M26 308L694 308" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="332" fill="#3e2723" font-size="20">贵族来访后放置纹章，获得持续到终局的商站能力</text>
+    <text x="27" y="358" fill="#5d4037" font-size="18">After a noble visit, place a coat of arms to keep a trade power</text>
+  </g>
 </svg>

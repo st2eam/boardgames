@@ -1,15 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="title desc">
-  <title id="title">Policy vote / 政策表决</title><desc id="desc">A proposal card moves through Parliament to a new policy position after a vote.</desc>
-  <rect width="720" height="280" fill="#FAFAF5"/>
-  <text x="360" y="31" text-anchor="middle" fill="#5D4037" font-family="Georgia, 'PingFang SC', sans-serif" font-size="20">Policy vote / 政策表决</text>
-  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" text-anchor="middle">
-    <rect x="38" y="90" width="152" height="94" rx="12" fill="#fff" stroke="#8D6E63" stroke-width="2"/>
-    <text x="114" y="123" fill="#5D4037" font-size="16">Proposal</text><text x="114" y="148" fill="#8D6E63" font-size="14">提案</text><text x="114" y="169" fill="#8D6E63" font-size="12">spend influence / 花影响力</text>
-    <path d="M205 137 H293" stroke="#C4952A" stroke-width="5"/><path d="M293 137 l-15 -10 v20z" fill="#C4952A"/>
-    <rect x="305" y="76" width="160" height="122" rx="60" fill="#5D4037"/>
-    <text x="385" y="124" fill="#fff" font-size="18">Parliament</text><text x="385" y="149" fill="#F7E7BE" font-size="15">议会投票</text><circle cx="351" cy="169" r="8" fill="#C4952A"/><circle cx="385" cy="169" r="8" fill="#C4952A"/><circle cx="419" cy="169" r="8" fill="#C4952A"/>
-    <path d="M478 137 H566" stroke="#C4952A" stroke-width="5"/><path d="M566 137 l-15 -10 v20z" fill="#C4952A"/>
-    <rect x="578" y="90" width="104" height="94" rx="12" fill="#fff" stroke="#8D6E63" stroke-width="2"/>
-    <text x="630" y="123" fill="#5D4037" font-size="16">Policy</text><text x="630" y="148" fill="#8D6E63" font-size="14">新政策</text><text x="630" y="169" fill="#8D6E63" font-size="12">shared rules change</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title description">
+  <title id="title">提案经过表决才成为政策 / Vote before applying a new policy</title>
+  <desc id="description">提案放相邻格；从袋里抽五块。赞成票不少于反对票则通过。 / Propose next door, draw five cubes. A tie passes the proposal.</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="318" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="26" y="37" fill="#3e2723" font-size="27" font-weight="700">提案经过表决才成为政策</text>
+    <text x="26" y="65" fill="#5d4037" font-size="20">Vote before applying a new policy</text>
+    <path d="M26 77L694 77" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <path d="M26 255L694 255" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="26" y="282" fill="#3e2723" font-size="20" font-weight="700">提案放相邻格；从袋里抽五块。赞成票不少于反对票则通过。</text>
+    <text x="26" y="306" fill="#5d4037" font-size="18">Propose next door, draw five cubes. A tie passes the proposal.</text>
+    <rect x="70" y="119" width="33" height="39" rx="3" fill="#fffdf7" stroke="#355c59" stroke-width="2"/>
+    <rect x="108" y="119" width="33" height="39" rx="3" fill="#fffdf7" stroke="#355c59" stroke-width="2"/>
+    <rect x="146" y="119" width="33" height="39" rx="3" fill="#fffdf7" stroke="#355c59" stroke-width="2"/>
+    <circle cx="124" cy="138" r="12" fill="#f5e8ce" stroke="#79561a" stroke-width="2"/>
+    <text x="119" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">选相邻政策格</text>
+    <text x="119" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Propose adjacent slot</text>
+    <path d="M198 139L280 139" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <path d="M315 126h90l-9 42h-72Z" fill="#dfece8" stroke="#355c59" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M334 107l13 8v15l-13 7l-13-7v-15Z" fill="#f5e8ce" stroke="#79561a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M321 115l13 8l13-8 M334 123v14" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M350 107l13 8v15l-13 7l-13-7v-15Z" fill="#f5e8ce" stroke="#79561a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M337 115l13 8l13-8 M350 123v14" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M366 107l13 8v15l-13 7l-13-7v-15Z" fill="#f5e8ce" stroke="#79561a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M353 115l13 8l13-8 M366 123v14" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M382 107l13 8v15l-13 7l-13-7v-15Z" fill="#f5e8ce" stroke="#79561a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 115l13 8l13-8 M382 123v14" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M398 107l13 8v15l-13 7l-13-7v-15Z" fill="#f5e8ce" stroke="#79561a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M385 115l13 8l13-8 M398 123v14" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="360" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">抽五块并计票</text>
+    <text x="360" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Draw five and vote</text>
+    <path d="M439 139L520 139" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <rect x="558" y="106" width="84" height="63" rx="7" fill="#f5e8ce" stroke="#79561a" stroke-width="2"/>
+    <text x="600" y="147" fill="#79561a" font-size="34" font-weight="700" text-anchor="middle">≥</text>
+    <text x="600" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">赞成 ≥ 反对</text>
+    <text x="600" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Yes ≥ No passes</text>
   </g>
 </svg>

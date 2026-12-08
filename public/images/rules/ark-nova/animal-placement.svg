@@ -1,2 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img"><rect width="720" height="300" rx="18" fill="#FAFAF5"/><style>text{font-family:'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;fill:#5D4037}.title{font-family:Georgia,'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;font-size:23px;font-weight:700}.label{font-size:16px;font-weight:700}.body{font-size:14px;fill:#8D6E63}.small{font-size:12px;fill:#8D6E63}.box{fill:#fff;stroke:#5D4037;stroke-width:2}.gold{fill:#C4952A}.green{fill:#DCE8C5;stroke:#5D4037;stroke-width:2}</style><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#C4952A"/></marker></defs>
-<text x="360" y="34" text-anchor="middle" class="title">安置动物：先有兽栏，再打动物</text><g text-anchor="middle"><rect x="45" y="76" width="180" height="112" rx="14" class="box"/><text x="135" y="108" class="label">1. 空兽栏</text><rect x="80" y="124" width="110" height="38" rx="7" class="green"/><text x="135" y="149" class="small">大小与地形合格</text><path d="M242 132 L322 132" stroke="#C4952A" stroke-width="4" marker-end="url(#arrow)"/><rect x="340" y="76" width="180" height="112" rx="14" class="box"/><text x="430" y="108" class="label">2. 检查条件</text><text x="430" y="138" class="body">费用 · 声望 · 图标</text><text x="430" y="162" class="body">合作动物园 · 卡牌前提</text><path d="M537 132 L610 132" stroke="#C4952A" stroke-width="4" marker-end="url(#arrow)"/><circle cx="650" cy="132" r="42" class="green"/><text x="650" y="128" font-size="24">动物</text><text x="650" y="153" class="small">打出并结算</text></g><text x="360" y="256" text-anchor="middle" class="body">满足所有印刷条件后，动物才可占用对应的空兽栏。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title description">
+  <title id="title">先满足条件，再占空兽栏 / Meet the conditions, then occupy the enclosure</title>
+  <desc id="description">按卡面条件付款；兽栏大小及地形须合格。 / Meet printed requirements, pay, and use a matching empty enclosure.</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="318" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="26" y="37" fill="#3e2723" font-size="27" font-weight="700">先满足条件，再占空兽栏</text>
+    <text x="26" y="65" fill="#5d4037" font-size="20">Meet the conditions, then occupy the enclosure</text>
+    <path d="M26 77L694 77" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <path d="M26 255L694 255" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="26" y="282" fill="#3e2723" font-size="20" font-weight="700">按卡面条件付款；兽栏大小及地形须合格。</text>
+    <text x="26" y="306" fill="#5d4037" font-size="18">Meet printed requirements, pay, and use a matching empty enclosure.</text>
+    <rect x="69" y="145" width="30" height="30" rx="3" fill="#fffdf7" stroke="#355c59" stroke-width="2"/>
+    <rect x="104" y="145" width="30" height="30" rx="3" fill="#fffdf7" stroke="#355c59" stroke-width="2"/>
+    <rect x="139" y="145" width="30" height="30" rx="3" fill="#fffdf7" stroke="#355c59" stroke-width="2"/>
+    <rect x="104" y="110" width="30" height="30" rx="3" fill="#fffdf7" stroke="#355c59" stroke-width="2"/>
+    <text x="119" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">找空兽栏</text>
+    <text x="119" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Empty enclosure</text>
+    <path d="M198 139L280 139" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <rect x="335" y="101" width="50" height="65" rx="7" fill="#f5e8ce" stroke="#79561a" stroke-width="2"/>
+    <path d="M344 110L356 110" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round"/>
+    <rect x="348" y="124" width="24" height="21" rx="3" fill="none" stroke="#79561a" stroke-width="1.8"/>
+    <path d="M364 157L376 157" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M350 138l7 7l14-16" fill="none" stroke="#355c59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="360" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">核对条件并付款</text>
+    <text x="360" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Check and pay</text>
+    <path d="M439 139L520 139" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <rect x="550" y="145" width="30" height="30" rx="3" fill="#dfece8" stroke="#355c59" stroke-width="2"/>
+    <rect x="585" y="145" width="30" height="30" rx="3" fill="#dfece8" stroke="#355c59" stroke-width="2"/>
+    <rect x="620" y="145" width="30" height="30" rx="3" fill="#dfece8" stroke="#355c59" stroke-width="2"/>
+    <rect x="585" y="110" width="30" height="30" rx="3" fill="#dfece8" stroke="#355c59" stroke-width="2"/>
+    <circle cx="600" cy="159" r="10" fill="#f5e8ce" stroke="#79561a" stroke-width="2"/>
+    <text x="600" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">放置动物</text>
+    <text x="600" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Place the animal</text>
+  </g>
+</svg>

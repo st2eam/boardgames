@@ -1,1 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="title"><title id="title">Sandworm doubles a conflict reward</title><rect width="720" height="260" fill="#FAFAF5"/><g font-family="Georgia,serif" fill="#5D4037" text-anchor="middle"><text x="360" y="34" font-size="24">Sandworm in the Conflict</text><rect x="55" y="80" width="260" height="120" rx="14" fill="#fff" stroke="#8D6E63" stroke-width="3"/><text x="185" y="118" font-size="20">COMMIT</text><text x="185" y="153" font-size="24">● ● + ◒</text><text x="185" y="182" font-size="16">troops + Sandworm</text><path d="M330 140h65m-17-13 17 13-17 13" stroke="#C4952A" stroke-width="5" fill="none"/><rect x="410" y="80" width="255" height="120" rx="14" fill="#fff" stroke="#C4952A" stroke-width="4"/><text x="537" y="120" font-size="20">EARN REWARD</text><text x="537" y="164" font-size="30">×2</text><text x="537" y="187" font-size="15">when its text permits</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title description">
+  <title id="title">沙虫增益属于赢得奖励的玩家 / A Sandworm doubles its owner’s earned reward</title>
+  <desc id="description">投入至少一条沙虫，再按冲突卡说明翻倍该玩家奖励。 / Commit at least one Sandworm and follow the Conflict card’s limits.</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="318" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="26" y="37" fill="#3e2723" font-size="27" font-weight="700">沙虫增益属于赢得奖励的玩家</text>
+    <text x="26" y="65" fill="#5d4037" font-size="20">A Sandworm doubles its owner’s earned reward</text>
+    <path d="M26 77L694 77" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <path d="M26 255L694 255" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="26" y="282" fill="#3e2723" font-size="20" font-weight="700">投入至少一条沙虫，再按冲突卡说明翻倍该玩家奖励。</text>
+    <text x="26" y="306" fill="#5d4037" font-size="18">Commit at least one Sandworm and follow the Conflict card’s limits.</text>
+    <path d="M130 129l13 8v15l-13 7l-13-7v-15Z" fill="#dfece8" stroke="#355c59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M117 137l13 8l13-8 M130 145v14" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M165 154q16-42 50-42q20 0 40 19q-9 22-22 25Z" fill="#f5e8ce" stroke="#79561a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M215 115q-18 13-14 38m15-34q-20 16-14 37" fill="none" stroke="#79561a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="190" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">部队与沙虫</text>
+    <text x="190" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Troops and Sandworm</text>
+    <path d="M269 139L450 139" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <rect x="474" y="109" width="112" height="58" rx="7" fill="#f5e8ce" stroke="#79561a" stroke-width="2"/>
+    <text x="530" y="150" fill="#79561a" font-size="32" font-weight="700" text-anchor="middle">×2</text>
+    <text x="530" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">只翻倍自己的奖励</text>
+    <text x="530" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Only your earned reward</text>
+  </g>
+</svg>

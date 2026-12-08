@@ -1,7 +1,39 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img">
-  <rect width="720" height="260" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">All dice of one face go / 同一点数全部放进该赌场</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<rect x="40" y="80" width="42" height="42" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><text x="61.0" y="108.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#5D4037">3</text><rect x="90" y="80" width="42" height="42" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><text x="111.0" y="108.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#5D4037">3</text><rect x="140" y="80" width="42" height="42" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><text x="161.0" y="108.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#5D4037">3</text><rect x="190" y="80" width="42" height="42" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><text x="211.0" y="108.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#5D4037">5</text><rect x="240" y="80" width="42" height="42" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><text x="261.0" y="108.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#5D4037">6</text><path d="M250 100 L340 100" stroke="#C4952A" stroke-width="2.5" marker-end="url(#arr)"/><rect x="360" y="60" width="280" height="100" rx="12" fill="#fff" stroke="#C4952A" stroke-width="2"/><text x="500" y="95" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#5D4037" font-weight="700">赌场 3</text><rect x="430" y="105" width="32" height="32" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><text x="446.0" y="128.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#5D4037">3</text><rect x="470" y="105" width="32" height="32" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><text x="486.0" y="128.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#5D4037">3</text><rect x="510" y="105" width="32" height="32" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><text x="526.0" y="128.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#5D4037">3</text><text x="360" y="200" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">选点数 3：三颗 3 全部进入 3 号赌场</text>
-  <text x="360" y="218" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Pick face 3: every 3 goes to casino 3</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 335" role="img" aria-labelledby="title description">
+  <title id="title">同一点数全部放进该赌场 / All dice of one face go</title>
+  <desc id="description">选 3 点则三颗 3 都进 3 号赌场 / Choose 3: every 3 goes to casino 3</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="333" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">同一点数全部放进该赌场</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">All dice of one face go</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="40" y="80" width="42" height="42" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <text xmlns="http://www.w3.org/2000/svg" x="61.0" y="108.0" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#5d4037">3</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="90" y="80" width="42" height="42" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <text xmlns="http://www.w3.org/2000/svg" x="111.0" y="108.0" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#5d4037">3</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="140" y="80" width="42" height="42" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <text xmlns="http://www.w3.org/2000/svg" x="161.0" y="108.0" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#5d4037">3</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="190" y="80" width="42" height="42" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <text xmlns="http://www.w3.org/2000/svg" x="211.0" y="108.0" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#5d4037">5</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="240" y="80" width="42" height="42" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <text xmlns="http://www.w3.org/2000/svg" x="261.0" y="108.0" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#5d4037">6</text>
+    <path xmlns="http://www.w3.org/2000/svg" d="M250 100 L340 100" stroke="#79561a" stroke-width="2.5" marker-end="url(#arr)" stroke-linejoin="round" stroke-linecap="round" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="360" y="60" width="280" height="100" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="500" y="95" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#5d4037" font-weight="700">赌场 3</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="430" y="105" width="32" height="32" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <text xmlns="http://www.w3.org/2000/svg" x="446.0" y="128.0" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#5d4037">3</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="470" y="105" width="32" height="32" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <text xmlns="http://www.w3.org/2000/svg" x="486.0" y="128.0" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#5d4037">3</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="510" y="105" width="32" height="32" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <text xmlns="http://www.w3.org/2000/svg" x="526.0" y="128.0" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#5d4037">3</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="200" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">选点数 3：三颗 3 全部进入 3 号赌场</text>
+
+    </g>
+    <path d="M26 264L694 264" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="288" fill="#3e2723" font-size="20">选 3 点则三颗 3 都进 3 号赌场</text>
+    <text x="27" y="314" fill="#5d4037" font-size="18">Choose 3: every 3 goes to casino 3</text>
+  </g>
+</svg>

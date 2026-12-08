@@ -1,8 +1,36 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Two groups act at once / 两组同时行动</text>
-<circle cx="120" cy="70" r="6.6" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><path d="M108.0 96.0 Q120 76.0 132.0 96.0 Z" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><circle cx="170" cy="70" r="6.6" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><path d="M158.0 96.0 Q170 76.0 182.0 96.0 Z" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><circle cx="220" cy="70" r="6.6" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><path d="M208.0 96.0 Q220 76.0 232.0 96.0 Z" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><text x="170" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">A 组</text><circle cx="420" cy="70" r="6.6" fill="#1565C0" stroke="#5D4037" stroke-width="1"/><path d="M408.0 96.0 Q420 76.0 432.0 96.0 Z" fill="#1565C0" stroke="#5D4037" stroke-width="1"/><circle cx="470" cy="70" r="6.6" fill="#1565C0" stroke="#5D4037" stroke-width="1"/><path d="M458.0 96.0 Q470 76.0 482.0 96.0 Z" fill="#1565C0" stroke="#5D4037" stroke-width="1"/><circle cx="520" cy="70" r="6.6" fill="#1565C0" stroke="#5D4037" stroke-width="1"/><path d="M508.0 96.0 Q520 76.0 532.0 96.0 Z" fill="#1565C0" stroke="#5D4037" stroke-width="1"/><circle cx="570" cy="70" r="6.6" fill="#1565C0" stroke="#5D4037" stroke-width="1"/><path d="M558.0 96.0 Q570 76.0 582.0 96.0 Z" fill="#1565C0" stroke="#5D4037" stroke-width="1"/><text x="495" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">B 组</text><text x="360" y="160" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">每组各有一人同时做回合</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">群鸟模式把 6–7 人分成两组，每组一人同时行动</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Flock splits 6–7 players into two groups who take turns at the same time</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 387" role="img" aria-labelledby="title description">
+  <title id="title">两组同时行动 / Two groups act at once</title>
+  <desc id="description">群鸟模式把 6–7 人分成两组，每组一人同时行动 / Flock splits 6–7 players into two groups who take turns at the same time</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="385" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">两组同时行动</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Two groups act at once</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <circle xmlns="http://www.w3.org/2000/svg" cx="120" cy="70" r="6.6" fill="#79561a" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M108.0 96.0 Q120 76.0 132.0 96.0 Z" fill="#79561a" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="70" r="6.6" fill="#79561a" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M158.0 96.0 Q170 76.0 182.0 96.0 Z" fill="#79561a" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="220" cy="70" r="6.6" fill="#79561a" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M208.0 96.0 Q220 76.0 232.0 96.0 Z" fill="#79561a" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="170" y="125" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">A 组</text>
+    <circle xmlns="http://www.w3.org/2000/svg" cx="420" cy="70" r="6.6" fill="#1565C0" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M408.0 96.0 Q420 76.0 432.0 96.0 Z" fill="#1565C0" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="470" cy="70" r="6.6" fill="#1565C0" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M458.0 96.0 Q470 76.0 482.0 96.0 Z" fill="#1565C0" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="520" cy="70" r="6.6" fill="#1565C0" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M508.0 96.0 Q520 76.0 532.0 96.0 Z" fill="#1565C0" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <circle xmlns="http://www.w3.org/2000/svg" cx="570" cy="70" r="6.6" fill="#1565C0" stroke="#5d4037" stroke-width="1" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M558.0 96.0 Q570 76.0 582.0 96.0 Z" fill="#1565C0" stroke="#5d4037" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="495" y="125" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">B 组</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="160" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">每组各有一人同时做回合</text>
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">群鸟模式把 6–7 人分成两组，每组一人同时行动</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">Flock splits 6–7 players into two groups who take turns at the same</text>
+    <text x="27" y="366" fill="#5d4037" font-size="18">time</text>
+  </g>
 </svg>

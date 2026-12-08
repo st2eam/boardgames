@@ -1,7 +1,46 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img">
-  <rect width="720" height="260" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Boats move by the dice / 船按骰子走格子</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="40" y="70" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5D4037">人参</text><rect x="100" y="50" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="170" y="50" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="240" y="50" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="310" y="50" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="380" y="50" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="450" y="50" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="100" y="50" width="60" height="32" rx="4" fill="#C4952A" stroke="#5D4037"/><text x="40" y="115" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5D4037">玉石</text><rect x="100" y="95" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="170" y="95" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="240" y="95" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="310" y="95" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="380" y="95" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="450" y="95" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="170" y="95" width="60" height="32" rx="4" fill="#C4952A" stroke="#5D4037"/><text x="40" y="160" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5D4037">丝绸</text><rect x="100" y="140" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="170" y="140" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="240" y="140" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="310" y="140" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="380" y="140" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="450" y="140" width="60" height="32" rx="4" fill="#fff" stroke="#5D4037"/><rect x="240" y="140" width="60" height="32" rx="4" fill="#C4952A" stroke="#5D4037"/><rect x="580" y="90" width="40" height="40" rx="8" fill="#fff" stroke="#5D4037" stroke-width="1.8"/><text x="600.0" y="117.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#5D4037">3</text><text x="360" y="210" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">掷出几，对应货物的船就走几格</text>
-  <text x="360" y="228" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">The die moves that good’s ship that many spaces</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 344" role="img" aria-labelledby="title description">
+  <title id="title">船按骰子走格子 / Boats move by the dice</title>
+  <desc id="description">骰子几点，那条货船走几格 / The die moves that cargo ship</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="342" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">船按骰子走格子</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Boats move by the dice</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <text xmlns="http://www.w3.org/2000/svg" x="40" y="70" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#5d4037">人参</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="100" y="50" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="170" y="50" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="240" y="50" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="310" y="50" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="380" y="50" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="450" y="50" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="100" y="50" width="60" height="32" rx="4" fill="#79561a" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="40" y="115" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#5d4037">玉石</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="100" y="95" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="170" y="95" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="240" y="95" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="310" y="95" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="380" y="95" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="450" y="95" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="170" y="95" width="60" height="32" rx="4" fill="#79561a" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="40" y="160" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#5d4037">丝绸</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="100" y="140" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="170" y="140" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="240" y="140" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="310" y="140" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="380" y="140" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="450" y="140" width="60" height="32" rx="4" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="240" y="140" width="60" height="32" rx="4" fill="#79561a" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="580" y="90" width="40" height="40" rx="8" fill="#fffdf7" stroke="#5d4037" stroke-width="1.8" />
+    <text xmlns="http://www.w3.org/2000/svg" x="600.0" y="117.0" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#5d4037">3</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="210" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">掷出几，对应货物的船就走几格</text>
+
+    </g>
+    <path d="M26 273L694 273" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="297" fill="#3e2723" font-size="20">骰子几点，那条货船走几格</text>
+    <text x="27" y="323" fill="#5d4037" font-size="18">The die moves that cargo ship</text>
+  </g>
+</svg>

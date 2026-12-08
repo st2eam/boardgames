@@ -1,30 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="title desc">
-  <title id="title">Round two interception order / 第二轮起的截获顺序</title>
-  <desc id="desc">The Encryptor gives clues. The opposing team guesses the code first, then the owning team guesses its code before both answers are revealed.</desc>
-  <rect width="720" height="280" rx="24" fill="#FAFAF5"/>
-  <text x="360" y="34" text-anchor="middle" fill="#5D4037" font-family="Georgia, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700">Round 2+ / 第 2 轮起</text>
-  <g font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-labelledby="title description">
+  <title id="title">第 2 轮起 / Round 2+</title>
+  <desc id="description">从第二轮开始，对手先尝试截获；随后密码所属队伍再解读自己的线索 / From round two onward, opponents try to intercept first; then the owning team decodes its own clues</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="370" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">第 2 轮起</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Round 2+</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <g xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" text-anchor="middle">
     <g transform="translate(42 84)">
-      <rect width="150" height="100" rx="15" fill="#fff" stroke="#5D4037" stroke-width="3"/>
-      <text x="75" y="39" fill="#5D4037" font-weight="700">Encryptor clues</text>
-      <text x="75" y="62" fill="#5D4037">加密员给线索</text>
-      <text x="75" y="84" fill="#8D6E63" font-size="13">public / 公开</text>
+      <rect width="150" height="100" rx="10" fill="#fffdf7" stroke="#5d4037" stroke-width="1.5" />
+      <text x="75" y="39" fill="#5d4037" font-weight="700">Encryptor clues</text>
+      <text x="75" y="62" fill="#5d4037">加密员给线索</text>
+      <text x="75" y="84" fill="#735448" font-size="15">public / 公开</text>
     </g>
     <g transform="translate(286 84)">
-      <rect width="150" height="100" rx="15" fill="#fff" stroke="#C4952A" stroke-width="4"/>
-      <text x="75" y="34" fill="#5D4037" font-weight="700">Opponents first</text>
-      <text x="75" y="57" fill="#5D4037">对手先截获</text>
-      <text x="75" y="80" fill="#8D6E63" font-size="13">secret guess / 秘密猜测</text>
+      <rect width="150" height="100" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+      <text x="75" y="34" fill="#5d4037" font-weight="700">Opponents first</text>
+      <text x="75" y="57" fill="#5d4037">对手先截获</text>
+      <text x="75" y="80" fill="#735448" font-size="15">secret guess / 秘密猜测</text>
     </g>
     <g transform="translate(528 84)">
-      <rect width="150" height="100" rx="15" fill="#fff" stroke="#5D4037" stroke-width="3"/>
-      <text x="75" y="34" fill="#5D4037" font-weight="700">Own team decodes</text>
-      <text x="75" y="57" fill="#5D4037">己方再解读</text>
-      <text x="75" y="80" fill="#8D6E63" font-size="13">reveal both / 同时揭晓</text>
+      <rect width="150" height="100" rx="10" fill="#fffdf7" stroke="#5d4037" stroke-width="1.5" />
+      <text x="75" y="34" fill="#5d4037" font-weight="700">Own team decodes</text>
+      <text x="75" y="57" fill="#5d4037">己方再解读</text>
+      <text x="75" y="80" fill="#735448" font-size="15">reveal both / 同时揭晓</text>
     </g>
   </g>
-  <path d="M204 134h57M448 134h57" stroke="#C4952A" stroke-width="7" stroke-linecap="round"/>
-  <path d="m250 119 19 15-19 15M494 119l19 15-19 15" fill="none" stroke="#C4952A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="360" y="232" text-anchor="middle" fill="#8D6E63" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15">Past clues reveal the map / 历史线索逐渐暴露对应关系</text>
-  <text x="360" y="258" text-anchor="middle" fill="#5D4037" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700">Interception and own error can coexist / 截获成功和己方失误可同时发生</text>
+
+    <path xmlns="http://www.w3.org/2000/svg" d="M204 134h57M448 134h57" stroke="#79561a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+    <path xmlns="http://www.w3.org/2000/svg" d="m250 119 19 15-19 15M494 119l19 15-19 15" fill="none" stroke="#79561a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+    </g>
+    <path d="M26 277L694 277" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="301" fill="#3e2723" font-size="20">从第二轮开始，对手先尝试截获；随后密码所属队伍再解读自己的线索</text>
+    <text x="27" y="327" fill="#5d4037" font-size="18">From round two onward, opponents try to intercept first; then the</text>
+    <text x="27" y="351" fill="#5d4037" font-size="18">owning team decodes its own clues</text>
+  </g>
 </svg>

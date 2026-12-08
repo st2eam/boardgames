@@ -163,7 +163,7 @@ Dora don't count as yaku but add +1 han each.
 <!-- rule-section: scoring-system -->
 ## Scoring System
 
-![Han from yaku plus dora, times fu; mangan and up are capped](/images/rules/riichi-mahjong/scoring.svg)
+![Basic points are fu times 2 to the power of han plus 2; limits apply at mangan and higher](/images/rules/riichi-mahjong/scoring.svg)
 <!-- rule-section: basic-formula -->
 ### Basic Formula
 
@@ -429,7 +429,7 @@ Jump directly to the rule topic you need.
   - Tsumo (dealer): others each pay 1/3
   - Tsumo (non-dealer): dealer 1/2, others 1/4
 
-  ![Han from yaku plus dora, times fu; mangan and up are capped](/images/rules/riichi-mahjong/scoring.svg)
+  ![Basic points are fu times 2 to the power of han plus 2; limits apply at mangan and higher](/images/rules/riichi-mahjong/scoring.svg)
 
   Related topics: 
   - [Strategy](#flow-strategy)

@@ -1,8 +1,29 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Fixed China map / 固定中国地图</text>
-<polygon points="80,80 200,55 320,90 300,160 140,170" fill="#C5E1A5" stroke="#2E7D32" stroke-width="2"/><polygon points="160,90 147,106 173,106" fill="#C4952A" stroke="#5D4037"/><rect x="150" y="106" width="20" height="11" fill="#C4952A" stroke="#5D4037"/><polygon points="240,100 227,116 253,116" fill="#5D4037" stroke="#5D4037"/><rect x="230" y="116" width="20" height="11" fill="#5D4037" stroke="#5D4037"/><text x="200" y="190" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">指定建造点</text><line x1="400" y1="70" x2="620" y2="70" stroke="#C62828" stroke-width="6"/><line x1="400" y1="70" x2="480" y2="140" stroke="#C62828" stroke-width="6"/><line x1="620" y1="70" x2="560" y2="150" stroke="#C62828" stroke-width="6"/><text x="510" y="175" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">红线商路，不是港口</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">用地图上印好的中国地形；房子只能放标记点；红线商路取代港口</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Fixed China map, marked building sites, red trade routes instead of harbors</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 387" role="img" aria-labelledby="title description">
+  <title id="title">固定中国地图 / Fixed China map</title>
+  <desc id="description">固定中国地图、指定建造点，红线商路取代港口 / Fixed China map, marked building sites, and red trade routes instead of harbors</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="385" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">固定中国地图</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Fixed China map</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <polygon xmlns="http://www.w3.org/2000/svg" points="80,80 200,55 320,90 300,160 140,170" fill="#C5E1A5" stroke="#34604b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon xmlns="http://www.w3.org/2000/svg" points="160,90 147,106 173,106" fill="#79561a" stroke="#5d4037" stroke-linejoin="round" stroke-linecap="round" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="150" y="106" width="20" height="11" fill="#79561a" stroke="#5d4037" />
+    <polygon xmlns="http://www.w3.org/2000/svg" points="240,100 227,116 253,116" fill="#5d4037" stroke="#5d4037" stroke-linejoin="round" stroke-linecap="round" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="230" y="116" width="20" height="11" fill="#5d4037" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="200" y="190" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">指定建造点</text>
+    <line xmlns="http://www.w3.org/2000/svg" x1="400" y1="70" x2="620" y2="70" stroke="#C62828" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+    <line xmlns="http://www.w3.org/2000/svg" x1="400" y1="70" x2="480" y2="140" stroke="#C62828" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+    <line xmlns="http://www.w3.org/2000/svg" x1="620" y1="70" x2="560" y2="150" stroke="#C62828" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+    <text xmlns="http://www.w3.org/2000/svg" x="510" y="175" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">红线商路，不是港口</text>
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">固定中国地图、指定建造点，红线商路取代港口</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">Fixed China map, marked building sites, and red trade routes instead of</text>
+    <text x="27" y="366" fill="#5d4037" font-size="18">harbors</text>
+  </g>
 </svg>

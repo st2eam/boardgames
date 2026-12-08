@@ -1,8 +1,29 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Pay, follow icons, race / 付钱、跟图标、抢目标</text>
-<circle cx="100" cy="90" r="12" fill="#F9A825" stroke="#5D4037" stroke-width="1.2"/><text x="100" y="94" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#5D4037">£</text><circle cx="128" cy="90" r="12" fill="#F9A825" stroke="#5D4037" stroke-width="1.2"/><text x="128" y="94" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#5D4037">£</text><text x="114" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">付费用</text><g><rect x="250" y="50" width="64" height="90" rx="8" fill="#fff" stroke="#C4952A" stroke-width="3"/><text x="258" y="72" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#C4952A">建</text><rect x="258" y="126" width="48" height="7" rx="2" fill="#C4952A"/></g><text x="282" y="158" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">跟卡上图标</text><rect x="430" y="55" width="200" height="80" rx="12" fill="#fff" stroke="#C4952A" stroke-width="2"/><text x="530" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">抢先达到目标</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">付钱建造、按卡上图标执行、抢先完成目标</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Pay costs, follow icons, race the goal</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 379" role="img" aria-labelledby="title description">
+  <title id="title">付钱、跟图标、抢目标 / Pay, follow icons, race</title>
+  <desc id="description">付费用、跟图标、抢目标 / Pay costs, follow icons, race the goal</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="377" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">付钱、跟图标、抢目标</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Pay, follow icons, race</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <circle xmlns="http://www.w3.org/2000/svg" cx="100" cy="90" r="12" fill="#F9A825" stroke="#5d4037" stroke-width="1.2" />
+    <text xmlns="http://www.w3.org/2000/svg" x="100" y="94" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="700" fill="#5d4037">£</text>
+    <circle xmlns="http://www.w3.org/2000/svg" cx="128" cy="90" r="12" fill="#F9A825" stroke="#5d4037" stroke-width="1.2" />
+    <text xmlns="http://www.w3.org/2000/svg" x="128" y="94" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="700" fill="#5d4037">£</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="114" y="125" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">付费用</text>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="250" y="50" width="64" height="90" rx="8" fill="#fffdf7" stroke="#79561a" stroke-width="2.2" /><path d="M257 65v-6h6 M307 125v6h-6" fill="none" stroke="#79561a" stroke-width="1.4" stroke-linecap="round" /><text x="258" y="72" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#79561a">建</text><rect x="258" y="126" width="48" height="7" rx="2" fill="#79561a" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="282" y="158" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">跟卡上图标</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="430" y="55" width="200" height="80" rx="10" fill="#fffdf7" stroke="#79561a" stroke-width="1.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="530" y="100" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">抢先达到目标</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="248" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">付钱建造、按卡上图标执行、抢先完成目标</text>
+
+    </g>
+    <path d="M26 308L694 308" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="332" fill="#3e2723" font-size="20">付费用、跟图标、抢目标</text>
+    <text x="27" y="358" fill="#5d4037" font-size="18">Pay costs, follow icons, race the goal</text>
+  </g>
 </svg>

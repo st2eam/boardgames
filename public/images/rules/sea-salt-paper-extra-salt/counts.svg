@@ -1,8 +1,26 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">New counts, same STOP / 张数变了，喊停不变</text>
-<rect x="50" y="50" width="240" height="110" rx="12" fill="#fff" stroke="#5D4037"/><text x="170" y="80" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#5D4037">张数表</text><text x="170" y="108" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">扩展后按新表数</text><g><rect x="340" y="55" width="56" height="80" rx="8" fill="#fff" stroke="#00897B" stroke-width="1.6"/><text x="348" y="77" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#00897B">蟹</text><rect x="348" y="121" width="40" height="7" rx="2" fill="#00897B"/></g><g><rect x="405" y="55" width="56" height="80" rx="8" fill="#fff" stroke="#00897B" stroke-width="1.6"/><text x="413" y="77" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#00897B">蟹</text><rect x="413" y="121" width="40" height="7" rx="2" fill="#00897B"/></g><text x="400" y="152" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">双人组仍 2 分</text><rect x="520" y="60" width="140" height="70" rx="12" fill="#fff" stroke="#C4952A" stroke-width="2"/><text x="590" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">STOP 仍可用</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">看扩展张数表；双人组仍是 2 分；满 7 仍可喊停</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Use the count table; duos still 2; STOP still works</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 363" role="img" aria-labelledby="title description">
+  <title id="title">张数变了，喊停不变 / New counts, same STOP</title>
+  <desc id="description">看张数表，组合仍是 2，喊停仍可用 / Use the count table; duos still 2; STOP still works</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="361" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">张数变了，喊停不变</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">New counts, same STOP</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="50" y="50" width="240" height="110" rx="10" fill="#fffdf7" stroke="#5d4037" stroke-width="1.5" />
+    <text xmlns="http://www.w3.org/2000/svg" x="170" y="80" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#5d4037">张数表</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="170" y="108" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">扩展后按新表数</text>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="340" y="55" width="56" height="80" rx="8" fill="#fffdf7" stroke="#00897B" stroke-width="2.2" /><path d="M347 70v-6h6 M389 120v6h-6" fill="none" stroke="#00897B" stroke-width="1.4" stroke-linecap="round" /><text x="348" y="77" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#355c59">蟹</text><rect x="348" y="121" width="40" height="7" rx="2" fill="#00897B" /></g>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="405" y="55" width="56" height="80" rx="8" fill="#fffdf7" stroke="#00897B" stroke-width="2.2" /><path d="M412 70v-6h6 M454 120v6h-6" fill="none" stroke="#00897B" stroke-width="1.4" stroke-linecap="round" /><text x="413" y="77" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#355c59">蟹</text><rect x="413" y="121" width="40" height="7" rx="2" fill="#00897B" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="400" y="152" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">双人组仍 2 分</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="520" y="60" width="140" height="70" rx="12" fill="#fffdf7" stroke="#79561a" stroke-width="2" />
+    <text xmlns="http://www.w3.org/2000/svg" x="590" y="100" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">STOP 仍可用</text>
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">看张数表，组合仍是 2，喊停仍可用</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">Use the count table; duos still 2; STOP still works</text>
+  </g>
 </svg>

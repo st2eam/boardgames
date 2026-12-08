@@ -82,6 +82,8 @@
 2. <!-- rule-item: turn-swap -->
    **换牌**
 
+   ![抽至六张；每次最多弃三张，再补至手牌上限](/images/rules/bloody-poker/draw-and-exchange.svg)
+
    按角色箭头数字换牌，弃旧抽新。
 
    - 按**角色卡箭头数字**执行对应次数，常规 3 次。
@@ -102,6 +104,8 @@
 
 4. <!-- rule-item: turn-duel -->
    **对决**
+
+   ![先比较牌型；同牌型比点数总和，再比距临时特权证](/images/rules/bloody-poker/duel-tie-break.svg)
 
    比牌型，再比点数总和。
 

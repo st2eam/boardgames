@@ -33,7 +33,7 @@ TRIO（最早在日本以 *nana* 名称发行，"nana"在日语中意为"7"）�
 <!-- rule-section: how-to-play -->
 ## 游戏流程
 
-![手里有 7 才能问别人要 7](/images/rules/trio/ask-rank.svg)
+![手牌保持排序，只能翻最小或最大的一张](/images/rules/trio/ask-rank.svg)
 玩家按顺时针轮流行动。在你的回合中，你**逐张**翻开卡牌，尝试找到三张相同数字的牌。
 <!-- rule-section: revealing-cards -->
 ### 翻开卡牌
@@ -266,7 +266,7 @@ TRIO（最早在日本以 *nana* 名称发行，"nana"在日语中意为"7"）�
   - 辣味模式：队伍合计 2 组相连三条
   - 7 的三条：仍然即刻获胜
 
-  ![手里有 7 才能问别人要 7](/images/rules/trio/ask-rank.svg)
+  ![手牌保持排序，只能翻最小或最大的一张](/images/rules/trio/ask-rank.svg)
 
   相关主题：
   - [策略提示](#flow-strategy)

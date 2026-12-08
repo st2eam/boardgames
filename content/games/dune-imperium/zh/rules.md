@@ -10,8 +10,6 @@
 
 你带领一支大贵族家族争夺厄拉科斯。通过阵营结盟、高阶议会、冲突奖励和终局阴谋牌获得**胜利点**。有人达到 10 分后仍完成这一轮，最高分获胜。
 
-![一图看懂：特工、揭示、冲突、轮末与 10 分终局](/images/rules/dune-imperium/round-at-a-glance.png)
-
 <!-- rule-section: components -->
 ## 配件
 

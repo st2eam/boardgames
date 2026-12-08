@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="title"><title id="title">Combat strength from troops and swords</title><rect width="720" height="260" fill="#FAFAF5"/><g font-family="Georgia,serif" text-anchor="middle" fill="#5D4037"><text x="360" y="34" font-size="24">Combat Strength</text><g fill="#fff" stroke="#8D6E63" stroke-width="3"><rect x="45" y="80" width="180" height="115" rx="12"/><rect x="270" y="80" width="180" height="115" rx="12"/><rect x="495" y="80" width="180" height="115" rx="12"/></g><g font-size="22"><text x="135" y="120">TROOPS</text><text x="135" y="160">● ● ● = 3</text><text x="360" y="120">REVEALED</text><text x="360" y="160">⚔ ⚔ = 2</text><text x="585" y="120">TOTAL</text><text x="585" y="160">5 → REWARD</text></g></g><path d="M230 138h32m-12-11 12 11-12 11M455 138h32m-12-11 12 11-12 11" stroke="#C4952A" stroke-width="5" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title description">
+  <title id="title">冲突比较战力 / Compare combat strength</title>
+  <desc id="description">投入的部队、揭示的剑与允许的效果共同决定战力。 / Deployed troops, revealed swords and legal effects determine strength.</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="318" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="26" y="37" fill="#3e2723" font-size="27" font-weight="700">冲突比较战力</text>
+    <text x="26" y="65" fill="#5d4037" font-size="20">Compare combat strength</text>
+    <path d="M26 77L694 77" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <path d="M26 255L694 255" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="26" y="282" fill="#3e2723" font-size="20" font-weight="700">投入的部队、揭示的剑与允许的效果共同决定战力。</text>
+    <text x="26" y="306" fill="#5d4037" font-size="18">Deployed troops, revealed swords and legal effects determine strength.</text>
+    <path d="M94 125l13 8v15l-13 7l-13-7v-15Z" fill="#dfece8" stroke="#355c59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M81 133l13 8l13-8 M94 141v14" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M144 125l13 8v15l-13 7l-13-7v-15Z" fill="#dfece8" stroke="#355c59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M131 133l13 8l13-8 M144 141v14" fill="none" stroke="#355c59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="119" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">已投入部队</text>
+    <text x="119" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Committed troops</text>
+    <path d="M198 139L280 139" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <rect x="335" y="105" width="50" height="65" rx="7" fill="#fffdf7" stroke="#3e2723" stroke-width="2"/>
+    <path d="M344 114L356 114" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <rect x="348" y="128" width="24" height="21" rx="3" fill="none" stroke="#3e2723" stroke-width="1.8"/>
+    <path d="M364 161L376 161" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+    <path d="M347 149L368 123l9-3l-2 9l-22 24 M345 142l13 12 M347 150l-7 8" fill="#dfece8" stroke="#355c59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="360" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">揭示的剑</text>
+    <text x="360" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Revealed swords</text>
+    <path d="M439 139L520 139" fill="none" stroke="#79561a" stroke-width="3" stroke-linecap="round" marker-end="url(#tip)"/>
+    <rect x="539" y="113" width="122" height="53" rx="7" fill="#f5e8ce" stroke="#79561a" stroke-width="2"/>
+    <circle cx="600" cy="139" r="15" fill="#fffdf7" stroke="#79561a" stroke-width="2"/>
+    <text x="600" y="211" fill="#3e2723" font-size="22" font-weight="700" text-anchor="middle">按战力发奖励</text>
+    <text x="600" y="236" fill="#5d4037" font-size="18" text-anchor="middle">Rank and reward</text>
+  </g>
+</svg>

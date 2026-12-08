@@ -1,9 +1,38 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img">
-<rect width="720" height="260" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Three in a line become a trek / 三个符号连成线就走线</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<rect x="80" y="40" width="60" height="48" rx="6" fill="#fff" stroke="#5D4037"/><rect x="150" y="40" width="60" height="48" rx="6" fill="#fff" stroke="#5D4037"/><rect x="220" y="40" width="60" height="48" rx="6" fill="#fff" stroke="#5D4037"/><rect x="80" y="95" width="60" height="48" rx="6" fill="#fff" stroke="#5D4037"/><text x="110" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#C4952A">▲</text><rect x="150" y="95" width="60" height="48" rx="6" fill="#fff" stroke="#5D4037"/><text x="180" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#C4952A">▲</text><rect x="220" y="95" width="60" height="48" rx="6" fill="#fff" stroke="#5D4037"/><text x="250" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#C4952A">▲</text><rect x="80" y="150" width="60" height="48" rx="6" fill="#fff" stroke="#5D4037"/><rect x="150" y="150" width="60" height="48" rx="6" fill="#fff" stroke="#5D4037"/><rect x="220" y="150" width="60" height="48" rx="6" fill="#fff" stroke="#5D4037"/><text x="500" y="90" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">横着三个 ▲</text>
-  <text x="500" y="108" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Three ▲ in a row</text><text x="500" y="120" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">放上篝火开始计分</text>
-  <text x="500" y="138" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Place a campfire and score</text><text x="360" y="215" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">连成线的那一趟按旁边空位计分</text>
-  <text x="360" y="233" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">The trek scores empty spaces beside the line</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 349" role="img" aria-labelledby="title description">
+  <title id="title">三个符号连成线就走线 / Three in a line become a trek</title>
+  <desc id="description">三个相同符号连线就开始走线 / Three matching symbols start a trek</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="347" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">三个符号连成线就走线</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Three in a line become a trek</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="40" width="60" height="48" rx="6" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="150" y="40" width="60" height="48" rx="6" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="220" y="40" width="60" height="48" rx="6" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="95" width="60" height="48" rx="6" fill="#fffdf7" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="110" y="125" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#79561a">▲</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="150" y="95" width="60" height="48" rx="6" fill="#fffdf7" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="180" y="125" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#79561a">▲</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="220" y="95" width="60" height="48" rx="6" fill="#fffdf7" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="250" y="125" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" fill="#79561a">▲</text>
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="150" width="60" height="48" rx="6" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="150" y="150" width="60" height="48" rx="6" fill="#fffdf7" stroke="#5d4037" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="220" y="150" width="60" height="48" rx="6" fill="#fffdf7" stroke="#5d4037" />
+    <text xmlns="http://www.w3.org/2000/svg" x="500" y="90" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">横着三个 ▲</text>
+
+    <text xmlns="http://www.w3.org/2000/svg" x="500" y="108" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">Three ▲ in a row</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="500" y="138" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">放上篝火开始计分</text>
+
+    <text xmlns="http://www.w3.org/2000/svg" x="500" y="158" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">Place a campfire and score</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="215" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">连成线的那一趟按旁边空位计分</text>
+
+    </g>
+    <path d="M26 278L694 278" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="302" fill="#3e2723" font-size="20">三个相同符号连线就开始走线</text>
+    <text x="27" y="328" fill="#5d4037" font-size="18">Three matching symbols start a trek</text>
+  </g>
+</svg>

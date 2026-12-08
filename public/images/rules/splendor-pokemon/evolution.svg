@@ -1,8 +1,29 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Evolve at end of turn / 回合结束才进化</text>
-<g><rect x="70" y="50" width="70" height="90" rx="8" fill="#fff" stroke="#C62828" stroke-width="1.6"/><text x="78" y="72" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#C62828">喷火</text><rect x="78" y="126" width="54" height="7" rx="2" fill="#C62828"/></g><rect x="88" y="100" width="14" height="14" rx="3" fill="#C62828" stroke="#5D4037" stroke-width="1"/><rect x="108" y="100" width="14" height="14" rx="3" fill="#C62828" stroke="#5D4037" stroke-width="1"/><text x="105" y="158" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">永久奖励够了</text><path d="M170 95 L230 95" stroke="#C4952A" stroke-width="2.5" marker-end="url(#arr)"/><g><rect x="250" y="45" width="76" height="100" rx="8" fill="#fff" stroke="#C4952A" stroke-width="3"/><text x="258" y="67" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#C4952A">超喷</text><rect x="258" y="131" width="60" height="7" rx="2" fill="#C4952A"/></g><text x="288" y="162" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">进化</text><path d="M350 95 L410 95" stroke="#C4952A" stroke-width="2.5" marker-end="url(#arr)"/><g><rect x="430" y="55" width="70" height="90" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="438" y="65" width="54" height="70" rx="4" fill="#D7CCC8"/></g><text x="465" y="162" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">旧卡垫到训练家下</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">回合结束才能用永久奖励进化；旧宝可梦垫到训练家板下</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">End of turn: evolve with bonuses only; old Pokémon goes under the Trainer tile</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 387" role="img" aria-labelledby="title description">
+  <title id="title">回合结束才进化 / Evolve at end of turn</title>
+  <desc id="description">回合结束可用永久奖励进化，旧宝可梦垫到训练家板下 / End of turn: evolve with bonuses only; old Pokémon goes under the Trainer tile</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="385" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">回合结束才进化</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Evolve at end of turn</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="70" y="50" width="70" height="90" rx="8" fill="#fffdf7" stroke="#C62828" stroke-width="2.2" /><path d="M77 65v-6h6 M133 125v6h-6" fill="none" stroke="#C62828" stroke-width="1.4" stroke-linecap="round" /><text x="78" y="72" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#902f24">喷火</text><rect x="78" y="126" width="54" height="7" rx="2" fill="#C62828" /></g>
+    <rect xmlns="http://www.w3.org/2000/svg" x="88" y="100" width="14" height="14" rx="3" fill="#C62828" stroke="#5d4037" stroke-width="1" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="108" y="100" width="14" height="14" rx="3" fill="#C62828" stroke="#5d4037" stroke-width="1" />
+    <text xmlns="http://www.w3.org/2000/svg" x="105" y="158" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">永久奖励够了</text>
+    <path xmlns="http://www.w3.org/2000/svg" d="M170 95 L230 95" stroke="#79561a" stroke-width="2.5" marker-end="url(#arr)" stroke-linejoin="round" stroke-linecap="round" />
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="250" y="45" width="76" height="100" rx="8" fill="#fffdf7" stroke="#79561a" stroke-width="2.2" /><path d="M257 60v-6h6 M319 130v6h-6" fill="none" stroke="#79561a" stroke-width="1.4" stroke-linecap="round" /><text x="258" y="67" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#79561a">超喷</text><rect x="258" y="131" width="60" height="7" rx="2" fill="#79561a" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="288" y="162" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">进化</text>
+    <path xmlns="http://www.w3.org/2000/svg" d="M350 95 L410 95" stroke="#79561a" stroke-width="2.5" marker-end="url(#arr)" stroke-linejoin="round" stroke-linecap="round" />
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="430" y="55" width="70" height="90" rx="8" fill="#f0e5d8" stroke="#5d4037" stroke-width="2.2" /><path d="M437 70v-6h6 M493 130v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="438" y="65" width="54" height="70" rx="8" fill="#d7c6ac" stroke-width="2.2" /><path d="M445 80v-6h6 M485 120v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="465" y="162" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">旧卡垫到训练家下</text>
+    </g>
+    <path d="M26 292L694 292" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="316" fill="#3e2723" font-size="20">回合结束可用永久奖励进化，旧宝可梦垫到训练家板下</text>
+    <text x="27" y="342" fill="#5d4037" font-size="18">End of turn: evolve with bonuses only; old Pokémon goes under the</text>
+    <text x="27" y="366" fill="#5d4037" font-size="18">Trainer tile</text>
+  </g>
 </svg>

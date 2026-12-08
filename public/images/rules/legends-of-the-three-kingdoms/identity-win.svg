@@ -1,8 +1,29 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img">
-<rect width="720" height="290" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Hidden identities / 身份盖着</text>
-<g><rect x="50" y="50" width="70" height="100" rx="8" fill="#fff" stroke="#C4952A" stroke-width="3"/><text x="58" y="72" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#C4952A">主</text><rect x="58" y="136" width="54" height="7" rx="2" fill="#C4952A"/></g><text x="85" y="168" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">主公开</text><g><rect x="160" y="60" width="56" height="80" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="168" y="70" width="40" height="60" rx="4" fill="#D7CCC8"/></g><g><rect x="230" y="60" width="56" height="80" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="238" y="70" width="40" height="60" rx="4" fill="#D7CCC8"/></g><text x="223" y="160" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">忠 / 反 盖着</text><g><rect x="360" y="60" width="56" height="80" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="368" y="70" width="40" height="60" rx="4" fill="#D7CCC8"/></g><text x="388" y="160" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">内奸盖着</text><text x="560" y="90" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">主忠 vs 反贼</text><text x="560" y="112" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">内奸独自获胜</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">主公亮出；忠臣与反贼对打；内奸要最后一个独活</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Monarch is public; loyalists vs rebels; the traitor wins alone</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 379" role="img" aria-labelledby="title description">
+  <title id="title">身份盖着 / Hidden identities</title>
+  <desc id="description">主公忠臣对反贼，内奸独自获胜 / Monarch and loyalists vs rebels; traitor wins alone</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="377" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">身份盖着</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Hidden identities</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="50" y="50" width="70" height="100" rx="8" fill="#fffdf7" stroke="#79561a" stroke-width="2.2" /><path d="M57 65v-6h6 M113 135v6h-6" fill="none" stroke="#79561a" stroke-width="1.4" stroke-linecap="round" /><text x="58" y="72" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#79561a">主</text><rect x="58" y="136" width="54" height="7" rx="2" fill="#79561a" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="85" y="168" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">主公开</text>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="160" y="60" width="56" height="80" rx="8" fill="#f0e5d8" stroke="#5d4037" stroke-width="2.2" /><path d="M167 75v-6h6 M209 125v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="168" y="70" width="40" height="60" rx="8" fill="#d7c6ac" stroke-width="2.2" /><path d="M175 85v-6h6 M201 115v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /></g>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="230" y="60" width="56" height="80" rx="8" fill="#f0e5d8" stroke="#5d4037" stroke-width="2.2" /><path d="M237 75v-6h6 M279 125v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="238" y="70" width="40" height="60" rx="8" fill="#d7c6ac" stroke-width="2.2" /><path d="M245 85v-6h6 M271 115v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="223" y="160" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">忠 / 反 盖着</text>
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="360" y="60" width="56" height="80" rx="8" fill="#f0e5d8" stroke="#5d4037" stroke-width="2.2" /><path d="M367 75v-6h6 M409 125v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /><rect x="368" y="70" width="40" height="60" rx="8" fill="#d7c6ac" stroke-width="2.2" /><path d="M375 85v-6h6 M401 115v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="388" y="160" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="16" fill="#735448">内奸盖着</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="560" y="90" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">主忠 vs 反贼</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="560" y="112" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#735448">内奸独自获胜</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="248" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">主公亮出；忠臣与反贼对打；内奸要最后一个独活</text>
+
+    </g>
+    <path d="M26 308L694 308" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="332" fill="#3e2723" font-size="20">主公忠臣对反贼，内奸独自获胜</text>
+    <text x="27" y="358" fill="#5d4037" font-size="18">Monarch and loyalists vs rebels; traitor wins alone</text>
+  </g>
 </svg>

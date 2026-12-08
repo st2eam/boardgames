@@ -163,7 +163,7 @@
 <!-- rule-section: scoring-system -->
 ## 计分系统
 
-![番来自役种和宝牌，再乘符；满贯起固定点](/images/rules/riichi-mahjong/scoring.svg)
+![基本点为符数乘以 2 的（番数加 2）次方；满贯起按档](/images/rules/riichi-mahjong/scoring.svg)
 <!-- rule-section: basic-formula -->
 ### 基本公式
 
@@ -429,7 +429,7 @@
   - 自摸（庄家）：三家各付 1/3
   - 自摸（闲家）：庄家付 1/2，另两闲各付 1/4
 
-  ![番来自役种和宝牌，再乘符；满贯起固定点](/images/rules/riichi-mahjong/scoring.svg)
+  ![基本点为符数乘以 2 的（番数加 2）次方；满贯起按档](/images/rules/riichi-mahjong/scoring.svg)
 
   相关主题：
   - [策略指导](#flow-strategy)

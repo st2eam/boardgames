@@ -1,7 +1,31 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img">
-  <rect width="720" height="260" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Remember two cards / 开局只看自己的两张</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<rect x="80" y="70" width="52" height="74" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="88" y="80" width="36" height="54" rx="4" fill="#D7CCC8"/><g><rect x="160" y="70" width="52" height="74" rx="8" fill="#fff" stroke="#C4952A" stroke-width="3"/><text x="168" y="92" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#1565C0">4</text><rect x="168" y="130" width="36" height="7" rx="2" fill="#1565C0"/></g><rect x="240" y="70" width="52" height="74" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="248" y="80" width="36" height="54" rx="4" fill="#D7CCC8"/><g><rect x="320" y="70" width="52" height="74" rx="8" fill="#fff" stroke="#C4952A" stroke-width="3"/><text x="328" y="92" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#5D4037">K</text><rect x="328" y="130" width="36" height="7" rx="2" fill="#5D4037"/></g><text x="226" y="175" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5D4037">开局翻看外侧两张，再盖回去</text><text x="360" y="215" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">其余两张永远盲着，直到用能力看或换</text>
-  <text x="360" y="233" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">The other two stay secret until a peek or swap</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 349" role="img" aria-labelledby="title description">
+  <title id="title">开局只看自己的两张 / Remember two cards</title>
+  <desc id="description">开局只看外侧两张，中间两张是盲的 / Peek the two outer cards; the middle two stay blind</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="347" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">开局只看自己的两张</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Remember two cards</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <defs xmlns="http://www.w3.org/2000/svg"><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79561a" /></marker></defs>
+
+    <rect xmlns="http://www.w3.org/2000/svg" x="80" y="70" width="52" height="74" rx="8" fill="#f0e5d8" stroke="#5d4037" stroke-width="2.2" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M87 85v-6h6 M125 129v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="88" y="80" width="36" height="54" rx="8" fill="#d7c6ac" stroke-width="2.2" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M95 95v-6h6 M117 119v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" />
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="160" y="70" width="52" height="74" rx="8" fill="#fffdf7" stroke="#79561a" stroke-width="2.2" /><path d="M167 85v-6h6 M205 129v6h-6" fill="none" stroke="#79561a" stroke-width="1.4" stroke-linecap="round" /><text x="168" y="92" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#244e6c">4</text><rect x="168" y="130" width="36" height="7" rx="2" fill="#1565C0" /></g>
+    <rect xmlns="http://www.w3.org/2000/svg" x="240" y="70" width="52" height="74" rx="8" fill="#f0e5d8" stroke="#5d4037" stroke-width="2.2" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M247 85v-6h6 M285 129v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" />
+    <rect xmlns="http://www.w3.org/2000/svg" x="248" y="80" width="36" height="54" rx="8" fill="#d7c6ac" stroke-width="2.2" />
+    <path xmlns="http://www.w3.org/2000/svg" d="M255 95v-6h6 M277 119v6h-6" fill="none" stroke="#5d4037" stroke-width="1.4" stroke-linecap="round" />
+    <g xmlns="http://www.w3.org/2000/svg"><rect x="320" y="70" width="52" height="74" rx="8" fill="#fffdf7" stroke="#79561a" stroke-width="2.2" /><path d="M327 85v-6h6 M365 129v6h-6" fill="none" stroke="#79561a" stroke-width="1.4" stroke-linecap="round" /><text x="328" y="92" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#5d4037">K</text><rect x="328" y="130" width="36" height="7" rx="2" fill="#5d4037" /></g>
+    <text xmlns="http://www.w3.org/2000/svg" x="226" y="175" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">开局翻看外侧两张，再盖回去</text>
+    <text xmlns="http://www.w3.org/2000/svg" x="360" y="215" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" font-size="15" fill="#5d4037">其余两张永远盲着，直到用能力看或换</text>
+
+    </g>
+    <path d="M26 278L694 278" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="302" fill="#3e2723" font-size="20">开局只看外侧两张，中间两张是盲的</text>
+    <text x="27" y="328" fill="#5d4037" font-size="18">Peek the two outer cards; the middle two stay blind</text>
+  </g>
+</svg>

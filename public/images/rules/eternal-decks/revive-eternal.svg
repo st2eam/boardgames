@@ -1,9 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="title desc">
-  <title id="title">Revive an Eternal / 唤醒永恒者</title><desc id="desc">A final legal card fills a Field row, revives an Eternal, and adds its deck to the active player.</desc>
-  <rect width="720" height="280" rx="20" fill="#FAFAF5"/><style>text{font-family:Georgia,'PingFang SC','Microsoft YaHei',sans-serif;fill:#5D4037}.label{font-size:16px;font-weight:700}.note{font-size:13px;fill:#8D6E63}.num{font-size:20px;font-weight:700}.card{fill:#fff;stroke:#D7CCC8;stroke-width:2}.gold{fill:#fff8e1;stroke:#C4952A;stroke-width:3}.eternal{fill:#5D4037}.white{fill:#fff;font-size:15px;font-weight:700}</style>
-  <text x="32" y="35" class="label">REVIVE AN ETERNAL / 唤醒永恒者</text><text x="32" y="57" class="note">Fill a row → gain its 8-card deck → its Curse becomes active</text>
-  <g transform="translate(34 91)"><text y="-10" class="note">1. Complete the row / 填满一行</text><rect class="card" x="0" y="0" width="62" height="74" rx="9"/><text x="24" y="44" class="num">2</text><rect class="card" x="72" y="0" width="62" height="74" rx="9"/><text x="96" y="44" class="num">5</text><rect class="gold" x="144" y="0" width="62" height="74" rx="9"/><text x="168" y="44" class="num">8</text><path d="M221 37h48" stroke="#C4952A" stroke-width="3"/><path d="m260 29 10 8-10 8" fill="none" stroke="#C4952A" stroke-width="3"/><rect class="eternal" x="280" y="-12" width="110" height="98" rx="14"/><text x="305" y="30" class="white">ETERNAL</text><text x="302" y="56" class="white">永恒者</text></g>
-  <path d="M426 128h53" stroke="#C4952A" stroke-width="3"/><path d="m470 120 10 8-10 8" fill="none" stroke="#C4952A" stroke-width="3"/>
-  <g transform="translate(504 80)"><text y="0" class="note">2. Your deck grows / 你的牌库增加</text><rect class="gold" x="0" y="16" width="120" height="44" rx="8"/><text x="28" y="44" class="label">+ 8 CARDS</text><text x="25" y="82" class="note">deck bottom / 牌库底部</text><circle cx="20" cy="118" r="17" fill="#C4952A"/><text x="12" y="124" class="white">!</text><text x="48" y="123" class="note">Curse active / 诅咒生效</text></g>
-  <text x="34" y="245" class="note">A Jewel placed on the Eternal covers its Curse. / 把宝石交给永恒者即可盖住其诅咒。</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" role="img" aria-labelledby="title description">
+  <title id="title">唤醒永恒者 / REVIVE AN ETERNAL</title>
+  <desc id="description">合法的最后一张场地牌接到永恒者；其牌库加入该玩家，诅咒随即生效 / A legal final Field card reaches an Eternal, then its deck joins that player&#x27;s deck and its Curse becomes active</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="406" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">唤醒永恒者</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">REVIVE AN ETERNAL</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <style xmlns="http://www.w3.org/2000/svg">text{font-family:Georgia,'PingFang SC','Microsoft YaHei',sans-serif}.label{font-size:16px;font-weight:700}.note{font-size:13px;fill:#735448}.num{font-size:20px;font-weight:700}.card{fill:#fff;stroke:#D7CCC8;stroke-width:2}.gold{fill:#fff8e1;stroke:#C4952A;stroke-width:3}.eternal{fill:#5D4037}.white{fill:#fff;font-size:15px;font-weight:700}</style>
+
+    <text xmlns="http://www.w3.org/2000/svg" x="32" y="57" class="note" fill="#735448">Fill a row → gain its 8-card deck → its Curse becomes active</text>
+
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(34 91)"><text y="-10" class="note" fill="#735448">1. Complete the row / 填满一行</text><rect class="card" x="0" y="0" width="62" height="74" rx="9" /><text x="24" y="44" class="num" fill="#3e2723">2</text><rect class="card" x="72" y="0" width="62" height="74" rx="9" /><text x="96" y="44" class="num" fill="#3e2723">5</text><rect class="gold" x="144" y="0" width="62" height="74" rx="9" /><text x="168" y="44" class="num" fill="#3e2723">8</text><path d="M221 37h48" stroke="#79561a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><path d="m260 29 10 8-10 8" fill="none" stroke="#79561a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><rect class="eternal" x="280" y="-12" width="110" height="98" rx="14" /><text x="305" y="30" class="white" fill="#3e2723">ETERNAL</text><text x="302" y="56" class="white" fill="#3e2723">永恒者</text></g>
+
+    <path xmlns="http://www.w3.org/2000/svg" d="M426 128h53" stroke="#79561a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+    <path xmlns="http://www.w3.org/2000/svg" d="m470 120 10 8-10 8" fill="none" stroke="#79561a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(504 80)"><text y="0" class="note" fill="#735448">2. Your deck grows / 你的牌库增加</text><rect class="gold" x="0" y="16" width="120" height="44" rx="8" /><text x="28" y="44" class="label" fill="#3e2723">+ 8 CARDS</text><text x="25" y="82" class="note" fill="#735448">deck bottom / 牌库底部</text><circle cx="20" cy="118" r="17" fill="#79561a" /><text x="12" y="124" class="white" fill="#3e2723">!</text><text x="48" y="123" class="note" fill="#735448">Curse active / 诅咒生效</text></g>
+
+    <text xmlns="http://www.w3.org/2000/svg" x="34" y="245" class="note" fill="#735448">A Jewel placed on the Eternal covers its Curse. / 把宝石交给永恒者即可盖住其诅咒。</text>
+
+    </g>
+    <path d="M26 313L694 313" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="337" fill="#3e2723" font-size="20">合法的最后一张场地牌接到永恒者；其牌库加入该玩家，诅咒随即生效</text>
+    <text x="27" y="363" fill="#5d4037" font-size="18">A legal final Field card reaches an Eternal, then its deck joins that</text>
+    <text x="27" y="387" fill="#5d4037" font-size="18">player&#x27;s deck and its Curse becomes active</text>
+  </g>
 </svg>

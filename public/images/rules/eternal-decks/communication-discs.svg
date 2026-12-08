@@ -1,8 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="title desc">
-  <title id="title">Communication Discs / 交流圆片</title><desc id="desc">Discs show intended Field spaces without revealing the cards in a player's hand.</desc>
-  <rect width="720" height="260" rx="20" fill="#FAFAF5"/><style>text{font-family:Georgia,'PingFang SC','Microsoft YaHei',sans-serif;fill:#5D4037}.label{font-size:16px;font-weight:700}.note{font-size:13px;fill:#8D6E63}.card{fill:#fff;stroke:#D7CCC8;stroke-width:2}.slot{fill:#fff;stroke:#D7CCC8;stroke-width:2;stroke-dasharray:5 4}.disc{fill:#C4952A;stroke:#fff;stroke-width:3}</style>
-  <text x="32" y="35" class="label">COMMUNICATION DISCS / 交流圆片</text><text x="32" y="57" class="note">Show intent, not card details / 表达意图，不泄露牌面</text>
-  <g transform="translate(38 88)"><text y="18" class="label">FIELD / 场地</text><rect class="card" x="110" y="-14" width="68" height="70" rx="10"/><rect class="card" x="190" y="-14" width="68" height="70" rx="10"/><rect class="slot" x="270" y="-14" width="68" height="70" rx="10"/><rect class="slot" x="350" y="-14" width="68" height="70" rx="10"/><rect class="slot" x="430" y="-14" width="68" height="70" rx="10"/><circle class="disc" cx="304" cy="22" r="18"/><circle class="disc" cx="464" cy="22" r="18"/><text x="282" y="27" fill="#fff" style="font-family:Georgia,'PingFang SC','Microsoft YaHei',sans-serif;font-size:13px;font-weight:700">YOU</text><text x="442" y="27" fill="#fff" style="font-family:Georgia,'PingFang SC','Microsoft YaHei',sans-serif;font-size:13px;font-weight:700">YOU</text></g>
-  <path d="M392 168c0 22-48 22-48 0" fill="none" stroke="#C4952A" stroke-width="3"/><path d="m338 161 7 9 8-8" fill="none" stroke="#C4952A" stroke-width="3"/>
-  <g transform="translate(70 190)"><text class="note">“I intend to play here.” / “我想在这里接牌。”</text><text y="27" class="note">Allowed: plans, public cards, Curses. / 可谈计划、公开牌、诅咒。</text><text y="49" class="note">Not allowed: hand colors or numbers. / 不可谈手牌颜色或数字。</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 389" role="img" aria-labelledby="title description">
+  <title id="title">交流圆片 / COMMUNICATION DISCS</title>
+  <desc id="description">交流圆片标示想接牌的位置，不直接泄露手中数字牌 / Communication Discs indicate intended spaces without revealing the Number Cards in your hand</desc>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
+  <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <rect x="1" y="1" width="718" height="387" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">交流圆片</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">COMMUNICATION DISCS</text>
+    <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
+    <style xmlns="http://www.w3.org/2000/svg">text{font-family:Georgia,'PingFang SC','Microsoft YaHei',sans-serif}.label{font-size:16px;font-weight:700}.note{font-size:13px;fill:#735448}.card{fill:#fff;stroke:#D7CCC8;stroke-width:2}.slot{fill:#fff;stroke:#D7CCC8;stroke-width:2;stroke-dasharray:5 4}.disc{fill:#C4952A;stroke:#fff;stroke-width:3}</style>
+
+    <text xmlns="http://www.w3.org/2000/svg" x="32" y="57" class="note" fill="#735448">Show intent, not card details / 表达意图，不泄露牌面</text>
+
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(38 88)"><text y="18" class="label" fill="#3e2723">FIELD / 场地</text><rect class="card" x="110" y="-14" width="68" height="70" rx="10" /><rect class="card" x="190" y="-14" width="68" height="70" rx="10" /><rect class="slot" x="270" y="-14" width="68" height="70" rx="10" /><rect class="slot" x="350" y="-14" width="68" height="70" rx="10" /><rect class="slot" x="430" y="-14" width="68" height="70" rx="10" /><circle class="disc" cx="304" cy="22" r="18" /><circle class="disc" cx="464" cy="22" r="18" /><text x="282" y="27" fill="#251910" style="font-family:Georgia,'PingFang SC','Microsoft YaHei',sans-serif;font-size:13px;font-weight:700">YOU</text><text x="442" y="27" fill="#251910" style="font-family:Georgia,'PingFang SC','Microsoft YaHei',sans-serif;font-size:13px;font-weight:700">YOU</text></g>
+
+    <path xmlns="http://www.w3.org/2000/svg" d="M392 168c0 22-48 22-48 0" fill="none" stroke="#79561a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+    <path xmlns="http://www.w3.org/2000/svg" d="m338 161 7 9 8-8" fill="none" stroke="#79561a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+
+    <g xmlns="http://www.w3.org/2000/svg" transform="translate(70 190)"><text class="note" fill="#735448">“I intend to play here.” / “我想在这里接牌。”</text><text y="27" class="note" fill="#735448">Allowed: plans, public cards, Curses. / 可谈计划、公开牌、诅咒。</text><text y="49" class="note" fill="#735448">Not allowed: hand colors or numbers. / 不可谈手牌颜色或数字。</text></g>
+
+    </g>
+    <path d="M26 294L694 294" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
+    <text x="27" y="318" fill="#3e2723" font-size="20">交流圆片标示想接牌的位置，不直接泄露手中数字牌</text>
+    <text x="27" y="344" fill="#5d4037" font-size="18">Communication Discs indicate intended spaces without revealing the</text>
+    <text x="27" y="368" fill="#5d4037" font-size="18">Number Cards in your hand</text>
+  </g>
 </svg>

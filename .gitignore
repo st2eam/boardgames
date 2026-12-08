@@ -17,6 +17,8 @@
 # next.js
 /.next/
 /out/
+/public/data/cover-thumbnails.json
+/public/images/game-thumbnails/
 
 # production
 /build

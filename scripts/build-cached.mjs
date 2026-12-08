@@ -20,7 +20,8 @@ function fileStamp(path) {
 }
 
 function isGenerated(path) {
-  return path.startsWith("public/data/") || path === "public/robots.txt" || path === "public/sitemap.xml";
+  return path.startsWith("public/data/") || path.startsWith("public/images/game-thumbnails/")
+    || path === "public/robots.txt" || path === "public/sitemap.xml";
 }
 
 function snapshotInputs() {

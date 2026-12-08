@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback, useRef } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useMemo } from "react";
 import type { GameSummary } from "@/types/game";
+import type { CatalogCover } from "@/lib/content/catalogCovers";
+import { useCatalogFilters, type SortMode } from "./useCatalogFilters";
 import { useTranslations, useLocale } from "next-intl";
 import { GameCard } from "./GameCard";
 import { GameFamilyCard } from "./GameFamilyCard";
@@ -16,18 +17,12 @@ import { motion, AnimatePresence } from "motion/react";
 
 interface Props {
   games: GameSummary[];
+  covers: Record<string, CatalogCover>;
 }
 
 type GridItem =
   | { type: "single"; game: GameSummary }
   | { type: "family"; key: string; games: GameSummary[] };
-
-export type SortMode = "english" | "chinese" | "bggRank";
-
-function parseSortMode(value: string | null): SortMode {
-  if (value === "chinese" || value === "bggRank" || value === "english") return value;
-  return "english";
-}
 
 function deriveFamilyTags(
   games: GameSummary[],
@@ -55,77 +50,24 @@ function deriveFamilyTags(
   return { enriched, familyTagSet };
 }
 
-export function GameCardGrid({ games }: Props) {
+export function GameCardGrid({ games, covers }: Props) {
   const t = useTranslations("home");
   const tc = useTranslations("common");
   const locale = useLocale();
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const skipUrlSync = useRef(true);
+  const {
+    filters: { searchQuery, selectedTags, selectedCategory, selectedPlayerCount, sortMode, sortDir },
+    updateFilters,
+  } = useCatalogFilters();
 
-  const [searchQuery, setSearchQuery] = useState(() => searchParams.get("q") ?? "");
-  const [selectedTags, setSelectedTags] = useState<Set<string>>(() => {
-    const raw = searchParams.get("tag");
-    return raw ? new Set(raw.split(",").filter(Boolean)) : new Set();
+  const setSearchQuery = (searchQuery: string) => updateFilters({ searchQuery });
+  const setSelectedCategory = (selectedCategory: string | null) => updateFilters({ selectedCategory });
+  const setSelectedPlayerCount = (selectedPlayerCount: number | null) => updateFilters({ selectedPlayerCount });
+  const setSortMode = (sortMode: SortMode) => updateFilters({ sortMode });
+  const toggleSortDir = () => updateFilters({ sortDir: sortDir === "asc" ? "desc" : "asc" });
+  const clearTags = () => updateFilters({ selectedTags: new Set() });
+  const clearFilters = () => updateFilters({
+    searchQuery: "", selectedCategory: null, selectedTags: new Set(), selectedPlayerCount: null,
   });
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(
-    () => searchParams.get("cat")
-  );
-  const [selectedPlayerCount, setSelectedPlayerCount] = useState<number | null>(() => {
-    const raw = searchParams.get("players");
-    if (!raw) return null;
-    const n = parseInt(raw, 10);
-    return Number.isFinite(n) ? n : null;
-  });
-  const [sortMode, setSortMode] = useState<SortMode>(() =>
-    parseSortMode(searchParams.get("sort"))
-  );
-  const [sortDir, setSortDir] = useState<"asc" | "desc">(() =>
-    searchParams.get("dir") === "desc" ? "desc" : "asc"
-  );
-
-  // Sync filters → URL (shareable / refresh-safe)
-  useEffect(() => {
-    if (skipUrlSync.current) {
-      skipUrlSync.current = false;
-      return;
-    }
-    const params = new URLSearchParams();
-    if (searchQuery.trim()) params.set("q", searchQuery.trim());
-    if (selectedCategory) params.set("cat", selectedCategory);
-    if (selectedTags.size > 0) {
-      params.set("tag", Array.from(selectedTags).join(","));
-    }
-    if (selectedPlayerCount !== null) {
-      params.set("players", String(selectedPlayerCount));
-    }
-    if (sortMode !== "english") params.set("sort", sortMode);
-    if (sortDir !== "asc") params.set("dir", sortDir);
-
-    const qs = params.toString();
-    const next = qs ? `${pathname}?${qs}` : pathname;
-    const current = `${pathname}${window.location.search}`;
-    if (next !== current) {
-      router.replace(next, { scroll: false });
-    }
-  }, [
-    searchQuery,
-    selectedCategory,
-    selectedTags,
-    selectedPlayerCount,
-    sortMode,
-    sortDir,
-    pathname,
-    router,
-  ]);
-
-  const clearFilters = useCallback(() => {
-    setSearchQuery("");
-    setSelectedCategory(null);
-    setSelectedTags(new Set());
-    setSelectedPlayerCount(null);
-  }, []);
 
   const hasActiveFilters =
     Boolean(searchQuery.trim()) ||
@@ -306,16 +248,15 @@ export function GameCardGrid({ games }: Props) {
   );
 
   const toggleTag = (tag: string) => {
-    setSelectedTags((prev) => {
-      const next = new Set(prev);
-      if (next.has(tag)) {
-        next.delete(tag);
-      } else {
-        next.add(tag);
-      }
-      return next;
-    });
+    const next = new Set(selectedTags);
+    if (next.has(tag)) next.delete(tag);
+    else next.add(tag);
+    updateFilters({ selectedTags: next });
   };
+
+  const priorityCover = !hasActiveFilters && sortMode === "english" && sortDir === "asc"
+    ? gridItems.find((item) => covers[item.type === "family" ? item.games[0].slug : item.game.slug])
+    : undefined;
 
   return (
     <div className="flex flex-col gap-6 lg:flex-row lg:gap-10">
@@ -398,7 +339,7 @@ export function GameCardGrid({ games }: Props) {
               BGG
             </button>
             <button
-              onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
+              onClick={toggleSortDir}
               className="cursor-pointer shrink-0 rounded-full p-1 text-stone-400 hover:bg-stone-100 hover:text-primary transition-colors"
               title={sortDir === "asc" ? "Ascending" : "Descending"}
             >
@@ -426,7 +367,7 @@ export function GameCardGrid({ games }: Props) {
             allTags={allTags}
             selectedTags={selectedTags}
             onToggleTag={toggleTag}
-            onClearTags={() => setSelectedTags(new Set())}
+            onClearTags={clearTags}
             totalCount={games.length}
             filteredCount={filtered.length}
             familyTags={familyTagSet}
@@ -437,7 +378,7 @@ export function GameCardGrid({ games }: Props) {
             sortMode={sortMode}
             onSortModeChange={setSortMode}
             sortDir={sortDir}
-            onToggleSortDir={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
+            onToggleSortDir={toggleSortDir}
           />
         </div>
 
@@ -480,7 +421,7 @@ export function GameCardGrid({ games }: Props) {
                 <span className="text-[11px] font-medium text-stone-400">Tags</span>
                 {selectedTags.size > 0 && (
                   <button
-                    onClick={() => setSelectedTags(new Set())}
+                    onClick={clearTags}
                     className="cursor-pointer text-[11px] text-stone-400 hover:text-stone-600"
                   >
                     {tc("clear")}
@@ -507,7 +448,7 @@ export function GameCardGrid({ games }: Props) {
 
         {gridItems.length > 0 ? (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 grid-flow-dense">
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence initial={false} mode="popLayout">
               {gridItems.map((item) => {
                 const key = item.type === "family" ? item.key : item.game.slug;
                 const category =
@@ -535,9 +476,19 @@ export function GameCardGrid({ games }: Props) {
                     className={spanClass}
                   >
                     {item.type === "family" ? (
-                      <GameFamilyCard games={item.games} sortMode={sortMode} />
+                      <GameFamilyCard
+                        games={item.games}
+                        sortMode={sortMode}
+                        covers={covers}
+                        priorityCover={item === priorityCover}
+                      />
                     ) : (
-                      <GameCard game={item.game} sortMode={sortMode} />
+                      <GameCard
+                        game={item.game}
+                        sortMode={sortMode}
+                        cover={covers[item.game.slug]}
+                        priorityCover={item === priorityCover}
+                      />
                     )}
                   </motion.div>
                 );

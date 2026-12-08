@@ -1,8 +1,8 @@
-import { Suspense } from "react";
 import { GameFactory } from "@/lib/content/GameFactory";
 import { GameRepository } from "@/lib/content/GameRepository";
 import { GameCardGrid } from "@/features/catalog/GameCardGrid";
 import { ChatToggle } from "@/features/chat/ChatToggle";
+import { loadCatalogCovers } from "@/lib/content/catalogCovers";
 import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -38,17 +38,12 @@ export default async function HomePage({ params }: Props) {
   const games = await Promise.all(
     slugs.map((slug) => GameFactory.createGameSummary(slug))
   );
+  const covers = loadCatalogCovers(slugs);
 
   return (
     <>
       <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <Suspense
-          fallback={
-            <div className="py-20 text-center text-sm text-stone-400">Loading…</div>
-          }
-        >
-          <GameCardGrid games={games} />
-        </Suspense>
+        <GameCardGrid games={games} covers={covers} />
       </div>
       <ChatToggle scope={{ type: "global" }} locale={locale} />
     </>

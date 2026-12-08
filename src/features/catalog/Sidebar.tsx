@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
-import type { SortMode } from "./GameCardGrid";
+import type { SortMode } from "./useCatalogFilters";
 import { PlayerCountSlider } from "./PlayerCountSlider";
 import { SearchableSelect } from "./SearchableSelect";
 import { SearchBox } from "./SearchBox";

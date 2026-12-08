@@ -5,8 +5,9 @@ import Link from "next/link";
 import type { GameSummary } from "@/types/game";
 import { useLocale, useTranslations } from "next-intl";
 import { GameCover } from "./GameCover";
+import type { CatalogCover } from "@/lib/content/catalogCovers";
 import { categoryGradients, difficultyColors, variantBadge } from "@/lib/constants";
-import type { SortMode } from "./GameCardGrid";
+import type { SortMode } from "./useCatalogFilters";
 
 function TruncatedName({ name }: { name: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -37,12 +38,13 @@ function TruncatedName({ name }: { name: string }) {
 interface Props {
   games: GameSummary[];
   sortMode: SortMode;
+  covers: Record<string, CatalogCover>;
+  priorityCover?: boolean;
 }
 
-export function GameFamilyCard({ games, sortMode }: Props) {
+export function GameFamilyCard({ games, sortMode, covers, priorityCover }: Props) {
   const locale = useLocale();
   const t = useTranslations("game");
-  const tc = useTranslations("common");
   const [expanded, setExpanded] = useState(false);
 
   const sorted = [...games].sort(
@@ -81,7 +83,11 @@ export function GameFamilyCard({ games, sortMode }: Props) {
           className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover hover:border-amber-300/60"
         >
           <GameCover
-            slug={base.slug}
+            cover={covers[base.slug]}
+            priority={priorityCover}
+            sizes={base.category === "board"
+              ? "(min-width: 1024px) 480px, 100vw"
+              : "(min-width: 1024px) 240px, (min-width: 640px) 50vw, 100vw"}
             gradient={gradient}
             className={base.category === "card" ? "min-h-56" : "h-28 sm:h-32"}
           >
@@ -183,15 +189,13 @@ export function GameFamilyCard({ games, sortMode }: Props) {
           expanded ? "mt-2 max-h-[1000px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        {variants.length > 0 && (
+        {expanded && (
         <div className="space-y-2">
           {variants.map((game) => {
             const name = game.name[locale as "en" | "zh"] ?? game.name.en;
             const badge = game.variantType
               ? variantBadge[game.variantType]
               : null;
-            const diffKey =
-              `difficulty${game.difficulty.charAt(0).toUpperCase() + game.difficulty.slice(1)}` as const;
             return (
               <Link
                 key={game.slug}
@@ -199,7 +203,8 @@ export function GameFamilyCard({ games, sortMode }: Props) {
                 className="flex items-center gap-3 rounded-xl border border-border bg-white p-3 shadow-sm transition-all hover:border-amber-300/60 hover:shadow-md hover:-translate-y-0.5"
               >
                 <GameCover
-                  slug={game.slug}
+                  cover={covers[game.slug]}
+                  sizes="40px"
                   gradient={gradient}
                   className="h-10 w-10 shrink-0 rounded-lg"
                   fallbackIcon={

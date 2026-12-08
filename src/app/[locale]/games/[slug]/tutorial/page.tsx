@@ -52,6 +52,7 @@ export default async function TutorialPage({ params }: Props) {
       locale={locale}
       gameName={meta.name[locale]}
       markdown={markdown}
+      rankingsHref={GameRepository.hasRankings(slug) ? `/${locale}/games/${slug}/rankings/` : undefined}
       coverSrc={cover ? new URL(cover).pathname : undefined}
       games={games.map((game) => ({ slug: game.slug, name: game.name[locale] }))}
     />

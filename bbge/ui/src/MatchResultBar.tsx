@@ -32,7 +32,7 @@ export function MatchResultBar({
         <button
           type="button"
           onClick={onRematch}
-          className="min-h-11 cursor-pointer touch-manipulation rounded-xl bg-accent px-5 py-2.5 font-heading text-sm font-bold text-white hover:bg-accent-dark active:scale-[0.98]"
+          className="min-h-11 cursor-pointer touch-manipulation rounded-xl bg-accent px-5 py-2.5 font-heading text-sm font-bold text-primary-dark hover:bg-accent/85 active:scale-[0.98]"
         >
           {label ?? (zh ? "再来一局" : "Play again")}
         </button>

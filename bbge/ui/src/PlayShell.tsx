@@ -325,6 +325,9 @@ export function PlayShell({
   const showEditions = isLoveLetter || isNimmt || isGo || isUno || isTrio;
   const [roomId, setRoomId] = useState(roomIdFromUrl ?? "");
   const [error, setError] = useState<string | null>(null);
+  const [startError, setStartError] = useState<string | null>(null);
+  const [starting, setStarting] = useState(false);
+  const startPending = useRef(false);
   const [lobby, setLobby] = useState<LobbyState | null>(null);
   const [phase, setPhase] = useState<"lobby" | "playing" | "finished">("lobby");
   const [view, setView] = useState<unknown>(null);
@@ -1202,6 +1205,7 @@ export function PlayShell({
     }
     s.setGameConfig({ edition: next });
     setEdition(next);
+    setStartError(null);
     setError(null);
     tick();
     hostRoomRef.current?.publishState();
@@ -1249,10 +1253,14 @@ export function PlayShell({
       );
       return;
     }
-    const n = s.getLobby().seats.filter((x) => x.kind === "ai").length + 1;
+    const seats = s.getLobby().seats;
+    let n = seats.filter((seat) => seat.kind === "ai").length + 1;
+    while (seats.some((seat) => seat.id === `ai-${n}`)) n++;
     const id = `ai-${n}`;
-    s.addAiSeat(id, locale === "zh" ? `AI ${n}` : `AI ${n}`);
+    s.addAiSeat(id, `AI ${n}`);
+    setStartError(null);
     broadcastLobby();
+    return id;
   };
 
   const onAddHotseat = () => {
@@ -1266,11 +1274,15 @@ export function PlayShell({
       );
       return;
     }
-    const n = s.getLobby().seats.length;
+    const seats = s.getLobby().seats;
+    let n = seats.length;
+    while (seats.some((seat) => seat.id === `p-${n}`)) n++;
     const id = `p-${n}`;
     s.addHumanSeat(id, `${locale === "zh" ? "玩家" : "Player"} ${n}`);
     localSeatIdsRef.current.add(id);
+    setStartError(null);
     broadcastLobby();
+    return id;
   };
 
   const broadcastLobby = () => {
@@ -1288,6 +1300,7 @@ export function PlayShell({
     aiRef.current.delete(playerId);
     llmSeatIdsRef.current.delete(playerId);
     hostRoomRef.current?.forgetPlayer(playerId);
+    setStartError(null);
     broadcastLobby();
   };
 
@@ -1305,47 +1318,56 @@ export function PlayShell({
     broadcastLobby();
   };
 
-  const onStart = async () => {
-    const s = sessionRef.current;
-    if (!s) return;
+  const startSeatError = (count: number) => {
     if (isNimmt) {
       const mode = normalizeNimmtMode(edition);
-      const n = s.getLobby().seats.length;
-      const minP = minPlayersForMode(mode);
-      const maxP = maxPlayersForMode(mode);
-      if (n < minP || n > maxP) {
-        setError(
-          locale === "zh"
-            ? `该模式需要 ${minP}–${maxP} 人（当前 ${n}）`
-            : `This mode needs ${minP}–${maxP} players (now ${n})`,
-        );
-        return;
+      const min = minPlayersForMode(mode);
+      const max = maxPlayersForMode(mode);
+      if (count < min || count > max) {
+        return locale === "zh" ? `该模式需要 ${min}–${max} 人` : `This mode needs ${min}–${max} players`;
       }
     }
-    if (isGo) {
-      const n = s.getLobby().seats.length;
-      if (n !== 2) {
-        setError(
-          locale === "zh"
-            ? `围棋需要恰好 2 人（当前 ${n}）· 请再加一个 AI 或热座`
-            : `Go needs exactly 2 players (now ${n}) — add AI or hotseat`,
-        );
-        return;
-      }
+    if (isGo && count !== 2) {
+      return locale === "zh" ? "围棋需要恰好 2 人" : "Go needs exactly 2 players";
     }
+    const min = mod.plugin.metadata.minPlayers;
+    if (count < min) {
+      return locale === "zh" ? `至少需要 ${min} 人` : `At least ${min} players required`;
+    }
+  };
+
+  const onStart = async () => {
+    const s = sessionRef.current;
+    if (!s || startPending.current) return;
+    const seatError = startSeatError(s.getLobby().seats.length);
+    if (seatError) {
+      setStartError(seatError);
+      return;
+    }
+
+    startPending.current = true;
+    setStarting(true);
+    setStartError(null);
     for (const seat of s.getLobby().seats) {
       if (seat.kind === "human") s.setReady(seat.id, true);
     }
-    let r: { ok: true } | { ok: false; error: string };
+
     try {
-      r = await s.start();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "start failed");
+      const result = await s.start();
+      if (!result.ok) {
+        setStartError(
+          result.error === "api key required for AI seats" && locale === "zh"
+            ? "AI 席位需要 API 密钥"
+            : result.error,
+        );
+        return;
+      }
+    } catch {
+      setStartError(locale === "zh" ? "开局失败，请重试。" : "Could not start the match. Try again.");
       return;
-    }
-    if (!r.ok) {
-      setError(r.error);
-      return;
+    } finally {
+      startPending.current = false;
+      setStarting(false);
     }
     // One revisioned snapshot changes lobby → playing and includes each guest's private view.
     hostRoomRef.current?.publishState();
@@ -1504,6 +1526,9 @@ export function PlayShell({
             onAddAi={onAddAi}
             onAddHotseat={onAddHotseat}
             onStart={() => void onStart()}
+            startBlockedReason={startSeatError(lobby?.seats.length ?? 0)}
+            startError={startError}
+            starting={starting}
             onReady={() => {
               sessionRef.current?.setReady(hostId, true);
               tick();
@@ -1587,11 +1612,11 @@ export function PlayShell({
       )}
 
       {phase === "lobby" && !isHost && (
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-white p-5 shadow-card">
-          <p className="shrink-0 font-heading text-lg font-bold text-primary-dark">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface p-4 sm:p-5">
+          <h2 className="shrink-0 font-heading text-lg font-bold text-primary-dark">
             {zhUi ? `加入「${gameName}」` : `Joining “${gameName}”`}
-          </p>
-          <p className="mt-1 shrink-0 text-sm text-stone-500">
+          </h2>
+          <p role="status" className="mt-1 shrink-0 text-sm text-stone-700">
             {guestStatus === "connecting"
               ? zhUi
                 ? "正在连接房主…"
@@ -1604,7 +1629,7 @@ export function PlayShell({
                   ? "已进入房间 · 等待房主开战…"
                 : "In lobby · waiting for host to start…"}
           </p>
-          <p className="mt-2 shrink-0 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs leading-relaxed text-emerald-900">
+          <p className="mt-2 shrink-0 text-xs leading-relaxed text-stone-700">
             {zhUi
               ? "本局由房主浏览器主持并同步状态；房主关闭页面后，房间也会结束。"
               : "The host browser owns and syncs this match; the room ends when the host page closes."}
@@ -1619,7 +1644,7 @@ export function PlayShell({
               {zhUi ? "你的昵称（断线重连时使用）" : "Your name (used on reconnect)"}
             </span>
             <input
-              className="w-full max-w-xs rounded-lg border border-border px-3 py-2 text-sm"
+              className="min-h-11 w-full max-w-xs rounded-lg border border-border bg-white px-3 py-2 text-sm"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder={zhUi ? "玩家" : "Player"}
@@ -1629,13 +1654,13 @@ export function PlayShell({
             <button
               type="button"
               onClick={reconnectGuest}
-              className="mt-3 w-fit cursor-pointer rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-white hover:bg-accent-dark"
+              className="mt-3 min-h-11 w-fit shrink-0 cursor-pointer rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-primary-dark hover:bg-accent/85"
             >
               {zhUi ? "重新连接" : "Reconnect"}
             </button>
           )}
-          <div className="mt-4 min-h-0 flex-1 space-y-2 overflow-y-auto">
-            <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">
+          <div className="mt-4 shrink-0 space-y-2">
+            <p className="text-xs font-semibold text-stone-700">
               {zhUi
                 ? `座位 ${lobby?.seats.length ?? 0}`
                 : `Seats ${lobby?.seats.length ?? 0}`}

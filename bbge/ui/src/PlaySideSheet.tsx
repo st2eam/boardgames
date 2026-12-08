@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useId, useRef, type PointerEvent, type ReactNode } from "react";
 
 export type PlaySideSheetProps = {
   locale: string;
@@ -10,46 +10,66 @@ export type PlaySideSheetProps = {
   children: ReactNode;
 };
 
-/**
- * Mobile bottom sheet for battle log / side panel.
- * Uses a fixed `70dvh` height so inner `BattleLogList` can scroll
- * (max-height alone often fails to constrain flex children).
- */
-export function PlaySideSheet({
-  locale,
-  open,
-  onClose,
-  title,
-  children,
-}: PlaySideSheetProps) {
-  const zh = locale === "zh";
-  if (!open) return null;
+function isBackdrop(event: PointerEvent<HTMLDialogElement>) {
+  if (event.target !== event.currentTarget) return false;
+  const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+  return event.clientX < left || event.clientX > right ||
+    event.clientY < top || event.clientY > bottom;
+}
+
+export function PlaySideSheet({ locale, open, onClose, title, children }: PlaySideSheetProps) {
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const backdropPressed = useRef(false);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      dialog.showModal();
+      closeRef.current?.focus();
+    } else if (!open && dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45">
-      <button
-        type="button"
-        aria-label={zh ? "关闭" : "Close"}
-        className="absolute inset-0 cursor-pointer"
-        onClick={onClose}
-      />
-      <div className="relative z-10 flex h-[70dvh] max-h-[70dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-border bg-[#efe6d8] pb-[env(safe-area-inset-bottom)] shadow-2xl sm:h-auto sm:max-h-[80dvh] sm:max-w-md sm:rounded-2xl sm:pb-0">
-        <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
-          <p className="font-heading text-sm font-bold text-primary-dark">
-            {title}
-          </p>
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      closedby="any"
+      onClose={(event) => {
+        if (open && !event.currentTarget.open) onClose();
+      }}
+      onPointerDown={(event) => {
+        backdropPressed.current = isBackdrop(event);
+      }}
+      onPointerUp={(event) => {
+        const dismiss = backdropPressed.current && isBackdrop(event);
+        backdropPressed.current = false;
+        if (dismiss && !("closedBy" in HTMLDialogElement.prototype)) {
+          event.currentTarget.close();
+        }
+      }}
+      className="fixed inset-x-0 top-auto bottom-0 mx-auto h-[70dvh] max-h-[70dvh] w-full max-w-none overscroll-contain overflow-hidden rounded-t-2xl border border-border bg-table-cream text-primary-dark shadow-dialog backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-black/45 lg:bottom-4 lg:max-w-lg lg:rounded-2xl"
+    >
+      <div className="flex h-full min-h-0 flex-col pb-[env(safe-area-inset-bottom)]">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-1">
+          <h2 id={titleId} className="font-heading text-base font-bold">{title}</h2>
           <button
+            ref={closeRef}
             type="button"
-            onClick={onClose}
-            className="cursor-pointer rounded-lg bg-surface px-3 py-1.5 text-xs font-bold text-primary-dark"
+            onClick={() => dialogRef.current?.close()}
+            className="min-h-11 min-w-11 cursor-pointer rounded-lg px-3 text-sm font-bold hover:bg-surface"
           >
-            {zh ? "关闭" : "Close"}
+            {locale === "zh" ? "关闭" : "Close"}
           </button>
         </div>
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-3">
-          {children}
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-3">
+          {open && children}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

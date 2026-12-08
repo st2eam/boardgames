@@ -170,10 +170,10 @@ export function GoTable({
     (playLog?.length ?? 0) + (chat?.length ?? 0);
 
   return (
-    <div data-testid="go-table" className="relative flex h-full min-h-0 flex-col overflow-hidden bg-surface">
+    <div data-testid="go-table" className="relative flex h-full min-h-0 flex-col overflow-hidden bg-surface short-table:grid short-table:grid-cols-[minmax(0,1fr)_minmax(12rem,28%)] short-table:grid-rows-[minmax(0,1fr)_auto]">
       {/* Compact chrome — seats + status only */}
-      <div className="flex h-[4.25rem] shrink-0 items-center gap-1.5 border-b border-border/70 bg-white/90 px-1.5 sm:h-[4.5rem] sm:gap-2 sm:px-2">
-        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto overflow-y-visible text-[11px] sm:text-xs">
+      <div className="flex h-[4.25rem] shrink-0 items-center gap-1.5 border-b border-border/70 bg-white/90 px-1.5 sm:h-[4.5rem] sm:gap-2 sm:px-2 short-table:col-start-2 short-table:row-start-1 short-table:h-auto short-table:min-h-0 short-table:flex-col short-table:items-stretch short-table:justify-center short-table:overflow-y-auto short-table:border-b-0 short-table:border-l short-table:px-3 short-table:py-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto text-xs short-table:flex-none short-table:flex-col short-table:items-stretch short-table:overflow-visible">
           {view.seats.map((s) => {
             const bubble = bubbles[s.id];
             const active =
@@ -182,11 +182,12 @@ export function GoTable({
               <div
                 key={s.id}
                 data-seat-id={s.id}
-                className={`relative inline-flex h-[3.75rem] w-[6.5rem] shrink-0 flex-col justify-end rounded-md px-1.5 pb-0.5 ${
+                aria-current={active ? "true" : undefined}
+                className={`relative inline-flex h-[3.75rem] w-[6.5rem] shrink-0 flex-col justify-end rounded-md px-1.5 pb-0.5 short-table:h-auto short-table:w-full short-table:py-1.5 ${
                   active ? "bg-sky-100 text-sky-950" : "text-stone-600"
                 }`}
               >
-                <SeatSpeechSlot bubble={bubble} />
+                <SeatSpeechSlot bubble={bubble} className="short-table:hidden" />
                 <span className="inline-flex h-4 items-center gap-1">
                   <span
                     className={`inline-block h-2 w-2 shrink-0 rounded-full ${
@@ -206,7 +207,7 @@ export function GoTable({
               </div>
             );
           })}
-          <span className="min-w-0 self-center truncate font-medium text-amber-950">
+          <span role="status" className="min-w-0 self-center font-medium text-amber-950 short-table:self-start short-table:break-words">
             {status}
           </span>
         </div>
@@ -221,9 +222,9 @@ export function GoTable({
         )}
       </div>
 
-      <div className="min-h-0 flex-1 overflow-hidden p-1 sm:p-1.5 [container-type:size]">
+      <div className="min-h-0 flex-1 overflow-hidden p-1 sm:p-1.5 [container-type:size] short-table:col-start-1 short-table:row-span-2 short-table:row-start-1">
         <div className="flex h-full w-full items-center justify-center">
-          <div className="aspect-square w-[min(100cqw,100cqh)] max-h-full max-w-full">
+          <div data-testid="go-board-frame" className="aspect-square w-[min(100cqw,100cqh)] max-h-full max-w-full">
             <GoBoard
               size={view.size}
               stones={view.stones}
@@ -237,7 +238,7 @@ export function GoTable({
       </div>
 
       {/* Bottom actions: pass / resign / chat */}
-      <PlayActionDock data-testid="go-action-dock">
+      <PlayActionDock data-testid="go-action-dock" className="short-table:col-start-2 short-table:row-start-2 short-table:border-l">
         {confirmResign ? (
           <div className="mx-auto flex max-w-md gap-2">
             <button
@@ -259,7 +260,7 @@ export function GoTable({
             </button>
           </div>
         ) : (
-          <div className="mx-auto grid max-w-md grid-cols-3 gap-2">
+          <div className="mx-auto grid max-w-md grid-cols-3 gap-2 short-table:grid-cols-2">
             <button
               type="button"
               disabled={!isMyTurn}
@@ -283,11 +284,12 @@ export function GoTable({
             </button>
             <button
               type="button"
+              aria-haspopup="dialog"
               onClick={() => {
                 setPanelOpen(false);
                 setSideOpen(true);
               }}
-              className="min-h-11 cursor-pointer touch-manipulation rounded-xl border border-border bg-white text-sm font-semibold text-primary-dark hover:bg-stone-50 active:scale-[0.98]"
+              className="min-h-11 cursor-pointer touch-manipulation rounded-xl border border-border bg-white text-sm font-semibold text-primary-dark hover:bg-stone-50 active:scale-[0.98] short-table:col-span-2"
             >
               {zh ? "聊天" : "Chat"}
               {chatCount > 0 ? ` ${chatCount}` : ""}

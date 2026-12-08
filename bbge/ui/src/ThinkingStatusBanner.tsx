@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 export type ThinkingStatusTone = "idle" | "you" | "wait" | "done";
 
@@ -28,6 +28,7 @@ export function ThinkingStatusBanner({
 }: ThinkingStatusBannerProps) {
   const zh = locale === "zh";
   const [open, setOpen] = useState(false);
+  const detailId = useId();
   const bar = inverse
     ? tone === "you"
       ? "border-amber-300/50 bg-amber-950/55 text-amber-50"
@@ -47,64 +48,45 @@ export function ThinkingStatusBanner({
   return (
     <div
       className={[
-        "relative min-h-11 shrink-0 overflow-hidden rounded-xl border px-3 py-1.5 shadow-sm sm:px-4 sm:py-2",
+        "relative flex min-h-11 shrink-0 flex-col justify-center rounded-xl border px-3 py-1.5 sm:px-4 sm:py-2",
         bar,
         className,
       ]
         .filter(Boolean)
         .join(" ")}
-      role="status"
     >
-      <button
-        type="button"
-        disabled={!detail}
-        onClick={() => detail && setOpen((v) => !v)}
-        className={[
-          "flex w-full touch-manipulation items-center gap-3 text-left",
-          detail ? "cursor-pointer" : "cursor-default",
-        ].join(" ")}
-      >
-        <span
-          className={[
-            "inline-block h-2.5 w-2.5 shrink-0 rounded-full",
-            tone === "you"
-              ? "bg-accent animate-pulse"
-              : tone === "wait"
-                ? "bg-sky-400 animate-pulse"
-                : tone === "done"
-                  ? "bg-emerald-400"
-                  : inverse
-                    ? "bg-white/50"
-                    : "bg-stone-400",
-          ].join(" ")}
-        />
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-heading text-sm font-semibold leading-tight sm:text-base">
-            {text}
-          </p>
-          <p
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <div role="status" className="flex min-w-0 flex-1 items-center gap-2">
+          <span
+            aria-hidden="true"
             className={[
-              "mt-0.5 truncate text-[11px] leading-tight",
-              inverse ? "text-white/55" : "opacity-55",
+              "h-2.5 w-2.5 shrink-0 rounded-full",
+              tone === "you" ? "bg-accent" :
+                tone === "wait" ? "bg-sky-500" :
+                tone === "done" ? "bg-emerald-500" :
+                inverse ? "bg-white/50" : "bg-stone-400",
             ].join(" ")}
-          >
-            {detail
-              ? open
-                ? zh
-                  ? "点按收起思路"
-                  : "Tap to hide thoughts"
-                : zh
-                  ? "点按查看思路"
-                  : "Tap for thoughts"
-              : "\u00a0"}
-          </p>
+          />
+          <p className="min-w-0 break-words font-heading text-sm font-semibold leading-tight">{text}</p>
         </div>
-      </button>
+        {detail && (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={open ? detailId : undefined}
+            onClick={() => setOpen((visible) => !visible)}
+            className="min-h-11 shrink-0 cursor-pointer rounded-lg px-2 text-xs font-semibold underline underline-offset-4"
+          >
+            {open ? (zh ? "收起思路" : "Hide thoughts") : (zh ? "查看思路" : "Show thoughts")}
+          </button>
+        )}
+      </div>
 
       {detail && open ? (
         <div
+          id={detailId}
           className={[
-            "mt-1.5 max-h-40 overflow-hidden rounded-lg p-2.5 text-left shadow-sm sm:max-h-56",
+            "mt-1.5 max-h-[min(10rem,25dvh)] overflow-auto overscroll-contain rounded-lg p-2.5 text-left shadow-sm",
             inverse
               ? "border border-white/15 bg-black/40"
               : "border border-sky-200/80 bg-white",
@@ -120,7 +102,7 @@ export function ThinkingStatusBanner({
           </p>
           <pre
             className={[
-              "max-h-32 overflow-y-auto overscroll-contain whitespace-pre-wrap break-words font-sans text-[12px] leading-relaxed sm:max-h-44",
+              "whitespace-pre-wrap break-words font-sans text-xs leading-relaxed",
               inverse ? "text-white/85" : "text-stone-700",
             ].join(" ")}
           >

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant short-table (@media (orientation: landscape) and (max-height: 500px));
+
 @theme {
   /* Warm wood & amber palette — board game tabletop feel */
   --color-primary: #5D4037;

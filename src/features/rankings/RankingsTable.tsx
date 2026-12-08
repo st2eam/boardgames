@@ -226,15 +226,14 @@ export function RankingsTable({ rankings, locale, imageBase }: {
                       {row.map((entry) => {
                         const name = entry[locale].name.split("（")[0];
                         const active = detail?.entry.id === entry.id;
-                        const showEffects = active && detail?.showEffects === true;
                         return (
                           <li key={entry.id} className="min-w-0">
                             <button
                               type="button"
                               className="group flex w-full flex-col gap-1.5 rounded-md text-left text-primary-dark focus-visible:outline-offset-4"
-                              aria-expanded={active && !showEffects}
+                              aria-expanded={active}
                               aria-controls={active ? detailId : undefined}
-                              aria-describedby={active && !showEffects ? `${detailId}-text` : undefined}
+                              aria-describedby={active ? `${detailId}-text` : undefined}
                               onPointerEnter={(event) => {
                                 if (event.pointerType !== "mouse") return;
                                 const dismissedAt = hoverDismissedAt.current;
@@ -273,29 +272,6 @@ export function RankingsTable({ rankings, locale, imageBase }: {
                               </span>
                               <span className="block w-full break-words text-xs font-semibold leading-tight">{name}</span>
                             </button>
-                            {entry.details && (
-                              <button
-                                type="button"
-                                aria-expanded={showEffects}
-                                aria-controls={showEffects ? detailId : undefined}
-                                aria-label={`${copy.details} · ${name}`}
-                                className="flex min-h-8 items-center gap-0.5 rounded px-0.5 text-[0.6875rem] font-semibold text-primary underline-offset-2 hover:underline aria-expanded:text-accent-dark pointer-coarse:min-h-11"
-                                onClick={(event) => {
-                                  cancelClose();
-                                  const anchor = event.currentTarget;
-                                  const keyboard = event.detail === 0;
-                                  setDetail((current) => current?.showEffects && current.entry.id === entry.id
-                                    ? null
-                                    : { entry, anchor, pinned: true, showEffects: true, keyboard });
-                                }}
-                              >
-                                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="size-3 shrink-0">
-                                  <path d="M3.5 8h9" />
-                                  {!showEffects && <path d="M8 3.5v9" />}
-                                </svg>
-                                {copy.details}
-                              </button>
-                            )}
                           </li>
                         );
                       })}
@@ -318,7 +294,6 @@ export function RankingsTable({ rankings, locale, imageBase }: {
             entry={detail.entry}
             locale={locale}
             showEffects={detail.showEffects === true}
-            showFace={detail.pinned && !detail.showEffects}
             imageSrc={`${imageBase}/${detail.entry.id}.webp`}
             panel={panel}
             closeButton={closeButton}

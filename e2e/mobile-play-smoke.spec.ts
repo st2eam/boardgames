@@ -53,6 +53,7 @@ test("mobile lobby keeps the primary controls stable while adding AI", async ({ 
   // Wait for the client-only edition and room state to settle before measuring
   // the user-initiated layout change.
   await page.waitForTimeout(300);
+  await expect(addAi).toBeInViewport({ ratio: 1 });
   const before = await actions.boundingBox();
   await addAi.click();
   await expect(actions).toBeVisible();

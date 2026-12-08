@@ -5,7 +5,7 @@ import type { Action, Event } from "@bbge/core";
 import { createRng } from "@bbge/core";
 import { HostSession, type AiChatMessage, type LobbyState } from "@bbge/runtime";
 import type { AiSeat } from "@bbge/ai";
-import type { RoomGuestTransport, RoomHostTransport } from "@bbge/network";
+import type { RoomConnectionStatus, RoomGuestTransport, RoomHostTransport } from "@bbge/network";
 import {
   maxPlayersForMode,
   minPlayersForMode,
@@ -351,7 +351,10 @@ export function PlayShell({
   const [guestStatus, setGuestStatus] = useState<
     "connecting" | "joined" | "error"
   >("connecting");
-  const [hostRoomStatus, setHostRoomStatus] = useState<"connecting" | "open" | "disconnected" | "failed">("connecting");
+  const [hostConnection, setHostConnection] = useState<{
+    status: RoomConnectionStatus | "connecting";
+    detail?: string;
+  }>({ status: "connecting" });
   const [lanHost, setLanHost] = useState(false);
   const [guestActionPending, setGuestActionPending] = useState(false);
   const [guestRetryNonce, setGuestRetryNonce] = useState(0);
@@ -533,7 +536,7 @@ export function PlayShell({
     const prefix = mod.roomIdPrefix ?? "bbge";
     const rid = newRoomId(prefix);
     queueMicrotask(() => setRoomId(rid));
-    queueMicrotask(() => setHostRoomStatus("connecting"));
+    queueMicrotask(() => setHostConnection({ status: "connecting" }));
     const session = new HostSession(mod.plugin, {
       seed: newSeed(),
       hostPlayerId: hostId,
@@ -590,16 +593,11 @@ export function PlayShell({
             void runAiIfNeeded();
           },
         });
-        host.onStatus((status, reason) => {
-          setHostRoomStatus(status);
-          if (reason) setError(locale === "zh" ? `联机房间：${reason}` : `Room: ${reason}`);
-          else if (status === "open") setError(null);
-        });
+        host.onStatus((status, detail) => setHostConnection({ status, detail }));
       } catch (error) {
         if (attempt.signal.aborted) return;
-        setHostRoomStatus("failed");
-        const reason = error instanceof Error ? error.message : String(error);
-        setError(locale === "zh" ? `创建联机房间失败：${reason}` : `Could not create the room: ${reason}`);
+        const detail = error instanceof Error ? error.message : String(error);
+        setHostConnection({ status: "failed", detail });
       }
     })();
 
@@ -1497,7 +1495,8 @@ export function PlayShell({
             locale={locale}
             lobby={lobby}
             shareUrl={shareUrl}
-            roomStatus={hostRoomStatus}
+            roomStatus={hostConnection.status}
+            roomStatusDetail={hostConnection.detail}
             lan={lanHost}
             displayName={displayName}
             onDisplayName={setDisplayName}

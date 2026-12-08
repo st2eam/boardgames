@@ -46,6 +46,7 @@ export function ImageLightbox({ src, alt, onClose }: Props) {
   const t = useTranslations("game");
   const [view, setViewState] = useState<View>({ scale: MIN_SCALE, x: 0, y: 0 });
   const [failed, setFailed] = useState(false);
+  const [longImage, setLongImage] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const viewRef = useRef(view);
@@ -66,11 +67,11 @@ export function ImageLightbox({ src, alt, onClose }: Props) {
 
   const setView = useCallback((next: View) => {
     const scale = clamp(next.scale, MIN_SCALE, MAX_SCALE);
-    const pan = clampPan(next.x, next.y, scale);
+    const pan = longImage ? { x: 0, y: 0 } : clampPan(next.x, next.y, scale);
     const normalized = { scale, ...pan };
     viewRef.current = normalized;
     setViewState(normalized);
-  }, []);
+  }, [longImage]);
 
   const zoomTo = useCallback(
     (scale: number) => {
@@ -212,6 +213,7 @@ export function ImageLightbox({ src, alt, onClose }: Props) {
   };
 
   const onWheel = (event: WheelEvent<HTMLDivElement>) => {
+    if (longImage) return;
     event.preventDefault();
     zoomTo(viewRef.current.scale + (event.deltaY < 0 ? 0.25 : -0.25));
   };
@@ -283,11 +285,14 @@ export function ImageLightbox({ src, alt, onClose }: Props) {
 
         <div
           data-testid="image-lightbox-backdrop"
-          className={`flex min-h-0 flex-1 touch-none select-none items-center justify-center overflow-hidden px-4 pb-16 pt-20 sm:px-8 sm:pb-20 sm:pt-24 ${view.scale > MIN_SCALE ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"}`}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={finishPointer}
-          onPointerCancel={finishPointer}
+          tabIndex={longImage ? 0 : undefined}
+          className={`min-h-0 flex-1 px-4 pb-16 pt-20 sm:px-8 sm:pb-20 sm:pt-24 ${longImage
+            ? "overflow-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-white"
+            : `flex touch-none select-none items-center justify-center overflow-hidden ${view.scale > MIN_SCALE ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"}`}`}
+          onPointerDown={longImage ? undefined : onPointerDown}
+          onPointerMove={longImage ? undefined : onPointerMove}
+          onPointerUp={longImage ? undefined : finishPointer}
+          onPointerCancel={longImage ? undefined : finishPointer}
           onWheel={onWheel}
           onDoubleClick={onDoubleClick}
           onClick={(event) => {
@@ -303,10 +308,15 @@ export function ImageLightbox({ src, alt, onClose }: Props) {
               src={src}
               alt={alt}
               draggable={false}
+              onLoad={({ currentTarget }) => setLongImage(currentTarget.naturalHeight > currentTarget.naturalWidth * 3)}
               onError={() => setFailed(true)}
               onDragStart={(event) => event.preventDefault()}
-              className="max-h-full max-w-full rounded-lg object-contain shadow-2xl transition-transform duration-150 motion-reduce:transition-none"
-              style={{ transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})` }}
+              className={longImage
+                ? "mx-auto block h-auto max-w-none rounded-lg"
+                : "max-h-full max-w-full rounded-lg object-contain shadow-2xl transition-transform duration-150 motion-reduce:transition-none"}
+              style={longImage
+                ? { width: `min(${view.scale * 100}%, ${view.scale * 48}rem)` }
+                : { transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})` }}
             />
           )}
         </div>

@@ -1,7 +1,42 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img">
-  <rect width="720" height="280" fill="#FAFAF5"/>
-  <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Two actions, money on your pawn / 两次行动，花钱放人物上</text>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<rect x="40" y="50" width="120" height="90" rx="12" fill="#fff" stroke="#C4952A" stroke-width="2.5"/><text x="100" y="90" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#5D4037">行动 1</text><g><rect x="78" y="100" width="44" height="28" rx="8" fill="#fff" stroke="#8D6E63" stroke-width="1.6"/><text x="86" y="122" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#8D6E63">×</text><rect x="86" y="114" width="28" height="7" rx="2" fill="#8D6E63"/></g><rect x="180" y="50" width="120" height="90" rx="12" fill="#fff" stroke="#C4952A" stroke-width="2.5"/><text x="240" y="90" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#5D4037">行动 2</text><g><rect x="218" y="100" width="44" height="28" rx="8" fill="#fff" stroke="#8D6E63" stroke-width="1.6"/><text x="226" y="122" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#8D6E63">×</text><rect x="226" y="114" width="28" height="7" rx="2" fill="#8D6E63"/></g><rect x="330" y="55" width="36" height="52" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="338" y="65" width="20" height="32" rx="4" fill="#D7CCC8"/><rect x="372" y="55" width="36" height="52" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="380" y="65" width="20" height="32" rx="4" fill="#D7CCC8"/><rect x="414" y="55" width="36" height="52" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="422" y="65" width="20" height="32" rx="4" fill="#D7CCC8"/><rect x="456" y="55" width="36" height="52" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="464" y="65" width="20" height="32" rx="4" fill="#D7CCC8"/><rect x="498" y="55" width="36" height="52" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="506" y="65" width="20" height="32" rx="4" fill="#D7CCC8"/><rect x="540" y="55" width="36" height="52" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="548" y="65" width="20" height="32" rx="4" fill="#D7CCC8"/><rect x="582" y="55" width="36" height="52" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="590" y="65" width="20" height="32" rx="4" fill="#D7CCC8"/><rect x="624" y="55" width="36" height="52" rx="8" fill="#EFEBE9" stroke="#5D4037" stroke-width="1.4"/><rect x="632" y="65" width="20" height="32" rx="4" fill="#D7CCC8"/><text x="490" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">补回 8 张</text><circle cx="120" cy="190" r="28" fill="#FFECB3" stroke="#5D4037"/><text x="120" y="196" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5D4037">人物</text><rect x="160" y="178" width="16" height="16" rx="3" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><rect x="182" y="178" width="16" height="16" rx="3" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><rect x="204" y="178" width="16" height="16" rx="3" fill="#C4952A" stroke="#5D4037" stroke-width="1"/><text x="400" y="190" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">花掉的钱先堆在人物上，用来比下轮顺序</text>
-  <text x="400" y="208" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Spent cash sits on your pawn for next turn order</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title desc">
+  <title id="title">A turn in Brass: Birmingham / 伯明翰玩家回合</title>
+  <desc id="desc">Discard one card for each action, even when passing. Take two actions except in the first canal round, when you take one. Refill to eight if possible. Keep spent money on your character tile until turn order is set. 每次行动弃一张牌，跳过也要弃。运河首轮只做一次行动。牌库允许时补至八张。花费放在人物板块上用于决定下轮顺序。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker>
+    <g id="card" stroke="#5d4037" stroke-width="2.5">
+      <rect width="32" height="43" rx="5" fill="#fff"/>
+      <path d="M7 32h18M8 13l7-5 9 5v13H8Z" fill="#e9d9c8"/>
+      <path d="M12 25v-5h8v5" fill="none"/>
+    </g>
+    <g id="coin" stroke="#79561a" stroke-width="2.5">
+      <circle r="12" fill="#f4d790"/>
+      <circle r="7" fill="none"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="718" height="318" rx="17" fill="#fafaf5" stroke="#d7ccc8" stroke-width="2"/>
+  <g font-family="Hiragino Sans GB, Microsoft YaHei, Noto Sans SC, sans-serif" fill="#3e2723">
+    <text x="28" y="40" font-size="24" font-weight="700">玩家回合 · Player turn</text>
+    <rect x="28" y="57" width="664" height="33" rx="6" fill="#f7ecd1"/>
+    <text x="43" y="79" font-size="18" fill="#644813">运河首轮只做一次行动 / First canal round: one action</text>
+    <g stroke="#79561a" stroke-width="3" marker-end="url(#arrow)" fill="none"><path d="M168 133h38"/><path d="M343 133h36"/><path d="M511 133h30"/></g>
+    <g transform="translate(91 108) rotate(-8 16 21)"><use href="#card"/></g>
+    <g transform="translate(113 111) rotate(8 16 21)"><use href="#card"/></g>
+    <g transform="translate(248 108) rotate(-8 16 21)"><use href="#card"/></g>
+    <g transform="translate(270 111) rotate(8 16 21)"><use href="#card"/></g>
+    <g transform="translate(406 113)"><use href="#card" x="10" y="-6"/><use href="#card" x="20" y="-3"/><use href="#card" x="30"/></g>
+    <rect x="570" y="108" width="78" height="52" rx="8" fill="#efe5d7" stroke="#5d4037" stroke-width="2.5"/>
+    <circle cx="591" cy="125" r="7" fill="#5d4037"/><path d="M578 146q2-13 13-13t13 13Z" fill="#5d4037"/>
+    <use href="#coin" x="622" y="138"/><use href="#coin" x="634" y="125"/>
+    <g text-anchor="middle" font-weight="700" font-size="21">
+      <text x="110" y="190">行动 1</text><text x="270" y="190">行动 2</text>
+      <text x="435" y="190">补至 8 张</text><text x="610" y="190">花费留在人物上</text>
+    </g>
+    <g text-anchor="middle" font-size="17" fill="#5d4037">
+      <text x="110" y="216">1. Discard one</text><text x="270" y="216">2. Discard one</text>
+      <text x="435" y="216">Refill to 8</text><text x="610" y="216">Keep spent cash</text>
+    </g>
+    <path d="M28 239h664" stroke="#d7ccc8" stroke-width="2"/>
+    <text x="28" y="266" font-size="18" font-weight="700">每次行动弃 1 张，跳过也要弃。下轮花费最少者先手。</text>
+    <text x="28" y="291" font-size="17" fill="#5d4037">Discard one per action, even when passing. Lowest spend goes first next round.</text>
+  </g>
+</svg>

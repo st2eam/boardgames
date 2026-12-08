@@ -23,6 +23,7 @@ test("rulebook images open in a zoomable lightbox and restore focus on close", a
 
 test("guide JPGs and existing SVG diagrams use the same lightbox", async ({ page }) => {
   await page.goto("/boardgames/zh/games/hegemony/");
+  await page.getByRole("button", { name: "第一次游戏", exact: true }).click();
   await page.getByRole("button", { name: /官方设置/ }).click();
 
   const dialog = page.getByRole("dialog");

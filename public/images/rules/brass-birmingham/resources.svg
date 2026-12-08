@@ -1,8 +1,33 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img">
-<rect width="720" height="300" fill="#FAFAF5"/>
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#C4952A"/></marker></defs>
-<text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#5D4037" font-weight="700">Coal needs a path · iron does not / 煤要通路，铁不用</text>
-<circle cx="90" cy="90" r="28" fill="#fff" stroke="#C4952A" stroke-width="2.5"/><text x="90" y="94" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">矿</text><rect x="82" y="100" width="14" height="14" rx="3" fill="#5D4037" stroke="#5D4037" stroke-width="1"/><line x1="118" y1="90" x2="200" y2="90" stroke="#C4952A" stroke-width="6"/><circle cx="230" cy="90" r="28" fill="#fff" stroke="#5D4037"/><text x="230" y="94" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">你</text><text x="160" y="145" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">煤：沿连接拿</text><rect x="340" y="62" width="50" height="50" rx="8" fill="#fff" stroke="#5D4037"/><rect x="357" y="78" width="16" height="16" rx="3" fill="#90A4AE" stroke="#5D4037" stroke-width="1"/><text x="365" y="130" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">铁厂</text><text x="500" y="90" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">铁：地图上任意拿</text><text x="500" y="110" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">不必连通</text><rect x="80" y="175" width="44" height="44" rx="8" fill="#FFE082" stroke="#5D4037"/><text x="102" y="235" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">自己酒厂不用连通</text><rect x="280" y="175" width="44" height="44" rx="8" fill="#FFE082" stroke="#8D6E63"/><line x1="324" y1="197" x2="400" y2="197" stroke="#90A4AE" stroke-width="5" stroke-dasharray="6 4"/><text x="400" y="235" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">对手酒厂必须连通</text><text x="360" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5D4037">煤必须沿连接走到煤矿；铁在任意铁厂拿；自己的酒不用连通，对手的要</text>
-<text x="360" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8D6E63">Coal needs a connection; iron does not; beer depends on whose brewery</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title desc">
+  <title id="title">Coal, iron and beer / 煤、铁与啤酒</title>
+  <desc id="desc">Coal needs a connection to its source, starting with the nearest unflipped coal mine. Iron can come from any unflipped iron works without a connection. Your own beer needs no connection. Opponents’ beer needs one. Merchant beer is only available when selling to that merchant. 煤需要连到煤源并优先取最近的未翻面煤矿。铁不需连通。自己的酒厂不用连通，对手的要，商人啤酒只用于向该商人出售。</desc>
+  <rect x="1" y="1" width="718" height="318" rx="17" fill="#fafaf5" stroke="#d7ccc8" stroke-width="2"/>
+  <g font-family="Hiragino Sans GB, Microsoft YaHei, Noto Sans SC, sans-serif" fill="#3e2723">
+    <text x="28" y="40" font-size="24" font-weight="700">资源怎么拿 · Taking resources</text>
+    <path d="M28 56h664M28 120h664M28 185h664" stroke="#d7ccc8" stroke-width="2"/>
+    <g transform="translate(31 73)"><path d="M2 27 8 9 22 2 37 9 43 27 29 34 13 33Z" fill="#403b36"/><path d="M8 9l13 9 16-9m-16 9 8 16" stroke="#eadfd4" stroke-width="2" fill="none"/></g>
+    <g transform="translate(31 141)" stroke="#35605d" stroke-width="2.5" stroke-linejoin="round"><path d="M2 18 14 5h25l5 13-12 10H9Z" fill="#c1d5ce"/><path d="M2 18h29L39 5M31 18l1 10" fill="none"/></g>
+    <g transform="translate(35 213)" stroke="#79561a" stroke-width="3" fill="#f4d790"><path d="M7 4Q-3 25 7 47Q19 54 31 47Q41 25 31 4Z"/><ellipse cx="19" cy="5" rx="12" ry="4"/><path d="M3 17q16 6 32 0M3 36q16 6 32 0M19 11v35" fill="none"/></g>
+    <g font-weight="700" font-size="21">
+      <text x="92" y="93">煤 · Coal</text>
+      <text x="92" y="158">铁 · Iron</text>
+      <text x="92" y="233">啤酒 · Beer</text>
+    </g>
+    <g font-size="19">
+      <text x="220" y="83">需连到煤源，优先最近的未翻面煤矿</text>
+      <text x="220" y="148">任意未翻面铁厂，不需连通</text>
+      <text x="249" y="211">自己酒厂 / Own beer</text>
+      <text x="249" y="247">对手酒厂 / Rival beer</text>
+      <text x="249" y="283">商人啤酒 / Merchant</text>
+    </g>
+    <g font-size="16" fill="#5d4037">
+      <text x="220" y="106">Connection required · closest unflipped mine first</text>
+      <text x="220" y="171">Any unflipped iron works · no connection needed</text>
+    </g>
+    <g font-size="17" font-weight="700" text-anchor="end" fill="#644813">
+      <text x="692" y="211">免连通 / No path</text>
+      <text x="692" y="247">需连通 / Needs path</text>
+      <text x="692" y="283">仅向其出售 / Their sale only</text>
+    </g>
+  </g>
 </svg>

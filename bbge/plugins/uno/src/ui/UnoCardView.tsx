@@ -13,7 +13,7 @@ type CardV = {
 
 const BG: Record<string, string> = {
   red: "bg-red-600",
-  yellow: "bg-amber-400 text-stone-900",
+  yellow: "bg-amber-400 text-amber-950",
   green: "bg-emerald-600",
   blue: "bg-sky-600",
 };
@@ -29,12 +29,14 @@ export function UnoCardView({
   dimmed,
   onClick,
   size = "md",
+  className = "",
 }: {
   card: CardV;
   selected?: boolean;
   dimmed?: boolean;
   onClick?: () => void;
   size?: "sm" | "md" | "lg";
+  className?: string;
 }) {
   const dims =
     size === "lg"
@@ -44,6 +46,7 @@ export function UnoCardView({
         : "h-20 w-[3.5rem] text-xs";
   const isWild = card.color == null;
   const bg = card.color == null ? "bg-stone-900" : BG[card.color];
+  const ink = card.color === "yellow" ? "" : "text-white";
 
   const label =
     card.kind === "number"
@@ -71,7 +74,7 @@ export function UnoCardView({
       type="button"
       disabled={!onClick}
       onClick={onClick}
-      className={`${dims} relative shrink-0 touch-manipulation rounded-xl border-2 font-heading font-bold text-white shadow-md transition ${bg} ${
+      className={`${dims} ${className} relative shrink-0 touch-manipulation rounded-xl border-2 font-heading font-bold ${ink} shadow-md transition ${bg} ${
         selected
           ? "-translate-y-2 border-white ring-2 ring-accent"
           : "border-white/40"
@@ -101,9 +104,11 @@ export function UnoCardView({
 
 export function UnoCardBack({
   size = "md",
+  className = "",
   edition,
 }: {
   size?: "sm" | "md" | "lg";
+  className?: string;
   edition?: string;
 }) {
   const dims =
@@ -114,7 +119,7 @@ export function UnoCardBack({
         : "h-20 w-[3.5rem]";
   return (
     <div
-      className={`${dims} shrink-0 rounded-xl border-2 border-white/30 shadow-md`}
+      className={`${dims} ${className} shrink-0 rounded-xl border-2 border-white/30 shadow-md`}
       style={{
         backgroundImage: `url(${unoBackUrl(edition)})`,
         backgroundSize: "cover",

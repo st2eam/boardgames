@@ -504,11 +504,10 @@ export function RummikubTable({
   return (
     <PlayTableShell
       locale={locale}
-      title={`拉密 · ${zh ? "第" : "R"}${view.round}${zh ? "轮" : ""}`}
+      title={zh ? `拉密 · 第${view.round}轮` : `Rummikub · R${view.round}`}
       onOpenLog={() => setSideOpen(true)}
       toolbarExtra={
         <>
-          <span className="truncate text-amber-100/80">{status}</span>
           <span>
             {zh ? "牌堆" : "Pool"}{" "}
             <strong className="text-accent">{view.poolCount}</strong>
@@ -516,33 +515,35 @@ export function RummikubTable({
         </>
       }
     >
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-1.5 overflow-hidden select-none sm:gap-2">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-1.5 overflow-hidden select-none sm:gap-2 short-table:gap-1">
         <ThinkingStatusBanner
           locale={locale}
           text={status}
           detail={thinkingDetail}
-          className="!min-h-9 !py-1 sm:!min-h-11 sm:!py-1.5"
+          tone={view.phase === "finished" ? "done" : isMyTurn ? "you" : "wait"}
+          className="!min-h-9 !py-1"
         />
 
-        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden">
-          <PlayHorizontalRail data-testid="rummikub-seat-rail" className="shrink-0">
+        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden short-table:gap-1 short-table:overflow-y-auto short-table:overscroll-contain">
+          <PlayHorizontalRail data-testid="rummikub-seat-rail" className="shrink-0 short-table:flex-nowrap short-table:justify-start short-table:overflow-x-auto">
             {others.map((s) => {
               const active = view.currentPlayerId === s.id;
               return (
                 <div
                   key={s.id}
                   data-seat-id={s.id}
-                  className={`relative flex min-w-[5.5rem] shrink-0 flex-col items-center rounded-xl border px-2 py-1.5 ${
+                  aria-current={active ? "true" : undefined}
+                  className={`relative flex min-w-[5.5rem] shrink-0 flex-col items-center rounded-xl border px-2 py-1.5 short-table:flex-row short-table:gap-2 ${
                     active
                       ? "border-sky-400 bg-sky-50"
                       : "border-border bg-white/90"
                   }`}
                 >
-                  <SeatSpeechSlot bubble={bubbles[s.id]} />
+                  <SeatSpeechSlot bubble={bubbles[s.id]} className="short-table:hidden" />
                   <p className="max-w-[6rem] truncate text-xs font-semibold text-primary-dark">
                     {nameOf?.(s.id) ?? s.name}
                   </p>
-                  <div className="mt-1 flex items-end gap-0.5">
+                  <div className="mt-1 flex items-end gap-0.5 short-table:hidden">
                     {Array.from({ length: Math.min(s.rackCount, 8) }).map(
                       (_, i) => (
                         <div key={i} className="-ml-3 first:ml-0">
@@ -556,7 +557,7 @@ export function RummikubTable({
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-[10px] text-stone-500">
+                  <p className="mt-0.5 whitespace-nowrap text-xs tabular-nums text-stone-600 short-table:mt-0">
                     {s.rackCount} {zh ? "张" : "tiles"} · {s.score}
                   </p>
                   {s.initialMeldDone ? (
@@ -573,31 +574,31 @@ export function RummikubTable({
             })}
           </PlayHorizontalRail>
 
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden short-table:min-h-14 short-table:flex-row">
             <PlayScrollableRegion
               ref={tableScrollRef}
               data-testid="rummikub-table-region"
-              className="flex flex-col items-center gap-2 px-2 py-1"
+              className="flex flex-col items-center gap-2 px-2 py-1 short-table:flex-row short-table:items-start"
             >
-              <div className="flex w-full items-center justify-center gap-3">
+              <div className="flex w-full items-center justify-center gap-3 short-table:w-auto short-table:shrink-0">
                 <button
                   type="button"
                   disabled={!legalTypes.has("drawTile") || dirty || !isMyTurn}
                   onClick={() =>
                     dispatch({ type: "drawTile", playerId: actorId, payload: {} })
                   }
-                  className="flex flex-col items-center gap-1 disabled:opacity-40"
+                  className="flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 disabled:opacity-40 short-table:flex-row"
                 >
-                  <RummikubTileBack size="lg" />
+                  <RummikubTileBack size={tileSize} />
                   <span className="text-[10px] font-semibold text-primary-dark">
                     {zh ? "抽牌" : "Draw"}
                   </span>
                 </button>
               </div>
 
-              <div className="flex w-full max-w-3xl flex-wrap gap-2">
+              <div className="flex w-full max-w-3xl flex-wrap gap-2 short-table:min-w-0 short-table:flex-1">
                 {draft.groups.length === 0 && !drag ? (
-                  <p className="w-full text-center text-xs text-stone-400">
+                  <p className="w-full text-center text-xs text-stone-600">
                     {zh ? "桌面暂无组合 · 把手牌拖到这里" : "No melds · drag tiles here"}
                   </p>
                 ) : null}
@@ -692,10 +693,10 @@ export function RummikubTable({
               </div>
             </PlayScrollableRegion>
             {mobile && isMyTurn && (
-              <div className="flex shrink-0 gap-1.5 px-2 pb-0.5">
+              <div className="flex shrink-0 gap-1.5 px-2 pb-0.5 short-table:w-[28%] short-table:min-w-32 short-table:flex-col short-table:py-1">
                 <div
                   data-rk-drop="new"
-                  className={`flex min-h-9 flex-1 items-center justify-center rounded-lg border-2 border-dashed px-2 text-[11px] font-semibold ${
+                  className={`flex min-h-9 flex-1 items-center justify-center rounded-lg border-2 border-dashed px-2 text-[11px] font-semibold short-table:min-h-6 short-table:flex-none ${
                     drag
                       ? "border-accent bg-amber-50 text-primary-dark"
                       : "border-stone-300 bg-white/80 text-stone-500"
@@ -707,7 +708,7 @@ export function RummikubTable({
                   <div
                     data-rk-drop="rack"
                     data-index={9999}
-                    className="flex min-h-9 flex-1 items-center justify-center rounded-lg border-2 border-dashed border-sky-400 bg-sky-50 px-2 text-[11px] font-semibold text-sky-800"
+                    className="flex min-h-9 flex-1 items-center justify-center rounded-lg border-2 border-dashed short-table:min-h-6 border-sky-400 bg-sky-50 px-2 text-[11px] font-semibold text-sky-800"
                   >
                     {zh ? "收回手牌" : "Return to rack"}
                   </div>
@@ -718,26 +719,27 @@ export function RummikubTable({
 
           {youSeat && view.you && (
             <div
+              data-testid="rummikub-rack"
               data-seat-id={youSeat.id}
-              className="relative shrink-0 rounded-xl border border-border bg-white/95 px-2 py-2 shadow-sm"
+              className="relative shrink-0 rounded-xl border border-border bg-white/95 px-2 py-2 shadow-sm short-table:flex short-table:items-center short-table:gap-2 short-table:py-0.5"
             >
-              <SeatSpeechSlot bubble={bubbles[youSeat.id]} />
-              <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-primary-dark">
+              <SeatSpeechSlot bubble={bubbles[youSeat.id]} className="short-table:hidden" />
+              <div className="mb-1 flex flex-wrap items-center justify-between gap-2 short-table:contents">
+                <p className="text-xs font-semibold text-primary-dark short-table:max-w-24 short-table:shrink-0 short-table:break-words">
                   {nameOf?.(youSeat.id) ?? youSeat.name} · {view.you.score}
                   {!view.you.initialMeldDone && (
-                    <span className="ml-2 text-stone-500">
+                    <span className="ml-2 text-stone-600 short-table:hidden">
                       {zh
                         ? `未破冰（需 ${INITIAL_MELD}）`
                         : `Need ${INITIAL_MELD}`}
                     </span>
                   )}
                 </p>
-                <div className="flex flex-wrap gap-1">
+                <div className="flex flex-wrap gap-1 short-table:order-last short-table:max-w-[30%] short-table:shrink-0 short-table:justify-end">
                   {dirty && isMyTurn && (
                     <button
                       type="button"
-                      className="rounded-lg border border-border px-2.5 py-1 text-xs font-bold"
+                      className="min-h-11 rounded-lg border border-border px-2.5 py-1 text-xs font-bold"
                       onClick={() => setDraft(fromView(view))}
                     >
                       {zh ? "重置" : "Reset"}
@@ -746,7 +748,7 @@ export function RummikubTable({
                   {legalTypes.has("passTurn") && isMyTurn && !dirty && (
                     <button
                       type="button"
-                      className="rounded-lg border border-border px-2.5 py-1 text-xs font-bold"
+                      className="min-h-11 rounded-lg border border-border px-2.5 py-1 text-xs font-bold"
                       onClick={() =>
                         dispatch({
                           type: "passTurn",
@@ -761,7 +763,7 @@ export function RummikubTable({
                   <button
                     type="button"
                     disabled={!isMyTurn || !commit.ok}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
+                    className={`min-h-11 rounded-lg px-2.5 py-1 text-xs font-bold ${
                       isMyTurn && commit.ok
                         ? "bg-accent text-[#1a120e] shadow-sm"
                         : "bg-stone-200 text-stone-400"
@@ -786,7 +788,7 @@ export function RummikubTable({
               <div
                 data-rk-drop="rack"
                 data-index={draft.rack.length}
-                className={`overflow-x-auto pb-1 ${
+                className={`overflow-x-auto pb-1 short-table:min-w-0 short-table:flex-1 short-table:pb-0 ${
                   mobile ? "overscroll-x-contain [touch-action:pan-x]" : ""
                 } ${
                   draggingFromRack
@@ -827,10 +829,9 @@ export function RummikubTable({
           )}
         </div>
 
-        <PlayActionDock className="rounded-xl border border-border px-2.5 py-1.5 shadow-sm">
+        <PlayActionDock className="rounded-xl border border-border px-2.5 py-1.5 short-table:py-0.5">
           {view.phase === "finished" ? (
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm text-primary-dark">{status}</p>
               <MatchResultBar
                 locale={locale}
                 onRematch={onRematch}
@@ -841,10 +842,10 @@ export function RummikubTable({
             <p className="text-center text-[11px] text-stone-500">
               {zh
                 ? mobile
-                  ? "长按拖牌、横滑看组内牌 · 底部可新建一组 · 金边「手」点 × 收回"
+                  ? "长按拖牌、横滑看组内牌 · 拖到「新建一组」 · 金边「手」点 × 收回"
                   : "拖动手牌或桌面牌组牌 · 金边「手」点 × 或拖回牌架收回 · 全合法后结束回合"
                 : mobile
-                  ? "Long-press to drag, swipe to browse a set · drop at the bottom for a new set"
+                  ? "Long-press to drag, swipe to browse a set · drop on New set"
                   : "Drag tiles to meld · gold “R” tiles return via × or drop on rack · end when all sets are valid"}
             </p>
           )}

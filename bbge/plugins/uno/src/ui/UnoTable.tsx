@@ -67,7 +67,7 @@ type UnoView = {
 
 const COLOR_BTN: Record<string, string> = {
   red: "bg-red-600",
-  yellow: "bg-amber-400 text-stone-900",
+  yellow: "bg-amber-400 text-amber-950",
   green: "bg-emerald-600",
   blue: "bg-sky-600",
 };
@@ -211,7 +211,6 @@ export function UnoTable({
       onOpenLog={() => setSideOpen(true)}
       toolbarExtra={
         <>
-          <span className="truncate text-amber-100/80">{status}</span>
           <span>
             {zh ? "牌堆" : "Deck"}{" "}
             <strong className="text-accent">{view.deckCount}</strong>
@@ -238,24 +237,26 @@ export function UnoTable({
         </>
       }
     >
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-1.5 overflow-hidden sm:gap-2">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-1.5 overflow-hidden sm:gap-2 short-table:gap-1">
         <ThinkingStatusBanner
           locale={locale}
           text={status}
           detail={thinkingDetail}
-          className="!min-h-9 !py-1 sm:!min-h-11 sm:!py-1.5"
+          tone={view.phase === "finished" ? "done" : isMyTurn ? "you" : "wait"}
+          className="!min-h-9 !py-1"
         />
 
-        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden">
+        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden short-table:gap-1">
           {/* Opponents */}
-          <PlayHorizontalRail data-testid="uno-seat-rail" className="shrink-0">
+          <PlayHorizontalRail data-testid="uno-seat-rail" className="shrink-0 short-table:flex-nowrap short-table:justify-start short-table:overflow-x-auto">
             {others.map((s) => {
               const active = view.currentPlayerId === s.id;
               return (
                 <div
                   key={s.id}
                   data-seat-id={s.id}
-                  className={`relative flex min-w-[5.5rem] shrink-0 flex-col items-center rounded-xl border px-2 py-1.5 ${
+                  aria-current={active ? "true" : undefined}
+                  className={`relative flex min-w-[5.5rem] shrink-0 flex-col items-center rounded-xl border px-2 py-1.5 short-table:flex-row short-table:gap-2 ${
                     s.eliminated
                       ? "border-stone-300 opacity-40"
                       : active
@@ -263,11 +264,11 @@ export function UnoTable({
                         : "border-border bg-white/90"
                   }`}
                 >
-                  <SeatSpeechSlot bubble={bubbles[s.id]} />
+                  <SeatSpeechSlot bubble={bubbles[s.id]} className="short-table:hidden" />
                   <p className="max-w-[6rem] truncate text-xs font-semibold text-primary-dark">
                     {nameOf?.(s.id) ?? s.name}
                   </p>
-                  <div className="mt-1 flex items-end gap-0.5">
+                  <div className="mt-1 flex items-end gap-0.5 short-table:hidden">
                     {Array.from({ length: Math.min(s.handCount, 8) }).map(
                       (_, i) => (
                         <div key={i} className="-ml-4 first:ml-0">
@@ -281,7 +282,7 @@ export function UnoTable({
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-[10px] text-stone-500">
+                  <p className="mt-0.5 whitespace-nowrap text-xs tabular-nums text-stone-600 short-table:mt-0">
                     {s.handCount} · {s.score}/{view.targetScore}
                   </p>
                   {view.pending?.type === "chooseTarget" &&
@@ -306,200 +307,202 @@ export function UnoTable({
             })}
           </PlayHorizontalRail>
 
-          {/* Center: discard + deck */}
-          <div className="flex min-h-0 flex-1 items-center justify-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              disabled={!legalTypes.has("drawCard")}
-              onClick={() =>
-                dispatch({ type: "drawCard", playerId: actorId, payload: {} })
-              }
-              className="flex flex-col items-center gap-1 disabled:opacity-40"
-            >
-              <UnoCardBack size={centerSize} edition={view.edition} />
-              <span className="text-[10px] font-semibold text-primary-dark">
-                {zh ? "抽牌" : "Draw"}
-              </span>
-            </button>
-            <div className="flex flex-col items-center gap-1">
-              <UnoCardView card={view.discardTop} size={centerSize} />
-              <span className="text-[10px] text-stone-500">
-                {zh ? "弃牌" : "Discard"}
-              </span>
-            </div>
-            {view.drawnCard && (
+          <div data-testid="uno-play-area" className="flex min-h-0 flex-1 flex-col gap-2 short-table:flex-row short-table:items-center-safe short-table:overflow-y-auto short-table:overscroll-contain">
+            {/* Center: discard + deck */}
+            <div className="flex min-h-0 flex-1 items-center justify-center gap-3 sm:gap-4 short-table:flex-none short-table:gap-2">
+              <button
+                type="button"
+                disabled={!legalTypes.has("drawCard")}
+                onClick={() =>
+                  dispatch({ type: "drawCard", playerId: actorId, payload: {} })
+                }
+                className="flex flex-col items-center gap-1 disabled:opacity-40"
+              >
+                <UnoCardBack size={centerSize} edition={view.edition} className="short-table:h-14 short-table:w-11" />
+                <span className="text-[10px] font-semibold text-primary-dark">
+                  {zh ? "抽牌" : "Draw"}
+                </span>
+              </button>
               <div className="flex flex-col items-center gap-1">
-                <UnoCardView card={view.drawnCard} size={centerSize} selected />
-                <div className="flex gap-1">
-                  {legalTypes.has("playDrawn") && (
-                    <button
-                      type="button"
-                      className="rounded-md bg-accent px-2 py-1 text-[10px] font-bold"
-                      onClick={() =>
-                        dispatch({
-                          type: "playDrawn",
-                          playerId: actorId,
-                          payload: { saidUno: true },
-                        })
-                      }
-                    >
-                      {zh ? "打出" : "Play"}
-                    </button>
-                  )}
-                  {legalTypes.has("keepDrawn") && (
-                    <button
-                      type="button"
-                      className="rounded-md border border-border bg-white px-2 py-1 text-[10px] font-bold"
-                      onClick={() =>
-                        dispatch({
-                          type: "keepDrawn",
-                          playerId: actorId,
-                          payload: {},
-                        })
-                      }
-                    >
-                      {zh ? "留下" : "Keep"}
-                    </button>
-                  )}
+                <UnoCardView card={view.discardTop} size={centerSize} className="short-table:h-14 short-table:w-11" />
+                <span className="text-[10px] text-stone-500">
+                  {zh ? "弃牌" : "Discard"}
+                </span>
+              </div>
+              {view.drawnCard && (
+                <div className="flex flex-col items-center gap-1 short-table:flex-row">
+                  <UnoCardView card={view.drawnCard} size={centerSize} selected className="short-table:h-14 short-table:w-11" />
+                  <div className="flex gap-1">
+                    {legalTypes.has("playDrawn") && (
+                      <button
+                        type="button"
+                        className="min-h-11 rounded-md bg-accent px-2 py-1 text-[10px] font-bold"
+                        onClick={() =>
+                          dispatch({
+                            type: "playDrawn",
+                            playerId: actorId,
+                            payload: { saidUno: true },
+                          })
+                        }
+                      >
+                        {zh ? "打出" : "Play"}
+                      </button>
+                    )}
+                    {legalTypes.has("keepDrawn") && (
+                      <button
+                        type="button"
+                        className="min-h-11 rounded-md border border-border bg-white px-2 py-1 text-[10px] font-bold"
+                        onClick={() =>
+                          dispatch({
+                            type: "keepDrawn",
+                            playerId: actorId,
+                            payload: {},
+                          })
+                        }
+                      >
+                        {zh ? "留下" : "Keep"}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* You */}
+            {youSeat && (
+              <div
+                data-testid="uno-hand"
+                data-seat-id={youSeat.id}
+                className="relative min-w-0 shrink-0 rounded-xl border border-border bg-white/95 px-2 py-2 short-table:flex-1"
+              >
+                <SeatSpeechSlot bubble={bubbles[youSeat.id]} className="short-table:hidden" />
+                <div className="mb-1 flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold text-primary-dark">
+                    {nameOf?.(youSeat.id) ?? youSeat.name} · {youSeat.score}/
+                    {view.targetScore}
+                    {view.unoVulnerableId === actorId && (
+                      <span className="ml-2 text-red-600">
+                        {zh ? "未喊 UNO！" : "No UNO!"}
+                      </span>
+                    )}
+                  </p>
+                  <div className="flex flex-wrap gap-1">
+                    {legalTypes.has("callUno") && (
+                      <button
+                        type="button"
+                        className="rounded-lg bg-red-600 px-2.5 py-1 text-xs font-bold text-white"
+                        onClick={() =>
+                          dispatch({
+                            type: "callUno",
+                            playerId: actorId,
+                            payload: {},
+                          })
+                        }
+                      >
+                        UNO!
+                      </button>
+                    )}
+                    {legalTypes.has("catchUno") && view.unoVulnerableId && (
+                      <button
+                        type="button"
+                        className="rounded-lg border border-red-300 px-2 py-1 text-[10px] font-bold text-red-700"
+                        onClick={() =>
+                          dispatch({
+                            type: "catchUno",
+                            playerId: actorId,
+                            payload: {
+                              targetPlayerId: view.unoVulnerableId,
+                            },
+                          })
+                        }
+                      >
+                        {zh ? "抓住 UNO" : "Catch UNO"}
+                      </button>
+                    )}
+                    {legalTypes.has("takeStack") && (
+                      <button
+                        type="button"
+                        className="rounded-lg border border-border px-2 py-1 text-[10px] font-bold"
+                        onClick={() =>
+                          dispatch({
+                            type: "takeStack",
+                            playerId: actorId,
+                            payload: {},
+                          })
+                        }
+                      >
+                        {zh
+                          ? `抽 ${view.pending?.amount ?? ""}`
+                          : `Draw ${view.pending?.amount ?? ""}`}
+                      </button>
+                    )}
+                    {legalTypes.has("acceptWildDraw") && (
+                      <button
+                        type="button"
+                        className="rounded-lg border border-border px-2 py-1 text-[10px] font-bold"
+                        onClick={() =>
+                          dispatch({
+                            type: "acceptWildDraw",
+                            playerId: actorId,
+                            payload: {},
+                          })
+                        }
+                      >
+                        {zh ? "接受 +4" : "Accept"}
+                      </button>
+                    )}
+                    {legalTypes.has("challengeWildDraw") && (
+                      <button
+                        type="button"
+                        className="rounded-lg bg-amber-600 px-2 py-1 text-[10px] font-bold text-white"
+                        onClick={() =>
+                          dispatch({
+                            type: "challengeWildDraw",
+                            playerId: actorId,
+                            payload: {},
+                          })
+                        }
+                      >
+                        {zh ? "质疑" : "Challenge"}
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="overflow-x-auto overscroll-x-contain pb-1 touch-pan-x">
+                  <div className="mx-auto flex w-max min-w-full justify-center gap-1">
+                    {(view.you?.hand ?? []).map((c) => (
+                      <UnoCardView
+                        key={c.id}
+                        card={c}
+                        size={handSize}
+                        selected={selectedId === c.id}
+                        dimmed={!playableIds.has(c.id) && view.phase === "playing"}
+                        onClick={
+                          playableIds.has(c.id)
+                            ? () => {
+                                if (
+                                  c.color == null ||
+                                  c.kind.startsWith("wild")
+                                ) {
+                                  setSelectedId(c.id);
+                                } else {
+                                  playCard(c.id);
+                                }
+                              }
+                            : undefined
+                        }
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
           </div>
-
-          {/* You */}
-          {youSeat && (
-            <div
-              data-seat-id={youSeat.id}
-              className="relative shrink-0 rounded-xl border border-border bg-white/95 px-2 py-2 shadow-sm"
-            >
-              <SeatSpeechSlot bubble={bubbles[youSeat.id]} />
-              <div className="mb-1 flex items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-primary-dark">
-                  {nameOf?.(youSeat.id) ?? youSeat.name} · {youSeat.score}/
-                  {view.targetScore}
-                  {view.unoVulnerableId === actorId && (
-                    <span className="ml-2 text-red-600">
-                      {zh ? "未喊 UNO！" : "No UNO!"}
-                    </span>
-                  )}
-                </p>
-                <div className="flex flex-wrap gap-1">
-                  {legalTypes.has("callUno") && (
-                    <button
-                      type="button"
-                      className="rounded-lg bg-red-600 px-2.5 py-1 text-xs font-bold text-white"
-                      onClick={() =>
-                        dispatch({
-                          type: "callUno",
-                          playerId: actorId,
-                          payload: {},
-                        })
-                      }
-                    >
-                      UNO!
-                    </button>
-                  )}
-                  {legalTypes.has("catchUno") && view.unoVulnerableId && (
-                    <button
-                      type="button"
-                      className="rounded-lg border border-red-300 px-2 py-1 text-[10px] font-bold text-red-700"
-                      onClick={() =>
-                        dispatch({
-                          type: "catchUno",
-                          playerId: actorId,
-                          payload: {
-                            targetPlayerId: view.unoVulnerableId,
-                          },
-                        })
-                      }
-                    >
-                      {zh ? "抓住 UNO" : "Catch UNO"}
-                    </button>
-                  )}
-                  {legalTypes.has("takeStack") && (
-                    <button
-                      type="button"
-                      className="rounded-lg border border-border px-2 py-1 text-[10px] font-bold"
-                      onClick={() =>
-                        dispatch({
-                          type: "takeStack",
-                          playerId: actorId,
-                          payload: {},
-                        })
-                      }
-                    >
-                      {zh
-                        ? `抽 ${view.pending?.amount ?? ""}`
-                        : `Draw ${view.pending?.amount ?? ""}`}
-                    </button>
-                  )}
-                  {legalTypes.has("acceptWildDraw") && (
-                    <button
-                      type="button"
-                      className="rounded-lg border border-border px-2 py-1 text-[10px] font-bold"
-                      onClick={() =>
-                        dispatch({
-                          type: "acceptWildDraw",
-                          playerId: actorId,
-                          payload: {},
-                        })
-                      }
-                    >
-                      {zh ? "接受 +4" : "Accept"}
-                    </button>
-                  )}
-                  {legalTypes.has("challengeWildDraw") && (
-                    <button
-                      type="button"
-                      className="rounded-lg bg-amber-600 px-2 py-1 text-[10px] font-bold text-white"
-                      onClick={() =>
-                        dispatch({
-                          type: "challengeWildDraw",
-                          playerId: actorId,
-                          payload: {},
-                        })
-                      }
-                    >
-                      {zh ? "质疑" : "Challenge"}
-                    </button>
-                  )}
-                </div>
-              </div>
-              <div className="overflow-x-auto pb-1">
-                <div className="mx-auto flex w-max min-w-full justify-center gap-1">
-                  {(view.you?.hand ?? []).map((c) => (
-                    <UnoCardView
-                      key={c.id}
-                      card={c}
-                      size={handSize}
-                      selected={selectedId === c.id}
-                      dimmed={!playableIds.has(c.id) && view.phase === "playing"}
-                      onClick={
-                        playableIds.has(c.id)
-                          ? () => {
-                              if (
-                                c.color == null ||
-                                c.kind.startsWith("wild")
-                              ) {
-                                setSelectedId(c.id);
-                              } else {
-                                playCard(c.id);
-                              }
-                            }
-                          : undefined
-                      }
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
         </div>
 
-        <PlayActionDock className="rounded-xl border border-border px-2.5 py-1.5 shadow-sm">
+        <PlayActionDock className="rounded-xl border border-border px-2.5 py-1.5 short-table:py-0.5">
           {view.phase === "finished" ? (
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm text-primary-dark">{status}</p>
               <MatchResultBar
                 locale={locale}
                 onRematch={onRematch}
@@ -542,7 +545,7 @@ export function UnoTable({
                 <button
                   key={color}
                   type="button"
-                  className={`min-h-12 rounded-xl font-bold text-white ${COLOR_BTN[color]}`}
+                  className={`min-h-12 rounded-xl font-bold ${color === "yellow" ? "" : "text-white"} ${COLOR_BTN[color]}`}
                   onClick={() => {
                     if (
                       view.pending?.type === "chooseColor" &&

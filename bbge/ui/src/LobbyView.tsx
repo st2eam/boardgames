@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { LobbyState } from "@bbge/runtime";
 
 export type LobbyEditionOption = {
@@ -19,9 +19,12 @@ interface Props {
   displayName: string;
   onDisplayName: (v: string) => void;
   onDisplayNameCommit?: () => void;
-  onAddAi: () => void;
-  onAddHotseat: () => void;
+  onAddAi: () => string | undefined;
+  onAddHotseat: () => string | undefined;
   onStart: () => void;
+  startBlockedReason?: string;
+  startError?: string | null;
+  starting?: boolean;
   onReady: () => void;
   /** Host: reorder turn order (seat index = action order) */
   onMoveSeat?: (id: string, delta: -1 | 1) => void;
@@ -43,6 +46,8 @@ interface Props {
 }
 
 function SeatCard({
+  id,
+  added,
   index,
   name,
   kind,
@@ -54,6 +59,8 @@ function SeatCard({
   onMoveDown,
   onRemove,
 }: {
+  id: string;
+  added: boolean;
   index: number;
   name: string;
   kind: "human" | "ai";
@@ -66,7 +73,11 @@ function SeatCard({
   onRemove?: () => void;
 }) {
   return (
-    <div data-testid="lobby-seat" className="flex items-center gap-2 rounded-xl border border-border bg-white px-2.5 py-2 shadow-sm sm:gap-3 sm:px-3 sm:py-2.5">
+    <div
+      data-testid="lobby-seat"
+      data-lobby-seat-id={id}
+      className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 ${added ? "border-accent bg-accent-light" : "border-border bg-white"}`}
+    >
       <span
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface font-heading text-xs font-bold tabular-nums text-stone-600"
         title={zh ? "行动顺序" : "Turn order"}
@@ -77,7 +88,7 @@ function SeatCard({
         className={[
           "flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold text-white",
           kind === "ai"
-            ? "bg-linear-to-br from-emerald-500 to-teal-700"
+            ? "bg-emerald-800"
             : "bg-primary",
         ].join(" ")}
       >
@@ -94,24 +105,28 @@ function SeatCard({
         </p>
       </div>
       {canReorder && (
-        <div className="flex shrink-0 flex-col gap-0.5">
+        <div className="flex shrink-0">
           <button
             type="button"
             disabled={!onMoveUp}
             onClick={onMoveUp}
             aria-label={zh ? "上移" : "Move up"}
-            className="cursor-pointer rounded px-1.5 py-0.5 text-[10px] font-bold text-primary-dark hover:bg-surface disabled:cursor-not-allowed disabled:opacity-25"
+            className="grid size-11 cursor-pointer place-items-center rounded-lg text-primary-dark hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-35"
           >
-            ▲
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="m6 15 6-6 6 6" />
+            </svg>
           </button>
           <button
             type="button"
             disabled={!onMoveDown}
             onClick={onMoveDown}
             aria-label={zh ? "下移" : "Move down"}
-            className="cursor-pointer rounded px-1.5 py-0.5 text-[10px] font-bold text-primary-dark hover:bg-surface disabled:cursor-not-allowed disabled:opacity-25"
+            className="grid size-11 cursor-pointer place-items-center rounded-lg text-primary-dark hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-35"
           >
-            ▼
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
           </button>
         </div>
       )}
@@ -120,15 +135,12 @@ function SeatCard({
           type="button"
           onClick={onRemove}
           aria-label={zh ? "移除" : "Remove"}
-          className="cursor-pointer shrink-0 rounded-lg px-1.5 py-0.5 text-xs font-bold text-stone-400 hover:bg-red-50 hover:text-red-600"
+          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-primary-dark hover:bg-red-50 hover:text-red-700"
         >
-          ✕
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
         </button>
-      )}
-      {ready && (
-        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
-          ✓
-        </span>
       )}
     </div>
   );
@@ -147,6 +159,9 @@ export function LobbyView({
   onAddAi,
   onAddHotseat,
   onStart,
+  startBlockedReason,
+  startError,
+  starting,
   onReady,
   onMoveSeat,
   onShuffleSeats,
@@ -161,6 +176,18 @@ export function LobbyView({
 }: Props) {
   const zh = locale === "zh";
   const inviteRef = useRef<HTMLInputElement>(null);
+  const seatListRef = useRef<HTMLElement>(null);
+  const startMessageId = useId();
+  const capacityId = useId();
+  const [addedSeatId, setAddedSeatId] = useState<string>();
+
+  useEffect(() => {
+    if (!addedSeatId) return;
+    const added = seatListRef.current?.querySelector(
+      `[data-lobby-seat-id="${CSS.escape(addedSeatId)}"]`,
+    );
+    added?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [addedSeatId]);
   const [copyResult, setCopyResult] = useState<{ url: string; copied: boolean }>();
   const roomReady = roomStatus === "open" && Boolean(shareUrl);
   const copyInvite = async () => {
@@ -187,57 +214,31 @@ export function LobbyView({
   const hostId = lobby?.hostPlayerId;
   const seatCount = lobby?.seats.length ?? 0;
   const atCap = maxSeats != null && seatCount >= maxSeats;
-  const selectedEdition = editions?.find((e) => e.id === edition);
+  const addedSeat = lobby?.seats.find((seat) => seat.id === addedSeatId);
   const canReorder = Boolean(onMoveSeat) && seatCount > 1;
   const canRemove = Boolean(onRemoveSeat);
 
   return (
-    <div data-testid="play-lobby" className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-[#3E2723]/20 bg-[#efe6d8] shadow-card">
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#3E2723]/15 bg-[#5D4037] px-4 py-3 text-amber-50">
-        <div>
-          <p className="font-heading text-xs font-semibold uppercase tracking-wider text-accent">
-            {zh ? "大厅" : "Lobby"}
-          </p>
-          <h2 className="font-heading text-lg font-bold">
-            {zh ? "准备开局" : "Ready the table"}
-          </h2>
-        </div>
-        <p className="text-xs text-amber-100/75">
-          {zh ? "分享链接或加热座 / AI" : "Share link or add hotseat / AI"}
-          {maxSeats != null
-            ? zh
-              ? ` · 最多 ${maxSeats} 人`
-              : ` · max ${maxSeats}`
-            : ""}
-        </p>
-      </div>
+    <div data-testid="play-lobby" className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-primary-dark/20 bg-table-cream">
+      <header className="flex shrink-0 items-center justify-between gap-3 border-b border-primary-dark/15 bg-primary px-4 py-2.5 text-amber-50 short-table:py-1.5">
+        <h2 className="font-heading text-lg font-bold">
+          {zh ? "准备开局" : "Ready the table"}
+        </h2>
+      </header>
 
-      <div className="flex shrink-0 items-start gap-2 border-b border-emerald-200 bg-emerald-50 px-4 py-2.5 text-emerald-900">
-        <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
-        <div className="min-w-0 text-xs leading-relaxed">
-          <p className="font-semibold">
-            {zh ? "房主浏览器主持本局" : "The host browser runs this match"}
-          </p>
-          <p className="text-emerald-800/80">
-            {zh ? "房主关闭页面后，房间会结束。" : "Closing the host page ends the room."}
-          </p>
-        </div>
-      </div>
-      {lobbyNotice && (
-        <p className="shrink-0 border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs leading-relaxed text-amber-950">
-          {lobbyNotice}
-        </p>
-      )}
-
-      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_minmax(0,1fr)] gap-3 overflow-hidden p-2.5 sm:gap-4 sm:p-4 sm:max-lg:landscape:grid-cols-[minmax(0,1fr)_minmax(11rem,34%)] sm:landscape:grid-rows-1 lg:grid-cols-[minmax(0,1fr)_280px] lg:grid-rows-1">
-        <div className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-border bg-white/95 shadow-sm">
-          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3 sm:space-y-4 sm:p-4">
+      <div className="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto overscroll-contain p-3 sm:p-4 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,34%)] lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden short-table:grid-cols-[minmax(0,1fr)_minmax(16rem,40%)] short-table:grid-rows-[minmax(0,1fr)] short-table:gap-3 short-table:overflow-hidden short-table:p-2">
+        <section aria-label={zh ? "对局设置" : "Match settings"} className="min-w-0 space-y-4 rounded-xl border border-border bg-surface p-3 lg:overflow-y-auto lg:overscroll-contain short-table:overflow-y-auto short-table:overscroll-contain">
+          {lobbyNotice && (
+            <p className="rounded-lg bg-accent-light px-3 py-2 text-xs font-medium text-primary-dark">
+              {lobbyNotice}
+            </p>
+          )}
           {stakes && (
             <div className="shrink-0 rounded-xl border border-border bg-surface/80 p-3">
               <p className="mb-2 font-heading text-xs font-bold text-stone-500">
                 {zh ? "盲注 / 筹码" : "Blinds / Stack"}
               </p>
-              <div className="grid gap-2 sm:grid-cols-3">
+              <div className="grid grid-cols-3 gap-2">
                 {(
                   [
                     ["smallBlind", zh ? "小盲" : "SB", stakes.smallBlind],
@@ -257,7 +258,7 @@ export function LobbyView({
                       type="number"
                       min={1}
                       disabled={!onStakesChange}
-                      className="w-full rounded-lg border border-border bg-white px-2.5 py-2 text-sm disabled:opacity-60"
+                      className="min-h-11 w-full rounded-lg border border-border bg-white px-2.5 py-2 text-sm disabled:opacity-60"
                       value={value}
                       onChange={(e) =>
                         onStakesChange?.({
@@ -316,17 +317,23 @@ export function LobbyView({
                     <button
                       key={e.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => onEditionChange(e.id)}
                       className={[
-                        "cursor-pointer rounded-xl border px-3 py-2.5 text-left transition-colors",
+                        "min-h-11 cursor-pointer rounded-lg border px-3 py-2 text-left transition-colors",
                         active
                           ? "border-accent bg-amber-50 shadow-sm ring-2 ring-accent/30"
                           : "border-border bg-surface hover:border-accent/40",
                       ].join(" ")}
                     >
-                      <p className="font-heading text-sm font-bold text-primary-dark">
+                      <span className="flex items-start justify-between gap-1 font-heading text-sm font-bold text-primary-dark">
                         {e.label}
-                      </p>
+                        {active && (
+                          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 text-accent-dark" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="m5 12 4 4L19 6" />
+                          </svg>
+                        )}
+                      </span>
                       {e.hint ? (
                         <p className="mt-0.5 text-[11px] text-stone-500">
                           {e.hint}
@@ -336,11 +343,6 @@ export function LobbyView({
                   );
                 })}
               </div>
-              {selectedEdition?.hint ? (
-                <p className="mt-1.5 text-[11px] text-stone-400 sm:hidden">
-                  {selectedEdition.hint}
-                </p>
-              ) : null}
             </div>
           )}
 
@@ -350,7 +352,7 @@ export function LobbyView({
                 {zh ? "显示名称" : "Display name"}
               </span>
               <input
-                className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm"
+                className="min-h-11 w-full rounded-lg border border-border bg-white px-3 py-2 text-sm"
                 value={displayName}
                 onChange={(e) => onDisplayName(e.target.value)}
                 onBlur={onDisplayNameCommit}
@@ -366,95 +368,58 @@ export function LobbyView({
                   aria-label={zh ? "邀请链接" : "Invite link"}
                   readOnly
                   disabled={!roomReady}
-                  className="min-w-0 flex-1 truncate rounded-lg border border-border bg-surface px-3 py-2.5 text-xs text-stone-600"
+                  className="min-h-11 min-w-0 flex-1 truncate rounded-lg border border-border bg-white px-3 py-2 text-xs text-stone-700"
                   value={roomReady ? shareUrl : ""}
                 />
                 <button
                   type="button"
                   disabled={!roomReady}
-                  className="cursor-pointer shrink-0 rounded-lg bg-accent px-3 py-2.5 font-heading text-xs font-bold text-white hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-45"
+                  className="min-h-11 min-w-11 shrink-0 cursor-pointer rounded-lg border border-border bg-white px-3 text-xs font-bold text-primary-dark hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-45"
                   onClick={() => void copyInvite()}
                 >
                   {zh ? "复制" : "Copy"}
                 </button>
               </div>
-              {!roomReady && (
-                <p role="status" className="mt-1 text-xs text-stone-600">
-                  {inviteStatus} {roomStatusDetail}
-                </p>
-              )}
-              {roomReady && copyResult?.url === shareUrl && (
-                <p role="status" className="mt-1 text-xs text-stone-600">
-                  {copyResult.copied
-                    ? (zh ? "已复制邀请链接" : "Invite copied")
-                    : (zh ? "链接已选中，可以手动复制。" : "Link selected. Copy it manually.")}
-                </p>
-              )}
+              <p role="status" className="mt-1 text-xs text-stone-700">
+                {!roomReady
+                  ? [inviteStatus, roomStatusDetail].filter(Boolean).join(" ")
+                  : copyResult?.url === shareUrl
+                    ? copyResult.copied
+                      ? (zh ? "已复制邀请链接" : "Invite copied")
+                      : (zh ? "链接已选中，可以手动复制。" : "Link selected. Copy it manually.")
+                    : inviteStatus}
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-stone-600">
+                {zh ? "房主关闭页面后，房间会结束。" : "Closing the host page ends the room."}
+              </p>
             </div>
           </div>
+        </section>
 
-          </div>
-
-          <div data-testid="lobby-actions" className="shrink-0 border-t border-border bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-4">
-            <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={onAddHotseat}
-              disabled={atCap}
-              className="min-h-11 cursor-pointer rounded-lg border border-border bg-surface px-4 py-2.5 font-heading text-sm font-semibold text-primary-dark hover:border-accent/50 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {zh ? "加热座" : "Hotseat"}
-            </button>
-            <button
-              type="button"
-              onClick={onAddAi}
-              disabled={atCap}
-              className="min-h-11 cursor-pointer rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-2.5 font-heading text-sm font-semibold text-emerald-800 hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {zh ? "加 AI" : "Add AI"}
-            </button>
-            <button
-              type="button"
-              onClick={onReady}
-              className="min-h-11 cursor-pointer rounded-lg border border-border px-4 py-2.5 font-heading text-sm font-semibold text-primary-dark hover:bg-primary-light"
-            >
-              Ready
-            </button>
-            <button
-              type="button"
-              onClick={onStart}
-              className="ml-auto min-h-11 cursor-pointer rounded-xl bg-accent px-6 py-2.5 font-heading text-sm font-bold text-white shadow-card hover:bg-accent-dark"
-            >
-              {zh ? "开始游戏" : "Start match"}
-            </button>
-            </div>
-          </div>
-        </div>
-
-        <aside className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-border bg-white/95 p-3 shadow-sm">
-          <div className="flex shrink-0 items-center justify-between gap-2 px-0.5 pb-2">
-            <p className="font-heading text-xs font-bold uppercase tracking-wide text-stone-500">
-              {zh ? "行动顺序" : "Turn order"} · {lobby?.seats.length ?? 0}
-            </p>
+        <aside ref={seatListRef} className="min-w-0 rounded-xl border border-border bg-surface p-3 lg:overflow-y-auto lg:overscroll-contain short-table:overflow-y-auto short-table:overscroll-contain">
+          <div className="flex min-h-11 items-center justify-between gap-2">
+            <h3 className="font-heading text-sm font-bold text-primary-dark">
+              {zh ? "行动顺序" : "Turn order"}
+              <span className="ml-2 font-body text-xs tabular-nums text-stone-600">
+                {maxSeats == null ? seatCount : `${seatCount}/${maxSeats}`}
+              </span>
+            </h3>
             {onShuffleSeats && seatCount > 1 && (
               <button
                 type="button"
                 onClick={onShuffleSeats}
-                className="cursor-pointer rounded-lg border border-border bg-surface px-2 py-1 font-heading text-[10px] font-bold text-primary-dark hover:border-accent/40"
+                className="min-h-11 min-w-11 cursor-pointer rounded-lg px-2 text-xs font-bold text-primary-dark hover:bg-primary-light"
               >
                 {zh ? "打乱" : "Shuffle"}
               </button>
             )}
           </div>
-          <p className="shrink-0 px-0.5 pb-2 text-[10px] leading-snug text-stone-400">
-            {zh
-              ? "序号 1 先行动。可用箭头调整座次。"
-              : "Seat 1 acts first. Use arrows to reorder."}
-          </p>
-          <div className="min-h-0 flex-1 space-y-2 overflow-y-auto">
+          <div className="space-y-2">
             {(lobby?.seats ?? []).map((s, i) => (
               <SeatCard
                 key={s.id}
+                id={s.id}
+                added={s.id === addedSeat?.id}
                 index={i}
                 name={s.name}
                 kind={s.kind}
@@ -481,6 +446,63 @@ export function LobbyView({
             ))}
           </div>
         </aside>
+      </div>
+
+      <div data-testid="lobby-actions" className="shrink-0 border-t border-border bg-surface px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4">
+        <div className="grid grid-cols-[1fr_1fr_1fr_1.25fr] gap-1.5 sm:flex sm:gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (!atCap) setAddedSeatId(onAddHotseat());
+            }}
+            aria-disabled={atCap}
+            aria-describedby={atCap ? capacityId : undefined}
+            className="min-h-11 cursor-pointer rounded-lg border border-border bg-white px-1.5 text-xs font-bold text-primary-dark hover:bg-primary-light aria-disabled:cursor-not-allowed aria-disabled:opacity-55 sm:px-4 sm:text-sm"
+          >
+            {zh ? "加热座" : "Hotseat"}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (!atCap) setAddedSeatId(onAddAi());
+            }}
+            aria-disabled={atCap}
+            aria-describedby={atCap ? capacityId : undefined}
+            className="min-h-11 cursor-pointer rounded-lg border border-border bg-white px-1.5 text-xs font-bold text-primary-dark hover:bg-primary-light aria-disabled:cursor-not-allowed aria-disabled:opacity-55 sm:px-4 sm:text-sm"
+          >
+            {zh ? "加 AI" : "Add AI"}
+          </button>
+          <button
+            type="button"
+            onClick={onReady}
+            className="min-h-11 cursor-pointer rounded-lg border border-border bg-white px-1.5 text-xs font-bold text-primary-dark hover:bg-primary-light sm:px-4 sm:text-sm"
+          >
+            {zh ? "就绪" : "Ready"}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (!startBlockedReason && !starting) onStart();
+            }}
+            aria-disabled={Boolean(startBlockedReason) || starting}
+            aria-describedby={startMessageId}
+            className="min-h-11 cursor-pointer rounded-lg bg-accent px-1.5 text-xs font-bold text-primary-dark hover:bg-accent/85 aria-disabled:cursor-not-allowed aria-disabled:bg-primary-light sm:ml-auto sm:px-5 sm:text-sm"
+          >
+            {starting ? (zh ? "正在开局…" : "Starting…") : (zh ? "开始游戏" : "Start match")}
+          </button>
+        </div>
+        <div className="mt-1 flex min-h-4 flex-wrap justify-between gap-x-3 text-xs leading-4 text-stone-700">
+          <p id={capacityId} role="status">
+            {atCap
+              ? (zh ? "座位已满" : "Table is full")
+              : addedSeat
+                ? (zh ? `已添加 ${addedSeat.name}` : `Added ${addedSeat.name}`)
+                : ""}
+          </p>
+          <p id={startMessageId} role="status" className={startError ? "text-red-700" : undefined}>
+            {startError ?? startBlockedReason}
+          </p>
+        </div>
       </div>
     </div>
   );

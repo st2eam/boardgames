@@ -8,7 +8,7 @@ Develop, build, and network your industries to exploit low or high demand. The g
 
 Each round, take turns in turn-order-track order. You get **two actions** (the first Canal round: **one action**). You may take the same action twice.
 
-[View the one-page guide](#rule-topic-guide)
+[Jump to quick reference](#rule-topic-guide)
 
 | # | Action | Needs a matching card? |
 |---|--------|------------------------|
@@ -282,13 +282,9 @@ Play **only the Canal Era**, including normal Canal scoring, then add:
 Jump directly to the rule topic you need.
 
 - <!-- rule-item: flow-quickstart -->
-  **One-Page Game Guide**
+  **Game at a glance**
 
-  Start here. This visual is the whole game in one loop: set up, take two actions, build an economic engine, score at the end of each era, then do it again in Rail.
-  
-  Use the paths below to turn each box into its exact rule. You can always jump to a topic from the outline.
-
-  ![A detailed one-page guide to setup, turn order, the six actions, resources, selling, and era scoring.](/images/rules/brass-birmingham/quickstart-guide-en.png)
+  Set up, take two actions per turn (one in the first Canal round), then build, link and sell. Score at the end of each era. Most points after the Rail Era wins.
 
   Related topics: 
   - [Set up and start from the beginning](#flow-setup)

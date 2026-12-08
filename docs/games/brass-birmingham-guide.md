@@ -1,12 +1,12 @@
 # 《工业革命：伯明翰》教程版面
 
-适用版本为 2018 年基础游戏。中英文规则正文是核对行动条件、数字和步骤的依据。三张规则图可在站内放大，两份一图流 SVG 可直接编辑和导出。
+适用版本为 2018 年基础游戏。中英文规则正文是核对行动条件、数字和步骤的依据。三张规则图可在站内放大，一图流已从规则页下架，中英文 SVG 和 PNG 存档于本文档目录。
 
 | 交付 | 文件 |
 | --- | --- |
 | 玩家回合、网络与连通、资源 | [turn-flow.svg](../../public/images/rules/brass-birmingham/turn-flow.svg)、[network.svg](../../public/images/rules/brass-birmingham/network.svg)、[resources.svg](../../public/images/rules/brass-birmingham/resources.svg) |
-| 简体中文 | [SVG 源稿](../../public/images/rules/brass-birmingham/quickstart-guide.svg) · [PNG 分享图](../../public/images/rules/brass-birmingham/quickstart-guide.png) |
-| English | [Editable SVG](../../public/images/rules/brass-birmingham/quickstart-guide-en.svg) · [Shareable PNG](../../public/images/rules/brass-birmingham/quickstart-guide-en.png) |
+| 简体中文 | [SVG 源稿](assets/brass-birmingham/quickstart-guide.svg) · [PNG 分享图](assets/brass-birmingham/quickstart-guide.png) |
+| English | [Editable SVG](assets/brass-birmingham/quickstart-guide-en.svg) · [Shareable PNG](assets/brass-birmingham/quickstart-guide-en.png) |
 | 规则出处 | [中文](../../content/games/brass-birmingham/zh/rules.md) · [English](../../content/games/brass-birmingham/en/rules.md) |
 
 ## 版面与样式
@@ -19,7 +19,7 @@
 
 ## 导出分享图
 
-在 Chrome 中使用 768 CSS 像素宽度和 2 倍设备像素比，打开 SVG 原文件并截取整个根元素。建议使用 Hiragino Sans GB，或安装源稿中指定的 Noto Sans SC。英文分享图使用同名加 `-en` 的 PNG，两个语言的插图顺序一致。先检查替换字体后的行宽，再导出。两张 PNG 的实际宽度均为 1536 像素。
+在 Chrome 中使用 768 CSS 像素宽度和 2 倍设备像素比，打开 SVG 原文件并截取整个根元素。建议使用 Hiragino Sans GB，或安装源稿中指定的 Noto Sans SC。英文分享图使用同名加 `-en` 的 PNG。先检查替换字体后的行宽，再导出。两张 PNG 的实际宽度均为 1536 像素。
 
 在仓库根目录运行以下命令可重导出两份源稿。
 
@@ -36,7 +36,7 @@ try {
     deviceScaleFactor: 2,
   });
   for (const name of ['quickstart-guide', 'quickstart-guide-en']) {
-    const file = resolve('public/images/rules/brass-birmingham', name);
+    const file = resolve('docs/games/assets/brass-birmingham', name);
     await page.goto(pathToFileURL(file + '.svg').href);
     await page.evaluate(() => document.fonts.ready);
     await page.locator('svg').screenshot({ path: file + '.png' });

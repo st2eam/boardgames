@@ -12,6 +12,7 @@ interface Props {
   playConfig?: PlayConfig | null;
   hasScore: boolean;
   hasTrainer: boolean;
+  tutorialSlug?: string;
   hasCalculator: boolean;
   trainerType?: string;
   rules?: string;
@@ -34,7 +35,7 @@ const tagLabels: Record<string, Record<"en" | "zh", string>> = {
   board: { en: "Board", zh: "版图" },
 };
 
-export function GameHeader({ meta, hasPlay, playConfig, hasScore, hasTrainer, hasCalculator, trainerType, rules }: Props) {
+export function GameHeader({ meta, hasPlay, playConfig, hasScore, hasTrainer, tutorialSlug, hasCalculator, trainerType, rules }: Props) {
   const locale = useLocale();
   const t = useTranslations("game");
   const tc = useTranslations("common");
@@ -101,6 +102,17 @@ export function GameHeader({ meta, hasPlay, playConfig, hasScore, hasTrainer, ha
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25v-.008Zm2.25-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H12.75v-.008Zm0 2.25h.008v.008H12.75v-.008Zm2.25-4.5h.008v.008H15v-.008Zm0 2.25h.008v.008H15v-.008ZM3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z" />
               </svg>
               {t("openCalculator")}
+            </Link>
+          )}
+          {tutorialSlug && (
+            <Link
+              href={`/${locale}/games/${tutorialSlug}/tutorial/`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/25 bg-primary-light px-3.5 py-2 text-sm font-semibold text-primary-dark transition-colors hover:border-primary/50 hover:bg-white"
+            >
+              <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 6v15M3 4h4a5 5 0 0 1 5 5 5 5 0 0 1 5-5h4v14h-4a5 5 0 0 0-5 3 5 5 0 0 0-5-3H3z" />
+              </svg>
+              {t("advancedTutorial")}
             </Link>
           )}
           {rules && (

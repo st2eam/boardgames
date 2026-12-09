@@ -7,7 +7,7 @@
       "source": "https://dunecardshub.com/cards/25/uprising-spy-network",
       "zh": {
         "name": "间谍网络（Spy Network）",
-        "note": "取得时派间谍，揭示有 2 说服力和 1 剑；场上至少两枚间谍时还能收一枚换密谋牌。适合间谍转议席或密谋。"
+        "note": "取得时放置间谍，揭示时有 2 说服力和 1 剑。场上至少有两名间谍时，还能召回一名换密谋牌。适合用间谍支撑议席购牌，或靠密谋得分。"
       },
       "en": {
         "name": "Spy Network",
@@ -30,7 +30,7 @@
           {
             "timing": "reveal",
             "en": "With at least 2 of your Spies on the board, you may recall 1 to gain 1 Intrigue.",
-            "zh": "版图上至少有 2 名自己的间谍时，可以召回 1 名以获得 1 张密谋牌。"
+            "zh": "如果你在版图上有至少 2 名间谍，可以召回其中 1 名，换 1 张密谋牌。"
           }
         ]
       }
@@ -42,7 +42,7 @@
       "source": "https://dunecardshub.com/cards/28/uprising-undercover-asset",
       "zh": {
         "name": "卧底线人（Undercover Asset）",
-        "note": "三种常用入口，特使行动可跳过地点的影响力门槛。适合抢先做运输、进穴地或帝国特权；水、香料和宇宙索费用照付。"
+        "note": "有三种常用派遣图标，派特使时还可以跳过地点的影响力门槛。想早点走运输、进穴地或去帝国特权时很实用，地点要求的水、香料和宇宙索仍要照付。"
       },
       "en": {
         "name": "Undercover Asset",
@@ -80,7 +80,7 @@
       "source": "https://dunecardshub.com/cards/48/uprising-shishakli",
       "zh": {
         "name": "希沙克利（Shishakli）",
-        "note": "特使面删牌换摸牌，揭示两剑，弗雷曼羁绊还推影响力。适合薄牌库、弗雷曼沙虫，也能靠揭示争关键战。"
+        "note": "派特使时可以销毁一张牌来摸牌，也可以留到揭示拿两剑。触发弗雷曼羁绊时还能推进影响力。适合精简牌库、配合弗雷曼沙虫，也能靠揭示争关键一战。"
       },
       "en": {
         "name": "Shishakli",
@@ -100,7 +100,7 @@
           {
             "timing": "agent",
             "en": "You may trash 1 card to draw 1.",
-            "zh": "可以销毁 1 张牌来抽 1 张牌。"
+            "zh": "可以销毁 1 张牌，换摸 1 张牌。"
           },
           {
             "timing": "reveal",
@@ -117,7 +117,7 @@
       "source": "https://dunecardshub.com/cards/80/bloodlines-quash-rebellion",
       "zh": {
         "name": "镇压叛乱（Quash Rebellion）",
-        "note": "特使面给 2 宇宙索，揭示两剑，萨多卡在冲突时再给 2 说服力。适合早三特使、萨多卡和命令。"
+        "note": "派特使拿 2 宇宙索，揭示拿两剑。冲突区有萨多卡时，再拿 2 说服力。适合抢第三名特使、打萨多卡，或凑说服力触发命令。"
       },
       "en": {
         "name": "Quash Rebellion",
@@ -156,7 +156,7 @@
       "module": "choam",
       "zh": {
         "name": "星际贸易（Interstellar Trade）",
-        "note": "入手给合约，特使面推进任意派系，揭示说服力随已完成合约数量增长。适合合约议席买分，先检查合约真的完得成。"
+        "note": "买入就拿合约，派特使时推进任意派系。完成的合约越多，揭示时的说服力越高。想靠合约和议席买分，先看手上的合约能不能完成。"
       },
       "en": {
         "name": "Interstellar Trade",
@@ -199,7 +199,7 @@
       "module": "reserve",
       "zh": {
         "name": "暗中准备（Prepare the Way）",
-        "note": "储备牌常驻，2 说服力兼具城市与兰兹拉德入口，姐妹会到 2 后特使面还能抽牌。适合薄牌库和议席购牌。"
+        "note": "储备牌，随时可以买。它有城市和兰兹拉德图标，揭示给 2 说服力。姐妹会影响力到 2 后，派特使时还可以摸牌。适合精简牌库和议席购牌。"
       },
       "en": {
         "name": "Prepare the Way",
@@ -232,7 +232,7 @@
       "module": "reserve",
       "zh": {
         "name": "香料永流传（The Spice Must Flow）",
-        "note": "取得立即给 1 分，即使本局再也摸不到它也能兑现。适合终局冲分和议席购牌；开局还可多次洗牌时留意成长牌。"
+        "note": "买到就得 1 分，即使之后再也摸不到这张牌也算。适合终局冲分和议席购牌。开局还有好几次洗牌机会时，也值得比较能逐轮带来收益的牌。"
       },
       "en": {
         "name": "The Spice Must Flow",
@@ -264,7 +264,7 @@
       "source": "https://dunecardshub.com/cards/14/uprising-weirding-woman",
       "zh": {
         "name": "秘术女子（Weirding Woman）",
-        "note": "另一张姐妹会牌在场时，派完特使还能回手再用或留下揭示。适合姐妹会过牌与薄牌库。单独拿也有城市、贸易和揭示战力。"
+        "note": "场上有另一张姐妹会牌时，派完特使还能把这张牌收回手里，再打一遍或留到揭示。单独拿也有城市、贸易图标和揭示战力，适合姐妹会过牌和薄牌库。"
       },
       "en": {
         "name": "Weirding Woman",
@@ -297,7 +297,7 @@
       "source": "https://dunecardshub.com/cards/27/uprising-desert-survival",
       "zh": {
         "name": "沙漠求生（Desert Survival）",
-        "note": "便宜的贸易入口加删牌，适合买来精简牌库，顺手打采香料格。留作揭示也有说服力与剑。"
+        "note": "买入便宜，能去香料贸易格，也能删牌。适合一边采香料，一边精简牌库。留到揭示还有说服力和剑。"
       },
       "en": {
         "name": "Desert Survival",
@@ -329,7 +329,7 @@
       "source": "https://dunecardshub.com/cards/30/uprising-bene-gesserit-operative",
       "zh": {
         "name": "姐妹会特工（Bene Gesserit Operative）",
-        "note": "打出时派间谍，场上已有两枚间谍则揭示额外给 2 说服力。适合姐妹会间谍和议席购牌，不宜把全部间谍太早收光。"
+        "note": "派特使时放置间谍，场上已有两名间谍时揭示额外给 2 说服力。适合姐妹会间谍和议席购牌，别太早把间谍全召回。"
       },
       "en": {
         "name": "Bene Gesserit Operative",
@@ -365,7 +365,7 @@
       "source": "https://dunecardshub.com/cards/32/uprising-maula-pistol",
       "zh": {
         "name": "毛拉手枪（Maula Pistol）",
-        "note": "城市与贸易入口附带摸牌，打完还能维持手牌规模。适合薄牌库与弗雷曼标签，特使和揭示两面都可用。"
+        "note": "能去城市和香料贸易格，打出后还能摸牌补回手牌。留到揭示也有收益，适合薄牌库和需要弗雷曼标签的构筑。"
       },
       "en": {
         "name": "Maula Pistol",
@@ -398,7 +398,7 @@
       "source": "https://dunecardshub.com/cards/34/uprising-northern-watermaster",
       "zh": {
         "name": "北方水务官（Northern Watermaster）",
-        "note": "派特使直接补水，揭示羁绊能给 2 香料。适合沙虫、研究站和弗雷曼构筑，水已充足时按羁绊价值估算。"
+        "note": "派特使直接拿水，揭示时触发羁绊可拿 2 香料。适合沙虫、研究站和弗雷曼构筑。水已经够用时，就按羁绊能带来的收益估价。"
       },
       "en": {
         "name": "Northern Watermaster",
@@ -434,7 +434,7 @@
       "source": "https://dunecardshub.com/cards/35/uprising-covert-operation",
       "zh": {
         "name": "秘密行动（Covert Operation）",
-        "note": "当特使面让每个对手弃一张牌，揭示可一次派两枚间谍。适合间谍铺网，早揭示能给后续行动留通路。"
+        "note": "派特使时让每位对手弃一张牌，揭示时则能一次放置两名间谍。适合布置间谍，早点揭示也能给之后的派遣留出通路。"
       },
       "en": {
         "name": "Covert Operation",
@@ -466,7 +466,7 @@
       "source": "https://dunecardshub.com/cards/37/uprising-double-agent",
       "zh": {
         "name": "双面间谍（Double Agent）",
-        "note": "派特使顺便在去过的地点布间谍，对手有间谍也能布。适合重复踩同一关键城市或贸易格。"
+        "note": "派特使后，可以在刚去过的地点布置间谍，有对手的间谍也能放。适合反复去同一个关键城市或贸易格。"
       },
       "en": {
         "name": "Double Agent",
@@ -501,7 +501,7 @@
       "source": "https://dunecardshub.com/cards/38/uprising-guild-envoy",
       "zh": {
         "name": "宇航公会使节（Guild Envoy）",
-        "note": "四派系入口很全，弃公会牌可换两张。适合多线同盟和公会弃牌，没法付弃牌成本时别只数图标。"
+        "note": "四个派系都能去，弃一张公会牌可摸两张牌。适合争多个同盟或玩公会弃牌，买之前还得看有没有合适的牌可弃。"
       },
       "en": {
         "name": "Guild Envoy",
@@ -535,7 +535,7 @@
       "source": "https://dunecardshub.com/cards/43/uprising-guild-spy",
       "zh": {
         "name": "宇航公会间谍（Guild Spy）",
-        "note": "取得派间谍，买到香料永流传的揭示回合可顺便推进间谍所在派系。适合间谍加议席买分，9 说服力难到时价值下降。"
+        "note": "买入就放置间谍。如果这次揭示买到「香料永流传」，还能推进间谍所在的派系。适合用间谍配合议席买分，难以凑到 9 说服力时价值会下降。"
       },
       "en": {
         "name": "Guild Spy",
@@ -643,7 +643,7 @@
       "source": "https://dunecardshub.com/cards/49/uprising-paracompass",
       "zh": {
         "name": "罗盘（Paracompass）",
-        "note": "特使面给 2 宇宙索，已有议席并拿到剑术大师后揭示说服力更高。适合双升级后的高费购牌，尚未升级时回报偏低。"
+        "note": "派特使时给 2 宇宙索。既有议席又拿了剑术大师时，揭示能拿到更多说服力。适合两项都升级后买高费牌，尚未升级时回报较低。"
       },
       "en": {
         "name": "Paracompass",
@@ -675,7 +675,7 @@
       "source": "https://dunecardshub.com/cards/51/uprising-sardaukar-coordination",
       "zh": {
         "name": "萨多卡协同（Sardaukar Coordination）",
-        "note": "能把本回合新征兵送进冲突，揭示按皇帝牌数量加剑。适合皇帝军事；部署效果只写了新兵，别把它当成可额外调军营的战斗图标。"
+        "note": "派特使时能把本回合新征召的部队送进冲突区，揭示时按皇帝牌数量加剑。适合皇帝军事。牌上允许部署的是新兵，军营里的部队不在这项效果之内。"
       },
       "en": {
         "name": "Sardaukar Coordination",
@@ -712,7 +712,7 @@
       "source": "https://dunecardshub.com/cards/53/uprising-truthtrance",
       "zh": {
         "name": "真言出神（Truthtrance）",
-        "note": "覆盖四派系，能让缺外交入口的牌库继续推进同盟。适合多线派系，买前点名接下来真正会去的格。"
+        "note": "一张牌能去四个派系，缺派系图标时也能继续争同盟。适合同时推进几条影响力轨，买前先想清楚接下来会去哪几个格子。"
       },
       "en": {
         "name": "Truthtrance",
@@ -774,7 +774,7 @@
       "source": "https://dunecardshub.com/cards/60/uprising-spacing-guild-s-favor",
       "zh": {
         "name": "宇航公会的青睐（Spacing Guild’s Favor）",
-        "note": "被弃置时给 2 香料，揭示还能花香料换影响力。适合公会弃牌经济接同盟，有稳定弃牌手段时最值。"
+        "note": "弃掉这张牌时拿 2 香料，揭示时还可以花香料换影响力。适合用公会弃牌赚香料、再争同盟，有稳定的弃牌手段时最划算。"
       },
       "en": {
         "name": "Spacing Guild’s Favor",
@@ -816,7 +816,7 @@
       "source": "https://dunecardshub.com/cards/62/uprising-subversive-advisor",
       "zh": {
         "name": "颠覆顾问（Subversive Advisor）",
-        "note": "取得时派间谍，走准派系格可把通常一级推进变成两级，随后销毁牌。适合抢同盟；先选能真正转为分数的派系。"
+        "note": "买入就放置间谍。打去派系格时，原本推进一级会变成两级，随后销毁这张牌。适合抢同盟，先挑推进后确实能拿到分的派系。"
       },
       "en": {
         "name": "Subversive Advisor",
@@ -837,7 +837,7 @@
           {
             "timing": "agent",
             "en": "If your Agent visited a faction space this turn, gain 2 influence there instead of 1 and trash this card.",
-            "zh": "本回合若派特使去了派系格，该派系的影响力改为增加 2 而非 1，然后销毁本牌。"
+            "zh": "如果本回合派特使去了派系格，该派系的影响力增加 2 点，原本的 1 点不再另算。然后销毁这张牌。"
           }
         ]
       }
@@ -849,7 +849,7 @@
       "source": "https://dunecardshub.com/cards/63/uprising-leadership",
       "zh": {
         "name": "领导力（Leadership）",
-        "note": "战场已有沙虫时特使面能随虫摸牌，揭示把多张剑牌凑成爆发。适合沙虫争战、剑牌构筑。"
+        "note": "冲突区已有沙虫时，派特使可以按沙虫数量摸牌。揭示时，手上有多张剑牌也能拉高战力。适合沙虫和剑牌构筑。"
       },
       "en": {
         "name": "Leadership",
@@ -887,7 +887,7 @@
       "source": "https://dunecardshub.com/cards/64/uprising-in-high-places",
       "zh": {
         "name": "高层人脉（In High Places）",
-        "note": "取得时派间谍；姐妹会联动能摸牌并派间谍，揭示时可收两枚换 3 说服力。适合间谍议席购牌。"
+        "note": "买入就放置间谍。配合另一张姐妹会牌，可以摸牌并放置间谍，揭示时还能召回两名间谍换 3 说服力。适合用间谍支撑议席购牌。"
       },
       "en": {
         "name": "In High Places",
@@ -930,7 +930,7 @@
       "source": "https://dunecardshub.com/cards/65/uprising-strike-fleet",
       "zh": {
         "name": "突击舰队（Strike Fleet）",
-        "note": "召回过间谍就立刻征三兵，揭示有三剑。适合间谍军争，选战斗格能把征到的兵当轮投进去。"
+        "note": "召回过间谍就能征召三支部队，揭示还有三剑。适合靠间谍支撑战斗。选战斗格，可以当轮把新兵投进冲突。"
       },
       "en": {
         "name": "Strike Fleet",
@@ -964,7 +964,7 @@
       "source": "https://dunecardshub.com/cards/69/uprising-corrinth-city",
       "zh": {
         "name": "科林斯城（Corrinth City）",
-        "note": "揭示给 5 宇宙索或花 5 直接入议席，之后还能把手牌和宇宙索转成分。适合经济与议席；接近终局才买时小心摸不到。"
+        "note": "揭示时可以拿 5 宇宙索，或花 5 宇宙索直接入席。这张牌还能把手牌和宇宙索换成分。适合补经济、拿议席，临近终局才买要留意还能不能摸到。"
       },
       "en": {
         "name": "Corrinth City",
@@ -988,7 +988,7 @@
           {
             "timing": "reveal",
             "en": "Take 5 Solari or spend 5 Solari to claim a High Council seat if you do not already have one.",
-            "zh": "选择获得 5 宇宙索，或在尚未入席时花费 5 宇宙索取得最高委员会席位。"
+            "zh": "可以拿 5 宇宙索。如果还没入席，也可改为花 5 宇宙索取得最高委员会席位。"
           }
         ]
       }
@@ -1000,7 +1000,7 @@
       "source": "https://dunecardshub.com/cards/70/uprising-stilgar-the-devoted",
       "zh": {
         "name": "虔诚的斯蒂尔格（Stilgar, the Devoted）",
-        "note": "特使面征两兵，揭示说服力随场上弗雷曼牌数量增长。适合弗雷曼羁绊转高费购牌，缺同族牌时六费偏贵。"
+        "note": "派特使时征召两支部队，你场上的弗雷曼牌越多，揭示时的说服力就越高。适合用弗雷曼搭配买高费牌，同族牌少时，六费就有些贵了。"
       },
       "en": {
         "name": "Stilgar, the Devoted",
@@ -1037,7 +1037,7 @@
       "source": "https://dunecardshub.com/cards/73/uprising-price-is-no-object",
       "zh": {
         "name": "不计代价（Price Is No Object）",
-        "note": "取得时先返宇宙索，特使面可用钱买牌进手。适合经济转即时构筑，前提是不会因此错过必要的议席或剑术大师。"
+        "note": "买入先返宇宙索，派特使时可用宇宙索买牌，直接拿到手里。适合有钱时马上补牌，先确认这笔钱不会耽误议席或剑术大师。"
       },
       "en": {
         "name": "Price Is No Object",
@@ -1080,7 +1080,7 @@
       "source": "https://dunecardshub.com/cards/74/uprising-long-live-the-fighters",
       "zh": {
         "name": "战士万岁（Long Live the Fighters）",
-        "note": "从牌库顶三张里分别摸、弃、删来加速薄牌库，揭示还有高战力。适合弗雷曼军争和删牌，牌库不足三张时特使效果落空。"
+        "note": "看牌库顶三张，分别摸一张、弃一张、销毁一张，能更快精简牌库。揭示时战力也高，适合弗雷曼打冲突。牌库少于三张时，特使效果落空。"
       },
       "en": {
         "name": "Long Live the Fighters",
@@ -1101,7 +1101,7 @@
           {
             "timing": "agent",
             "en": "If your deck contains at least 3 cards, look at its top 3. Draw one, discard one, and trash one.",
-            "zh": "牌库至少有 3 张牌时，查看顶上 3 张，选择 1 张抽入手中、1 张弃掉、1 张销毁。"
+            "zh": "牌库至少有 3 张牌时，查看牌库顶的 3 张。摸 1 张，弃 1 张，销毁 1 张。"
           }
         ]
       }
@@ -1113,7 +1113,7 @@
       "source": "https://dunecardshub.com/cards/75/uprising-overthrow",
       "zh": {
         "name": "推翻统治（Overthrow）",
-        "note": "拿牌立即摸密谋，四派系入口可每次多推进一级。适合终局多线同盟，若买完来不及再摸，按立即所得与直接 1 分比较。"
+        "note": "买入立即摸密谋牌。它能去四个派系，使用时可多推进一级。适合终局同时争几个同盟。如果买了来不及再摸到它，就比较买入奖励和直接拿 1 分哪个更值。"
       },
       "en": {
         "name": "Overthrow",
@@ -1138,7 +1138,7 @@
           {
             "timing": "agent",
             "en": "Gain 2 influence instead of 1.",
-            "zh": "本次获得的 1 影响力改为 2。"
+            "zh": "这次原本要获得的 1 点影响力改为 2 点。"
           },
           {
             "timing": "reveal",
@@ -1155,7 +1155,7 @@
       "source": "https://dunecardshub.com/cards/76/uprising-steersman",
       "zh": {
         "name": "领航员（Steersman）",
-        "note": "取得就推公会，特使面摸牌并召回另一名已在版图上的特使，揭示又补香料。适合公会经济和晚进战；先算昂贵的买入还能在本局摸到几次。"
+        "note": "买入就推进公会影响力。派特使时可以摸牌，并召回版图上的另一名特使，揭示还能补香料。适合公会经济和晚些参战。买它不便宜，先算这局还能摸到几次。"
       },
       "en": {
         "name": "Steersman",
@@ -1199,7 +1199,7 @@
       "source": "https://dunecardshub.com/cards/77/bloodlines-pointing-the-way",
       "zh": {
         "name": "指明道路（Pointing the Way）",
-        "note": "沙虫在场时特使面给密谋，命令揭示还能推进任意派系。适合沙虫转同盟、议席命令。两个门槛都不稳定时，费用偏高。"
+        "note": "冲突区有沙虫时，派特使可拿密谋牌。揭示触发命令后，还能推进任意派系。适合沙虫争同盟，或靠议席凑说服力。两边的条件都不容易满足时，费用就偏高。"
       },
       "en": {
         "name": "Pointing the Way",
@@ -1238,7 +1238,7 @@
       "source": "https://dunecardshub.com/cards/78/bloodlines-possible-futures",
       "zh": {
         "name": "可能的未来（Possible Futures）",
-        "note": "取得就给水，特使面能选影响力或两兵，姐妹会联动可兼得。适合高说服力的双派系构筑；终局买不到再摸机会时先算立即收益。"
+        "note": "买入就拿水。派特使时可选影响力或征召两支部队，和姐妹会联动时两样都拿。适合高说服力的双派系构筑。临近终局若买完来不及再摸，先算买入时能拿到什么。"
       },
       "en": {
         "name": "Possible Futures",
@@ -1265,7 +1265,7 @@
           {
             "timing": "agent",
             "en": "Choose 1 influence with any faction or recruit 2 troops. Get both if another Bene Gesserit card is in your play area.",
-            "zh": "选择在任选的一个派系获得 1 影响力，或征召 2 支部队。场上已有另一张自己的姐妹会牌时，两项都获得。"
+            "zh": "在任一派系获得 1 点影响力，或征召 2 支部队。如果场上还有另一张自己的姐妹会牌，两项都拿。"
           },
           {
             "timing": "reveal",
@@ -1282,7 +1282,7 @@
       "source": "https://dunecardshub.com/cards/82/bloodlines-sandwalk",
       "zh": {
         "name": "踏沙（Sandwalk）",
-        "note": "能把当回合至少两香料的采集转成一次额外摸牌，弗雷曼羁绊还补说服力。适合造物主采香料和薄弗雷曼牌库。"
+        "note": "本回合拿到至少两份香料时，可多摸一张牌。弗雷曼羁绊还会补说服力，适合常去造物主格采香料的打法，也适合薄牌库的弗雷曼构筑。"
       },
       "en": {
         "name": "Sandwalk",
@@ -1356,7 +1356,7 @@
       "source": "https://dunecardshub.com/cards/86/bloodlines-shrouded-counsel",
       "zh": {
         "name": "计中计（Shrouded Counsel）",
-        "note": "间谍入口可摸密谋，命令揭示又能删牌。适合间谍加高说服力薄牌库；别在命令很少触发时按稳定删牌估价。"
+        "note": "用间谍图标派特使可以摸密谋牌，揭示触发命令还能删牌。适合用间谍与高说服力精简牌库。若命令难触发，买时就别指望它能稳定删牌。"
       },
       "en": {
         "name": "Shrouded Counsel",
@@ -1392,7 +1392,7 @@
       "source": "https://dunecardshub.com/cards/87/bloodlines-southern-faith",
       "zh": {
         "name": "南方信仰（Southern Faith）",
-        "note": "可摸牌，已有姐妹会联动时也可推动姐妹会影响力；命令揭示补香料。适合姐妹会与弗雷曼双标签、命令经济。"
+        "note": "派特使可以摸牌，有姐妹会联动时也可改为推进姐妹会影响力。揭示触发命令还能补香料。适合姐妹会与弗雷曼混搭，靠命令补资源。"
       },
       "en": {
         "name": "Southern Faith",
@@ -1414,7 +1414,7 @@
           {
             "timing": "agent",
             "en": "Draw 1 card, or gain 1 Bene Gesserit influence if you have another Bene Gesserit card in play.",
-            "zh": "抽 1 张牌；若场上已有另一张自己的姐妹会牌，也可改选获得 1 姐妹会影响力。"
+            "zh": "摸 1 张牌。如果场上还有另一张自己的姐妹会牌，也可改拿 1 点姐妹会影响力。"
           },
           {
             "timing": "reveal",
@@ -1431,7 +1431,7 @@
       "source": "https://dunecardshub.com/cards/88/bloodlines-arrakis-observer",
       "zh": {
         "name": "厄拉科斯观察站（Arrakis Observer）",
-        "note": "弃牌派潜伏间谍，弃公会牌再补 2 香料；揭示可收间谍换三剑。适合公会间谍，先保住关键格的通行。"
+        "note": "弃牌可放置潜伏间谍，弃公会牌再拿 2 香料。揭示时可召回间谍换三剑。适合公会间谍打法，召回前先确认关键格还有通路。"
       },
       "en": {
         "name": "Arrakis Observer",
@@ -1456,7 +1456,7 @@
           {
             "timing": "reveal",
             "en": "You may recall 1 Spy to gain 3 swords.",
-            "zh": "可以召回 1 名间谍以获得 3 剑。"
+            "zh": "可以召回 1 名间谍换 3 剑。"
           }
         ]
       }
@@ -1469,7 +1469,7 @@
       "module": "choam",
       "zh": {
         "name": "宇联商会的要求（CHOAM Demands）",
-        "note": "特使面可完成一个合约，累计四个后可把牌换成四派系影响力。适合高周转合约经济，合约进度慢时别提前囤。"
+        "note": "派特使可完成一份合约，累计完成四份后，可以把这张牌换成四派系影响力。适合能连续交合约的打法，合约进度慢时不用急着买。"
       },
       "en": {
         "name": "CHOAM Demands",
@@ -1506,7 +1506,7 @@
       "source": "https://dunecardshub.com/cards/95/bloodlines-disruption-tactics",
       "zh": {
         "name": "扰乱战术（Disruption Tactics）",
-        "note": "特使面逼退敌方一兵，揭示可销毁换部署窗口。适合晚进战或萨多卡，把一次性部署留给能改变名次的轮次。"
+        "note": "派特使时逼退对手一支部队，揭示时也可销毁这张牌，换一次部署机会。适合晚些参战或派萨多卡，把一次性的部署留到能改变名次的那轮。"
       },
       "en": {
         "name": "Disruption Tactics",
@@ -1531,7 +1531,7 @@
           {
             "timing": "reveal",
             "en": "You may trash this card to gain a deployment opportunity.",
-            "zh": "可以销毁本牌来获得一次部署机会。"
+            "zh": "可以销毁这张牌，换一次部署机会。"
           }
         ]
       }
@@ -1543,7 +1543,7 @@
       "source": "https://dunecardshub.com/cards/97/bloodlines-elite-forces",
       "zh": {
         "name": "精锐部队（Elite Forces）",
-        "note": "能删手牌，删皇帝牌时还能摸密谋、征兵并获得部署。适合皇帝牌偏多的萨多卡构筑。"
+        "note": "可以销毁手牌。销毁皇帝牌时还能摸密谋牌、征兵并获得部署机会。适合皇帝牌较多的萨多卡构筑。"
       },
       "en": {
         "name": "Elite Forces",
@@ -1577,7 +1577,7 @@
       "source": "https://dunecardshub.com/cards/99/bloodlines-fremen-war-name",
       "zh": {
         "name": "弗雷曼战名（Fremen War Name）",
-        "note": "本回合已拿足香料时特使面征兵摸牌，揭示有 2 说服力和羁绊剑。适合采香料、弗雷曼议席军争。"
+        "note": "本回合拿够香料后，派特使可征兵并摸牌。揭示给 2 说服力，触发羁绊还能加剑。适合常采香料、兼顾议席购牌和战斗的弗雷曼构筑。"
       },
       "en": {
         "name": "Fremen War Name",
@@ -1614,7 +1614,7 @@
       "source": "https://dunecardshub.com/cards/100/bloodlines-holy-war",
       "zh": {
         "name": "圣战（Holy War）",
-        "note": "特使面消耗对手的部队并挪走相关间谍，弗雷曼羁绊揭示还能部署。适合主动军争与拆对手通行。"
+        "note": "派特使时让对手损失部队，并移走相关间谍。揭示时触发弗雷曼羁绊，还能获得部署机会。适合主动打冲突，也能打乱对手靠间谍进格的计划。"
       },
       "en": {
         "name": "Holy War",
@@ -1653,7 +1653,7 @@
       "source": "https://dunecardshub.com/cards/102/bloodlines-imperial-throneship",
       "zh": {
         "name": "帝国王座舰（Imperial Throneship）",
-        "note": "取得推皇帝，特使面摸密谋，军营四单位时揭示还多给说服力和宇宙索。适合皇帝同盟及军营威慑。"
+        "note": "买入就推进皇帝影响力，派特使时可摸密谋牌。军营有四个单位时，揭示会多给说服力和宇宙索。适合争皇帝同盟，也能把留兵变成威慑。"
       },
       "en": {
         "name": "Imperial Throneship",
@@ -1699,7 +1699,7 @@
       "source": "https://dunecardshub.com/cards/104/bloodlines-intelligence-training",
       "zh": {
         "name": "谍报训练（Intelligence Training）",
-        "note": "取得就派间谍，命令揭示能再派一枚。适合议席间谍引擎，先给每枚间谍找后续目的地。"
+        "note": "买入就放置间谍，揭示触发命令还可再放一名。适合靠议席说服力多布间谍。放之前，先想好之后要去哪几个地点。"
       },
       "en": {
         "name": "Intelligence Training",
@@ -1737,7 +1737,7 @@
       "source": "https://dunecardshub.com/cards/107/bloodlines-litany-against-fear",
       "zh": {
         "name": "无惧祷文（Litany Against Fear）",
-        "note": "回合开始可以用它先摸一张并跳过这次行动，保留特使再观察一圈。适合晚揭示或晚进战，关键格快被抢时直接落子。"
+        "note": "回合开始时可以先摸一张牌，跳过这次行动，把特使留着再观察一圈。适合晚揭示或晚些进战场。关键格快被抢时，直接派特使更好。"
       },
       "en": {
         "name": "Litany Against Fear",
@@ -1766,7 +1766,7 @@
       "module": "choam",
       "zh": {
         "name": "商业事务（Mercantile Affairs）",
-        "note": "取得时拿合约，刚完成合约的特使回合还能摸密谋。适合姐妹会合约路线，已有容易完成的合约时更强。"
+        "note": "买入时拿合约，派特使的回合若刚完成一份合约，还能摸密谋牌。适合姐妹会合约打法，已有容易完成的合约时更强。"
       },
       "en": {
         "name": "Mercantile Affairs",
@@ -1806,7 +1806,7 @@
       "module": "choam",
       "zh": {
         "name": "优先合约（Priority Contracts）",
-        "note": "特使面直接拿合约，已完成四个时可在揭示销毁换分，也可先拿香料。适合成熟合约经济。"
+        "note": "派特使就能拿合约。完成四份合约后，揭示时可以销毁这张牌得分，也可以先拿香料。适合已经能稳定交合约的牌库。"
       },
       "en": {
         "name": "Priority Contracts",
@@ -1830,7 +1830,7 @@
           {
             "timing": "reveal",
             "en": "Take 2 spice, or, after finishing at least 4 contracts, trash this card for 1 victory point.",
-            "zh": "选择获得 2 香料，或在已完成至少 4 份合约时销毁本牌，获得 1 胜利点。"
+            "zh": "可以拿 2 香料。完成至少 4 份合约后，也可以改为销毁这张牌，拿 1 胜利点。"
           }
         ]
       }
@@ -1870,7 +1870,7 @@
       "source": "https://dunecardshub.com/cards/12/uprising-space-time-folding",
       "zh": {
         "name": "折叠时空（Space-Time Folding）",
-        "note": "低价补公会入口，弃公会牌时能多摸一张。适合公会弃牌过牌，手牌很紧时不必硬开。"
+        "note": "买入便宜，能补公会图标，弃公会牌时还可多摸一张。适合公会弃牌过牌，手牌紧张时不用硬凑。"
       },
       "en": {
         "name": "Space-Time Folding",
@@ -1901,7 +1901,7 @@
       "source": "https://dunecardshub.com/cards/15/uprising-sardaukar-soldier",
       "zh": {
         "name": "萨多卡士兵（Sardaukar Soldier）",
-        "note": "销毁后换密谋牌。适合低费城市、皇帝标签或删牌收益，后期单拿常来不及兑现。"
+        "note": "销毁时可以摸密谋牌。适合低费补城市图标、凑皇帝标签或配合删牌。后期单买这张，常来不及用出效果。"
       },
       "en": {
         "name": "Sardaukar Soldier",
@@ -1964,7 +1964,7 @@
       "source": "https://dunecardshub.com/cards/19/uprising-maker-keeper",
       "zh": {
         "name": "造物主守护者（Maker Keeper）",
-        "note": "双标签且有 2 说服力；推进对应派系后，特使面补水或香料。适合姐妹会／弗雷曼双线，派系未动时按揭示牌估价。"
+        "note": "同时有姐妹会和弗雷曼标签，揭示给 2 说服力。推进对应派系后，派特使还能补水或香料。适合两派系并行，影响力没起来时先按揭示收益估价。"
       },
       "en": {
         "name": "Maker Keeper",
@@ -2032,7 +2032,7 @@
       "source": "https://dunecardshub.com/cards/21/uprising-hidden-missive",
       "zh": {
         "name": "秘密信函（Hidden Missive）",
-        "note": "姐妹会到 2 后，一个兰兹拉德行动能同时征兵和摸牌。适合委员会购牌和萨多卡补兵；没到门槛前只算基础入口与揭示。"
+        "note": "姐妹会影响力到 2 后，去兰兹拉德还能顺带征兵和摸牌。适合靠委员会购牌或给萨多卡补兵。没到门槛前，先按派遣图标和基础揭示收益估价。"
       },
       "en": {
         "name": "Hidden Missive",
@@ -2064,7 +2064,7 @@
       "source": "https://dunecardshub.com/cards/22/uprising-wheels-within-wheels",
       "zh": {
         "name": "环环相扣（Wheels Within Wheels）",
-        "note": "皇帝、公会达标后，能把间谍入口变成宇宙索或香料，揭示也能布间谍。适合多派系间谍经济。"
+        "note": "皇帝、公会影响力达标后，用间谍图标派特使可拿宇宙索或香料，揭示也能布间谍。适合同时推进多个派系的间谍打法。"
       },
       "en": {
         "name": "Wheels Within Wheels",
@@ -2169,7 +2169,7 @@
       "source": "https://dunecardshub.com/cards/40/uprising-rebel-supplier",
       "zh": {
         "name": "叛军补给商（Rebel Supplier）",
-        "note": "收回间谍的那次城市行动补两支部队，揭示还给香料。适合间谍转争战，没打算召回时不宜按两兵估价。"
+        "note": "那次城市行动如果召回了间谍，就能征召两支部队，揭示还有香料。适合靠间谍补兵打冲突。没打算召回间谍时，别把两支部队算进买牌回报。"
       },
       "en": {
         "name": "Rebel Supplier",
@@ -2205,7 +2205,7 @@
       "source": "https://dunecardshub.com/cards/42/uprising-calculus-of-power",
       "zh": {
         "name": "权力算计（Calculus of Power）",
-        "note": "能删弱牌，揭示还能销毁场上另一张皇帝牌换三剑。适合皇帝薄牌库和终局抢战，别为三剑随手烧掉关键入口。"
+        "note": "派特使可以删弱牌，揭示还能销毁场上另一张皇帝牌，换三剑。适合皇帝薄牌库或终局抢战，先看值不值得为三剑放弃一个关键图标。"
       },
       "en": {
         "name": "Calculus of Power",
@@ -2230,7 +2230,7 @@
           {
             "timing": "reveal",
             "en": "You may trash another Emperor card you have in play for 3 swords.",
-            "zh": "可以销毁场上另一张自己的皇帝牌，以获得 3 剑。"
+            "zh": "可以销毁自己出牌区的另一张皇帝牌，换 3 剑。"
           }
         ]
       }
@@ -2262,7 +2262,7 @@
           {
             "timing": "agent",
             "en": "With the Bene Gesserit Alliance, you may trash 1 Intrigue to gain 1 Intrigue and 2 spice.",
-            "zh": "拥有姐妹会同盟时，可以销毁 1 张密谋牌，以获得 1 张密谋牌和 2 香料。"
+            "zh": "已有姐妹会同盟时，可以销毁 1 张密谋牌，换 1 张密谋牌和 2 香料。"
           }
         ]
       }
@@ -2347,7 +2347,7 @@
       "source": "https://dunecardshub.com/cards/61/uprising-captured-mentat",
       "zh": {
         "name": "被俘的门泰特（Captured Mentat）",
-        "note": "弃牌换密谋牌和摸牌，揭示可搬动派系影响力。适合调整同盟分差，先算被减的影响力会不会害你丢分或门槛。"
+        "note": "弃一张牌可以摸密谋牌和普通牌，揭示还可在派系间调配影响力。适合争同盟，调整前先看少掉的影响力会不会让你丢分或失去进格资格。"
       },
       "en": {
         "name": "Captured Mentat",
@@ -2381,7 +2381,7 @@
       "source": "https://dunecardshub.com/cards/67/uprising-chani-clever-tactician",
       "zh": {
         "name": "智谋过人的契妮（Chani, Clever Tactician）",
-        "note": "冲突已有三单位时可摸密谋牌，揭示可撤两兵换四剑。适合低损耗军争；至少留下能让剑生效的单位，并算清被撤兵的原战力。"
+        "note": "冲突区已有三个单位时可摸密谋牌，揭示可撤两支部队换四剑。适合用较少兵力打冲突。撤兵前算清减少的战力，并留下至少一个能让剑生效的单位。"
       },
       "en": {
         "name": "Chani, Clever Tactician",
@@ -2418,7 +2418,7 @@
       "source": "https://dunecardshub.com/cards/71/uprising-desert-power",
       "zh": {
         "name": "沙漠之力（Desert Power）",
-        "note": "能加速造物主格的香料收入，也能在有钩时从揭示用水叫虫。适合重沙虫；没钩、没水或关键战场仍被墙挡时别追高价。"
+        "note": "能从造物主格多拿香料。已有制造者钩时，揭示还可用水召虫。适合主打沙虫，缺钩、缺水或护盾墙仍挡着关键战场时，不宜高价买入。"
       },
       "en": {
         "name": "Desert Power",
@@ -2441,7 +2441,7 @@
           {
             "timing": "reveal",
             "en": "Take 2 Persuasion, or, with Maker Hooks, spend 1 water to summon 1 sandworm.",
-            "zh": "选择获得 2 说服力，或在拥有造物主钩时花费 1 水召唤 1 条沙虫。"
+            "zh": "可以拿 2 说服力。若有造物主钩，也可以改为花 1 水召唤 1 条沙虫。"
           }
         ]
       }
@@ -2453,7 +2453,7 @@
       "source": "https://dunecardshub.com/cards/89/bloodlines-bombast",
       "zh": {
         "name": "夸夸其谈（Bombast）",
-        "note": "便宜的兰兹拉德入口，命令揭示给 3 宇宙索并自删。适合议席后补钱；很难到 6 说服力时只买来补入口。"
+        "note": "买入便宜，可以补兰兹拉德图标。揭示触发命令时拿 3 宇宙索，随后销毁这张牌。适合入席后补钱，难以凑到 6 说服力时只按图标估价。"
       },
       "en": {
         "name": "Bombast",
@@ -2485,7 +2485,7 @@
       "module": "choam",
       "zh": {
         "name": "腐败官员（Corrupt Bureaucrat）",
-        "note": "被弃置时给 3 宇宙索，召回间谍的回合可拿合约。适合合约加弃牌和间谍，少了任一环都会变慢。"
+        "note": "弃掉这张牌时拿 3 宇宙索，召回间谍的回合可拿合约。适合同时能弃牌和召回间谍的合约打法，少了一个条件，收益都会慢下来。"
       },
       "en": {
         "name": "Corrupt Bureaucrat",
@@ -2524,7 +2524,7 @@
       "module": "choam",
       "zh": {
         "name": "交运物流（Delivery Logistics）",
-        "note": "入口跟着尚未完成的合约变动，揭示可选拿合约。适合低费合约周转。没有合约时别依赖它进关键格。"
+        "note": "派遣图标随未完成的合约变动，揭示时可以选择拿合约。适合低费维持合约周转，手里没合约时别指望靠它进关键格。"
       },
       "en": {
         "name": "Delivery Logistics",
@@ -2556,7 +2556,7 @@
       "source": "https://dunecardshub.com/cards/96/bloodlines-eliminate-allies",
       "zh": {
         "name": "盟友陨落（Eliminate Allies）",
-        "note": "自己提供销毁手段，销毁时征两兵。适合薄牌库、冲突前集结；从非战斗格去时先确认如何部署。"
+        "note": "这张牌能删牌，本身被销毁时还能征召两支部队。适合精简牌库或在冲突前集结。若打算去非战斗格，先想好怎么把新兵派出去。"
       },
       "en": {
         "name": "Eliminate Allies",
@@ -2593,7 +2593,7 @@
       "source": "https://dunecardshub.com/cards/98/bloodlines-engineered-miracle",
       "zh": {
         "name": "精心设计的奇迹（Engineered Miracle）",
-        "note": "弃牌可补水，命令揭示时能销毁这张牌换市场上一张牌。适合议席命令、低费换高价值市场牌。"
+        "note": "弃牌可以补水，揭示触发命令时可以销毁这张牌，换帝国牌列里的一张牌。适合用议席凑命令，也能用低费牌换高价值的牌。"
       },
       "en": {
         "name": "Engineered Miracle",
@@ -2613,7 +2613,7 @@
           {
             "timing": "agent",
             "en": "You may discard 1 card for 1 water.",
-            "zh": "可以弃 1 张牌以获得 1 水。"
+            "zh": "可以弃 1 张牌，换 1 水。"
           },
           {
             "timing": "reveal",
@@ -2630,7 +2630,7 @@
       "source": "https://dunecardshub.com/cards/101/bloodlines-i-believe",
       "zh": {
         "name": "信念（I Believe）",
-        "note": "命令揭示能征两兵，适合议席高说服力和弗雷曼。没战斗图标时让它补下轮军营。"
+        "note": "揭示触发命令时可以征召两支部队，适合高说服力的议席或弗雷曼构筑。没有战斗图标时，可以先把兵留在军营，下一轮再用。"
       },
       "en": {
         "name": "I Believe",
@@ -2668,7 +2668,7 @@
       "module": "tech",
       "zh": {
         "name": "伊克斯大使（Ixian Ambassador）",
-        "note": "特使面补香料，有两块技术后揭示可推进任意派系。适合技术转同盟；没有稳定购买窗口时比较普通经济牌。"
+        "note": "派特使能补香料。已有两块技术时，揭示可推进任意派系。适合用技术争同盟，技术购买机会少时，也可以比较其他经济牌。"
       },
       "en": {
         "name": "Ixian Ambassador",
@@ -2702,7 +2702,7 @@
       "module": "choam",
       "zh": {
         "name": "货运商（Cargo Runner）",
-        "note": "已完成合约越多，特使面越能补过牌。适合前两轮已确定能连续交合约的牌库。"
+        "note": "已完成的合约越多，派特使时能摸的牌就越多。适合前两轮已经确定能连续交合约的构筑。"
       },
       "en": {
         "name": "Cargo Runner",
@@ -2736,7 +2736,7 @@
       "module": "choam",
       "zh": {
         "name": "交付协议（Delivery Agreement）",
-        "note": "可弃牌拿合约，完成四个后有一次性直接得分出口。适合合约数量快达标的牌库，成交慢时五费过重。"
+        "note": "弃牌可以拿合约，交完四份后有一次直接得分的机会。适合合约快达标的牌库，合约做得慢时，五费偏贵。"
       },
       "en": {
         "name": "Delivery Agreement",
@@ -2759,7 +2759,7 @@
           {
             "timing": "reveal",
             "en": "Take 1 spice, or, after finishing at least 4 contracts, trash this card for 1 victory point.",
-            "zh": "选择获得 1 香料，或在已完成至少 4 份合约时销毁本牌，获得 1 胜利点。"
+            "zh": "可以拿 1 香料。完成至少 4 份合约后，也可以改为销毁这张牌，拿 1 胜利点。"
           }
         ]
       }
@@ -2771,7 +2771,7 @@
       "source": "https://dunecardshub.com/cards/46/uprising-ecological-testing-station",
       "zh": {
         "name": "生态试验站（Ecological Testing Station）",
-        "note": "可用两水换两张，揭示弗雷曼羁绊能补一水。适合水溢出的弗雷曼；若水是叫虫预算，优先留给沙虫。"
+        "note": "可用两份水换两张牌，揭示触发弗雷曼羁绊还能补一份水。适合水充裕的弗雷曼构筑。如果这些水原本留给沙虫，就先保证召虫。"
       },
       "en": {
         "name": "Ecological Testing Station",
@@ -2808,7 +2808,7 @@
       "source": "https://dunecardshub.com/cards/66/uprising-treacherous-maneuver",
       "zh": {
         "name": "背叛谋略（Treacherous Maneuver）",
-        "note": "要销毁自己和手里的另一张皇帝牌，才换派系双推进。适合终局夺同盟。要是为此毁掉两个高质量入口，回报经常不够。"
+        "note": "必须销毁本牌和手里另一张皇帝牌，才能把一级影响力改成两级。适合终局夺同盟。若要牺牲两张派遣图标好用的牌，回报往往不够。"
       },
       "en": {
         "name": "Treacherous Maneuver",
@@ -2847,7 +2847,7 @@
       "source": "https://dunecardshub.com/cards/68/uprising-junction-headquarters",
       "zh": {
         "name": "航运枢纽总部（Junction Headquarters）",
-        "note": "已有公会同盟时能把密谋牌和香料转成分，揭示面也供水和兵。适合公会同盟兑现，没拿到盟约时优先别的六费牌。"
+        "note": "已有公会同盟时，可用密谋牌和香料换分，揭示也给水和部队。适合靠公会同盟得分。同盟还没到手时，先比较其他六费牌。"
       },
       "en": {
         "name": "Junction Headquarters",
@@ -2885,7 +2885,7 @@
       "source": "https://dunecardshub.com/cards/85/bloodlines-urgent-shigawire",
       "zh": {
         "name": "紧急晶丝传讯（Urgent Shigawire）",
-        "note": "让本轮下一张姐妹会牌拥有所有特使图标且自带摸牌。适合有第三特使、能先后打出两张牌的姐妹会构筑。"
+        "note": "打出后，本轮的下一张姐妹会牌拥有所有特使图标，还能摸牌。适合有第三名特使、能先后打出两张牌的姐妹会构筑。"
       },
       "en": {
         "name": "Urgent Shigawire",
@@ -2917,7 +2917,7 @@
       "source": "https://dunecardshub.com/cards/91/bloodlines-command-center",
       "zh": {
         "name": "指挥中心（Command Center）",
-        "note": "皇帝到 2 时特使面征兵，揭示可撤两兵换 2 额外说服力。适合皇帝军事或用小战转购牌，别丢掉有把握的战斗分。"
+        "note": "皇帝影响力到 2 时，派特使可征兵。揭示时，也可撤两支部队换 2 点额外说服力。适合皇帝军事，或用小规模冲突补说服力，但别因此丢掉有把握的战斗分。"
       },
       "en": {
         "name": "Command Center",
@@ -2955,7 +2955,7 @@
       "source": "https://dunecardshub.com/cards/197/uprising-staban-tuek",
       "zh": {
         "name": "斯塔班·图克（Staban Tuek）",
-        "note": "开局少一张外交，买来的关键牌较快进入小牌库。别人往他有间谍的造物主格派特使时，会给他 1 香料。玩**间谍经济、技术转议席**，先用间谍守住有真实来客的香料格。若全桌绕开该格，及时换位。"
+        "note": "开局少一张「外交」，牌库较薄，买来的关键牌更快能摸到。别人派特使到你监视的造物主格时，你拿 1 香料。适合**用间谍赚资源，再靠技术拿议席**。先把间谍放到对手常去的香料格旁，大家开始绕着走时就换位置。"
       },
       "en": {
         "name": "Staban Tuek",
@@ -2977,7 +2977,7 @@
           {
             "timing": "signet",
             "en": "Place 1 Spy. At a Landsraad post, you may exchange 1 spice for 3 Solari. At a faction post, you may exchange 2 Solari for 1 Intrigue.",
-            "zh": "放置 1 名间谍。若放在兰兹拉德哨站，可以用 1 香料换 3 宇宙索；若放在派系哨站，可以用 2 宇宙索换 1 张密谋牌。"
+            "zh": "放置 1 名间谍。放到兰兹拉德哨站时，可以用 1 香料换 3 宇宙索。放到派系哨站时，可以用 2 宇宙索换 1 张密谋牌。"
           }
         ]
       }
@@ -2988,7 +2988,7 @@
       "source": "https://dunecardshub.com/cards/188/bloodlines-esmar-tuek",
       "zh": {
         "name": "埃斯马·图克（Esmar Tuek）",
-        "note": "自己去图克的穴地拿宇宙索，对手进去则让他摸密谋牌。印戒还能调动版图上的奖励香料。玩**香料转技术、密谋牌经济**，先把下一笔香料的去处想好，能花在加工厂或技术上才真正赚到。"
+        "note": "自己去图克的穴地时拿宇宙索，对手去时你摸密谋牌。印戒还能调动版图上的额外香料。适合**用香料买技术，靠密谋牌补收益**。先想好下一笔香料要花在加工厂还是技术上。"
       },
       "en": {
         "name": "Esmar Tuek",
@@ -3010,7 +3010,7 @@
           {
             "timing": "signet",
             "en": "Put 1 bonus spice on Tuek’s Sietch, or take 1 bonus spice from a Maker space.",
-            "zh": "选择在图克的穴地放置 1 额外香料，或从造物主格拿走 1 额外香料。"
+            "zh": "在图克的穴地放 1 枚额外香料，或从一个造物主格拿走 1 枚额外香料。"
           }
         ]
       }
@@ -3021,7 +3021,7 @@
       "source": "https://dunecardshub.com/cards/189/bloodlines-count-hasimir-fenring",
       "zh": {
         "name": "哈西米尔·芬伦伯爵（Count Hasimir Fenring）",
-        "note": "删牌给宇宙索。印戒可以删一张已打出的牌，或在皇帝派系哨站派潜伏间谍。玩**删牌经济、皇帝同盟**，先删有替代品的弱牌。销毁密谋牌不会给这笔钱。"
+        "note": "销毁牌能拿宇宙索。用印戒可以删一张已打出的牌，也可以在皇帝派系的哨站放潜伏间谍。适合**靠删牌赚宇宙索、争皇帝同盟**。优先删已有替代牌的弱牌。销毁密谋牌不拿宇宙索。"
       },
       "en": {
         "name": "Count Hasimir Fenring",
@@ -3050,7 +3050,7 @@
       "module": "tech",
       "zh": {
         "name": "伊克斯人科塔·奥达克斯（Kota Odax of Ix）",
-        "note": "开局能保留一块私藏折扣技术，印戒可补香料。玩**低费技术接最高委员会**，先选付得起且近期就能用的技术。关闭技术模组时不入选。"
+        "note": "开局可留下一块自己能折价购买的技术，印戒还能补香料。适合**先买低费技术，再拿最高委员会席位**。优先选付得起、很快就能用的板块。关闭技术模组时不入选。"
       },
       "en": {
         "name": "Kota Odax of Ix",
@@ -3083,7 +3083,7 @@
       "source": "https://dunecardshub.com/cards/192/bloodlines-duncan-idaho",
       "zh": {
         "name": "邓肯·艾达荷（Duncan Idaho）",
-        "note": "剑术大师少付 2 宇宙索，拿到后印戒派进冲突的特使有 3 战力。玩**早三特使、萨多卡冲突**。若少兰兹拉德图标，优先补入口，再谈抢先升级。"
+        "note": "买剑术大师少付 2 宇宙索。拿到以后，经印戒派进冲突的特使有 3 战力。适合**早点拿第三名特使，用萨多卡打冲突**。缺兰兹拉德图标时，先补能去的牌，再抢升级。"
       },
       "en": {
         "name": "Duncan Idaho",
@@ -3111,7 +3111,7 @@
       "source": "https://dunecardshub.com/cards/190/bloodlines-chani",
       "zh": {
         "name": "契妮（Chani）",
-        "note": "撤退或失去冲突中的部队会推进战术轨，战后回供应区的部队也算。玩**低投入参战、弗雷曼军事**，用小战换资源。别为了推进轨道把萨多卡全撤走，丢掉未触发的技能收益。"
+        "note": "撤退或失去冲突中的部队都会推进战术轨，战后返回供应区的部队也算。适合**低投入参战或打弗雷曼军事**，可以用小规模冲突换资源。如果还有萨多卡技能没触发，别只为了推进战术轨就把萨多卡全撤走。"
       },
       "en": {
         "name": "Chani",
@@ -3133,7 +3133,7 @@
           {
             "timing": "signet",
             "en": "Retreat any number of your troops, or, at 2 Fremen influence, spend 1 water to draw 2 cards.",
-            "zh": "选择撤退任意数量的自己的部队，或在弗雷曼影响力达到 2 时，花费 1 水抽 2 张牌。"
+            "zh": "你可以撤退自己的任意数量部队。弗雷曼影响力达到 2 时，也可改为花 1 水摸 2 张牌。"
           }
         ]
       }
@@ -3144,7 +3144,7 @@
       "source": "https://dunecardshub.com/cards/193/bloodlines-liet-kynes",
       "zh": {
         "name": "列特·凯恩斯（Liet Kynes）",
-        "note": "列特可以提前进泰布穴地。每条沙虫改结算为销毁牌、香料和密谋牌，适合**精简牌库、香料科技、密谋得分**。如果仍想争夺冲突奖励，记得另留兵力。"
+        "note": "列特可以提前进泰布穴地。每条原本要召的沙虫，改为销毁牌并获得香料与密谋牌，适合**精简牌库、用香料买技术、靠密谋得分**。还想争冲突奖励时，记得另留兵力。"
       },
       "en": {
         "name": "Liet Kynes",
@@ -3161,7 +3161,7 @@
           {
             "timing": "signet",
             "en": "A Landsraad visit grants 1 water if you have 2 Emperor influence. A City visit grants 1 Solari. A Spice Trade visit grants 1 spice.",
-            "zh": "本回合前往兰兹拉德且皇帝影响力达到 2，获得 1 水；前往城市获得 1 宇宙索；前往香料贸易格获得 1 香料。"
+            "zh": "本回合若去了兰兹拉德，且皇帝影响力达到 2，就拿 1 水。若去了城市，拿 1 宇宙索。若去了香料贸易格，拿 1 香料。"
           }
         ]
       }
@@ -3172,7 +3172,7 @@
       "source": "https://dunecardshub.com/cards/187/bloodlines-piter-de-vries",
       "zh": {
         "name": "彼得·德伏莱（Piter De Vries）",
-        "note": "每轮开始摸扭曲密谋牌，能持续拿到额外选择。玩**密谋找分、伺机打冲突**，按摸到的牌改变路线。印戒征来的部队本回合不能部署。"
+        "note": "每轮开头摸扭曲密谋牌，会多一个可以考虑的打法。适合**靠密谋找分，抓机会打冲突**，再按摸到的牌调整路线。印戒征召的部队本回合不能部署。"
       },
       "en": {
         "name": "Piter De Vries",
@@ -3205,7 +3205,7 @@
       "source": "https://dunecardshub.com/cards/185/bloodlines-gaius-helen-mohiam",
       "zh": {
         "name": "圣母海伦·莫希阿姆（Gaius Helen Mohiam）",
-        "note": "打出的牌能用间谍图标派特使，印戒能补间谍。玩**间谍通行、多线同盟**。满足收集情报条件时必须召回间谍，所以先排好最关键的进格顺序。"
+        "note": "打出的牌可以用间谍图标派特使，印戒也能补间谍。适合**用间谍进格，争多个派系同盟**。能收集情报时必须召回间谍，所以先想清楚几个关键格要按什么顺序去。"
       },
       "en": {
         "name": "Gaius Helen Mohiam",
@@ -3217,7 +3217,7 @@
           {
             "timing": "leader",
             "en": "Every card you play has the Spy icon. If you can recall a Spy to Gather Intelligence, you must do so.",
-            "zh": "你打出的每张牌都有间谍图标。若可召回间谍来收集情报，则必须召回。"
+            "zh": "你打出的每张牌都有间谍图标。只要能通过召回间谍收集情报，就必须召回。"
           },
           {
             "timing": "signet",
@@ -3233,7 +3233,7 @@
       "source": "https://dunecardshub.com/cards/200/uprising-lady-jessica",
       "zh": {
         "name": "杰西卡夫人（Lady Jessica）",
-        "note": "可先用印戒积累记忆，再去姐妹会集中摸牌并翻到圣母面。之后用水重复指定派系格印刷的效果。玩**姐妹会过牌、弗雷曼或水资源**。水紧张时，准备好替代收益再翻面。"
+        "note": "先用印戒存记忆，再去姐妹会集中摸牌，翻到圣母面。之后可花水重复指定派系格印刷的效果。适合**姐妹会过牌，配合弗雷曼或水资源**。水紧张时，先找好其他收益再翻面。"
       },
       "en": {
         "name": "Lady Jessica",
@@ -3245,7 +3245,7 @@
           {
             "timing": "leader",
             "en": "When you visit a Bene Gesserit space, you may return all memories to your supply and draw 1 card per memory, then flip the leader.",
-            "zh": "前往姐妹会格时，可以把所有记忆收回供应区，每收回 1 枚抽 1 张牌，然后将领袖翻面。"
+            "zh": "前往姐妹会格时，可以把所有记忆收回供应区。每收回 1 枚就摸 1 张牌，然后把领袖翻面。"
           },
           {
             "timing": "signet",
@@ -3266,7 +3266,7 @@
       "source": "https://dunecardshub.com/cards/196/uprising-princess-irulan",
       "zh": {
         "name": "伊勒琅公主（Princess Irulan）",
-        "note": "到 2 皇帝影响力时摸密谋牌，印戒可把合适的低费牌直接拿到手上，或删手牌。玩**皇帝两格、低费薄牌库**。优先找市场上能马上补图标或改变揭示门槛的牌。"
+        "note": "皇帝影响力到 2 时摸密谋牌。印戒可以把合适的低费牌直接拿到手上，也可以删手牌。适合**先推两格皇帝影响力，再用低费牌精简牌库**。优先找能马上补图标、或帮你在揭示时达到关键门槛的牌。"
       },
       "en": {
         "name": "Princess Irulan",
@@ -3283,7 +3283,7 @@
           {
             "timing": "signet",
             "en": "Either acquire a card costing 1 Persuasion directly to hand or trash a card from hand. If the trashed card costs at least 1 Persuasion, gain 2 spice.",
-            "zh": "选择把费用为 1 说服力的牌直接拿到手中，或销毁 1 张手牌。若销毁的牌费用至少为 1 说服力，获得 2 香料。"
+            "zh": "可以把一张费用为 1 说服力的牌直接拿到手里，也可以销毁 1 张手牌。如果销毁的牌费用至少为 1 说服力，拿 2 香料。"
           }
         ]
       }
@@ -3294,7 +3294,7 @@
       "source": "https://dunecardshub.com/cards/195/uprising-feyd-rautha-harkonnen",
       "zh": {
         "name": "菲德-罗萨·哈克南（Feyd-Rautha Harkonnen）",
-        "note": "印戒推进训练，揭示时还能召回间谍换 2 剑。玩**训练、间谍换战力**。如果间谍负责保障下轮唯一的关键格，这 2 剑要能改变名次才值得收。"
+        "note": "印戒推进训练，揭示时还能召回间谍换 2 剑。适合**训练和用间谍换战力**。如果这名间谍是下轮进关键格的唯一保障，先确认这 2 剑真能改变名次。"
       },
       "en": {
         "name": "Feyd-Rautha Harkonnen",
@@ -3322,7 +3322,7 @@
       "source": "https://dunecardshub.com/cards/199/uprising-gurney-halleck",
       "zh": {
         "name": "格尼·哈莱克（Gurney Halleck）",
-        "note": "揭示时冲突战力达到 6 就多 1 说服力，印戒补兵。玩**稳定部署、军购两用**。别为了 1 说服力在没价值的战斗过量投兵。"
+        "note": "揭示时，冲突战力到 6 就能多拿 1 说服力，印戒还能征兵。适合**稳定部署，同时兼顾购牌**。别为 1 说服力在收益低的战斗里多投兵。"
       },
       "en": {
         "name": "Gurney Halleck",
@@ -3334,7 +3334,7 @@
           {
             "timing": "leader",
             "en": "On Reveal, gain 1 Persuasion if you have at least 6 strength in the Conflict. The threshold is 10 in six-player games.",
-            "zh": "揭示时，冲突区战力达到 6 可获得 1 说服力；六人局的门槛是 10 战力。"
+            "zh": "揭示时，冲突区战力达到 6 就能拿 1 说服力。六人局要达到 10 战力。"
           },
           {
             "timing": "signet",
@@ -3350,7 +3350,7 @@
       "source": "https://dunecardshub.com/cards/194/uprising-lady-amber-metulli",
       "zh": {
         "name": "安珀·梅图莉夫人（Lady Amber Metulli）",
-        "note": "揭示可以撤一支兵，印戒在已有同盟时额外产香料。玩**先拿同盟、低投入争名次**。同盟迟迟拿不到时，印戒的回报会比较朴素。"
+        "note": "揭示时可以撤一支部队，已有同盟时，印戒还会额外给香料。适合**先拿同盟，再用较少兵力争名次**。迟迟拿不到同盟时，印戒的收益也会低一些。"
       },
       "en": {
         "name": "Lady Amber Metulli",
@@ -3367,7 +3367,7 @@
           {
             "timing": "signet",
             "en": "Gain 1 Solari, plus 1 spice if you hold an Alliance.",
-            "zh": "获得 1 宇宙索；拥有任一同盟时，再获得 1 香料。"
+            "zh": "拿 1 宇宙索。若已有任一同盟，再拿 1 香料。"
           }
         ]
       }
@@ -3378,7 +3378,7 @@
       "source": "https://dunecardshub.com/cards/198/uprising-lady-margot-fenring",
       "zh": {
         "name": "玛戈·芬伦夫人（Lady Margot Fenring）",
-        "note": "到 2 姐妹会影响力时拿 2 香料，印戒能给城市入口布置间谍。玩**姐妹会两格、早香料与城市渗透**。先把那 2 香料安排给能够立即兑现的技术或地点。"
+        "note": "姐妹会影响力到 2 时拿 2 香料，印戒可以在城市入口布置间谍。适合**先推两格姐妹会影响力，早点拿香料并渗透城市**。先想好这 2 香料能马上用在哪个地点或哪块技术上。"
       },
       "en": {
         "name": "Lady Margot Fenring",
@@ -3406,7 +3406,7 @@
       "source": "https://dunecardshub.com/cards/180/uprising-muad-dib",
       "zh": {
         "name": "穆阿迪布（Muad’Dib，标准局）",
-        "note": "印戒摸牌，有沙虫在冲突中时揭示摸密谋牌。玩**弗雷曼沙虫、战斗密谋**。缺水或护盾墙封着关键战场时，靠印戒维持构筑，等下一张有回报的冲突。"
+        "note": "印戒能摸牌。揭示时若冲突区有沙虫，还能摸密谋牌。适合**弗雷曼沙虫和战斗密谋**。缺水，或护盾墙挡着关键战场时，可以先靠印戒过牌，等下一场值得打的冲突。"
       },
       "en": {
         "name": "Muad’Dib, standard-game leader",
@@ -3434,7 +3434,7 @@
       "source": "https://dunecardshub.com/cards/186/bloodlines-steersman-y-rkoon",
       "zh": {
         "name": "领航员亚孔（Steersman Y’rkoon）",
-        "note": "单个回合收获足量香料可以摸牌，达到各派系的 2 影响力会依次执行预排的导航牌。玩**大额采香料、多派系两格**。起手没有水也没有印戒，先规划第一个水源与第一段导航。"
+        "note": "单个回合拿到足量香料时可以摸牌。各派系影响力达到 2 时，依次结算事先排好的导航牌。适合**一次多采香料，并把多个派系推到两格**。起手没有水也没有印戒，先想好从哪儿拿第一份水，再安排第一张导航牌。"
       },
       "en": {
         "name": "Steersman Y’rkoon",
@@ -3463,7 +3463,7 @@
       "module": "choam",
       "zh": {
         "name": "沙达姆·科瑞诺四世（Shaddam Corrino IV）",
-        "note": "印戒能带来资源，但发动的回合不能部署单位。把另一个能进冲突的行动留给主战。"
+        "note": "印戒能带来资源，用印戒的这个回合不能部署单位。把另一个能进冲突的行动留给关键一战。"
       },
       "en": {
         "name": "Shaddam Corrino IV",
@@ -3480,7 +3480,7 @@
           {
             "timing": "signet",
             "en": "You cannot deploy units to the Conflict this turn. Choose 1 Solari and 1 troop, or spend 3 Solari for 1 influence with a faction of your choice.",
-            "zh": "本回合不能将单位部署到冲突区。选择获得 1 宇宙索和 1 支部队，或花费 3 宇宙索，在任选的一个派系获得 1 影响力。"
+            "zh": "本回合不能把单位部署到冲突区。你可以拿 1 宇宙索并征召 1 支部队，也可以改为花 3 宇宙索，在任一派系获得 1 点影响力。"
           }
         ]
       }

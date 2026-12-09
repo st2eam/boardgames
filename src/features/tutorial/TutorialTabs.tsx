@@ -120,6 +120,7 @@ export function TutorialTabs({ locale, groups, aliases, groupLabel, levelLabel }
   const fragment = useSyncExternalStore<string | null>(subscribeToHash, currentHash, () => null);
   const hash = fragment && Object.hasOwn(aliases, fragment) ? aliases[fragment] : fragment;
   const ready = hash !== null;
+  const hasGroupTabs = groups.length > 1;
   const top = useRef<HTMLDivElement>(null);
   const lessonToFocus = useRef<string | null>(null);
   const group = groups.find((item) => matchesHash(item, hash)
@@ -163,20 +164,20 @@ export function TutorialTabs({ locale, groups, aliases, groupLabel, levelLabel }
   return (
     <>
       <div ref={top} className="scroll-mt-16" />
-      <div hidden={!ready} className={`top-16 z-20 mb-5 border-b border-border bg-surface print:hidden ${lesson ? "lg:sticky" : "sticky"}`}>
-        <TabBar entries={groups} label={groupLabel} activeId={group.id} onSelect={select} />
+      {(hasGroupTabs || level) && <div hidden={!ready} className={`top-16 z-20 mb-5 border-b border-border bg-surface print:hidden ${lesson ? "lg:sticky" : "sticky"}`}>
+        {hasGroupTabs && <TabBar entries={groups} label={groupLabel} activeId={group.id} onSelect={select} />}
         {level && <TabBar entries={group.levels} label={levelLabel} activeId={level.id} onSelect={select} compact />}
-      </div>
+      </div>}
       {groups.map((item) => {
         const showGroup = !ready || item.id === group.id;
         return (
           <section
             key={item.id}
             id={panelId(item.id)}
-            role={ready ? "tabpanel" : undefined}
-            aria-labelledby={ready ? tabId(item.id) : undefined}
+            role={ready && hasGroupTabs ? "tabpanel" : undefined}
+            aria-labelledby={ready && hasGroupTabs ? tabId(item.id) : undefined}
             hidden={!showGroup}
-            tabIndex={ready && item.levels.length === 0 ? 0 : undefined}
+            tabIndex={ready && hasGroupTabs && item.levels.length === 0 ? 0 : undefined}
             className="min-w-0 focus-visible:outline-2 focus-visible:outline-primary"
           >
             {showGroup && item.body}

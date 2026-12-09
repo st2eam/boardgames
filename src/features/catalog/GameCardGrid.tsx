@@ -13,7 +13,7 @@ import { SearchableSelect } from "./SearchableSelect";
 import { SearchBox } from "./SearchBox";
 import { PlayFilterButton } from "./PlayFilterButton";
 import { RecentGames } from "./RecentGames";
-import { motion, AnimatePresence } from "motion/react";
+import { CatalogMasonry } from "./CatalogMasonry";
 
 interface Props {
   games: GameSummary[];
@@ -449,44 +449,34 @@ export function GameCardGrid({ games, covers }: Props) {
         {!hasActiveFilters && <RecentGames games={games} />}
 
         {gridItems.length > 0 ? (
-          <div className="relative grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-4 sm:gap-5">
-            <AnimatePresence initial={false} mode="popLayout">
-              {gridItems.map((item) => {
-                const key = item.type === "family" ? item.key : item.game.slug;
-                return (
-                  <motion.div
-                    key={key}
-                    layout
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{
-                      duration: 0.28,
-                      ease: [0.22, 1, 0.36, 1],
-                      layout: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
-                    }}
-                    className="flex min-w-0 flex-col"
-                  >
-                    {item.type === "family" ? (
-                      <GameFamilyCard
-                        games={item.games}
-                        sortMode={sortMode}
-                        covers={covers}
-                        priorityCover={item === priorityCover}
-                      />
-                    ) : (
-                      <GameCard
-                        game={item.game}
-                        sortMode={sortMode}
-                        cover={covers[item.game.slug]}
-                        priorityCover={item === priorityCover}
-                      />
-                    )}
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </div>
+          <CatalogMasonry>
+            {gridItems.map((item) => {
+              const baseGame = item.type === "family" ? item.games[0] : item.game;
+              return (
+                <div
+                  key={item.type === "family" ? item.key : baseGame.slug}
+                  data-wide={baseGame.category === "board" ? "" : undefined}
+                  className="min-w-0 lg:data-wide:col-span-2"
+                >
+                  {item.type === "family" ? (
+                    <GameFamilyCard
+                      games={item.games}
+                      sortMode={sortMode}
+                      covers={covers}
+                      priorityCover={item === priorityCover}
+                    />
+                  ) : (
+                    <GameCard
+                      game={item.game}
+                      sortMode={sortMode}
+                      cover={covers[item.game.slug]}
+                      priorityCover={item === priorityCover}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </CatalogMasonry>
         ) : (
           <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-border bg-white/60 px-6 py-16 text-center">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-accent">

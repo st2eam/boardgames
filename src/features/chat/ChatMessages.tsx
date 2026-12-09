@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useChat } from "@/features/chat/ChatProvider";
 import type { ChatActivity, ChatMessage } from "@/lib/chat/types";
 import { useTranslations } from "next-intl";
@@ -12,10 +12,10 @@ import { useTranslations } from "next-intl";
 
 function TypingIndicator() {
   return (
-    <div className="flex items-center gap-1 px-1 py-0.5">
-      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-stone-400 [animation-delay:0ms]" />
-      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-stone-400 [animation-delay:150ms]" />
-      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-stone-400 [animation-delay:300ms]" />
+    <div className="flex items-center gap-1 px-1 py-0.5" aria-hidden="true">
+      <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-stone-400 [animation-delay:0ms]" />
+      <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-stone-400 [animation-delay:150ms]" />
+      <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-stone-400 [animation-delay:300ms]" />
     </div>
   );
 }
@@ -23,7 +23,7 @@ function TypingIndicator() {
 function Spinner({ className = "border-accent/25 border-t-accent" }: { className?: string }) {
   return (
     <span
-      className={`inline-block h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-2 ${className}`}
+      className={`inline-block h-3.5 w-3.5 shrink-0 motion-safe:animate-spin rounded-full border-2 ${className}`}
       aria-hidden
     />
   );
@@ -309,6 +309,7 @@ function MarkdownBubble({ content }: { content: string }) {
 
 export function ChatMessages() {
   const { messages, isStreaming } = useChat();
+  const reduceMotion = useReducedMotion();
   const t = useTranslations("chat");
   const bottomRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -321,9 +322,9 @@ export function ChatMessages() {
 
   useEffect(() => {
     if (isNearBottom()) {
-      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+      bottomRef.current?.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth" });
     }
-  }, [messages, isStreaming]);
+  }, [messages, isStreaming, reduceMotion]);
 
   const visibleMessages = messages.filter(
     (m) =>
@@ -358,14 +359,14 @@ export function ChatMessages() {
             return (
               <motion.div
                 key={msg.id}
-                initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 10, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: reduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
                 className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {msg.role === "assistant" && <AssistantAvatar />}
                 {msg.role === "user" ? (
-                  <div className="max-w-[78%] rounded-2xl rounded-br-md bg-accent px-3.5 py-2.5 text-sm leading-relaxed text-white shadow-sm shadow-accent/20">
+                  <div className="max-w-[78%] rounded-2xl rounded-br-md bg-primary px-3.5 py-2.5 text-sm leading-relaxed text-white shadow-sm">
                     <p className="whitespace-pre-wrap">{msg.content}</p>
                   </div>
                 ) : (

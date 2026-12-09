@@ -73,7 +73,7 @@ export function ChatInput({ placeholder }: { placeholder?: string }) {
         <button
           type="submit"
           disabled={!input.trim() || isStreaming}
-          className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-accent text-white shadow-sm shadow-accent/20 transition-all hover:bg-accent/90 hover:shadow-accent/30 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none active:scale-95"
+          className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-accent-dark text-white shadow-sm shadow-accent/20 transition-all hover:bg-primary hover:shadow-accent/30 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none active:scale-95"
           aria-label={t("save")}
         >
           {isStreaming ? (

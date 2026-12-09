@@ -1,5 +1,6 @@
 "use client";
 
+import { PlayModal } from "./PlayModal";
 import { Component, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Action, Event } from "@bbge/core";
 import { createRng } from "@bbge/core";
@@ -1762,19 +1763,13 @@ export function PlayShell({
             />
           </ErrorBoundary>
           {isHost && hotseatHandoffId && (
-            <div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="hotseat-handoff-title"
-              data-testid="hotseat-handoff"
-              className="absolute inset-0 z-30 flex items-center justify-center bg-primary-dark/80 p-4 backdrop-blur-sm"
-            >
+            <PlayModal label={zhUi ? "交接设备" : "Pass the device"} testId="hotseat-handoff">
               <div className="w-full max-w-sm rounded-2xl border border-white/30 bg-surface p-5 text-center shadow-card">
-                <h2 id="hotseat-handoff-title" className="font-heading text-lg font-bold text-primary-dark">
-                  {locale === "zh" ? "轮到热座玩家" : "Hotseat handoff"}
+                <h2 className="font-heading text-lg font-bold text-primary-dark">
+                  {locale === "zh" ? "请交接设备" : "Hotseat handoff"}
                 </h2>
                 <p className="mt-2 text-sm text-stone-700">
-                  {locale === "zh" ? "请把设备交给" : "Pass the device to"}{" "}
+                  {locale === "zh" ? "请把设备交给下一位玩家" : "Pass the device to"}{" "}
                   <strong>
                     {lobby?.seats.find((seat) => seat.id === hotseatHandoffId)?.name ??
                       hotseatHandoffId}
@@ -1789,7 +1784,7 @@ export function PlayShell({
                   {locale === "zh" ? "准备好了，继续" : "Ready, continue"}
                 </button>
               </div>
-            </div>
+            </PlayModal>
           )}
         </div>
       ) : null}

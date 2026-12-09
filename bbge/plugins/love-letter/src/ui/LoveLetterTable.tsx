@@ -9,6 +9,7 @@ import {
   PlayFeltFrame,
   PlayHorizontalRail,
   PlayLogChatPanel,
+  PlayModal,
   PlaySideSheet,
   PlayTableShell,
   useIsMobileLayout,
@@ -472,11 +473,7 @@ export function LoveLetterTable({
         />
       )}
       {myBaronessReveal && baronessPending.targets && (
-        <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal
-        >
+        <PlayModal label={zh ? "女男爵 · 偷看" : "Baroness · Peek"}>
           <div className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-border bg-[#efe6d8] p-5 shadow-2xl">
             <p className="font-heading text-xs font-bold uppercase tracking-wide text-accent-dark">
               {zh ? "女男爵 · 偷看" : "Baroness · Peek"}
@@ -510,19 +507,15 @@ export function LoveLetterTable({
             <button
               type="button"
               onClick={() => acknowledgePriest()}
-              className="mt-5 w-full cursor-pointer rounded-xl bg-accent py-3.5 font-heading text-sm font-bold text-white"
+              className="mt-5 w-full cursor-pointer rounded-xl bg-accent-dark py-3.5 font-heading text-sm font-bold text-white"
             >
               {zh ? "我看完了，确认" : "Got it — continue"}
             </button>
           </div>
-        </div>
+        </PlayModal>
       )}
       {myBishopRedraw && (
-        <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal
-        >
+        <PlayModal label={zh ? "主教猜中了你" : "Bishop hit you"}>
           <div className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border border-border bg-[#efe6d8] p-5 shadow-2xl">
             <p className="font-heading text-lg font-bold text-primary-dark">
               {zh ? "主教猜中了你" : "Bishop hit you"}
@@ -543,13 +536,13 @@ export function LoveLetterTable({
               <button
                 type="button"
                 onClick={() => acknowledgePriest(true)}
-                className="cursor-pointer rounded-xl bg-accent py-3 font-heading text-sm font-bold text-white"
+                className="cursor-pointer rounded-xl bg-accent-dark py-3 font-heading text-sm font-bold text-white"
               >
                 {zh ? "弃牌重抽" : "Discard & redraw"}
               </button>
             </div>
           </div>
-        </div>
+        </PlayModal>
       )}
       {zoom && (
         <CardLightbox
@@ -896,7 +889,7 @@ export function LoveLetterTable({
                         <button
                           type="button"
                           onClick={() => chancellorKeep(selectedCardId)}
-                          className="min-h-11 cursor-pointer rounded-xl bg-accent px-6 py-2.5 font-heading text-sm font-bold text-white shadow-card hover:bg-accent-dark"
+                          className="min-h-11 cursor-pointer rounded-xl bg-accent-dark px-6 py-2.5 font-heading text-sm font-bold text-white shadow-card hover:bg-primary"
                         >
                           {zh ? "确认保留这张" : "Keep this card"}
                         </button>
@@ -1014,7 +1007,7 @@ export function LoveLetterTable({
                       onClick={() => toggleTarget(actorId)}
                       className={`min-h-9 cursor-pointer rounded-lg px-3 py-1.5 font-heading text-xs font-bold transition-colors ${
                         selectedTargetIds.includes(actorId)
-                          ? "bg-accent text-white"
+                          ? "bg-accent-dark text-white"
                           : "bg-surface text-primary-dark hover:bg-primary-light"
                       }`}
                     >
@@ -1029,7 +1022,7 @@ export function LoveLetterTable({
                         onClick={() => setPeekTargetId(id)}
                         className={`min-h-9 cursor-pointer rounded-lg px-3 py-1.5 font-heading text-xs font-bold ${
                           peekTargetId === id
-                            ? "bg-accent text-white"
+                            ? "bg-accent-dark text-white"
                             : "bg-surface text-primary-dark"
                         }`}
                       >
@@ -1048,7 +1041,7 @@ export function LoveLetterTable({
                         onClick={() => setGuessRank(r)}
                         className={`min-h-9 min-w-9 cursor-pointer rounded-md px-2 py-1 font-heading text-sm font-bold transition-colors ${
                           guessRank === r
-                            ? "bg-accent text-white"
+                            ? "bg-accent-dark text-white"
                             : "bg-surface text-primary-dark hover:bg-primary-light"
                         }`}
                       >
@@ -1060,7 +1053,7 @@ export function LoveLetterTable({
                   type="button"
                   disabled={!canPlay}
                   onClick={playCard}
-                  className="min-h-11 w-full cursor-pointer rounded-xl bg-accent px-7 py-2.5 font-heading text-sm font-bold text-white shadow-card transition-all duration-200 hover:bg-accent-dark hover:shadow-md disabled:cursor-not-allowed disabled:opacity-35 sm:w-auto"
+                  className="min-h-11 w-full cursor-pointer rounded-xl bg-accent-dark px-7 py-2.5 font-heading text-sm font-bold text-white shadow-card transition-all duration-200 hover:bg-primary hover:shadow-md disabled:cursor-not-allowed disabled:opacity-35 sm:w-auto"
                 >
                   {zh ? "打出此牌" : "Play card"}
                 </button>

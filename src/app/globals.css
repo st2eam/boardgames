@@ -11,6 +11,7 @@
   --color-accent-light: #FFF8E1;
   --color-accent-dark: #8B6914;
   --color-surface: #FAFAF5;
+  --color-muted-foreground: #57534E;
   --color-border: #D7CCC8;
   --color-success: #4CAF50;
 
@@ -51,7 +52,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-primary-dark);
+    box-shadow: 0 0 0 2px white, 0 0 0 4px white;
     outline-offset: 2px;
     border-radius: 4px;
   }

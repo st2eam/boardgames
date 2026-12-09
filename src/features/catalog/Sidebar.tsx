@@ -87,8 +87,8 @@ export function Sidebar({
             value={filteredCount}
             className="font-heading text-2xl font-bold tracking-tight text-primary-dark"
           />
-          <span className="text-xs text-stone-400">
-            {filteredCount !== totalCount ? `/ ${totalCount}` : "games"}
+          <span className="text-xs text-stone-600">
+            {filteredCount !== totalCount ? `/ ${totalCount}` : t("gameCountUnit", { count: totalCount })}
           </span>
         </div>
       </div>
@@ -111,12 +111,12 @@ export function Sidebar({
       {/* Sort mode toggle */}
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <h4 className="text-[11px] font-semibold uppercase tracking-widest text-stone-400">
+          <h2 className="text-[11px] font-semibold uppercase tracking-widest text-stone-600">
             {t("sortLabel")}
-          </h4>
+          </h2>
           <button
             onClick={onToggleSortDir}
-            className="cursor-pointer rounded-md p-1 text-stone-400 hover:bg-stone-100 hover:text-primary transition-colors"
+            className="cursor-pointer rounded-md p-1 text-stone-600 hover:bg-stone-100 hover:text-primary transition-colors"
             title={sortDir === "asc" ? "Ascending" : "Descending"}
           >
             {sortDir === "asc" ? (
@@ -161,10 +161,11 @@ export function Sidebar({
       {/* Category nav */}
       {categories.length > 1 && (
         <nav className="space-y-0.5">
-          <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-stone-400">
-            Category
-          </h4>
+          <h2 className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-stone-600">
+            {t("category")}
+          </h2>
           <button
+            aria-pressed={selectedCategory === null}
             onClick={() => onSelectCategory(null)}
             className={`relative w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-accent/50 ${
               selectedCategory === null
@@ -184,6 +185,7 @@ export function Sidebar({
           {categories.map((cat) => (
             <button
               key={cat}
+              aria-pressed={selectedCategory === cat}
               onClick={() =>
                 onSelectCategory(selectedCategory === cat ? null : cat)
               }
@@ -200,7 +202,7 @@ export function Sidebar({
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               )}
-              <span className="relative z-10">{cat}</span>
+              <span className="relative z-10">{t(`categoryNames.${cat}`)}</span>
             </button>
           ))}
         </nav>
@@ -209,9 +211,9 @@ export function Sidebar({
       {/* Series searchable select */}
       {seriesTags.length > 0 && (
         <div>
-          <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-stone-400">
+          <h2 className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-stone-600">
             {t("series")}
-          </h4>
+          </h2>
           <SearchableSelect
             options={seriesTags}
             selected={selectedSeriesTags}
@@ -228,13 +230,13 @@ export function Sidebar({
       {regularTags.length > 0 && (
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <h4 className="text-[11px] font-semibold uppercase tracking-widest text-stone-400">
-              Tags
-            </h4>
+            <h2 className="text-[11px] font-semibold uppercase tracking-widest text-stone-600">
+              {t("tags")}
+            </h2>
             {selectedTags.size > 0 && (
               <button
                 onClick={onClearTags}
-                className="cursor-pointer text-[11px] text-stone-400 hover:text-stone-600 transition-colors"
+                className="cursor-pointer text-[11px] text-stone-600 hover:text-stone-600 transition-colors"
               >
                 {tc("clear")}
               </button>
@@ -244,8 +246,8 @@ export function Sidebar({
             options={regularTags}
             selected={selectedRegularTags}
             onToggle={onToggleTag}
-            placeholder="Tags"
-            accentClass="bg-accent text-white"
+            placeholder={t("tags")}
+            accentClass="bg-accent-dark text-white"
             selectedBgClass="bg-amber-100 text-amber-800"
             optionBgClass="hover:bg-amber-50"
           />
@@ -255,9 +257,9 @@ export function Sidebar({
       {/* Player count slider */}
       {playerCounts.length > 0 && (
         <div>
-          <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-stone-400">
+          <h2 className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-stone-600">
             {t("playerCount")}
-          </h4>
+          </h2>
           <PlayerCountSlider
             counts={playerCounts}
             value={selectedPlayerCount}

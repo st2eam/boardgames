@@ -40,6 +40,7 @@ function useTags(game: GameSummary, t: ReturnType<typeof useTranslations<"game">
 export function GameCard({ game, sortMode, cover, priorityCover }: Props) {
   const locale = useLocale();
   const t = useTranslations("game");
+  const categoryNames = useTranslations("home.categoryNames");
   const tc = useTranslations("common");
 
   const gradient =
@@ -52,7 +53,7 @@ export function GameCard({ game, sortMode, cover, priorityCover }: Props) {
 
   const showRank = sortMode === "bggRank" && game.bggRank != null;
   const rankBadge = showRank ? (
-    <span className="absolute top-3 right-3 z-10 rounded-full bg-amber-500/90 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm backdrop-blur-sm transition-opacity duration-300">
+    <span className="absolute top-3 right-3 z-10 rounded-full bg-accent-light px-2 py-0.5 text-[10px] font-bold text-primary-dark transition-opacity duration-300">
       #{game.bggRank}
     </span>
   ) : null;
@@ -62,20 +63,20 @@ export function GameCard({ game, sortMode, cover, priorityCover }: Props) {
     return (
       <Link
         href={`/${locale}/games/${game.slug}/`}
-        className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover hover:border-amber-300/60 active:translate-y-0"
+        className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-card-hover hover:border-amber-300/60 active:translate-y-0"
       >
         {/* Cover area */}
         <GameCover cover={cover} priority={priorityCover} sizes="(min-width: 1024px) 240px, (min-width: 640px) 50vw, 100vw" gradient={gradient} className="h-64">
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent p-4 pt-20">
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent p-4 pt-20">
             <h3 className="font-heading text-lg font-bold leading-tight text-white">
               {name}
             </h3>
-            <p className="mt-1 text-xs text-white/70">
+            <p className="mt-1 text-xs text-white">
               {game.players} &middot; {game.duration}
             </p>
           </div>
-          <span className="absolute top-3 left-3 rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-            {game.category}
+          <span className="absolute top-3 left-3 rounded-full bg-primary-dark px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+            {categoryNames(game.category)}
           </span>
           {rankBadge}
         </GameCover>
@@ -108,12 +109,12 @@ export function GameCard({ game, sortMode, cover, priorityCover }: Props) {
     return (
       <Link
         href={`/${locale}/games/${game.slug}/`}
-        className="group relative flex overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover hover:border-amber-300/60 active:translate-y-0"
+        className="group relative flex overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-card-hover hover:border-amber-300/60 active:translate-y-0"
       >
         {/* Cover — left side */}
         <GameCover cover={cover} priority={priorityCover} sizes="(min-width: 640px) 224px, 160px" gradient={gradient} className="w-40 shrink-0 sm:w-56">
-          <span className="absolute bottom-3 left-3 rounded-full bg-white/25 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-            {game.category}
+          <span className="absolute bottom-3 left-3 rounded-full bg-primary-dark px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+            {categoryNames(game.category)}
           </span>
           {rankBadge}
         </GameCover>
@@ -164,12 +165,12 @@ export function GameCard({ game, sortMode, cover, priorityCover }: Props) {
   return (
     <Link
       href={`/${locale}/games/${game.slug}/`}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover hover:border-amber-300/60 active:translate-y-0"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-card-hover hover:border-amber-300/60 active:translate-y-0"
     >
       {/* Cover image area */}
       <GameCover cover={cover} priority={priorityCover} sizes="(min-width: 1024px) 240px, (min-width: 640px) 50vw, 100vw" gradient={gradient} className="h-28 sm:h-32">
-        <span className="absolute bottom-2 left-3 rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur-sm">
-          {game.category}
+        <span className="absolute bottom-2 left-3 rounded-full bg-primary-dark px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+          {categoryNames(game.category)}
         </span>
         {rankBadge}
       </GameCover>

@@ -2,7 +2,7 @@
 <!-- rule-section: overview -->
 ## 概述
 
-**哈铃果铃（Halli Galli）** 是 **Haim Shafir** 设计、Amigo 发行的极速反应游戏。轮流翻出水果牌；当面朝上的牌合计刚好出现**同一种水果恰好 5 个**时，抢先按铃收走牌堆。
+**哈铃果铃（Halli Galli）** 是 **Haim Shafir** 设计、Amigo 发行的极速反应游戏。轮流翻出水果牌；当翻开的牌上有**同一种水果，合计恰好 5 个**时，抢先按铃收走牌堆。
 
 **目标：** 游戏结束时手中**牌最多**者获胜。
 <!-- rule-section: game-objective -->

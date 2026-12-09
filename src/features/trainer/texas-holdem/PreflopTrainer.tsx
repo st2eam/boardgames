@@ -73,7 +73,7 @@ export function PreflopTrainer({ locale }: Props) {
           type="button"
           onClick={() => setTab("trainer")}
           className={`flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-            tab === "trainer" ? "bg-accent text-white shadow-sm" : "text-muted-foreground hover:text-primary-dark"
+            tab === "trainer" ? "bg-accent-dark text-white shadow-sm" : "text-muted-foreground hover:text-primary-dark"
           }`}
         >
           {lang === "zh" ? "训练模式" : "Practice"}
@@ -82,7 +82,7 @@ export function PreflopTrainer({ locale }: Props) {
           type="button"
           onClick={() => setTab("chart")}
           className={`flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-            tab === "chart" ? "bg-accent text-white shadow-sm" : "text-muted-foreground hover:text-primary-dark"
+            tab === "chart" ? "bg-accent-dark text-white shadow-sm" : "text-muted-foreground hover:text-primary-dark"
           }`}
         >
           {lang === "zh" ? "起手牌表" : "Preflop Chart"}
@@ -102,7 +102,7 @@ export function PreflopTrainer({ locale }: Props) {
               <span className="text-sm font-medium text-muted-foreground">
                 {lang === "zh" ? "你的位置" : "Your Position"}
               </span>
-              <span className="rounded-full bg-accent/10 px-3 py-1 text-sm font-bold text-accent">
+              <span className="rounded-full bg-accent/10 px-3 py-1 text-sm font-bold text-accent-dark">
                 {positionName}
               </span>
               <span className="ml-auto text-xs text-muted-foreground">
@@ -181,7 +181,7 @@ export function PreflopTrainer({ locale }: Props) {
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                   {scenario.correctAction === "M"
-                    ? (lang === "zh" ? "正确！这是混合手牌，加注或弃牌都可以" : "Correct! This is a mixed hand — both raise and fold are fine")
+                    ? (lang === "zh" ? "正确。这手牌适用混合策略，加注、弃牌都可以。" : "Correct! This is a mixed hand — both raise and fold are fine")
                     : (lang === "zh" ? "正确！" : "Correct!")}
                 </div>
               ) : (
@@ -203,7 +203,7 @@ export function PreflopTrainer({ locale }: Props) {
               <button
                 type="button"
                 onClick={handleNext}
-                className="mt-3 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/90"
+                className="mt-3 rounded-lg bg-accent-dark px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary"
               >
                 {lang === "zh" ? "下一题" : "Next"}
               </button>

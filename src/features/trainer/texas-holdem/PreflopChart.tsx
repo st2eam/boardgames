@@ -42,7 +42,7 @@ export function PreflopChart({ locale }: Props) {
             onClick={() => setPosition(pos)}
             className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
               position === pos
-                ? "bg-accent text-white shadow-sm"
+                ? "bg-accent-dark text-white shadow-sm"
                 : "bg-surface border border-border text-muted-foreground hover:bg-accent/10"
             }`}
           >
@@ -140,7 +140,7 @@ export function PreflopChart({ locale }: Props) {
         </div>
         <div className="pt-1 text-[10px] opacity-70">
           {lang === "zh"
-            ? "* 仅适用于 RFI（你前面所有人弃牌）。面对加注请使用 3-bet 策略。"
+            ? "* 仅适用于 RFI，也就是你前面的玩家都弃牌时。前面有人加注时，请用 3-bet 策略。"
             : "* RFI only (folded to you). Against opens, use 3-bet strategy."}
         </div>
       </div>

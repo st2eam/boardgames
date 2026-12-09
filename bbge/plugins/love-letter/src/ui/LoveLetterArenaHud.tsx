@@ -86,7 +86,7 @@ export function LoveLetterArenaHud({
             type="button"
             disabled={disabled}
             onClick={() => onChancellorKeep(selectedCardId)}
-            className="cursor-pointer rounded-2xl bg-accent px-6 py-3 font-heading text-sm font-bold text-white shadow-card transition-colors duration-200 hover:bg-accent-dark disabled:opacity-40"
+            className="cursor-pointer rounded-2xl bg-accent-dark px-6 py-3 font-heading text-sm font-bold text-white shadow-card transition-colors duration-200 hover:bg-primary disabled:opacity-40"
           >
             {zh ? "确认保留" : "Keep this card"}
           </button>
@@ -117,7 +117,7 @@ export function LoveLetterArenaHud({
             onClick={onSelfTarget}
             className={`cursor-pointer rounded-xl px-3 py-2 font-heading text-xs font-bold transition-colors duration-200 ${
               selectedTargetId === actorId
-                ? "bg-accent text-white"
+                ? "bg-accent-dark text-white"
                 : "bg-surface text-primary-dark hover:bg-primary-light"
             }`}
           >
@@ -133,7 +133,7 @@ export function LoveLetterArenaHud({
               onClick={() => onGuessRank(r)}
               className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-heading text-sm font-bold transition-colors duration-200 ${
                 guessRank === r
-                  ? "bg-accent text-white"
+                  ? "bg-accent-dark text-white"
                   : "bg-surface text-primary-dark hover:bg-primary-light"
               }`}
             >
@@ -146,7 +146,7 @@ export function LoveLetterArenaHud({
           disabled={!canPlay}
           whileTap={canPlay ? { scale: 0.97 } : undefined}
           onClick={onConfirmPlay}
-          className="cursor-pointer rounded-2xl bg-accent px-7 py-3 font-heading text-sm font-bold text-white shadow-card transition-colors duration-200 hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-35"
+          className="cursor-pointer rounded-2xl bg-accent-dark px-7 py-3 font-heading text-sm font-bold text-white shadow-card transition-colors duration-200 hover:bg-primary disabled:cursor-not-allowed disabled:opacity-35"
         >
           {zh ? "打出此牌" : "Play card"}
         </motion.button>

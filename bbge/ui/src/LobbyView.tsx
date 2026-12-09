@@ -207,9 +207,9 @@ export function LobbyView({
       : roomStatus === "failed"
         ? (zh ? "联机房间不可用。" : "The room is unavailable.")
         : lan && !shareUrl
-          ? (zh ? "请用启动终端里显示的局域网地址打开游戏，再分享链接。" : "Open the game using the LAN address printed in your terminal to share it.")
+          ? (zh ? "先用启动终端上显示的局域网地址打开游戏，再把链接发给其他玩家。" : "Open the game using the LAN address printed in your terminal to share it.")
           : lan
-            ? (zh ? "同一局域网的玩家可通过邀请链接加入。" : "Players on your local network can join through the invite link.")
+            ? (zh ? "在同一局域网的玩家打开邀请链接即可加入。" : "Players on your local network can join through the invite link.")
             : (zh ? "其他玩家可通过邀请链接加入。" : "Players can join through the invite link.");
   const hostId = lobby?.hostPlayerId;
   const seatCount = lobby?.seats.length ?? 0;
@@ -386,7 +386,7 @@ export function LobbyView({
                   : copyResult?.url === shareUrl
                     ? copyResult.copied
                       ? (zh ? "已复制邀请链接" : "Invite copied")
-                      : (zh ? "链接已选中，可以手动复制。" : "Link selected. Copy it manually.")
+                      : (zh ? "已选中链接，请手动复制。" : "Link selected. Copy it manually.")
                     : inviteStatus}
               </p>
               <p className="mt-2 text-xs leading-relaxed text-stone-600">

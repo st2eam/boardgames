@@ -22,12 +22,13 @@ export function Header() {
         >
           {t("home.title")}
         </Link>
-        <nav className="flex items-center gap-3">
+        <nav aria-label={t("common.language")} className="flex items-center gap-3">
           <Link
             href={otherPath}
             onClick={() => saveLocalePreference(otherLocale)}
-            className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-stone-600 hover:bg-amber-50 hover:text-primary hover:border-amber-300 transition-colors"
-            aria-label={t("common.language")}
+            className="inline-flex min-h-10 items-center rounded-lg border border-border px-3 text-sm font-medium text-stone-600 hover:bg-amber-50 hover:text-primary hover:border-amber-300 transition-colors"
+            lang={otherLocale}
+            hrefLang={otherLocale}
           >
             {isZh ? t("common.english") : t("common.chinese")}
           </Link>

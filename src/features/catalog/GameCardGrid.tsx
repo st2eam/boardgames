@@ -282,6 +282,7 @@ export function GameCardGrid({ games, covers }: Props) {
             />
           )}
           <button
+            aria-pressed={selectedCategory === null}
             onClick={() => setSelectedCategory(null)}
             className={`cursor-pointer shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-all focus:outline-none focus:ring-2 focus:ring-accent/50 ${
               selectedCategory === null
@@ -294,6 +295,7 @@ export function GameCardGrid({ games, covers }: Props) {
           {categories.map((cat) => (
             <button
               key={cat}
+              aria-pressed={selectedCategory === cat}
               onClick={() =>
                 setSelectedCategory(selectedCategory === cat ? null : cat)
               }
@@ -303,7 +305,7 @@ export function GameCardGrid({ games, covers }: Props) {
                   : "bg-stone-100 text-stone-600 hover:bg-amber-50"
               }`}
             >
-              {cat}
+              {t(`categoryNames.${cat}`)}
             </button>
           ))}
           {/* Mobile: sort toggle */}
@@ -362,7 +364,7 @@ export function GameCardGrid({ games, covers }: Props) {
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             categories={categories}
-            selectedCategory={selectedCategory}
+            selectedCategory={t.has(`categoryNames.${selectedCategory}`) ? t(`categoryNames.${selectedCategory}`) : selectedCategory}
             onSelectCategory={setSelectedCategory}
             allTags={allTags}
             selectedTags={selectedTags}
@@ -385,7 +387,7 @@ export function GameCardGrid({ games, covers }: Props) {
         {/* Mobile: player count slider */}
         {playerCounts.length > 0 && (
           <div className="mt-3 px-1 lg:hidden">
-            <div className="mb-1 text-[11px] font-medium text-stone-400">
+            <div className="mb-1 text-[11px] font-medium text-stone-600">
               {t("playerCount")}
             </div>
             <PlayerCountSlider
@@ -401,7 +403,7 @@ export function GameCardGrid({ games, covers }: Props) {
         <div className="mt-3 space-y-3 lg:hidden">
           {mobileSeriesTags.length > 0 && (
             <div>
-              <div className="mb-1 text-[11px] font-medium text-stone-400">
+              <div className="mb-1 text-[11px] font-medium text-stone-600">
                 {t("series")}
               </div>
               <SearchableSelect
@@ -418,7 +420,7 @@ export function GameCardGrid({ games, covers }: Props) {
           {mobileRegularTags.length > 0 && (
             <div>
               <div className="mb-1 flex items-center justify-between">
-                <span className="text-[11px] font-medium text-stone-400">Tags</span>
+                <span className="text-[11px] font-medium text-stone-600">{t("tags")}</span>
                 {selectedTags.size > 0 && (
                   <button
                     onClick={clearTags}
@@ -432,8 +434,8 @@ export function GameCardGrid({ games, covers }: Props) {
                 options={mobileRegularTags}
                 selected={mobileSelectedRegularTags}
                 onToggle={toggleTag}
-                placeholder="Tags"
-                accentClass="bg-accent text-white"
+                placeholder={t("tags")}
+                accentClass="bg-accent-dark text-white"
                 selectedBgClass="bg-amber-100 text-amber-800"
                 optionBgClass="hover:bg-amber-50"
               />
@@ -519,7 +521,7 @@ export function GameCardGrid({ games, covers }: Props) {
                 )}
                 {selectedCategory && (
                   <span className="rounded-full bg-stone-100 px-2.5 py-1 capitalize">
-                    {selectedCategory}
+                    {t.has(`categoryNames.${selectedCategory}`) ? t(`categoryNames.${selectedCategory}`) : selectedCategory}
                   </span>
                 )}
                 {selectedPlayerCount !== null && (
@@ -536,7 +538,7 @@ export function GameCardGrid({ games, covers }: Props) {
             )}
             <button
               onClick={clearFilters}
-              className="cursor-pointer rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-accent/90"
+              className="cursor-pointer rounded-xl bg-accent-dark px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-primary"
             >
               {t("clearFilters")}
             </button>

@@ -2,7 +2,7 @@
 <!-- rule-section: overview -->
 ## 概述
 
-UNO Show 'Em No Mercy 是美泰（Mattel）出版的最残忍版 UNO。拥有 168 张牌、巨额抽牌惩罚、叠加规则、换手机制和淘汰规则。两种获胜方式：出完手牌或淘汰所有其他玩家。
+UNO Show 'Em No Mercy 是美泰（Mattel）出版的最残忍版 UNO。拥有 168 张牌、巨额抽牌惩罚、叠加规则、换手机制和淘汰规则。先出完手牌，或淘汰所有其他玩家，都能获胜。
 <!-- rule-section: game-objective -->
 ## 游戏目标
 

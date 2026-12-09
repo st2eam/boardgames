@@ -45,6 +45,7 @@ interface Props {
 export function GameFamilyCard({ games, sortMode, covers, priorityCover }: Props) {
   const locale = useLocale();
   const t = useTranslations("game");
+  const categoryNames = useTranslations("home.categoryNames");
   const [expanded, setExpanded] = useState(false);
 
   const sorted = [...games].sort(
@@ -80,7 +81,7 @@ export function GameFamilyCard({ games, sortMode, covers, priorityCover }: Props
       <div className="relative">
         <Link
           href={`/${locale}/games/${base.slug}/`}
-          className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover hover:border-amber-300/60"
+          className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-card-hover hover:border-amber-300/60"
         >
           <GameCover
             cover={covers[base.slug]}
@@ -91,20 +92,20 @@ export function GameFamilyCard({ games, sortMode, covers, priorityCover }: Props
             gradient={gradient}
             className={base.category === "card" ? "min-h-56" : "h-28 sm:h-32"}
           >
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 via-black/15 to-transparent p-4 pt-16">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent p-4 pt-16">
               <h3 className="font-heading text-lg font-bold leading-tight text-white">
                 {baseName}
               </h3>
-              <p className="mt-0.5 text-xs text-white/70">
+              <p className="mt-0.5 text-xs text-white">
                 {base.players} &middot; {base.duration}
               </p>
             </div>
             <div className="absolute top-3 left-3 flex gap-1.5">
-              <span className="rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-                {base.category}
+              <span className="rounded-full bg-primary-dark px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                {categoryNames(base.category)}
               </span>
               {showRank && (
-                <span className="rounded-full bg-amber-500/90 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm backdrop-blur-sm">
+                <span className="rounded-full bg-accent-light px-2 py-0.5 text-[10px] font-bold text-primary-dark">
                   #{base.bggRank}
                 </span>
               )}
@@ -200,7 +201,7 @@ export function GameFamilyCard({ games, sortMode, covers, priorityCover }: Props
               <Link
                 key={game.slug}
                 href={`/${locale}/games/${game.slug}/`}
-                className="flex items-center gap-3 rounded-xl border border-border bg-white p-3 shadow-sm transition-all hover:border-amber-300/60 hover:shadow-md hover:-translate-y-0.5"
+                className="flex items-center gap-3 rounded-xl border border-border bg-white p-3 shadow-sm transition-all hover:border-amber-300/60 hover:shadow-md motion-safe:hover:-translate-y-0.5"
               >
                 <GameCover
                   cover={covers[game.slug]}

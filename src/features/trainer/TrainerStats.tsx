@@ -30,7 +30,7 @@ export function TrainerStats({ correct, total, streak, locale }: TrainerStatsPro
         <span className="text-xs text-muted-foreground">
           {locale === "zh" ? "正确率" : "Accuracy"}
         </span>
-        <span className="text-lg font-bold text-accent">{accuracy}%</span>
+        <span className="text-lg font-bold text-accent-dark">{accuracy}%</span>
       </div>
       <div className="h-8 w-px bg-border" />
       <div className="flex flex-col items-center">

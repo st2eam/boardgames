@@ -1,5 +1,11 @@
 {
   "home": {
+    "removeFilter": "Remove {name} filter",
+    "noMatchingFilters": "No matching filters",
+    "category": "Category",
+    "tags": "Tags",
+    "categoryNames": { "board": "Board", "card": "Card", "party": "Party" },
+    "gameCountUnit": "{count, plural, one {game} other {games}}",
     "title": "The Game Shelf",
     "subtitle": "Your curated collection of tabletop game rules",
     "allGames": "All Games",
@@ -57,6 +63,7 @@
     "imageUnavailable": "This image could not be loaded."
   },
   "chat": {
+    "open": "Open rules assistant",
     "title": "Rules Assistant",
     "globalTitle": "Ask about any game",
     "gameTitle": "Ask about {game}",
@@ -117,6 +124,8 @@
     "outline": "Outline"
   },
   "common": {
+    "skipToContent": "Skip to content",
+    "backToTop": "Back to top",
     "language": "Language",
     "english": "English",
     "chinese": "中文",

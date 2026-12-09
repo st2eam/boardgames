@@ -4,6 +4,7 @@ import { GameCardGrid } from "@/features/catalog/GameCardGrid";
 import { ChatToggle } from "@/features/chat/ChatToggle";
 import { loadCatalogCovers } from "@/lib/content/catalogCovers";
 import { buildPageMetadata } from "@/lib/seo";
+import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 
 interface Props {
@@ -39,10 +40,12 @@ export default async function HomePage({ params }: Props) {
     slugs.map((slug) => GameFactory.createGameSummary(slug))
   );
   const covers = loadCatalogCovers(slugs);
+  const t = await getTranslations({ locale, namespace: "home" });
 
   return (
     <>
       <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <h1 className="sr-only">{t("allGames")}</h1>
         <GameCardGrid games={games} covers={covers} />
       </div>
       <ChatToggle scope={{ type: "global" }} locale={locale} />

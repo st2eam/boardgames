@@ -145,8 +145,7 @@ export function LoveLetterPixiArena({
         app.destroy(true);
         return;
       }
-      host.innerHTML = "";
-      host.appendChild(app.canvas);
+      host.replaceChildren(app.canvas);
       app.canvas.style.width = "100%";
       app.canvas.style.height = "100%";
       app.canvas.style.display = "block";

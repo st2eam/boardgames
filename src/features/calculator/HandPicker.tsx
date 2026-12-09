@@ -60,7 +60,7 @@ export function HandPicker({ hand, maxTiles, locale, onHandChange }: Props) {
         <div className="flex flex-wrap gap-1 min-h-12">
           {selectedTiles.length === 0 ? (
             <p className="text-xs text-muted-foreground py-2">
-              {locale === "zh" ? "点击下方牌面选择" : "Click tiles below to select"}
+              {locale === "zh" ? "从下方选牌" : "Click tiles below to select"}
             </p>
           ) : (
             selectedTiles.map((tileId, idx) => (
@@ -105,7 +105,7 @@ export function HandPicker({ hand, maxTiles, locale, onHandChange }: Props) {
                       onClick={() => addTile(tileId)}
                     />
                     {count > 0 && (
-                      <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white shadow-sm">
+                      <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent-dark text-[10px] font-bold text-white shadow-sm">
                         {count}
                       </span>
                     )}

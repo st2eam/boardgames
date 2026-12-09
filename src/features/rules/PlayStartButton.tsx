@@ -29,7 +29,7 @@ export function PlayStartButton({ slug, playConfig }: Props) {
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-accent/90"
+      className="inline-flex items-center gap-1.5 rounded-lg bg-accent-dark px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-primary"
     >
       <PlayIcon />
       {t("startGame")}

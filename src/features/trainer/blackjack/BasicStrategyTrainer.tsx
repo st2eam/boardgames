@@ -89,7 +89,7 @@ export function BasicStrategyTrainer({ locale }: Props) {
           type="button"
           onClick={() => setTab("trainer")}
           className={`flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-            tab === "trainer" ? "bg-accent text-white shadow-sm" : "text-muted-foreground hover:text-primary-dark"
+            tab === "trainer" ? "bg-accent-dark text-white shadow-sm" : "text-muted-foreground hover:text-primary-dark"
           }`}
         >
           {locale === "zh" ? "训练模式" : "Practice"}
@@ -98,7 +98,7 @@ export function BasicStrategyTrainer({ locale }: Props) {
           type="button"
           onClick={() => setTab("chart")}
           className={`flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-            tab === "chart" ? "bg-accent text-white shadow-sm" : "text-muted-foreground hover:text-primary-dark"
+            tab === "chart" ? "bg-accent-dark text-white shadow-sm" : "text-muted-foreground hover:text-primary-dark"
           }`}
         >
           {locale === "zh" ? "决策表" : "Strategy Chart"}
@@ -216,7 +216,7 @@ export function BasicStrategyTrainer({ locale }: Props) {
           <button
             type="button"
             onClick={handleNext}
-            className="mt-3 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/90"
+            className="mt-3 rounded-lg bg-accent-dark px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary"
           >
             {locale === "zh" ? "下一题" : "Next"}
           </button>

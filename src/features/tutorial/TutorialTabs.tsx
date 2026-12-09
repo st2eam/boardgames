@@ -1,0 +1,182 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+
+interface TutorialPanel {
+  id: string;
+  label: string;
+  anchors: string[];
+  body: ReactNode;
+}
+
+export interface TutorialGroup extends TutorialPanel {
+  levels: TutorialPanel[];
+}
+
+const tabId = (id: string) => `tutorial-tab-${id}`;
+const panelId = (id: string) => `tutorial-panel-${id}`;
+const tabHash = (id: string) => `tutorial-${id}`;
+
+function subscribeToHash(listener: () => void) {
+  window.addEventListener("hashchange", listener);
+  return () => window.removeEventListener("hashchange", listener);
+}
+
+function currentHash() {
+  return window.location.hash.slice(1);
+}
+
+function matchesHash(panel: TutorialPanel, hash: string | null) {
+  return hash !== null && (hash === tabHash(panel.id) || panel.anchors.includes(hash));
+}
+
+function revealTab(tab: HTMLElement) {
+  const rail = tab.parentElement;
+  if (!rail) return;
+  const { left, right } = tab.getBoundingClientRect();
+  const bounds = rail.getBoundingClientRect();
+  if (left < bounds.left) rail.scrollLeft += left - bounds.left;
+  else if (right > bounds.right) rail.scrollLeft += right - bounds.right;
+}
+
+function TabBar({ entries, label, activeId, onSelect, compact = false }: {
+  entries: TutorialPanel[];
+  label: string;
+  activeId: string;
+  onSelect: (id: string) => void;
+  compact?: boolean;
+}) {
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const selected = document.getElementById(tabId(activeId));
+    if (selected) revealTab(selected);
+  }, [activeId]);
+
+  function moveFocus(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const last = entries.length - 1;
+    const destinations: Partial<Record<string, number>> = {
+      ArrowLeft: index === 0 ? last : index - 1,
+      ArrowRight: index === last ? 0 : index + 1,
+      Home: 0,
+      End: last,
+    };
+    const next = destinations[event.key];
+    if (next === undefined) return;
+
+    event.preventDefault();
+    document.getElementById(tabId(entries[next].id))?.focus({ preventScroll: true });
+  }
+
+  return (
+    <div
+      role="tablist"
+      aria-label={label}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocusedId(null);
+      }}
+      className={compact
+        ? "flex gap-0.5 overflow-x-auto overscroll-x-contain py-2 [scrollbar-width:thin] min-[380px]:gap-1"
+        : "grid auto-cols-fr grid-flow-col border-b border-border sm:flex sm:gap-5"}
+    >
+      {entries.map((entry, index) => {
+        const selected = activeId === entry.id;
+        return (
+          <button
+            key={entry.id}
+            id={tabId(entry.id)}
+            role="tab"
+            type="button"
+            aria-selected={selected}
+            aria-controls={panelId(entry.id)}
+            tabIndex={(focusedId ?? activeId) === entry.id ? 0 : -1}
+            onClick={() => onSelect(entry.id)}
+            onFocus={(event) => {
+              setFocusedId(entry.id);
+              if (compact) revealTab(event.currentTarget);
+            }}
+            onKeyDown={(event) => moveFocus(event, index)}
+            className={`min-h-11 cursor-pointer py-2 text-sm font-semibold leading-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none ${compact
+              ? "min-w-11 shrink-0 whitespace-nowrap rounded-lg border border-transparent px-1 text-primary hover:bg-primary-light aria-selected:border-accent-dark aria-selected:bg-accent-light aria-selected:text-primary-dark min-[380px]:px-2 sm:px-4"
+              : "border-b-2 border-transparent px-2 text-primary hover:border-border hover:bg-primary-light aria-selected:border-accent-dark aria-selected:text-primary-dark sm:px-4"}`}
+          >
+            {entry.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function TutorialTabs({ groups, groupLabel, levelLabel }: {
+  groups: TutorialGroup[];
+  groupLabel: string;
+  levelLabel: string;
+}) {
+  const hash = useSyncExternalStore<string | null>(subscribeToHash, currentHash, () => null);
+  const ready = hash !== null;
+  const top = useRef<HTMLDivElement>(null);
+  const group = groups.find((item) => matchesHash(item, hash)
+    || item.levels.some((level) => matchesHash(level, hash))) ?? groups[0];
+  const level = group.levels.find((item) => matchesHash(item, hash)) ?? group.levels[0];
+
+  useEffect(() => {
+    if (!hash?.startsWith("rule-")) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(hash)?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
+
+  function select(id: string) {
+    if (id === group.id || id === level?.id) return;
+    const url = `#${tabHash(id)}`;
+    window.history.pushState(null, "", url);
+    window.dispatchEvent(new Event("hashchange"));
+    if (top.current && top.current.getBoundingClientRect().top < 64) {
+      top.current.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }
+
+  return (
+    <>
+      <div ref={top} className="scroll-mt-16" />
+      <div hidden={!ready} className="sticky top-16 z-20 mb-5 border-b border-border bg-surface print:hidden">
+        <TabBar entries={groups} label={groupLabel} activeId={group.id} onSelect={select} />
+        {level && <TabBar entries={group.levels} label={levelLabel} activeId={level.id} onSelect={select} compact />}
+      </div>
+      {groups.map((item) => {
+        const showGroup = !ready || item.id === group.id;
+        return (
+          <section
+            key={item.id}
+            id={panelId(item.id)}
+            role={ready ? "tabpanel" : undefined}
+            aria-labelledby={ready ? tabId(item.id) : undefined}
+            hidden={!showGroup}
+            tabIndex={ready && item.levels.length === 0 ? 0 : undefined}
+            className="min-w-0 focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            {showGroup && item.body}
+            {item.levels.map((entry) => {
+              const showLevel = !ready || (showGroup && entry.id === level?.id);
+              return (
+                <section
+                  key={entry.id}
+                  id={panelId(entry.id)}
+                  role={ready ? "tabpanel" : undefined}
+                  aria-labelledby={ready ? tabId(entry.id) : undefined}
+                  hidden={!showLevel}
+                  tabIndex={ready ? 0 : undefined}
+                  className="min-w-0 focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  {showLevel && entry.body}
+                </section>
+              );
+            })}
+          </section>
+        );
+      })}
+    </>
+  );
+}

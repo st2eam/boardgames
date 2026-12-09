@@ -1,4 +1,4 @@
-[跳到六级课程目录](#rule-course)
+<!-- tutorial-tab: strategy | 策略笔记 -->
 
 <!-- rule-section: opening -->
 ## 开局：安排前两轮
@@ -35,6 +35,16 @@
 **例子。** 你 8 分，领先者 9 分，且持有你够得到的一个同盟。直接拿 1 分后，双方都是 9 分。若你能在影响力上反超并夺走对手的同盟，你会到 9 分，对手降到 8 分，分差会变动 2 分。然后继续算对手本轮能否夺回同盟，以及谁能在冲突和终局阴谋结算后领先。
 
 决定行动顺序时，先去可能被占的格子，再结算只要留住手牌就能实现的揭示计划。如果你还能摸牌，用确定的牌库剩余张数推算那个计划依赖几次未知抽牌。[延伸阅读：终局计算](https://theludarium.com/academy/dune-imperium/dune-imperium-endgame-scoring/)
+
+<!-- rule-section: practice -->
+## 复盘：每次只验证一个判断
+
+- **开局。** 记下你哪一轮拿到第三名特工，以及它实际去了几个重要地点。下一局试着更早或更晚拿，再比较结果。
+- **构筑。** 记下这局你买得最贵的那张牌。看看第一次摸到时还有没有用，再数数整局打了几次。
+- **冲突。** 找一场你赢了却付出很高代价的战斗，重算只争第二能拿什么，再看省下的兵在下一轮能否改变名次。
+- **终局。** 选一轮，在看到最后结果前写下各玩家最有可能的终局分。赛后标记漏算的是同盟、阴谋、作战图标，还是触发终局的时机。
+
+<!-- tutorial-tab: editions | 版别与扩展 -->
 
 <!-- rule-section: uprising -->
 ## 《起义》：给间谍和沙虫指定任务
@@ -128,20 +138,14 @@
 
 **两扩同开。** 先用一个具体目标决定早期开支。若航运分红能解锁剑术大师，先保住货船回港和下轮买剑术大师的图标。若特莱拉牌能补这个图标，再安排研究与样本把它送进下一手。史诗模式叠加《不朽之躯》时，「Control the Spice」开局放进弃牌堆，两张「Experimentation」照常进起始牌组。
 
-<!-- rule-section: practice -->
-## 复盘：每次只验证一个判断
-
-- **开局。** 记下你哪一轮拿到第三名特工，以及它实际去了几个重要地点。下一局试着更早或更晚拿，再比较结果。
-- **构筑。** 记下这局你买得最贵的那张牌。看看第一次摸到时还有没有用，再数数整局打了几次。
-- **冲突。** 找一场你赢了却付出很高代价的战斗，重算只争第二能拿什么，再看省下的兵在下一轮能否改变名次。
-- **终局。** 选一轮，在看到最后结果前写下各玩家最有可能的终局分。赛后标记漏算的是同盟、阴谋、作战图标，还是触发终局的时机。
+<!-- tutorial-tab: course | 六级课程 -->
 
 <!-- rule-section: course -->
 ## 六级课程 · 22 课
 
 以下课程译自 [The Ludarium 的《沙丘：帝国》公开课](https://theludarium.com/academy/dune-imperium/)。每课末附桌边练习和英文原文。译文中的「索拉里」与前文的「宇宙索」指同一种资源。
 
-[从第 1 课开始](#rule-course-lesson-01) · [入门](#rule-course-level-1) · [中级](#rule-course-level-2) · [高级](#rule-course-level-3) · [赛前准备](#rule-course-level-4) · [冠军之路](#rule-course-level-5)
+<!-- tutorial-level: course-level-0 | 学会玩 -->
 
 <!-- rule-section: course-level-0 -->
 ### 0 级 · 新兵 · 学会玩
@@ -423,6 +427,8 @@
 开局前拿起起始牌库里的每张牌，指出它能去的所有格子。走一遍图标，版图会好读得多。
 
 [阅读英文原文](https://theludarium.com/academy/dune-imperium/dune-imperium-board-spaces-and-icons/)
+
+<!-- tutorial-level: course-level-1 | 入门 -->
 
 <!-- rule-section: course-level-1 -->
 ### 1 级 · 特使 · 入门
@@ -723,6 +729,8 @@
 记下第几轮拿到第三名特工。买了议席的话，也记下轮次。赛后和赢家的时间点比一比。
 
 [阅读英文原文](https://theludarium.com/academy/dune-imperium/dune-imperium-strategy-openings/)
+
+<!-- tutorial-level: course-level-2 | 中级 -->
 
 <!-- rule-section: course-level-2 -->
 ### 2 级 · 走私者 · 中级
@@ -1111,6 +1119,8 @@
 
 [阅读英文原文](https://theludarium.com/academy/dune-imperium/dune-imperium-endgame-scoring/)
 
+<!-- tutorial-level: course-level-3 | 高级 -->
+
 <!-- rule-section: course-level-3 -->
 ### 3 级 · 顾问 · 高级
 
@@ -1482,6 +1492,8 @@ Dire Wolf 的 Game Room 配套应用可替代哈加尔牌。[人数设计介绍]
 
 [阅读英文原文](https://theludarium.com/academy/dune-imperium/two-player-dune-imperium/)
 
+<!-- tutorial-level: course-level-4 | 备赛 -->
+
 <!-- rule-section: course-level-4 -->
 ### 4 级 · 军阀 · 赛前准备
 
@@ -1705,6 +1717,8 @@ Dire Wolf 的 Game Room 配套应用可替代哈加尔牌。[人数设计介绍]
 选一项你最想参加的比赛，把它当届规则读完，下一局先按只有第一名算成绩的方式打。
 
 [阅读英文原文](https://theludarium.com/academy/dune-imperium/dune-imperium-tournament-rules/)
+
+<!-- tutorial-level: course-level-5 | 参赛 -->
 
 <!-- rule-section: course-level-5 -->
 ### 5 级 · 统治者 · 冠军之路

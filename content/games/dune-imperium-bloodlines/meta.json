@@ -6,7 +6,7 @@
   "tags": ["strategy", "deck-building", "worker-placement", "conflict", "science-fiction", "expansion"],
   "category": "board",
   "family": "dune-imperium",
-  "familyOrder": 2,
+  "familyOrder": 4,
   "variantType": "expansion",
   "requiresBase": true
 }

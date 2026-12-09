@@ -461,6 +461,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://st2eam.github.io/boardgames/en/games/dune-imperium-rise-of-ix/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://st2eam.github.io/boardgames/en/games/dune-imperium-immortality/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://st2eam.github.io/boardgames/en/games/dune-imperium-uprising/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -939,6 +949,16 @@
     <loc>https://st2eam.github.io/boardgames/zh/games/dune-imperium/rankings/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://st2eam.github.io/boardgames/zh/games/dune-imperium-rise-of-ix/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://st2eam.github.io/boardgames/zh/games/dune-imperium-immortality/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://st2eam.github.io/boardgames/zh/games/dune-imperium-uprising/</loc>

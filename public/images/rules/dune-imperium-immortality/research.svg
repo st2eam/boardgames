@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-labelledby="title">
+  <title id="title">研究轨的可选分岔 / A fork on the research track</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#c4952a"/>
+    </marker>
+  </defs>
+  <rect width="720" height="270" rx="16" fill="#fafaf5"/>
+  <g fill="#5d4037" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="19">
+    <text x="36" y="38" font-size="22" font-weight="700">研究轨的可选分岔 / A fork on the research track</text>
+    <path d="M182 146l130-50m-130 50 130 50m70-100 139 50m-139 50 139-50"
+      fill="none" stroke="#c4952a" stroke-width="4" marker-end="url(#arrow)"/>
+    <g fill="#fff" stroke="#8d6e63" stroke-width="2">
+      <path d="M107 116h46l22 30-22 30h-46l-22-30Z"/>
+      <path d="M322 66h46l22 30-22 30h-46l-22-30Z"/>
+      <path d="M322 166h46l22 30-22 30h-46l-22-30Z"/>
+      <path d="M530 116h46l22 30-22 30h-46l-22-30Z"/>
+    </g>
+    <circle cx="130" cy="146" r="14" fill="#c4952a"/>
+    <path d="M339 96h12m-6-6v12M339 196h12m-6-6v12" stroke="#8d6e63" stroke-width="2"/>
+    <text x="130" y="216" text-anchor="middle">当前位置</text>
+    <text x="130" y="241" text-anchor="middle">Current space</text>
+    <text x="545" y="216" text-anchor="middle">只走右侧连线</text>
+    <text x="545" y="241" text-anchor="middle">Follow rightward links</text>
+  </g>
+</svg>

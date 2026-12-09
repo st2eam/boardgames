@@ -97,6 +97,8 @@ These openings assume the original Dune: Imperium in a standard four-player game
 <!-- rule-section: rise-of-ix -->
 ### Rise of Ix: Decide when Shipping needs to pay off
 
+[Rise of Ix rules](../../dune-imperium-rise-of-ix/)
+
 **Core strategy.** Start with what you need in the round you recall your Freighter. The first tier gives you a choice of **5 Solari** (each opponent also gets **1**) or **2 spice**. The second adds **two troops and one influence with any faction**. Recalling from the top also gives you a Tech purchase with a **2-spice discount**. Before taking dividends, check whether that one Solari can give a rival enough to beat you to Swordmaster.
 
 **The first two rounds.** If Shipping will fund your opening, look for Spacing Guild access in your hand, then check whether your next hand can reach a yellow Spice Trade space. Interstellar Shipping requires at least **two Spacing Guild influence** and gives two Freighter icons. Before you qualify, Smuggling can move your Freighter one step and give you **1 Solari**. If your Guild space is taken or you lack the yellow icon next round, use the action to earn faction points, use your leader's ability, or buy a card. Resume Shipping when you can actually reach the spaces.
@@ -109,6 +111,8 @@ These openings assume the original Dune: Imperium in a standard four-player game
 
 <!-- rule-section: immortality -->
 ### Immortality: Line up research, specimens, and Reveal
+
+[Immortality rules](../../dune-imperium-immortality/)
 
 **Core strategy.** The research track gives immediate rewards and unlocks genetic markers. The first marker lets you put newly acquired Tleilaxu cards on top of your deck. The separate Tleilaxu track advances with its own icon and has its own scoring spaces. Identify the next card, unlock, or point you can reach before committing an Agent action to it.
 

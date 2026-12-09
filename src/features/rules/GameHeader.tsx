@@ -12,7 +12,7 @@ interface Props {
   playConfig?: PlayConfig | null;
   hasScore: boolean;
   hasTrainer: boolean;
-  tutorialSlug?: string;
+  tutorialHref?: string;
   hasCalculator: boolean;
   trainerType?: string;
   rules?: string;
@@ -35,7 +35,7 @@ const tagLabels: Record<string, Record<"en" | "zh", string>> = {
   board: { en: "Board", zh: "版图" },
 };
 
-export function GameHeader({ meta, hasPlay, playConfig, hasScore, hasTrainer, tutorialSlug, hasCalculator, trainerType, rules }: Props) {
+export function GameHeader({ meta, hasPlay, playConfig, hasScore, hasTrainer, tutorialHref, hasCalculator, trainerType, rules }: Props) {
   const locale = useLocale();
   const t = useTranslations("game");
   const tc = useTranslations("common");
@@ -104,9 +104,9 @@ export function GameHeader({ meta, hasPlay, playConfig, hasScore, hasTrainer, tu
               {t("openCalculator")}
             </Link>
           )}
-          {tutorialSlug && (
+          {tutorialHref && (
             <Link
-              href={`/${locale}/games/${tutorialSlug}/tutorial/`}
+              href={tutorialHref}
               className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/25 bg-primary-light px-3.5 py-2 text-sm font-semibold text-primary-dark transition-colors hover:border-primary/50 hover:bg-white"
             >
               <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">

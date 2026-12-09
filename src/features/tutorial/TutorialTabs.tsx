@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import type { RankingLocale } from "@/types/rankings";
+import { TutorialLessonReader, type TutorialLesson } from "./TutorialLessonReader";
 
 interface TutorialPanel {
   id: string;
@@ -10,7 +12,7 @@ interface TutorialPanel {
 }
 
 export interface TutorialGroup extends TutorialPanel {
-  levels: TutorialPanel[];
+  levels: (TutorialPanel & { lessons: TutorialLesson[] })[];
 }
 
 const tabId = (id: string) => `tutorial-tab-${id}`;
@@ -108,7 +110,8 @@ function TabBar({ entries, label, activeId, onSelect, compact = false }: {
   );
 }
 
-export function TutorialTabs({ groups, groupLabel, levelLabel }: {
+export function TutorialTabs({ locale, groups, groupLabel, levelLabel }: {
+  locale: RankingLocale;
   groups: TutorialGroup[];
   groupLabel: string;
   levelLabel: string;
@@ -116,17 +119,34 @@ export function TutorialTabs({ groups, groupLabel, levelLabel }: {
   const hash = useSyncExternalStore<string | null>(subscribeToHash, currentHash, () => null);
   const ready = hash !== null;
   const top = useRef<HTMLDivElement>(null);
+  const lessonToFocus = useRef<string | null>(null);
   const group = groups.find((item) => matchesHash(item, hash)
     || item.levels.some((level) => matchesHash(level, hash))) ?? groups[0];
   const level = group.levels.find((item) => matchesHash(item, hash)) ?? group.levels[0];
+  const lesson = level?.lessons.find((item) => item.id === hash) ?? level?.lessons[0];
+  const course = group.levels.flatMap((item) => item.lessons);
+  const lessonIndex = lesson ? course.indexOf(lesson) : -1;
 
   useEffect(() => {
     if (!hash?.startsWith("rule-")) return;
     const frame = requestAnimationFrame(() => {
-      document.getElementById(hash)?.scrollIntoView({ block: "start", behavior: "instant" });
+      const target = document.getElementById(hash);
+      if (lessonToFocus.current === hash) {
+        lessonToFocus.current = null;
+        target?.closest("article")?.focus({ preventScroll: true });
+      }
+      target?.scrollIntoView({ block: "start", behavior: "instant" });
     });
     return () => cancelAnimationFrame(frame);
   }, [hash]);
+
+  function followLesson(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = event.currentTarget.hash.slice(1);
+    event.currentTarget.closest("details")?.removeAttribute("open");
+    if (hash === target) document.getElementById(target)?.closest("article")?.focus({ preventScroll: true });
+    else lessonToFocus.current = target;
+  }
 
   function select(id: string) {
     if (id === group.id || id === level?.id) return;
@@ -141,7 +161,7 @@ export function TutorialTabs({ groups, groupLabel, levelLabel }: {
   return (
     <>
       <div ref={top} className="scroll-mt-16" />
-      <div hidden={!ready} className="sticky top-16 z-20 mb-5 border-b border-border bg-surface print:hidden">
+      <div hidden={!ready} className={`top-16 z-20 mb-5 border-b border-border bg-surface print:hidden ${lesson ? "lg:sticky" : "sticky"}`}>
         <TabBar entries={groups} label={groupLabel} activeId={group.id} onSelect={select} />
         {level && <TabBar entries={group.levels} label={levelLabel} activeId={level.id} onSelect={select} compact />}
       </div>
@@ -171,6 +191,23 @@ export function TutorialTabs({ groups, groupLabel, levelLabel }: {
                   className="min-w-0 focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   {showLevel && entry.body}
+                  {showLevel && !ready && entry.lessons.map((item) => (
+                    <article key={item.id} className="mb-4 max-w-[70ch] rounded-2xl border border-border bg-white p-5">
+                      {item.body}
+                    </article>
+                  ))}
+                  {showLevel && ready && lesson && level?.id === entry.id && (
+                    <TutorialLessonReader
+                      locale={locale}
+                      lesson={lesson}
+                      levelLessons={entry.lessons}
+                      index={lessonIndex}
+                      total={course.length}
+                      previous={course[lessonIndex - 1]}
+                      next={course[lessonIndex + 1]}
+                      onFollow={followLesson}
+                    />
+                  )}
                 </section>
               );
             })}

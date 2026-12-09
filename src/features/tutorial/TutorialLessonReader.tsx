@@ -72,7 +72,7 @@ export function TutorialLessonReader({ locale, lesson, levelLessons, index, tota
       <article
         aria-labelledby={lesson.id}
         tabIndex={-1}
-        className="min-w-0 max-w-[70ch] rounded-2xl border border-border bg-white px-5 py-6 focus-visible:outline-2 focus-visible:outline-primary sm:px-8 sm:py-8 [&_h4]:scroll-mt-36 [&_h4]:text-xl [&_h4:first-child]:mt-0 [&_h5]:mt-5 [&_h5]:mb-2 [&_p]:mb-4 [&_p]:leading-[1.8] lg:[&_h4]:scroll-mt-48"
+        className="min-w-0 max-w-[70ch] rounded-2xl border border-border bg-white px-5 py-6 focus-visible:outline-2 focus-visible:outline-primary sm:px-8 sm:py-8 [&_h4]:scroll-mt-36 [&_h4]:text-xl [&_h4:first-child]:mt-0 [&_h5]:mt-5 [&_h5]:mb-2 [&_p]:mb-4 [&_p]:leading-[1.8] lg:[&_h4]:scroll-mt-40"
       >
         {lesson.body}
         {(previous || next) && (
@@ -84,7 +84,7 @@ export function TutorialLessonReader({ locale, lesson, levelLessons, index, tota
       </article>
 
       <aside className="hidden lg:block">
-        <nav aria-label={copy.directory} className="sticky top-44 max-h-[calc(100dvh-12rem)] overflow-y-auto rounded-xl border border-border bg-white p-3">
+        <nav aria-label={copy.directory} className="sticky top-36 max-h-[calc(100dvh-10rem)] overflow-y-auto rounded-xl border border-border bg-white p-3">
           <div className="mb-2 flex items-center justify-between gap-2 px-2">
             <p className="text-sm font-semibold text-primary-dark">{copy.directory}</p>
             {progress}

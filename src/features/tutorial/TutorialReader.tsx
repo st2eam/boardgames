@@ -62,7 +62,7 @@ export async function TutorialReader({ locale, gameName, markdown, coverSrc, ran
       label: entry.label,
       anchors: extractToc(intro).map(({ id }) => id),
       body: levels.length > 0 ? (
-        <div className="mb-5 max-w-[70ch] [&_h2]:mt-0 [&_h2]:scroll-mt-48 [&_h2]:text-2xl">
+        <div className="mb-5 max-w-[70ch] [&_h2]:mt-0 [&_h2]:scroll-mt-36 [&_h2]:text-2xl">
           <MarkdownRenderer content={stripRuleDocumentMarkers(intro)} tocContent={intro} />
         </div>
       ) : <TutorialContent markdown={intro} tabbed />,
@@ -73,7 +73,7 @@ export async function TutorialReader({ locale, gameName, markdown, coverSrc, ran
           label,
           anchors: extractToc(markdown).map((heading) => heading.id),
           body: lessonContent.length > 0 ? (
-            <div className="mb-4 max-w-[70ch] border-t border-border pt-2 [&_h3]:mt-0 [&_h3]:scroll-mt-24 lg:[&_h3]:scroll-mt-48">
+            <div className="mb-4 max-w-[70ch] border-t border-border pt-2 [&_h3]:mt-0 [&_h3]:scroll-mt-24 lg:[&_h3]:scroll-mt-36">
               <MarkdownRenderer content={stripRuleDocumentMarkers(levelIntro)} tocContent={levelIntro} />
             </div>
           ) : <TutorialContent markdown={markdown} tabbed />,

@@ -830,6 +830,25 @@
   },
   {
     "name": {
+      "en": "Azul",
+      "zh": "花砖物语"
+    },
+    "players": "2-4",
+    "duration": "30-45 min",
+    "difficulty": "easy",
+    "tags": [
+      "abstract",
+      "family",
+      "open-drafting",
+      "tile-placement",
+      "pattern-building"
+    ],
+    "category": "board",
+    "bggRank": 101,
+    "slug": "azul"
+  },
+  {
+    "name": {
       "en": "Legends of the Three Kingdoms: Wind and Cloud Gathering",
       "zh": "三国杀：风云际会"
     },

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-labelledby="title">
+  <title id="title">航运第二档回港 / Recall from the second level</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#c4952a"/>
+    </marker>
+  </defs>
+  <rect width="720" height="270" rx="16" fill="#fafaf5"/>
+  <g fill="#5d4037" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="19">
+    <text x="36" y="38" font-size="22" font-weight="700">航运第二档回港 / Recall from the second level</text>
+    <g fill="#fff" stroke="#d7c6ac">
+      <rect x="36" y="74" width="153" height="113" rx="12"/>
+      <rect x="201" y="74" width="153" height="113" rx="12" stroke="#c4952a" stroke-width="3"/>
+      <rect x="366" y="74" width="153" height="113" rx="12" stroke="#c4952a" stroke-width="3"/>
+      <rect x="531" y="74" width="153" height="113" rx="12"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="112" y="109">港口 / Port</text>
+      <text x="277" y="109">第一档 / Tier 1</text>
+      <text x="442" y="109">第二档 / Tier 2</text>
+      <text x="607" y="109">第三档 / Tier 3</text>
+      <text x="277" y="148" font-size="17">分红 / 2 香料</text>
+      <text x="277" y="172" font-size="17">Dividends / 2 spice</text>
+      <text x="442" y="148" font-size="17">2 部队 + 1 影响力</text>
+      <text x="442" y="172" font-size="17">2 troops + 1 influence</text>
+      <text x="607" y="148" font-size="17">技术 / Tech</text>
+      <text x="607" y="172" font-size="17">−2 香料 / spice</text>
+      <text x="278" y="248">回港领取第一与第二档 / Take tiers 1 and 2</text>
+    </g>
+    <circle cx="442" cy="62" r="10" fill="#c4952a"/>
+    <path d="M442 195v20H112v-36" fill="none" stroke="#c4952a" stroke-width="4" marker-end="url(#arrow)"/>
+  </g>
+</svg>

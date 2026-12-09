@@ -59,6 +59,10 @@ export default async function GamePage({ params }: Props) {
     : [];
   const tutorialSlug = [slug, ...familyGames.filter((entry) => entry.variantType === "base").map((entry) => entry.slug)]
     .find((entry) => GameRepository.hasTutorial(entry, locale));
+  const tutorialSection = game.meta.tutorialSection;
+  const tutorialHref = tutorialSlug
+    ? `/${locale}/games/${tutorialSlug}/tutorial/${tutorialSection ? `#rule-${tutorialSection}` : ""}`
+    : undefined;
   const gameName = game.meta.name[locale as "en" | "zh"] ?? game.meta.name.en;
 
   const trainerConfig = await GameRepository.getTrainerConfig(slug);
@@ -104,7 +108,7 @@ export default async function GamePage({ params }: Props) {
             playConfig={playConfig}
             hasScore={GameRepository.hasScoreConfig(slug)}
             hasTrainer={GameRepository.hasTrainerConfig(slug)}
-            tutorialSlug={tutorialSlug}
+            tutorialHref={tutorialHref}
             hasCalculator={GameRepository.hasCalculatorConfig(slug)}
             trainerType={trainerConfig?.type}
             rules={game.rules}

@@ -10,6 +10,8 @@ export interface GameMeta {
   familyOrder?: number;
   variantType?: "base" | "expansion" | "variant";
   requiresBase?: boolean;
+  /** Stable rule-section ID in this game's or its family's tutorial. */
+  tutorialSection?: string;
   price?: number;
   /** ISO acquisition date (YYYY-MM-DD), used by the costs timeline. */
   acquiredDate?: string;

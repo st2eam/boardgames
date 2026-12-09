@@ -2,11 +2,11 @@
 
 > [中文版 / Chinese version](README.md)
 
-A curated, bilingual reference website for modern board game rules — **78** games (including expansions/variants), Markdown-defined interactive rules, trainers, **BBGE online play**, LLM-powered Q&A, deployed as a pure static site to GitHub Pages.
+A curated, bilingual reference website for modern board game rules — **80** games (including expansions/variants), Markdown-defined interactive rules, trainers, **BBGE online play**, LLM-powered Q&A, deployed as a pure static site to GitHub Pages.
 
 ## Features
 
-- **78 game rules**: web-verified, complete bilingual rules (EN/ZH)
+- **80 game rules**: web-verified, complete bilingual rules (EN/ZH)
 - **Interactive rules in one Markdown source**: tabs, ordered/topic sidebars, and explicit decision helpers with full-rule and print fallbacks
 - **4 multi-player score trackers**: CABO, Sea Salt & Paper, 6 nimmt!, Just Wild — running totals, localStorage
 - **5 trainers**: Mahjong/Riichi tenpai, Blackjack basic strategy, Texas Hold'em GTO preflop, Go tsumego

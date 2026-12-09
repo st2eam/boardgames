@@ -90,11 +90,37 @@ Compare the three exposed tiles and any extra options from your leader. Ask **ho
 **An immediate payoff can beat a discount.** At three spice, Plasteel Blades might let you buy a Swordmaster this round. Compare that extra action with saving one spice by waiting. If the tile has no use this round and the market is quiet, the spice can stay available for the Refinery, Espionage, or a more reliable Tech purchase. [Tech card catalog](https://dunecardshub.com/techs) · [Official Tech Module rules, pages 6–7](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_BLOODLINES_Rulebook.pdf#page=6)
 
 <!-- rule-section: expansions -->
-## Rise of Ix and Immortality: plan backward from the payoff
+## The first two Dune: Imperium expansions
 
-**Rise of Ix.** Have a concrete reason to cash out Shipping early. Solari now might let you buy a Swordmaster as next round's first player, or immediate influence may win an Alliance before the game ends. The top level adds a Tech opportunity if the extra wait does not cost you a point elsewhere. Before buying a Dreadnought, count the combat visits and rounds in which you can actually field it. [Further reading on shipping, Dreadnoughts, and Epic mode](https://theludarium.com/academy/dune-imperium/dune-imperium-rise-of-ix-epic-mode/)
+These openings assume the original Dune: Imperium in a standard four-player game. Each of the first two sections assumes you are using that expansion on its own.
 
-**Immortality.** Choose the research unlock and specimen purchase you want before committing to a research path. With Graft, price the two cards you spend on a single Agent turn. A combination that changes deployment or saves a later visit can pay off. For a smaller effect, first check what those cards could buy at Reveal. [Official rules for research, specimens, and grafting](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_IMMORTALITY_Rulebook.pdf)
+<!-- rule-section: rise-of-ix -->
+### Rise of Ix: Decide when Shipping needs to pay off
+
+**Core strategy.** Start with what you need in the round you recall your Freighter. The first tier gives you a choice of **5 Solari** (each opponent also gets **1**) or **2 spice**. The second adds **two troops and one influence with any faction**. Recalling from the top also gives you a Tech purchase with a **2-spice discount**. Before taking dividends, check whether that one Solari can give a rival enough to beat you to Swordmaster.
+
+**The first two rounds.** If Shipping will fund your opening, look for Spacing Guild access in your hand, then check whether your next hand can reach a yellow Spice Trade space. Interstellar Shipping requires at least **two Spacing Guild influence** and gives two Freighter icons. Before you qualify, Smuggling can move your Freighter one step and give you **1 Solari**. If your Guild space is taken or you lack the yellow icon next round, use the action to earn faction points, use your leader's ability, or buy a card. Resume Shipping when you can actually reach the spaces.
+
+**Midgame spending.** Price a Tech tile by its acquisition effect and how often you can use it. If the purchase competes with Swordmaster, count the valuable spaces the third Agent could reach. A Dreadnought is worth **3 strength** and lets your revealed swords count even without troops in the conflict. Before commissioning one, identify two conflicts you can deploy it to profitably. Winning with a Dreadnought sends one to control a board space until the end of the next Combat phase. If you plan to fight next round, budget for one fewer ship in your garrison.
+
+**Table exercise.** Your Freighter is at the second tier, you can visit Interstellar Shipping, and **one influence** lets you overtake the Alliance holder. Either route takes the Alliance on this turn. If you plan to ship again next round and dividends will fund an upgrade, recall for the money and influence, then move back to the first tier. If you have no spice but one of the face-up Tech tiles costs **4 spice** and helps immediately, go up to the top first and then recall. Take **2 spice** from the first tier before using the top tier's **2-spice discount** to acquire the tile. You give up the cash and next round's Shipping progress in exchange for Tech now.
+
+[Official Rise of Ix rules](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_RISE_OF_IX_Rulebook_22-2-11.pdf) · [Further reading on shipping, Dreadnoughts, and Epic mode](https://theludarium.com/academy/dune-imperium/dune-imperium-rise-of-ix-epic-mode/)
+
+<!-- rule-section: immortality -->
+### Immortality: Line up research, specimens, and Reveal
+
+**Core strategy.** The research track gives immediate rewards and unlocks genetic markers. The first marker lets you put newly acquired Tleilaxu cards on top of your deck. The separate Tleilaxu track advances with its own icon and has its own scoring spaces. Identify the next card, unlock, or point you can reach before committing an Agent action to it.
+
+**The first two rounds.** Two Experimentation cards replace the two original copies of Dune, the Desert Planet. When you draw one, compare research on the Agent side with the specimen on Reveal. If a face-up Tleilaxu card adds a key icon and you are one specimen short, consider saving Experimentation for Reveal. If one research move takes a fork reward you need or reaches the first genetic marker in time, consider playing it with an Agent. If Research Station is taken, you lack **two water**, or your hand has no City icon, use an available starting card or keep your usual faction and purchase plans on schedule.
+
+**Midgame spending.** On Reveal, you can spend specimens on Tleilaxu cards and still spend persuasion on Imperium cards. Compare when each purchase will actually reach your hand. When you plan a Graft, count the two Agent effects and the spaces the combination can reach, then price the persuasion or swords those cards would have provided at Reveal. If your hand cannot support both plans, protect the one that changes what you can score or buy.
+
+**Table exercise.** You are one move from the first genetic marker. Your last Agent can reach a legal space using a research card. Suppose you already have enough specimens to buy your chosen Tleilaxu card on Reveal and will draw no more cards this round. If you research now, you can put the acquired card on top and start next round with it. If revealing the research card instead gets you to a better Imperium purchase, or the Tleilaxu card would be hard to use next round, compare those payoffs first. Near the end of the game, also count any Tleilaxu scoring space you are one step away from. Spend your final actions on payoffs you still have time to collect.
+
+[Official Immortality rules](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_IMMORTALITY_Rulebook.pdf)
+
+**Playing both expansions.** Choose a specific goal for your early spending. If dividends put Swordmaster within reach, protect the Freighter recall and the icon you need to buy Swordmaster next round. If a Tleilaxu card supplies that icon, plan the research and specimens to get it into that hand. When combining Epic mode with Immortality, Control the Spice starts in the discard pile and both Experimentation cards stay in the starting deck.
 
 <!-- rule-section: practice -->
 ## Review: test one decision at a time

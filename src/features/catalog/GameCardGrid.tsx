@@ -449,20 +449,10 @@ export function GameCardGrid({ games, covers }: Props) {
         {!hasActiveFilters && <RecentGames games={games} />}
 
         {gridItems.length > 0 ? (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 grid-flow-dense">
+          <div className="relative grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-4 sm:gap-5">
             <AnimatePresence initial={false} mode="popLayout">
               {gridItems.map((item) => {
                 const key = item.type === "family" ? item.key : item.game.slug;
-                const category =
-                  item.type === "family"
-                    ? item.games[0].category
-                    : item.game.category;
-                const spanClass =
-                  category === "card"
-                    ? "sm:col-span-1 sm:row-span-2"
-                    : category === "board"
-                      ? "sm:col-span-2"
-                      : "";
                 return (
                   <motion.div
                     key={key}
@@ -475,7 +465,7 @@ export function GameCardGrid({ games, covers }: Props) {
                       ease: [0.22, 1, 0.36, 1],
                       layout: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
                     }}
-                    className={spanClass}
+                    className="flex min-w-0 flex-col"
                   >
                     {item.type === "family" ? (
                       <GameFamilyCard

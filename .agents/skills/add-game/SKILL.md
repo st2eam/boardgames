@@ -35,6 +35,13 @@ Applying the companion skill does not mean creating bespoke React code for every
 
 If rules can't be found, leave `rules.md` with only the heading — don't guess.
 
+### Step 1b: Get the BoardGameGeek box cover
+
+1. Use a user-provided cover if there is one. Otherwise open the matching BoardGameGeek (BGG) game or expansion entry. Confirm the title, edition, and whether it is the base game or an expansion.
+2. Open the main **Cover Artwork** image beside the title on the Overview page. Use the front box artwork from its image detail page at a suitable resolution. The page banner, gallery thumbnails, and screenshots are separate assets.
+3. Save a local WebP to `public/images/games/{slug}.webp` with the original proportions. Decode it and inspect the result before building. Keep the BGG image page link for source attribution. The build detects the cover by slug and regenerates the manifests and thumbnails.
+4. If the cover is unavailable via normal browser access, use a matching public cover from the publisher when available. Otherwise keep the placeholder and tell the user which cover is missing. Continue with the rules and catalog entry.
+
 ### Step 2: Create directory
 
 ```
@@ -363,7 +370,7 @@ npm run build
 The `prebuild` script (`scripts/generate-game-data.mjs`) auto-generates `public/data/games-meta.json` and `public/data/rules/{slug}.json` from all `meta.json` / rules files. Verify:
 
 - [ ] Build succeeds with no errors
-- [ ] New game appears on homepage
+- [ ] New game appears on homepage and its cover resolves through the generated cover manifest
 - [ ] Clicking the card opens the correct rule page
 - [ ] Language switcher works on the rule page
 - [ ] Complete rules and embedded interactions coexist coherently on the canonical game page
@@ -374,13 +381,13 @@ The `prebuild` script (`scripts/generate-game-data.mjs`) auto-generates `public/
 - [ ] Play table works (if play.json added): lobby → start → finish a round; host cannot see AI/remote hands
 - [ ] AI chat works with game-specific mode (tests rule context injection)
 
-### Step 9: Collect user fields + cover reminder (+ bggRank fallback)
+### Step 9: Collect user fields (+ bggRank fallback)
 
 | Field | Policy |
 |-------|--------|
 | `bggRank` | Prefer user. After reminder, if still missing → fall back to BGG lookup |
 | `price` | User-only — never invent (personal purchase price ¥) |
-| Cover image | User-only — agent cannot generate or download covers |
+| Cover image | Use the supplied file or follow Step 1b |
 
 **Before or while writing `meta.json`**, ask the user for `bggRank` and `price` if they haven't provided them.
 
@@ -388,9 +395,8 @@ After all content is created and build succeeds, **always** remind the user abou
 
 > 游戏内容已全部添加完成！还请补充：
 >
-> 1. **封面图**：放到 `public/images/games/{slug}.webp`（推荐）或 `.jpeg` / `.png`
-> 2. **BGG 排名**（`bggRank`，独立/本体游戏）：在 [BoardGameGeek](https://boardgamegeek.com/) 查好后告诉我，我写入 `meta.json`
-> 3. **购入价格**（`price`，人民币数字）：告诉我后写入；免费/赠送写 `0`
+> 1. **BGG 排名**（`bggRank`，独立/本体游戏）：在 [BoardGameGeek](https://boardgamegeek.com/) 查好后告诉我，我写入 `meta.json`
+> 2. **购入价格**（`price`，人民币数字）：告诉我后写入；免费/赠送写 `0`
 
 #### `bggRank` fallback (after reminder)
 
@@ -404,9 +410,7 @@ Do **not** use this fallback on the first ask — wait until after the post-buil
 
 `price`: if still missing after reminder, omit it (or `0` only if they said free/gift). No market-price fallback.
 
-Cover image path convention: `public/images/games/{slug}.{ext}` — the system auto-discovers the image by slug.
-
-Do NOT skip the reminder for cover / rank / price gaps.
+Report a missing cover only when Step 1b did not produce one.
 
 ---
 

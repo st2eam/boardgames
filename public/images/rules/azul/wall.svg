@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 296" role="img" aria-labelledby="title desc">
+  <title id="title">满行上墙 / Tile the wall</title>
+  <desc id="desc">最右边一块上墙。另两块进入盒盖。</desc>
+  <defs>
+    <marker id="move" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#9A6F1E"/>
+    </marker>
+    <marker id="transfer" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#65483E"/>
+    </marker>
+  </defs>
+  <rect width="720" height="296" rx="16" fill="#FAFAF5"/>
+  <g font-family="system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+    <text x="193" y="62" text-anchor="middle" fill="#3E2723" font-size="22" font-weight="700">第 3 条图案行</text><text x="193" y="87" text-anchor="middle" fill="#65483E" font-size="18" font-weight="500">Pattern line 3</text><text x="527" y="62" text-anchor="middle" fill="#3E2723" font-size="22" font-weight="700">墙面第 3 行</text><text x="527" y="87" text-anchor="middle" fill="#65483E" font-size="18" font-weight="500">Wall row 3</text><rect x="115" y="113" width="42" height="42" rx="6" fill="#A94347" stroke="#A94347" stroke-width="1.5"/><g transform="translate(136 134)"><path d="M-5 0h10" stroke="white" stroke-width="2.2"/></g><rect x="168" y="113" width="42" height="42" rx="6" fill="#A94347" stroke="#A94347" stroke-width="1.5"/><g transform="translate(189 134)"><path d="M-5 0h10" stroke="white" stroke-width="2.2"/></g><rect x="221" y="113" width="42" height="42" rx="6" fill="#A94347" stroke="#9A6F1E" stroke-width="4"/><g transform="translate(242 134)"><path d="M-5 0h10" stroke="white" stroke-width="2.2"/></g><path d="M276 134 H401" fill="none" stroke="#9A6F1E" stroke-width="3" stroke-linecap="round" marker-end="url(#move)"/><rect x="414" y="113" width="42" height="42" rx="6" fill="#A94347" stroke="#9A6F1E" stroke-width="4"/><g transform="translate(435 134)"><path d="M-5 0h10" stroke="white" stroke-width="2.2"/></g><rect x="467" y="113" width="42" height="42" rx="6" fill="#FFFDF9" stroke="#D7CCC8" stroke-width="1.5"/><rect x="520" y="113" width="42" height="42" rx="6" fill="#FFFDF9" stroke="#D7CCC8" stroke-width="1.5"/><rect x="573" y="113" width="42" height="42" rx="6" fill="#FFFDF9" stroke="#D7CCC8" stroke-width="1.5"/><rect x="626" y="113" width="42" height="42" rx="6" fill="#FFFDF9" stroke="#D7CCC8" stroke-width="1.5"/><path d="M161 168 V213" fill="none" stroke="#65483E" stroke-width="3" stroke-linecap="round" marker-end="url(#transfer)"/><text x="161" y="246" text-anchor="middle" fill="#3E2723" font-size="22" font-weight="700">另外 2 块收进盒盖</text><text x="161" y="271" text-anchor="middle" fill="#65483E" font-size="17" font-weight="500">2 tiles to the lid</text>
+  </g>
+</svg>

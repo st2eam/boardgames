@@ -2,7 +2,7 @@
 <!-- rule-section: overview -->
 ## 概述
 
-脏小猪（原名 Drecksau）是由 Frank Bebenroth 设计、KOSMOS 出版的快速卡牌游戏。每位玩家面前有一排干净的小猪，目标很简单：率先让自己所有的小猪都变脏！打出泥巴牌弄脏小猪，用谷仓保护它们，同时用雨水冲洗对手的小猪。
+脏小猪（原名 Drecksau）是由 Frank Bebenroth 设计、KOSMOS 出版的快速卡牌游戏。每位玩家面前有一排干净的小猪，谁先让自己的小猪全变脏，谁就赢！打出泥巴牌弄脏小猪，用谷仓保护它们，同时用雨水冲洗对手的小猪。
 <!-- rule-section: game-objective -->
 ## 游戏目标
 

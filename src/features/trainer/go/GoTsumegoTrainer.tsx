@@ -139,7 +139,7 @@ export function GoTsumegoTrainer({ config, locale }: Props) {
 
   const tsumegoHintPrompt =
     locale === "zh"
-      ? "请根据当前棋盘，给我这道死活的思路提示（先别直接给正解）"
+      ? "看看当前局面，给我一点解这道死活题的思路，先别说正解。"
       : "Using the current board, give me hints for this tsumego (don’t spoil the full answer yet)";
 
   return (

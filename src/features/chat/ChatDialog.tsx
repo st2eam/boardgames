@@ -6,7 +6,8 @@ import { ChatInput } from "./ChatInput";
 import { ApiKeyModal } from "./ApiKeyModal";
 import { useRef, useState, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { motion, AnimatePresence } from "motion/react";
+import { useModalDialog } from "@/shared/ui/useModalDialog";
+import { motion, useReducedMotion } from "motion/react";
 
 interface Props {
   title?: string;
@@ -17,17 +18,21 @@ interface Props {
 function IconButton({
   onClick,
   tooltip,
+  buttonRef,
   className = "",
   children,
 }: {
   onClick: () => void;
   tooltip: string;
+  buttonRef?: React.Ref<HTMLButtonElement>;
   className?: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="relative group/tip">
       <button
+        ref={buttonRef}
+        type="button"
         onClick={onClick}
         className={`cursor-pointer rounded-lg p-1.5 text-stone-400 hover:bg-stone-100 hover:text-stone-600 transition-colors ${className}`}
         aria-label={tooltip}
@@ -54,65 +59,58 @@ function ClearConfirmDialog({
   const t = useTranslations("chat");
   const cancelRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    cancelRef.current?.focus();
-  }, []);
+  const dialogRef = useModalDialog(cancelRef);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.18 }}
-      className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-white/95 backdrop-blur-sm"
+    <dialog
+      ref={dialogRef}
+      aria-label={t("clearHistory")}
+      onCancel={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        onCancel();
+      }}
+      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-white p-6 text-center text-primary-dark shadow-dialog backdrop:bg-stone-900/45"
     >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.94, y: 8 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 6 }}
-        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-xs px-6 text-center"
-      >
-        <div className="mb-4 flex justify-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50">
-            <svg
-              className="h-6 w-6 text-red-400"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
-              />
-            </svg>
-          </div>
-        </div>
-        <h4 className="mb-1 text-sm font-semibold text-stone-900">
-          {t("clearHistory")}
-        </h4>
-        <p className="mb-5 text-xs leading-relaxed text-stone-500">
-          {t("clearHistoryConfirm")}
-        </p>
-        <div className="flex gap-2.5">
-          <button
-            ref={cancelRef}
-            onClick={onCancel}
-            className="flex-1 cursor-pointer rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-50 transition-colors"
+      <div className="mb-4 flex justify-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50">
+          <svg
+            className="h-6 w-6 text-red-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="1.5"
           >
-            {t("close")}
-          </button>
-          <button
-            onClick={onConfirm}
-            className="flex-1 cursor-pointer rounded-xl bg-red-500 px-3 py-2.5 text-sm font-medium text-white shadow-sm shadow-red-200 hover:bg-red-600 transition-colors"
-          >
-            {t("delete")}
-          </button>
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
+            />
+          </svg>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+      <h4 className="mb-1 text-sm font-semibold text-stone-900">
+        {t("clearHistory")}
+      </h4>
+      <p className="mb-5 text-xs leading-relaxed text-stone-500">
+        {t("clearHistoryConfirm")}
+      </p>
+      <div className="flex gap-2.5">
+        <button
+          ref={cancelRef}
+          onClick={onCancel}
+          className="flex-1 cursor-pointer rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-50 transition-colors"
+        >
+          {t("close")}
+        </button>
+        <button
+          onClick={onConfirm}
+          className="flex-1 cursor-pointer rounded-xl bg-red-700 px-3 py-2.5 text-sm font-medium text-white shadow-sm shadow-red-200 hover:bg-red-800 transition-colors"
+        >
+          {t("delete")}
+        </button>
+      </div>
+    </dialog>
   );
 }
 
@@ -130,14 +128,17 @@ export function ChatDialog({ title, isExpanded = false, onToggleExpand }: Props)
   } = useChat();
   const t = useTranslations("chat");
   const locale = useLocale();
+  const checkedInitialApiKey = useRef(false);
   const [showApiModal, setShowApiModal] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
-  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useModalDialog(closeRef);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (apiKeyLoaded && !apiKey) {
-      queueMicrotask(() => setShowApiModal(true));
-    }
+    if (!apiKeyLoaded || checkedInitialApiKey.current) return;
+    checkedInitialApiKey.current = true;
+    if (!apiKey) queueMicrotask(() => setShowApiModal(true));
   }, [apiKeyLoaded, apiKey]);
 
   const hasApiKey = Boolean(apiKey);
@@ -163,68 +164,28 @@ export function ChatDialog({ title, isExpanded = false, onToggleExpand }: Props)
           : `${gameName} Assistant`
         : t("globalTitle"));
 
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key !== "Escape") return;
-      if (isExpanded && onToggleExpand) {
-        onToggleExpand();
-        return;
-      }
-      close();
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [close, isExpanded, onToggleExpand]);
-
-  // Focus trap for accessibility
-  useEffect(() => {
-    const root = dialogRef.current;
-    if (!root) return;
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-
-    const focusables = () =>
-      Array.from(
-        root.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        )
-      ).filter((el) => !el.hasAttribute("disabled") && el.tabIndex !== -1);
-
-    const initial = focusables()[0];
-    initial?.focus();
-
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key !== "Tab") return;
-      const items = focusables();
-      if (items.length === 0) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-
-    root.addEventListener("keydown", onKeyDown);
-    return () => {
-      root.removeEventListener("keydown", onKeyDown);
-      previouslyFocused?.focus?.();
-    };
-  }, []);
-
   return (
-    <div
+    <motion.dialog
       ref={dialogRef}
-      role="dialog"
-      aria-modal="true"
       aria-label={headerTitle}
-      className={
+      onCancel={(event) => {
+        event.preventDefault();
+        if (isExpanded && onToggleExpand) onToggleExpand();
+        else close();
+      }}
+      onClick={(event) => {
+        if (isExpanded || event.target !== event.currentTarget) return;
+        const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) close();
+      }}
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.2 }}
+      className={`fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden bg-white p-0 text-primary-dark backdrop:bg-stone-900/20 open:flex open:flex-col ${
         isExpanded
-          ? "flex h-full min-h-0 flex-col overflow-hidden border-0 bg-white shadow-none"
-          : "flex h-full min-h-0 flex-col overflow-hidden border-0 bg-white shadow-none sm:h-[min(520px,calc(100dvh-7rem))] sm:rounded-2xl sm:border sm:border-stone-200/80 sm:shadow-2xl sm:shadow-stone-400/15"
-      }
+          ? ""
+          : "sm:inset-auto sm:right-4 sm:bottom-4 sm:h-[min(520px,calc(100dvh-2rem))] sm:max-w-[400px] sm:rounded-2xl sm:border sm:border-border sm:shadow-dialog"
+      }`}
     >
       {/* Header */}
       <div className="flex shrink-0 items-center justify-between border-b border-stone-100 bg-gradient-to-b from-stone-50/80 to-white px-4 py-3.5">
@@ -329,7 +290,8 @@ export function ChatDialog({ title, isExpanded = false, onToggleExpand }: Props)
             </div>
           )}
           <IconButton
-            onClick={() => close()}
+            buttonRef={closeRef}
+            onClick={close}
             tooltip={t("close")}
             className="ml-1"
           >
@@ -372,24 +334,20 @@ export function ChatDialog({ title, isExpanded = false, onToggleExpand }: Props)
       />
 
       {/* API Key Modal */}
-      <AnimatePresence>
-        {showApiModal && (
-          <ApiKeyModal onClose={() => setShowApiModal(false)} />
-        )}
-      </AnimatePresence>
+      {showApiModal && (
+        <ApiKeyModal onClose={() => setShowApiModal(false)} />
+      )}
 
       {/* Clear history confirmation */}
-      <AnimatePresence>
-        {showClearConfirm && (
-          <ClearConfirmDialog
-            onConfirm={() => {
-              clearHistory();
-              setShowClearConfirm(false);
-            }}
-            onCancel={() => setShowClearConfirm(false)}
-          />
-        )}
-      </AnimatePresence>
-    </div>
+      {showClearConfirm && (
+        <ClearConfirmDialog
+          onConfirm={() => {
+            clearHistory();
+            setShowClearConfirm(false);
+          }}
+          onCancel={() => setShowClearConfirm(false)}
+        />
+      )}
+    </motion.dialog>
   );
 }

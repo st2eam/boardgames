@@ -159,7 +159,7 @@ export function SeaSaltScoreTracker({ locale }: Props) {
               disabled={players[0]?.rounds.length > 0}
               className={`h-8 w-8 rounded-lg text-sm font-medium transition-colors ${
                 playerCount === n
-                  ? "bg-accent text-white"
+                  ? "bg-accent-dark text-white"
                   : "bg-stone-100 text-stone-600 hover:bg-stone-200"
               } ${players[0]?.rounds.length > 0 ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
             >
@@ -397,7 +397,7 @@ export function SeaSaltScoreTracker({ locale }: Props) {
           )}
           <button
             onClick={addRound}
-            className="w-full cursor-pointer rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent/90"
+            className="w-full cursor-pointer rounded-lg bg-accent-dark px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary"
           >
             {zh ? "确认回合" : "Confirm Round"}
           </button>

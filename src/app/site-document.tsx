@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito, Noto_Sans_SC } from "next/font/google";
 import { SITE_NAME, SITE_URL, getDefaultOgImage } from "@/lib/seo";
 import "./globals.css";
+import type { ReactNode } from "react";
 
 const fredoka = Fredoka({
   subsets: ["latin"],
@@ -24,6 +25,8 @@ const notoSansSC = Noto_Sans_SC({
   variable: "--font-noto-sc",
 });
 
+export const viewport: Viewport = { themeColor: "#d97706" };
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -34,6 +37,7 @@ export const metadata: Metadata = {
     "Bilingual board game rules reference — interactive rules, score trackers, trainers, and AI Q&A.",
   applicationName: SITE_NAME,
   manifest: "/boardgames/manifest.json",
+  icons: { apple: "/boardgames/icons/icon-180.png" },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -60,21 +64,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export function SiteDocument({ children, locale }: { children: ReactNode; locale: "en" | "zh" }) {
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`h-full antialiased ${fredoka.variable} ${nunito.variable} ${notoSansSC.variable}`}
-      suppressHydrationWarning
     >
-      <head>
-        <link rel="apple-touch-icon" href="/boardgames/icons/icon-180.png" />
-        <meta name="theme-color" content="#d97706" />
-      </head>
       <body className="min-h-full flex flex-col bg-surface">
         {children}
         <script

@@ -1,5 +1,11 @@
 {
   "home": {
+    "removeFilter": "移除筛选项 {name}",
+    "noMatchingFilters": "没有匹配的筛选项",
+    "category": "类别",
+    "tags": "标签",
+    "categoryNames": { "board": "版图游戏", "card": "卡牌游戏", "party": "聚会游戏" },
+    "gameCountUnit": "款游戏",
     "title": "The Game Shelf",
     "subtitle": "桌面游戏规则，一页即达",
     "allGames": "全部游戏",
@@ -29,7 +35,7 @@
     "rules": "规则",
     "relatedGames": "相关游戏",
     "advancedTutorial": "进阶教程",
-    "tutorialDescription": "从前几轮怎么走、买什么牌、哪场冲突值得争讲起，再看这些打法怎么用在《起义》和《血脉永续》里。",
+    "tutorialDescription": "学习怎么安排开局、选牌和取舍冲突，再看看这些打法在《起义》和《血脉永续》里该怎么调整。",
     "tutorialStart": "开始阅读",
     "tutorialGameRules": "游戏规则",
     "export": "导出",
@@ -57,6 +63,7 @@
     "imageUnavailable": "图片暂时无法加载。"
   },
   "chat": {
+    "open": "打开规则助手",
     "title": "规则助手",
     "globalTitle": "询问任意游戏",
     "gameTitle": "关于 {game} 的问题",
@@ -117,6 +124,8 @@
     "outline": "目录"
   },
   "common": {
+    "skipToContent": "跳到正文",
+    "backToTop": "返回顶部",
     "language": "语言",
     "english": "English",
     "chinese": "中文",

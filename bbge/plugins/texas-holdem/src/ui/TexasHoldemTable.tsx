@@ -467,7 +467,7 @@ export function TexasHoldemTable({
                 type="button"
                 disabled={!canRaise}
                 onClick={submitRaise}
-                className="min-h-11 cursor-pointer rounded-xl bg-accent px-4 py-2.5 font-heading text-sm font-bold text-white hover:bg-accent-dark disabled:opacity-35"
+                className="min-h-11 cursor-pointer rounded-xl bg-accent-dark px-4 py-2.5 font-heading text-sm font-bold text-white hover:bg-primary disabled:opacity-35"
               >
                 {zh ? "加注" : "Raise"}
               </button>

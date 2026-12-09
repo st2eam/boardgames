@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   // Allow importing BBGE packages from /bbge outside src/
   experimental: {
     externalDir: true,
+    globalNotFound: true,
     turbopackFileSystemCacheForBuild: true,
   },
 };

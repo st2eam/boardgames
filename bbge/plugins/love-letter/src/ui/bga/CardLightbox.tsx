@@ -1,5 +1,6 @@
 "use client";
 
+import { PlayModal } from "@bbge/ui";
 import { cardBackUrl, cardFaceUrl, cardLabel } from "../cardArt";
 
 interface Props {
@@ -30,16 +31,9 @@ export function CardLightbox({
     : cardLabel({ rank, name }, locale);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal
-      aria-label={label}
-      onClick={onClose}
-    >
+    <PlayModal label={label} onDismiss={onClose}>
       <div
         className="relative flex max-h-[92vh] w-full max-w-md flex-col items-center gap-3"
-        onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
@@ -52,7 +46,7 @@ export function CardLightbox({
         <img
           src={src}
           alt={label}
-          className="max-h-[75vh] w-auto max-w-full rounded-2xl border-4 border-[#5D4037] object-contain shadow-2xl"
+          className="max-h-[75dvh] w-auto max-w-full rounded-2xl border-4 border-[#5D4037] object-contain shadow-2xl"
         />
         <div className="rounded-xl bg-[#1a120e]/90 px-4 py-2 text-center text-amber-50">
           <p className="font-heading text-lg font-bold">
@@ -64,6 +58,6 @@ export function CardLightbox({
           )}
         </div>
       </div>
-    </div>
+    </PlayModal>
   );
 }

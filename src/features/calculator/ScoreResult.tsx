@@ -28,7 +28,7 @@ export function ScoreResult({ result, isDealer, locale }: Props) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="text-center">
-            <div className="text-2xl font-bold text-accent">{result.han}</div>
+            <div className="text-2xl font-bold text-accent-dark">{result.han}</div>
             <div className="text-xs text-muted-foreground">{locale === "zh" ? "番" : "Han"}</div>
           </div>
           <div className="h-8 w-px bg-border" />

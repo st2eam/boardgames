@@ -93,7 +93,7 @@ export function TenpaiTrainer({ config, locale }: TenpaiTrainerProps) {
             onClick={() => handleChangeDifficulty(idx)}
             className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
               idx === difficultyIdx
-                ? "bg-accent text-white"
+                ? "bg-accent-dark text-white"
                 : "bg-surface border border-border text-muted-foreground hover:bg-accent/10"
             }`}
           >
@@ -122,7 +122,7 @@ export function TenpaiTrainer({ config, locale }: TenpaiTrainerProps) {
       <div className="rounded-xl border border-border bg-surface p-4">
         <div className="mb-3 text-sm font-medium text-primary-dark">
           {locale === "zh"
-            ? "这手牌听什么？点击选择所有可能的听牌："
+            ? "这手牌听哪些牌？把所有能和的牌都选出来。"
             : "What tiles complete this hand? Select all possible waits:"}
         </div>
 
@@ -140,7 +140,7 @@ export function TenpaiTrainer({ config, locale }: TenpaiTrainerProps) {
             type="button"
             onClick={handleSubmit}
             disabled={selectedAnswers.length === 0}
-            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="rounded-lg bg-accent-dark px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {locale === "zh" ? "提交答案" : "Submit Answer"}
           </button>
@@ -148,7 +148,7 @@ export function TenpaiTrainer({ config, locale }: TenpaiTrainerProps) {
           <button
             type="button"
             onClick={handleNext}
-            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/90"
+            className="rounded-lg bg-accent-dark px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary"
           >
             {locale === "zh" ? "下一题" : "Next Question"}
           </button>
@@ -192,7 +192,7 @@ export function TenpaiTrainer({ config, locale }: TenpaiTrainerProps) {
           {selectedAnswers.some((id) => !correctWaits.includes(id)) && (
             <div>
               <div className="text-sm text-red-400 mb-1">
-                {locale === "zh" ? "你的错误选择：" : "Your wrong selections: "}
+                {locale === "zh" ? "选错的牌：" : "Your wrong selections: "}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {selectedAnswers

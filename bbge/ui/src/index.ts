@@ -3,6 +3,7 @@ export { LobbyView } from "./LobbyView";
 export { TableChrome } from "./TableChrome";
 export { PlayLogSidebar } from "./PlayLogSidebar";
 export { BattleLogList, type BattleLogListProps } from "./BattleLogList";
+export { PlayModal } from "./PlayModal";
 export { PlaySideSheet, type PlaySideSheetProps } from "./PlaySideSheet";
 export {
   PlayTableShell,

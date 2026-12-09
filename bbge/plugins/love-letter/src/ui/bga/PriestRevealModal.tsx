@@ -1,5 +1,6 @@
 "use client";
 
+import { PlayModal } from "@bbge/ui";
 import { cardFaceUrl, cardLabel } from "../cardArt";
 
 interface Props {
@@ -23,11 +24,7 @@ export function PriestRevealModal({
   const label = cardLabel({ rank, name }, locale);
 
   return (
-    <div
-      className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal
-    >
+    <PlayModal label={zh ? "神父 · 偷看手牌" : "Priest · Peek"}>
       <div className="w-full max-w-sm rounded-2xl border border-border bg-[#efe6d8] p-5 shadow-2xl">
         <p className="font-heading text-xs font-bold uppercase tracking-wide text-accent-dark">
           {zh ? "神父 · 偷看手牌" : "Priest · Peek"}
@@ -63,11 +60,11 @@ export function PriestRevealModal({
         <button
           type="button"
           onClick={onConfirm}
-          className="mt-5 w-full cursor-pointer rounded-xl bg-accent py-3.5 font-heading text-sm font-bold text-white shadow-card hover:bg-accent-dark"
+          className="mt-5 w-full cursor-pointer rounded-xl bg-accent-dark py-3.5 font-heading text-sm font-bold text-white shadow-card hover:bg-primary"
         >
           {zh ? "我看完了，确认" : "Got it — continue"}
         </button>
       </div>
-    </div>
+    </PlayModal>
   );
 }

@@ -8,9 +8,9 @@ import {
   useRef,
   useState,
   type PointerEvent,
-  type WheelEvent,
 } from "react";
 import { createPortal } from "react-dom";
+import { useModalDialog } from "@/shared/ui/useModalDialog";
 import { useTranslations } from "next-intl";
 
 type View = { scale: number; x: number; y: number };
@@ -47,9 +47,11 @@ export function ImageLightbox({ src, alt, onClose }: Props) {
   const [view, setViewState] = useState<View>({ scale: MIN_SCALE, x: 0, y: 0 });
   const [failed, setFailed] = useState(false);
   const [longImage, setLongImage] = useState(false);
-  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useModalDialog(closeButtonRef);
   const viewRef = useRef(view);
+  const imageAreaRef = useRef<HTMLDivElement>(null);
+  const backdropTap = useRef<{ pointerId: number; x: number; y: number } | null>(null);
   const pointersRef = useRef(new Map<number, Point>());
   const dragRef = useRef<{
     pointerId: number;
@@ -93,45 +95,6 @@ export function ImageLightbox({ src, alt, onClose }: Props) {
     return () => {
       document.body.style.overflow = originalOverflow;
     };
-  }, []);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
-
-  useEffect(() => {
-    const root = dialogRef.current;
-    if (!root) return;
-    closeButtonRef.current?.focus();
-
-    const focusables = () =>
-      Array.from(
-        root.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-        ),
-      ).filter((element) => element.tabIndex !== -1);
-
-    const trapFocus = (event: KeyboardEvent) => {
-      if (event.key !== "Tab") return;
-      const items = focusables();
-      if (items.length === 0) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    root.addEventListener("keydown", trapFocus);
-    return () => root.removeEventListener("keydown", trapFocus);
   }, []);
 
   const setPinchStart = () => {
@@ -212,11 +175,17 @@ export function ImageLightbox({ src, alt, onClose }: Props) {
     }
   };
 
-  const onWheel = (event: WheelEvent<HTMLDivElement>) => {
-    if (longImage) return;
-    event.preventDefault();
-    zoomTo(viewRef.current.scale + (event.deltaY < 0 ? 0.25 : -0.25));
-  };
+  useEffect(() => {
+    const area = imageAreaRef.current;
+    if (!area || longImage) return;
+    const onWheel = (event: WheelEvent) => {
+      if (event.deltaY === 0) return;
+      event.preventDefault();
+      zoomTo(viewRef.current.scale + (event.deltaY < 0 ? 0.25 : -0.25));
+    };
+    area.addEventListener("wheel", onWheel, { passive: false });
+    return () => area.removeEventListener("wheel", onWheel);
+  }, [longImage, zoomTo]);
 
   const onDoubleClick = () => {
     if (viewRef.current.scale > MIN_SCALE) {
@@ -231,103 +200,119 @@ export function ImageLightbox({ src, alt, onClose }: Props) {
   if (typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] bg-stone-950/90 backdrop-blur-sm">
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={alt || t("imagePreview")}
-        className="relative z-10 flex h-full w-full flex-col"
-      >
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-end p-3 sm:p-5">
-          <div className="pointer-events-auto flex items-center gap-2 rounded-2xl border border-white/15 bg-stone-900/85 p-1.5 shadow-dialog backdrop-blur">
-            <button
-              type="button"
-              aria-label={t("zoomOutImage")}
-              disabled={view.scale <= MIN_SCALE}
-              onClick={() => zoomTo(view.scale - 0.5)}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-xl font-semibold text-white hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35"
-            >
-              −
-            </button>
-            <button
-              type="button"
-              aria-label={t("resetImageZoom")}
-              disabled={isReset}
-              onClick={reset}
-              className="min-w-14 cursor-pointer rounded-xl px-2 py-2 text-xs font-semibold tabular-nums text-white hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35"
-            >
-              {Math.round(view.scale * 100)}%
-            </button>
-            <button
-              type="button"
-              aria-label={t("zoomInImage")}
-              disabled={view.scale >= MAX_SCALE}
-              onClick={() => zoomTo(view.scale + 0.5)}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-xl font-semibold text-white hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35"
-            >
-              +
-            </button>
-            <span className="mx-0.5 h-6 w-px bg-white/15" aria-hidden="true" />
-            <button
-              ref={closeButtonRef}
-              type="button"
-              aria-label={t("closeImage")}
-              onClick={onClose}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-white hover:bg-white/10"
-            >
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path strokeLinecap="round" d="m6 6 12 12M18 6 6 18" />
-              </svg>
-            </button>
-          </div>
+    <dialog
+      ref={dialogRef}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      aria-label={alt || t("imagePreview")}
+      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-stone-950/90 p-0 backdrop:backdrop-blur-sm open:flex open:flex-col"
+    >
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-end p-3 sm:p-5">
+        <div className="pointer-events-auto flex items-center gap-2 rounded-2xl border border-white/15 bg-stone-900/85 p-1.5 shadow-dialog backdrop-blur">
+          <button
+            type="button"
+            aria-label={t("zoomOutImage")}
+            disabled={view.scale <= MIN_SCALE}
+            onClick={() => zoomTo(view.scale - 0.5)}
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-xl font-semibold text-white hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35"
+          >
+            −
+          </button>
+          <button
+            type="button"
+            aria-label={t("resetImageZoom")}
+            disabled={isReset}
+            onClick={reset}
+            className="min-w-14 cursor-pointer rounded-xl px-2 py-2 text-xs font-semibold tabular-nums text-white hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35"
+          >
+            {Math.round(view.scale * 100)}%
+          </button>
+          <button
+            type="button"
+            aria-label={t("zoomInImage")}
+            disabled={view.scale >= MAX_SCALE}
+            onClick={() => zoomTo(view.scale + 0.5)}
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-xl font-semibold text-white hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35"
+          >
+            +
+          </button>
+          <span className="mx-0.5 h-6 w-px bg-white/15" aria-hidden="true" />
+          <button
+            ref={closeButtonRef}
+            type="button"
+            aria-label={t("closeImage")}
+            onClick={onClose}
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white hover:bg-white/10"
+          >
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path strokeLinecap="round" d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
         </div>
-
-        <div
-          data-testid="image-lightbox-backdrop"
-          tabIndex={longImage ? 0 : undefined}
-          className={`min-h-0 flex-1 px-4 pb-16 pt-20 sm:px-8 sm:pb-20 sm:pt-24 ${longImage
-            ? "overflow-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-white"
-            : `flex touch-none select-none items-center justify-center overflow-hidden ${view.scale > MIN_SCALE ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"}`}`}
-          onPointerDown={longImage ? undefined : onPointerDown}
-          onPointerMove={longImage ? undefined : onPointerMove}
-          onPointerUp={longImage ? undefined : finishPointer}
-          onPointerCancel={longImage ? undefined : finishPointer}
-          onWheel={onWheel}
-          onDoubleClick={onDoubleClick}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) onClose();
-          }}
-        >
-          {failed ? (
-            <p className="max-w-sm rounded-2xl border border-white/15 bg-stone-900/85 px-5 py-4 text-center text-sm text-white">
-              {t("imageUnavailable")}
-            </p>
-          ) : (
-            <img
-              src={src}
-              alt={alt}
-              draggable={false}
-              onLoad={({ currentTarget }) => setLongImage(currentTarget.naturalHeight > currentTarget.naturalWidth * 3)}
-              onError={() => setFailed(true)}
-              onDragStart={(event) => event.preventDefault()}
-              className={longImage
-                ? "mx-auto block h-auto max-w-none rounded-lg"
-                : "max-h-full max-w-full rounded-lg object-contain shadow-2xl transition-transform duration-150 motion-reduce:transition-none"}
-              style={longImage
-                ? { width: `min(${view.scale * 100}%, ${view.scale * 48}rem)` }
-                : { transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})` }}
-            />
-          )}
-        </div>
-
-        {alt ? (
-          <p className="pointer-events-none absolute inset-x-4 bottom-3 z-10 text-center text-sm text-white/85 drop-shadow sm:bottom-5">
-            {alt}
-          </p>
-        ) : null}
       </div>
-    </div>,
+
+      <div
+        ref={imageAreaRef}
+        data-testid="image-lightbox-backdrop"
+        tabIndex={longImage ? 0 : undefined}
+        className={`min-h-0 flex-1 px-4 pb-16 pt-20 sm:px-8 sm:pb-20 sm:pt-24 ${longImage
+          ? "overflow-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-white"
+          : `flex touch-none select-none items-center justify-center overflow-hidden ${view.scale > MIN_SCALE ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"}`}`}
+        onPointerDown={(event) => {
+          backdropTap.current = event.isPrimary && event.target === event.currentTarget
+            ? { pointerId: event.pointerId, x: event.clientX, y: event.clientY }
+            : null;
+          if (!longImage) onPointerDown(event);
+        }}
+        onPointerMove={longImage ? undefined : onPointerMove}
+        onPointerUp={(event) => {
+          if (!longImage) finishPointer(event);
+          const tap = backdropTap.current;
+          const dismiss = tap?.pointerId === event.pointerId &&
+            Math.hypot(event.clientX - tap.x, event.clientY - tap.y) < 6 &&
+            event.target === event.currentTarget;
+          backdropTap.current = null;
+          if (dismiss) onClose();
+        }}
+        onPointerCancel={(event) => {
+          backdropTap.current = null;
+          if (!longImage) finishPointer(event);
+        }}
+        onLostPointerCapture={(event) => {
+          if (pointersRef.current.has(event.pointerId)) finishPointer(event);
+        }}
+        onDoubleClick={onDoubleClick}
+      >
+        {failed ? (
+          <p className="max-w-sm rounded-2xl border border-white/15 bg-stone-900/85 px-5 py-4 text-center text-sm text-white">
+            {t("imageUnavailable")}
+          </p>
+        ) : (
+          <img
+            src={src}
+            alt={alt}
+            draggable={false}
+            onLoad={({ currentTarget }) => setLongImage(currentTarget.naturalHeight > currentTarget.naturalWidth * 3)}
+            onError={() => setFailed(true)}
+            onDragStart={(event) => event.preventDefault()}
+            className={longImage
+              ? "mx-auto block h-auto max-w-none rounded-lg"
+              : "max-h-full max-w-full rounded-lg object-contain shadow-2xl transition-transform duration-150 motion-reduce:transition-none"}
+            style={longImage
+              ? { width: `min(${view.scale * 100}%, ${view.scale * 48}rem)` }
+              : { transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})` }}
+          />
+        )}
+      </div>
+
+      {alt ? (
+        <p className="pointer-events-none absolute inset-x-4 bottom-3 z-10 text-center text-sm text-white/85 drop-shadow sm:bottom-5">
+          {alt}
+        </p>
+      ) : null}
+    </dialog>,
     document.body,
   );
 }

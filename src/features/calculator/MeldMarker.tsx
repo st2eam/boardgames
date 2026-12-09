@@ -18,7 +18,7 @@ export function MeldMarker({ decomposition, openMeldIndices, locale, onToggleMel
   return (
     <div className="rounded-lg border border-border bg-white p-3">
       <div className="mb-2 text-sm font-medium text-primary-dark">
-        {locale === "zh" ? "标记副露（点击面子切换明/暗）" : "Mark open melds (click to toggle)"}
+        {locale === "zh" ? "标记副露。选中一组面子可切换明暗状态。" : "Mark open melds (click to toggle)"}
       </div>
       <div className="space-y-2">
         {decomposition.melds.map((meld, idx) => {

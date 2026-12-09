@@ -440,7 +440,7 @@ export function SixNimmtTable({
                 className={[
                   "cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold",
                   specialFace === i
-                    ? "border-accent bg-accent text-white"
+                    ? "border-accent bg-accent-dark text-white"
                     : "border-amber-300 bg-white text-amber-950",
                 ].join(" ")}
               >
@@ -779,7 +779,7 @@ export function SixNimmtTable({
                   setPickId(null);
                   setUseFlip(false);
                 }}
-                className="min-h-11 flex-1 cursor-pointer rounded-xl bg-accent px-5 py-2.5 font-heading text-sm font-bold text-white hover:bg-accent-dark disabled:opacity-35 sm:flex-none"
+                className="min-h-11 flex-1 cursor-pointer rounded-xl bg-accent-dark px-5 py-2.5 font-heading text-sm font-bold text-white hover:bg-primary disabled:opacity-35 sm:flex-none"
               >
                 {zh ? "确认出牌" : "Lock card"}
               </button>

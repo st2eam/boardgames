@@ -155,7 +155,7 @@ export function CaboScoreTracker({ locale }: Props) {
               disabled={players[0]?.rounds.length > 0}
               className={`h-8 w-8 rounded-lg text-sm font-medium transition-colors ${
                 playerCount === n
-                  ? "bg-accent text-white"
+                  ? "bg-accent-dark text-white"
                   : "bg-stone-100 text-stone-600 hover:bg-stone-200"
               } ${players[0]?.rounds.length > 0 ? "opacity-50 cursor-not-allowed" : ""}`}
             >
@@ -323,7 +323,7 @@ export function CaboScoreTracker({ locale }: Props) {
           )}
           <button
             onClick={addRound}
-            className="w-full rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent/90 transition-colors"
+            className="w-full rounded-lg bg-accent-dark px-4 py-2 text-sm font-medium text-white hover:bg-primary transition-colors"
           >
             {zh ? "确认回合" : "Confirm Round"}
           </button>

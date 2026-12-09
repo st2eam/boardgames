@@ -2,7 +2,7 @@
 <!-- rule-section: overview -->
 ## 概述
 
-摩天大楼（GoTown）是由 Helvetiq 出版、Morten & Alexander Bonavent 设计的竞争性卡牌游戏。每位玩家争先建造一座五层高的摩天大楼。每层楼由两张数值相加等于 9 的卡牌组成。但要小心——对手可以偷走你的楼层、摧毁它们，或者打乱你的计划！
+摩天大楼（GoTown）是由 Helvetiq 出版、Morten & Alexander Bonavent 设计的竞争性卡牌游戏。大家争着先盖好自己的五层摩天大楼。每层楼由两张数值相加等于 9 的卡牌组成。但要小心——对手可以偷走你的楼层、摧毁它们，或者打乱你的计划！
 <!-- rule-section: game-objective -->
 ## 游戏目标
 

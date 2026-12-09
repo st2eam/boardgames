@@ -125,7 +125,7 @@ export function JustWildScoreTracker({ locale }: Props) {
               onClick={() => handlePlayerCountChange(n)}
               className={`h-8 w-8 rounded-lg text-sm font-medium transition-colors ${
                 playerCount === n
-                  ? "bg-accent text-white"
+                  ? "bg-accent-dark text-white"
                   : "bg-stone-100 text-stone-600 hover:bg-stone-200"
               }`}
             >

@@ -136,7 +136,7 @@ export function ScoreCalculator({ locale }: Props) {
         <HandPicker hand={hand} maxTiles={14} locale={locale} onHandChange={handleHandChange} />
         {isComplete && !isWin && (
           <div className="mt-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-            {lang === "zh" ? "当前牌型不是和牌形，请调整" : "This hand is not a valid winning hand, please adjust"}
+            {lang === "zh" ? "这手牌还不能和牌，请调整选牌。" : "This hand is not a valid winning hand, please adjust"}
           </div>
         )}
       </StepSection>
@@ -196,7 +196,7 @@ export function ScoreCalculator({ locale }: Props) {
                       type="button"
                       onClick={() => setRoundWind(wid)}
                       className={`rounded-md px-2.5 py-1 text-sm font-medium transition-colors ${
-                        roundWind === wid ? "bg-accent text-white" : "bg-surface border border-border text-muted-foreground hover:bg-accent/10"
+                        roundWind === wid ? "bg-accent-dark text-white" : "bg-surface border border-border text-muted-foreground hover:bg-accent/10"
                       }`}
                     >
                       {WIND_NAMES[lang][i]}
@@ -215,7 +215,7 @@ export function ScoreCalculator({ locale }: Props) {
                       type="button"
                       onClick={() => setSeatWind(wid)}
                       className={`rounded-md px-2.5 py-1 text-sm font-medium transition-colors ${
-                        seatWind === wid ? "bg-accent text-white" : "bg-surface border border-border text-muted-foreground hover:bg-accent/10"
+                        seatWind === wid ? "bg-accent-dark text-white" : "bg-surface border border-border text-muted-foreground hover:bg-accent/10"
                       }`}
                     >
                       {WIND_NAMES[lang][i]}
@@ -367,7 +367,7 @@ function StepSection({ step, title, locale, done, children }: {
     <div>
       <div className="mb-2 flex items-center gap-2">
         <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
-          done ? "bg-green-500 text-white" : "bg-accent text-white"
+          done ? "bg-green-700 text-white" : "bg-accent-dark text-white"
         }`}>
           {done ? "✓" : step}
         </span>
@@ -392,7 +392,7 @@ function ToggleGroup<T>({ options, value, onChange }: {
           onClick={() => onChange(opt.value)}
           className={`px-3 py-1.5 text-sm font-medium transition-colors ${
             value === opt.value
-              ? "bg-accent text-white"
+              ? "bg-accent-dark text-white"
               : "bg-surface text-muted-foreground hover:bg-accent/10"
           } ${idx > 0 ? "border-l border-border" : ""}`}
         >
@@ -478,7 +478,7 @@ function FuBreakdownDisplay({ result, locale }: { result: AnalysisResult; locale
       ))}
       <div className="mt-2 flex items-center justify-between border-t border-border pt-2 text-sm font-semibold">
         <span className="text-primary-dark">{locale === "zh" ? "合计（向上取整至10）" : "Total (rounded up to 10)"}</span>
-        <span className="text-accent">{result.score.fu} {locale === "zh" ? "符" : "fu"}</span>
+        <span className="text-accent-dark">{result.score.fu} {locale === "zh" ? "符" : "fu"}</span>
       </div>
     </div>
   );

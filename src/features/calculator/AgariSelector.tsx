@@ -39,7 +39,7 @@ export function AgariSelector({ hand, agariTile, locale, onSelect }: Props) {
       </div>
       {agariTile === null && (
         <p className="mt-2 text-xs text-amber-600">
-          {locale === "zh" ? "请点击一张牌作为和牌" : "Click a tile to mark as the winning tile"}
+          {locale === "zh" ? "选出让这手牌和牌的那一张。" : "Click a tile to mark as the winning tile"}
         </p>
       )}
     </div>

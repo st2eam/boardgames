@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useId } from "react";
+import { useTranslations } from "next-intl";
 
 interface Props {
   options: string[];
@@ -17,10 +18,12 @@ export function SearchableSelect({
   selected,
   onToggle,
   placeholder,
-  accentClass = "bg-accent text-white",
+  accentClass = "bg-accent-dark text-white",
   selectedBgClass = "bg-accent/10 text-accent-dark",
   optionBgClass = "hover:bg-stone-50",
 }: Props) {
+  const t = useTranslations("home");
+  const optionsId = useId();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -30,25 +33,40 @@ export function SearchableSelect({
     ? options.filter((o) => o.toLowerCase().includes(query.toLowerCase()))
     : options;
 
-  const handleClickOutside = useCallback((e: MouseEvent) => {
-    if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-      setOpen(false);
-      setQuery("");
-    }
+  const close = useCallback(() => {
+    setOpen(false);
+    setQuery("");
   }, []);
 
   useEffect(() => {
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [handleClickOutside]);
+    if (!open) return;
+    const handleClickOutside = (event: PointerEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) close();
+    };
+    document.addEventListener("pointerdown", handleClickOutside);
+    return () => document.removeEventListener("pointerdown", handleClickOutside);
+  }, [close, open]);
 
   return (
-    <div ref={containerRef} className="relative">
+    <div
+      ref={containerRef}
+      className="relative"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open && !event.nativeEvent.isComposing) {
+          event.preventDefault();
+          inputRef.current?.focus();
+          close();
+        }
+      }}
+    >
       <div
         className="flex min-h-[36px] cursor-pointer flex-wrap items-center gap-1 rounded-lg border border-stone-200 bg-white px-2 py-1.5 transition-colors hover:border-stone-300 focus-within:border-stone-400 focus-within:ring-1 focus-within:ring-stone-300"
         onClick={() => {
+          inputRef.current?.focus();
           setOpen(true);
-          setTimeout(() => inputRef.current?.focus(), 0);
         }}
       >
         {Array.from(selected).map((val) => (
@@ -58,11 +76,14 @@ export function SearchableSelect({
           >
             {val}
             <button
+              type="button"
+              aria-label={t("removeFilter", { name: val })}
               onClick={(e) => {
                 e.stopPropagation();
+                inputRef.current?.focus();
                 onToggle(val);
               }}
-              className="ml-0.5 cursor-pointer text-current opacity-60 hover:opacity-100"
+              className="inline-grid size-6 cursor-pointer place-items-center text-current"
             >
               ×
             </button>
@@ -70,7 +91,9 @@ export function SearchableSelect({
         ))}
         <input
           ref={inputRef}
-          type="text"
+          type="search"
+          aria-label={placeholder}
+          aria-controls={open ? optionsId : undefined}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -78,10 +101,11 @@ export function SearchableSelect({
           }}
           onFocus={() => setOpen(true)}
           placeholder={selected.size === 0 ? placeholder : ""}
-          className="min-w-[60px] flex-1 border-none bg-transparent text-xs text-stone-700 outline-none placeholder:text-stone-400"
+          className="min-w-[60px] flex-1 border-none bg-transparent text-xs text-stone-700 outline-none placeholder:text-stone-600"
         />
         <svg
           className={`h-3.5 w-3.5 shrink-0 text-stone-400 transition-transform ${open ? "rotate-180" : ""}`}
+          aria-hidden="true"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -92,21 +116,21 @@ export function SearchableSelect({
       </div>
 
       {open && (
-        <div className="absolute left-0 right-0 z-50 mt-1 max-h-48 overflow-y-auto rounded-lg border border-stone-200 bg-white shadow-lg">
+        <div id={optionsId} role="group" aria-label={placeholder} className="absolute left-0 right-0 z-50 mt-1 max-h-48 overflow-y-auto rounded-lg border border-stone-200 bg-white shadow-lg">
           {filtered.length === 0 ? (
-            <div className="px-3 py-2 text-xs text-stone-400">—</div>
+            <p role="status" className="px-3 py-2 text-xs text-stone-600">{t("noMatchingFilters")}</p>
           ) : (
             filtered.map((opt) => {
               const isSelected = selected.has(opt);
               return (
                 <button
                   key={opt}
+                  type="button"
+                  aria-pressed={isSelected}
                   onClick={() => {
                     onToggle(opt);
-                    setQuery("");
-                    inputRef.current?.focus();
                   }}
-                  className={`flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-xs font-medium transition-colors ${
+                  className={`flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-xs font-medium transition-colors ${
                     isSelected ? selectedBgClass : `text-stone-600 ${optionBgClass}`
                   }`}
                 >

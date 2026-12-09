@@ -6,7 +6,7 @@
 <!-- rule-section: game-objective -->
 ## 游戏目标
 
-在《璀璨宝石：宝可梦版》中，你是一名收集精灵球与宝可梦的训练家。你的目标是组建队伍，并抢先达到 18 点声望。
+在《璀璨宝石：宝可梦版》中，你是一名收集精灵球与宝可梦的训练家。组建自己的队伍，抢先达到 18 点声望。
 <!-- rule-section: what-s-different-from-original-splendor -->
 ## 与原版的区别
 

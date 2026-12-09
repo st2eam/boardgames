@@ -28,24 +28,19 @@ function splitTutorial(markdown: string, marker: "tab" | "level") {
   return { intro: intro.trim(), entries };
 }
 
-function TutorialContent({ markdown, tabbed = false, course = false }: {
+function TutorialContent({ markdown, tabbed = false }: {
   markdown: string;
   tabbed?: boolean;
-  course?: boolean;
 }) {
   return (
     <div className="gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_14rem]">
       <div className="lg:hidden">
         <RulesToc content={markdown} variant="mobile" />
       </div>
-      <article className={`min-w-0 max-w-[70ch] rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8 [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:border-t [&_h2]:border-border [&_h2]:pt-6 [&_h2]:text-2xl [&_h2:first-child]:mt-0 [&_h2:first-child]:border-0 [&_h2:first-child]:pt-0 [&_p]:mb-4 [&_p]:leading-[1.8] ${course
-        ? "[&_h3]:scroll-mt-48 [&_h3:first-child]:mt-0 [&_h4]:mt-8 [&_h4]:scroll-mt-48 [&_h4]:text-xl [&_h5]:mb-2 [&_h5]:mt-5"
-        : tabbed ? "[&_h2]:scroll-mt-32 [&_h3]:scroll-mt-32" : ""}`}>
+      <article className={`min-w-0 max-w-[70ch] rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8 [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:border-t [&_h2]:border-border [&_h2]:pt-6 [&_h2]:text-2xl [&_h2:first-child]:mt-0 [&_h2:first-child]:border-0 [&_h2:first-child]:pt-0 [&_p]:mb-4 [&_p]:leading-[1.8] ${tabbed ? "[&_h2]:scroll-mt-32 [&_h3]:scroll-mt-32" : ""}`}>
         <MarkdownRenderer content={stripRuleDocumentMarkers(markdown)} tocContent={markdown} />
       </article>
-      <div className={`hidden lg:block ${course
-        ? "[&_aside>div]:top-44 [&_aside>div]:max-h-[calc(100vh-12rem)]"
-        : tabbed ? "[&_aside>div]:top-32 [&_aside>div]:max-h-[calc(100vh-9rem)]" : ""}`}>
+      <div className={`hidden lg:block ${tabbed ? "[&_aside>div]:top-32 [&_aside>div]:max-h-[calc(100vh-9rem)]" : ""}`}>
         <RulesToc content={markdown} variant="desktop" />
       </div>
     </div>
@@ -67,12 +62,27 @@ export async function TutorialReader({ locale, gameName, markdown, coverSrc, ran
           <MarkdownRenderer content={stripRuleDocumentMarkers(intro)} tocContent={intro} />
         </div>
       ) : <TutorialContent markdown={intro} tabbed />,
-      levels: levels.map(({ id, label, markdown }) => ({
-        id,
-        label,
-        anchors: extractToc(markdown).map((heading) => heading.id),
-        body: <TutorialContent markdown={markdown} tabbed course />,
-      })),
+      levels: levels.map(({ id, label, markdown }) => {
+        const [levelIntro, ...lessonContent] = markdown.split(/(?=^<!-- rule-section: course-lesson-\d+ -->[ \t]*\r?$)/m);
+        return {
+          id,
+          label,
+          anchors: extractToc(markdown).map((heading) => heading.id),
+          body: lessonContent.length > 0 ? (
+            <div className="mb-4 max-w-[70ch] border-t border-border pt-2 [&_h3]:mt-0 [&_h3]:scroll-mt-24 lg:[&_h3]:scroll-mt-48">
+              <MarkdownRenderer content={stripRuleDocumentMarkers(levelIntro)} tocContent={levelIntro} />
+            </div>
+          ) : <TutorialContent markdown={markdown} tabbed />,
+          lessons: lessonContent.map((content) => {
+            const [heading] = extractToc(content);
+            return {
+              id: heading.id,
+              title: heading.text,
+              body: <MarkdownRenderer content={stripRuleDocumentMarkers(content)} tocContent={content} />,
+            };
+          }),
+        };
+      }),
     };
   });
 
@@ -127,6 +137,7 @@ export async function TutorialReader({ locale, gameName, markdown, coverSrc, ran
 
       {groups.length > 0 ? (
         <TutorialTabs
+          locale={locale}
           groups={groups}
           groupLabel={locale === "zh" ? "进阶教程分组" : "Tutorial sections"}
           levelLabel={locale === "zh" ? "课程级别" : "Course levels"}

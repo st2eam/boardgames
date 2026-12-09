@@ -2,7 +2,7 @@
 <!-- rule-section: overview -->
 ## Overview
 
-**Marine Worlds** is an expansion for **Ark Nova** and cannot be played alone. Mix its cards and components into the base game to add marine animals, aquariums, reef effects, a new university, optional asymmetric action cards, and more zoo and end-game cards.
+**Marine Worlds** is an expansion for **Ark Nova** and cannot be played alone. Mix its cards and components into the base game to add marine animals, aquariums, reef effects, a new university, asymmetric action cards, and more zoo and end-game cards.
 <!-- rule-section: game-objective -->
 ## Game Objective
 
@@ -21,8 +21,8 @@ Your objective remains the same: develop the strongest conservation-focused zoo.
 1. Set up the Ark Nova base game normally. This expansion uses the same 1–4 player count and play structure.
 2. Shuffle the expansion's zoo cards, end-game cards, and base conservation-project cards into their matching base-game decks. Add its eligible bonus tiles to the supply.
 3. Put aquarium special enclosures with the other special enclosures. They can house only animals whose card allows an aquarium.
-4. Add the expansion university to the university supply; use the expansion's setup material wherever its printed rules direct.
-5. Before handing out action cards, decide whether to use the **alternative action cards**. If used, each player takes one complete matching set; do not mix alternative and base versions of the same action in one personal set.
+4. Put the generic university tile on the association board and the animal-category university tiles next to it.
+5. After choosing zoo maps and before the rest of personal setup, draft **alternative action cards** to replace two different standard actions.
 <!-- rule-ui: tabs -->
 <!-- rule-section: new-rules -->
 ## New Rules
@@ -35,17 +35,17 @@ Marine animals are played through the normal **Animals** action: pay their cost 
 <!-- rule-section: reef-effects -->
 ### Reef effects
 
-Some new cards have a **reef effect**. Resolve it when its condition is met, as directed on the card. Reef effects are designed to reward a connected chain of relevant cards or animals, so resolve a newly triggered effect completely before continuing. If several effects could apply, follow their timing text; card text always has priority over this overview.
+When you play a **Reef Dweller**, trigger the reef effects of every Reef Dweller in your zoo, including the one you just played. Choose the order of these effects and any other immediate animal abilities. Effects marked for after the action still wait until you finish the action.
 <!-- rule-section: the-new-university -->
 ### The new university
 
-The new university is available through the normal **Association** action. It gives reliable access to an animal class of your choice: choose the permitted class when taking it, gain that class icon, and take the specified animal card from the deck. Use its printed restrictions and rewards exactly as shown.
+When gaining a university through **Association**, you may take an available animal-category university if the generic tile is still on the association board and you have no animal-category university yet. Remove the generic tile until the next break. The university gives its animal icon and one research icon. You may also reveal cards from the deck until you find the first animal or sponsor with that animal icon. Keep it and put the other revealed cards back on the bottom in order.
 <!-- rule-section: alternative-action-cards -->
 ### Alternative action cards
 
-Marine Worlds includes four alternatives for each base action card. They make players asymmetric from the start by making small adjustments to their action effects. The action-card strength cycle is unchanged: choose one card, resolve it at its current strength, shift cards, and return the used card to strength 1. The alternative side's wording replaces the corresponding base action-card wording for that player.
+There are four alternatives for each standard action. In multiplayer, each player draws three alternatives at random, keeps one, and passes two to the left. Keep one of the two you receive and pass the last one left. From your final three, keep two different action types and replace the corresponding standard cards. If all three are the same type, draw a random alternative of another type and use it with one of the three. In solo play, choose from your three initial draws and use the same fallback for three of a kind. The strength cycle stays the same.
 
-![A player uses one consistent alternative action-card set; the strength cycle is unchanged](/images/rules/ark-nova-marine-worlds/alternative-actions.svg)
+![Two alternate actions replace their standard cards, alongside three standard actions](/images/rules/ark-nova-marine-worlds/alternative-actions.svg)
 <!-- rule-section: how-to-play -->
 ## How to Play
 <!-- rule-section: normal-turn-loop-with-new-choices -->
@@ -63,7 +63,6 @@ Use the base game's end trigger: the game ends once a player's Appeal and Conser
 
 - **Requires Ark Nova.** Marine Worlds supplies additions, not a standalone game.
 - Expansion card text, glossary entries, and current official errata override this summary and the base rules if they conflict.
-- All players should use a clear, consistent action-card setup; agree on whether the alternative set is in use before the game begins.
 - You may mix the expansion with the base game's normal map choices unless a component says otherwise.
 <!-- rule-section: topic-guide -->
 ## Quick reference
@@ -82,11 +81,11 @@ Jump directly to the rule topic you need.
   - [What stays unchanged](#flow-base-loop)
 
 - <!-- rule-item: flow-action-cards -->
-  **Choose Action-Card Sets Before Play**
+  **Draft Alternative Action Cards**
 
-  Marine Worlds provides four alternatives for each base action. Decide before setup whether to use them. If you do, each player takes one complete, matching personal set; an alternative card replaces that player's corresponding base action card. The 1–5 strength cycle is unchanged.
+  Each player drafts alternatives of two different action types and replaces the matching standard cards. The other three cards stay standard. All five use the same 1–5 strength cycle.
 
-  ![An alternative action-card set changes effects but keeps the same strength cycle](/images/rules/ark-nova-marine-worlds/alternative-actions.svg)
+  ![Two alternate actions and three standard actions share the same strength cycle](/images/rules/ark-nova-marine-worlds/alternative-actions.svg)
 
   Related topics: 
   - [Use an action](#flow-base-loop)
@@ -116,7 +115,7 @@ Jump directly to the rule topic you need.
 - <!-- rule-item: flow-reef -->
   **Reef Effects**
 
-  When a card's reef condition is met, resolve that card's reef effect as written. These effects reward connections among relevant cards or animals. Finish a triggered effect before continuing; if effects compete, use their timing text. Card text and the glossary override a general overview.
+  When you play a Reef Dweller, resolve every reef effect in your zoo, including the one on your new animal.
 
   Related topics: 
   - [Aquarium requirements](#flow-aquariums)
@@ -125,7 +124,7 @@ Jump directly to the rule topic you need.
 - <!-- rule-item: flow-university -->
   **The New University**
 
-  Take it through the normal **Association** action. Choose a permitted animal class, gain that class icon, and take the indicated animal card from the deck. Apply the university tile's exact printed restrictions, reward, and timing.
+  Use **Association** while the generic tile is available and you have no animal-category university yet. Take the matching animal icon and a research icon. You may find the first animal or sponsor from the deck with that animal icon.
 
   Related topics: 
   - [Play an animal](#flow-aquariums)

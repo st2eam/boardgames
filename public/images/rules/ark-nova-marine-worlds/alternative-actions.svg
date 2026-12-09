@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 348" role="img" aria-labelledby="title description">
-  <title id="title">一名玩家使用一整套替代行动卡，强度循环不变 / Choose one consistent alternative action set</title>
-  <desc id="description">一名玩家使用一整套替代行动卡，强度循环不变 / A player uses one consistent alternative action-card set; the strength cycle is unchanged</desc>
+  <title id="title">替换两种基础行动卡，保留其余三张 / Replace two standard action cards</title>
+  <desc id="description">替换两种基础行动卡，保留其余三张 / Two alternate actions and three standard actions share the same strength cycle</desc>
   <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#79561a"/></marker></defs>
   <g font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
     <rect x="1" y="1" width="718" height="346" rx="16" fill="#faf7ee" stroke="#d7c6ac" stroke-width="2"/>
-    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">一名玩家使用一整套替代行动卡，强度循环不变</text>
-    <text x="27" y="63" fill="#5d4037" font-size="22">Choose one consistent alternative action set</text>
+    <text x="27" y="34" fill="#3e2723" font-size="27" font-weight="700">替换两种基础行动卡，保留其余三张</text>
+    <text x="27" y="63" fill="#5d4037" font-size="22">Replace two standard action cards</text>
     <path d="M26 78L694 78" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
     <g transform="translate(24 88) scale(0.933) translate(0 -42)" fill="#3e2723" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif">
-    <g xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" text-anchor="middle"><g fill="#fffdf7" stroke="#5d4037" stroke-width="2"><rect x="78" y="78" width="102" height="125" rx="12" /><rect x="194" y="78" width="102" height="125" rx="12" /><rect x="310" y="78" width="102" height="125" rx="12" /><rect x="426" y="78" width="102" height="125" rx="12" /><rect x="542" y="78" width="102" height="125" rx="12" /></g><g font-size="15" font-weight="700" fill="#5d4037"><text x="129" y="115">Cards</text><text x="245" y="115">Build</text><text x="361" y="115">Animals</text><text x="477" y="115">Association</text><text x="593" y="115">Sponsors</text></g><g font-size="12" fill="#735a4b"><text x="129" y="143">alternative</text><text x="245" y="143">alternative</text><text x="361" y="143">alternative</text><text x="477" y="143">alternative</text><text x="593" y="143">alternative</text></g><g fill="#79561a" font-size="20" font-weight="700"><text x="129" y="181">1–5</text><text x="245" y="181">1–5</text><text x="361" y="181">1–5</text><text x="477" y="181">1–5</text><text x="593" y="181">1–5</text></g></g>
+    <g xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, Noto Sans SC, Arial, sans-serif" text-anchor="middle"><g fill="#fffdf7" stroke="#5d4037" stroke-width="2"><rect x="78" y="78" width="102" height="125" rx="12" /><rect x="194" y="78" width="102" height="125" rx="12" /><rect x="310" y="78" width="102" height="125" rx="12" /><rect x="426" y="78" width="102" height="125" rx="12" /><rect x="542" y="78" width="102" height="125" rx="12" /></g><g font-size="15" font-weight="700" fill="#5d4037"><text x="129" y="115">Cards</text><text x="245" y="115">Build</text><text x="361" y="115">Animals</text><text x="477" y="115">Association</text><text x="593" y="115">Sponsors</text></g><g font-size="12" fill="#735a4b"><text x="129" y="143">standard</text><text x="245" y="143">alternative</text><text x="361" y="143">alternative</text><text x="477" y="143">standard</text><text x="593" y="143">standard</text></g><g fill="#79561a" font-size="20" font-weight="700"><text x="129" y="181">1–5</text><text x="245" y="181">1–5</text><text x="361" y="181">1–5</text><text x="477" y="181">1–5</text><text x="593" y="181">1–5</text></g></g>
 
     </g>
     <path d="M26 279L694 279" fill="none" stroke="#d7c6ac" stroke-width="1" stroke-linecap="round"/>
-    <text x="27" y="303" fill="#5d4037" font-size="18">A player uses one consistent alternative action-card set; the strength</text>
-    <text x="27" y="327" fill="#5d4037" font-size="18">cycle is unchanged</text>
+    <text x="27" y="303" fill="#5d4037" font-size="18">Two alternate actions and three standard actions</text>
+    <text x="27" y="327" fill="#5d4037" font-size="18">The strength cycle is unchanged</text>
   </g>
 </svg>

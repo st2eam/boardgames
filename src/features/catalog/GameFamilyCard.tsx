@@ -3,10 +3,11 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import type { GameSummary } from "@/types/game";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { GameCard } from "./GameCard";
 import { GameCover } from "./GameCover";
 import type { CatalogCover } from "@/lib/content/catalogCovers";
-import { categoryGradients, difficultyColors, variantBadge } from "@/lib/constants";
+import { categoryGradients, variantBadge } from "@/lib/constants";
 import type { SortMode } from "./useCatalogFilters";
 
 function TruncatedName({ name }: { name: string }) {
@@ -44,8 +45,6 @@ interface Props {
 
 export function GameFamilyCard({ games, sortMode, covers, priorityCover }: Props) {
   const locale = useLocale();
-  const t = useTranslations("game");
-  const categoryNames = useTranslations("home.categoryNames");
   const [expanded, setExpanded] = useState(false);
 
   const sorted = [...games].sort(
@@ -55,12 +54,9 @@ export function GameFamilyCard({ games, sortMode, covers, priorityCover }: Props
   const variants = sorted.slice(1);
   const gradient =
     categoryGradients[base.category] ?? "from-stone-400 to-stone-500";
-  const baseName = base.name[locale as "en" | "zh"] ?? base.name.en;
-
-  const showRank = sortMode === "bggRank" && base.bggRank != null;
 
   return (
-    <div className="group/family relative">
+    <div className="group/family relative flex flex-1 flex-col">
       {/* Stacked background layers for unexpanded state */}
       {!expanded && variants.length > 0 && (
         <>
@@ -78,78 +74,8 @@ export function GameFamilyCard({ games, sortMode, covers, priorityCover }: Props
       )}
 
       {/* Base game card */}
-      <div className="relative">
-        <Link
-          href={`/${locale}/games/${base.slug}/`}
-          className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-card-hover hover:border-amber-300/60"
-        >
-          <GameCover
-            cover={covers[base.slug]}
-            priority={priorityCover}
-            sizes={base.category === "board"
-              ? "(min-width: 1024px) 480px, 100vw"
-              : "(min-width: 1024px) 240px, (min-width: 640px) 50vw, 100vw"}
-            gradient={gradient}
-            className={base.category === "card" ? "min-h-56" : "h-28 sm:h-32"}
-          >
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent p-4 pt-16">
-              <h3 className="font-heading text-lg font-bold leading-tight text-white">
-                {baseName}
-              </h3>
-              <p className="mt-0.5 text-xs text-white">
-                {base.players} &middot; {base.duration}
-              </p>
-            </div>
-            <div className="absolute top-3 left-3 flex gap-1.5">
-              <span className="rounded-full bg-primary-dark px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
-                {categoryNames(base.category)}
-              </span>
-              {showRank && (
-                <span className="rounded-full bg-accent-light px-2 py-0.5 text-[10px] font-bold text-primary-dark">
-                  #{base.bggRank}
-                </span>
-              )}
-            </div>
-          </GameCover>
-
-          <div className="flex items-center gap-2 px-4 py-2.5">
-            <div className="min-w-0 flex-1 flex flex-wrap gap-1">
-              {base.hasPlay && (
-                <span className="rounded-md bg-accent-light px-1.5 py-0.5 text-[10px] font-medium text-accent-dark">
-                  {t("playNow")}
-                </span>
-              )}
-              {base.hasScore && (
-                <span className="rounded-md bg-accent-light px-1.5 py-0.5 text-[10px] font-medium text-accent-dark">
-                  {t("scoreTracker")}
-                </span>
-              )}
-              {base.hasTrainer && (
-                <span className="rounded-md bg-accent-light px-1.5 py-0.5 text-[10px] font-medium text-accent-dark">
-                  {base.trainerType === "blackjack-basic-strategy" ? t("strategyTrainer") : base.trainerType === "texas-holdem-preflop" ? t("preflopTrainer") : base.trainerType === "go-tsumego" ? t("tsumegoTrainer") : t("tenpaiTrainer")}
-                </span>
-              )}
-              {base.hasCalculator && (
-                <span className="rounded-md bg-accent-light px-1.5 py-0.5 text-[10px] font-medium text-accent-dark">
-                  {t("scoreCalculator")}
-                </span>
-              )}
-              {base.tags
-                .filter((tag) => tag !== t("playNow"))
-                .map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md bg-stone-100 px-1.5 py-0.5 text-[10px] font-medium text-stone-500"
-                  >
-                    {tag}
-                  </span>
-                ))}
-            </div>
-            <span
-              className={`h-2 w-2 shrink-0 rounded-full ${difficultyColors[base.difficulty]}`}
-            />
-          </div>
-        </Link>
+      <div className="relative flex flex-1 flex-col">
+        <GameCard game={base} sortMode={sortMode} cover={covers[base.slug]} priorityCover={priorityCover} />
 
         {/* Family count badge */}
         {variants.length > 0 && (
@@ -160,7 +86,7 @@ export function GameFamilyCard({ games, sortMode, covers, priorityCover }: Props
             }}
             aria-expanded={expanded}
             aria-label={expanded ? "Collapse variants" : "Show variants"}
-            className={`absolute -top-2 -right-2 z-10 flex cursor-pointer items-center gap-1 rounded-full border-2 border-white px-2.5 py-1 text-[11px] font-bold shadow-md transition-all hover:scale-105 ${
+            className={`absolute -top-2 -right-2 z-10 flex cursor-pointer items-center gap-1 rounded-full border-2 border-white px-2.5 py-1 text-[11px] font-bold shadow-md transition-all hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               expanded
                 ? "bg-primary text-white"
                 : "bg-violet-500 text-white"

@@ -51,6 +51,10 @@ export async function TutorialReader({ locale, gameName, markdown, coverSrc, ran
   const t = await getTranslations({ locale, namespace: "game" });
   const [firstLesson] = extractToc(markdown);
   const { entries } = splitTutorial(markdown, "tab");
+  const aliases = Object.fromEntries(
+    Array.from(markdown.matchAll(/^<!-- tutorial-alias: ([a-z0-9-]+) -> ([a-z0-9-]+) -->\r?$/gm),
+      ([, from, to]) => [from, to]),
+  );
   const groups: TutorialGroup[] = entries.map((entry) => {
     const { intro, entries: levels } = splitTutorial(entry.markdown, "level");
     return {
@@ -139,6 +143,7 @@ export async function TutorialReader({ locale, gameName, markdown, coverSrc, ran
         <TutorialTabs
           locale={locale}
           groups={groups}
+          aliases={aliases}
           groupLabel={locale === "zh" ? "进阶教程分组" : "Tutorial sections"}
           levelLabel={locale === "zh" ? "课程级别" : "Course levels"}
         />

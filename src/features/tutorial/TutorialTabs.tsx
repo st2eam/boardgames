@@ -110,13 +110,15 @@ function TabBar({ entries, label, activeId, onSelect, compact = false }: {
   );
 }
 
-export function TutorialTabs({ locale, groups, groupLabel, levelLabel }: {
+export function TutorialTabs({ locale, groups, aliases, groupLabel, levelLabel }: {
   locale: RankingLocale;
   groups: TutorialGroup[];
+  aliases: Record<string, string>;
   groupLabel: string;
   levelLabel: string;
 }) {
-  const hash = useSyncExternalStore<string | null>(subscribeToHash, currentHash, () => null);
+  const fragment = useSyncExternalStore<string | null>(subscribeToHash, currentHash, () => null);
+  const hash = fragment && Object.hasOwn(aliases, fragment) ? aliases[fragment] : fragment;
   const ready = hash !== null;
   const top = useRef<HTMLDivElement>(null);
   const lessonToFocus = useRef<string | null>(null);

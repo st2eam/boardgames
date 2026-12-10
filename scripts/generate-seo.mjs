@@ -1,5 +1,5 @@
 /**
- * Post-build: write sitemap.xml + robots.txt into out/ for GitHub Pages.
+ * Generate local SEO files and include them in the static export.
  */
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { join } from "path";
@@ -8,6 +8,7 @@ import { fileURLToPath } from "url";
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const ROOT = join(__dirname, "..");
 const OUT = join(ROOT, "out");
+const PUBLIC = join(ROOT, "public");
 const CONTENT = join(ROOT, "content", "games");
 
 const SITE_ORIGIN = "https://st2eam.github.io";
@@ -40,7 +41,8 @@ function urlEntry(loc, { changefreq = "weekly", priority = "0.7" } = {}) {
 }
 
 function main() {
-  if (!existsSync(OUT)) {
+  const publicOnly = process.argv.includes("--public-only");
+  if (!publicOnly && !existsSync(OUT)) {
     console.warn("generate-seo: out/ missing, skip");
     return;
   }
@@ -96,15 +98,13 @@ Allow: /
 Sitemap: ${SITE_URL}/sitemap.xml
 `;
 
-  writeFileSync(join(OUT, "sitemap.xml"), sitemap);
-  writeFileSync(join(OUT, "robots.txt"), robots);
-
-  // Also keep copies in public/ for local preview consistency
-  writeFileSync(join(ROOT, "public", "sitemap.xml"), sitemap);
-  writeFileSync(join(ROOT, "public", "robots.txt"), robots);
+  for (const directory of publicOnly ? [PUBLIC] : [OUT, PUBLIC]) {
+    writeFileSync(join(directory, "sitemap.xml"), sitemap);
+    writeFileSync(join(directory, "robots.txt"), robots);
+  }
 
   console.log(
-    `✓ SEO: sitemap.xml (${urls.length} URLs) + robots.txt → out/ & public/`
+    `✓ SEO: sitemap.xml (${urls.length} URLs) + robots.txt → ${publicOnly ? "public/" : "out/ & public/"}`
   );
 }
 

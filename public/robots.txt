@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://st2eam.github.io/boardgames/sitemap.xml

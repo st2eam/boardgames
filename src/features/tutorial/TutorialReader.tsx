@@ -82,7 +82,17 @@ export async function TutorialReader({ locale, gameName, markdown, coverSrc, ran
             return {
               id: heading.id,
               title: heading.text,
-              body: <MarkdownRenderer content={stripRuleDocumentMarkers(content)} tocContent={content} />,
+              body: (
+                <div className="
+                  [&>h4]:mt-0 [&>h4]:mb-4 [&>h4]:scroll-mt-36 [&>h4]:text-3xl/tight [&>h4]:font-bold [&>h4]:text-balance [&>h4]:text-primary-dark
+                  sm:[&>h4]:text-4xl/tight lg:[&>h4]:scroll-mt-40
+                  [&>h5]:mt-8 [&>h5]:mb-2 [&>h5]:text-xl/snug [&>h5]:font-bold [&>h5]:text-balance [&>h5]:text-primary-dark
+                  sm:[&>h5]:mt-10 sm:[&>h5]:text-2xl/snug [&>h5_strong]:[font-weight:inherit] [&>h5_strong]:text-inherit
+                  [&_p]:mb-4 [&_p]:leading-[1.8]
+                ">
+                  <MarkdownRenderer content={stripRuleDocumentMarkers(content)} tocContent={content} />
+                </div>
+              ),
             };
           }),
         };

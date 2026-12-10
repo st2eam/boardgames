@@ -40,10 +40,10 @@ export default async function RankingsPage({ params }: Props) {
   const copy = rankingCopy[locale];
 
   return (
-    <div lang={locale} className="mx-auto w-full max-w-7xl px-4 pb-12 pt-5 sm:px-8 sm:pt-8">
+    <div lang={locale} className="shelf-page max-w-7xl">
       <Link
         href={`/${locale}/games/${slug}/tutorial/`}
-        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline"
+        className="shelf-link"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-4">
           <path d="M19 12H5m6-6-6 6 6 6" />

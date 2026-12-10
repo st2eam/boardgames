@@ -14,7 +14,7 @@ export function ScoreResult({ result, isDealer, locale }: Props) {
 
   if (!result || result.han === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-border bg-surface/50 p-6 text-center text-sm text-muted-foreground">
+      <div className="shelf-panel border-dashed p-6 text-center text-sm text-muted-foreground">
         {locale === "zh" ? "请选择至少一个役种" : "Select at least one yaku to calculate"}
       </div>
     );
@@ -23,7 +23,7 @@ export function ScoreResult({ result, isDealer, locale }: Props) {
   const levelName = LEVEL_NAMES[result.level as keyof typeof LEVEL_NAMES];
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-4 space-y-4">
+    <div className="shelf-panel space-y-4 p-4 tabular-nums">
       {/* Summary */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">

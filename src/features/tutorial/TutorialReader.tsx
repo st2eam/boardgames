@@ -37,7 +37,7 @@ function TutorialContent({ markdown, tabbed = false }: {
       <div className="lg:hidden">
         <RulesToc content={markdown} variant="mobile" />
       </div>
-      <article className={`min-w-0 max-w-[70ch] rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8 [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:border-t [&_h2]:border-border [&_h2]:pt-6 [&_h2]:text-2xl [&_h2:first-child]:mt-0 [&_h2:first-child]:border-0 [&_h2:first-child]:pt-0 [&_p]:mb-4 [&_p]:leading-[1.8] ${tabbed ? "[&_h2]:scroll-mt-32 [&_h3]:scroll-mt-32" : ""}`}>
+      <article className={`shelf-panel min-w-0 max-w-[70ch] px-5 py-6 sm:px-8 sm:py-8 [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:border-t [&_h2]:border-border [&_h2]:pt-6 [&_h2]:text-2xl [&_h2:first-child]:mt-0 [&_h2:first-child]:border-0 [&_h2:first-child]:pt-0 [&_p]:mb-4 [&_p]:leading-[1.8] ${tabbed ? "[&_h2]:scroll-mt-32 [&_h3]:scroll-mt-32" : ""}`}>
         <MarkdownRenderer content={stripRuleDocumentMarkers(markdown)} tocContent={markdown} />
       </article>
       <div className={`hidden lg:block ${tabbed ? "[&_aside>div]:top-32 [&_aside>div]:max-h-[calc(100vh-9rem)]" : ""}`}>
@@ -101,7 +101,7 @@ export async function TutorialReader({ locale, gameName, markdown, coverSrc, ran
   });
 
   return (
-    <div lang={locale} className="mx-auto w-full max-w-5xl px-4 pb-12 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+    <div lang={locale} className="shelf-page max-w-5xl">
       <nav aria-label={t("tutorialGameRules")} className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-0.5">
         {games.map((game) => (
           <Link

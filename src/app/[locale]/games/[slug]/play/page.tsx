@@ -58,7 +58,7 @@ export default async function PlayPage({ params }: Props) {
   // Go: full width + minimal chrome so the board can dominate.
   return (
     <div
-      className={`mx-auto flex h-[calc(100dvh-3.75rem)] w-full flex-col overflow-hidden ${
+      className={`mx-auto flex h-[calc(100dvh-var(--shelf-header-height))] w-full flex-col overflow-hidden ${
         isGo
           ? "max-w-none px-0 py-0"
           : "max-w-6xl px-1.5 py-1 sm:px-6 sm:py-2 lg:px-8"
@@ -67,7 +67,7 @@ export default async function PlayPage({ params }: Props) {
       <div className={`shrink-0 ${isGo ? "px-2 py-0.5" : "mb-1 sm:mb-2"}`}>
         <Link
           href={`/${locale}/games/${slug}/`}
-          className={`inline-flex items-center gap-1.5 text-accent transition-colors hover:text-accent/80 ${
+          className={`shelf-link min-h-6 ${
             isGo ? "text-xs" : "text-sm"
           }`}
         >
@@ -91,7 +91,9 @@ export default async function PlayPage({ params }: Props) {
       <div className="min-h-0 flex-1 overflow-hidden">
         <Suspense
           fallback={
-            <p className="text-sm text-stone-500">Loading…</p>
+            <p role="status" className="shelf-panel p-4 text-sm text-muted-foreground">
+              {locale === "zh" ? "正在加载游戏…" : "Loading game…"}
+            </p>
           }
         >
           <PlayPageClient

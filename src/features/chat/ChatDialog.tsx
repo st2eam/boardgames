@@ -8,6 +8,7 @@ import { useRef, useState, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useModalDialog } from "@/shared/ui/useModalDialog";
 import { motion, useReducedMotion } from "motion/react";
+import { shelfFade, shelfInstant, shelfPanel } from "@/shared/ui/shelf-motion";
 
 interface Props {
   title?: string;
@@ -34,12 +35,12 @@ function IconButton({
         ref={buttonRef}
         type="button"
         onClick={onClick}
-        className={`cursor-pointer rounded-lg p-1.5 text-stone-400 hover:bg-stone-100 hover:text-stone-600 transition-colors ${className}`}
+        className={`shelf-icon-button border-transparent bg-transparent text-primary ${className}`}
         aria-label={tooltip}
       >
         {children}
       </button>
-      <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-1.5 -translate-x-1/2 opacity-0 transition-opacity group-hover/tip:opacity-100">
+      <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-1.5 -translate-x-1/2 opacity-0 transition-opacity group-hover/tip:opacity-100 group-focus-within/tip:opacity-100">
         <div className="whitespace-nowrap rounded-lg bg-stone-800 px-2.5 py-1.5 text-[11px] font-medium text-white shadow-lg">
           {tooltip}
           <div className="absolute bottom-full left-1/2 -translate-x-1/2 border-4 border-transparent border-b-stone-800" />
@@ -70,7 +71,7 @@ function ClearConfirmDialog({
         event.stopPropagation();
         onCancel();
       }}
-      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-white p-6 text-center text-primary-dark shadow-dialog backdrop:bg-stone-900/45"
+      className="shelf-overlay fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm p-6 text-center text-primary-dark backdrop:bg-stone-900/45"
     >
       <div className="mb-4 flex justify-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50">
@@ -180,17 +181,17 @@ export function ChatDialog({ title, isExpanded = false, onToggleExpand }: Props)
       }}
       initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: reduceMotion ? 0 : 0.2 }}
+      transition={reduceMotion ? shelfInstant : { y: shelfPanel, opacity: shelfFade }}
       className={`fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden bg-white p-0 text-primary-dark backdrop:bg-stone-900/20 open:flex open:flex-col ${
         isExpanded
           ? ""
-          : "sm:inset-auto sm:right-4 sm:bottom-4 sm:h-[min(520px,calc(100dvh-2rem))] sm:max-w-[400px] sm:rounded-2xl sm:border sm:border-border sm:shadow-dialog"
+          : "sm:inset-auto sm:right-4 sm:bottom-4 sm:h-[min(520px,calc(100dvh-2rem))] sm:max-w-[400px] sm:rounded-dialog sm:border sm:border-border sm:shadow-dialog"
       }`}
     >
       {/* Header */}
-      <div className="flex shrink-0 items-center justify-between border-b border-stone-100 bg-gradient-to-b from-stone-50/80 to-white px-4 py-3.5">
+      <div className="flex shrink-0 items-center justify-between border-b border-border bg-inset px-3 py-2">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${isGameMode ? "bg-accent/10" : "bg-violet-500/10"}`}>
+          <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${isGameMode ? "bg-accent-light" : "bg-primary-light"}`}>
             {isGameMode ? (
               <svg
                 className="h-4 w-4 text-accent"
@@ -207,7 +208,7 @@ export function ChatDialog({ title, isExpanded = false, onToggleExpand }: Props)
               </svg>
             ) : (
               <svg
-                className="h-4 w-4 text-violet-500"
+                className="h-4 w-4 text-primary"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"

@@ -63,7 +63,7 @@ export function GameCard({ game, sortMode, cover, priorityCover }: Props) {
     return (
       <Link
         href={`/${locale}/games/${game.slug}/`}
-        className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-card-hover hover:border-amber-300/60 active:translate-y-0"
+        className="group relative flex flex-col overflow-hidden shelf-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shelf-card-link"
       >
         {/* Cover area */}
         <GameCover cover={cover} priority={priorityCover} sizes="(min-width: 1024px) 240px, (min-width: 640px) 50vw, 100vw" gradient={gradient} className="h-64">
@@ -109,7 +109,7 @@ export function GameCard({ game, sortMode, cover, priorityCover }: Props) {
     return (
       <Link
         href={`/${locale}/games/${game.slug}/`}
-        className="group relative flex overflow-hidden rounded-2xl border border-border bg-white shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-card-hover hover:border-amber-300/60 active:translate-y-0"
+        className="group relative flex overflow-hidden shelf-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shelf-card-link"
       >
         {/* Cover — left side */}
         <GameCover cover={cover} priority={priorityCover} sizes="(min-width: 640px) 224px, 160px" gradient={gradient} className="w-[42%] shrink-0 lg:w-[49%]">
@@ -165,7 +165,7 @@ export function GameCard({ game, sortMode, cover, priorityCover }: Props) {
   return (
     <Link
       href={`/${locale}/games/${game.slug}/`}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-card-hover hover:border-amber-300/60 active:translate-y-0"
+      className="group relative flex flex-col overflow-hidden shelf-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shelf-card-link"
     >
       {/* Cover image area */}
       <GameCover cover={cover} priority={priorityCover} sizes="(min-width: 1024px) 240px, (min-width: 640px) 50vw, 100vw" gradient={gradient} className="h-28 sm:h-32">

@@ -2,7 +2,8 @@
 
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import { shelfIndicator, shelfInstant } from "@/shared/ui/shelf-motion";
 import type { SortMode } from "./useCatalogFilters";
 import { PlayerCountSlider } from "./PlayerCountSlider";
 import { SearchableSelect } from "./SearchableSelect";
@@ -78,6 +79,8 @@ export function Sidebar({
     [selectedTags, familyTags, playTag]
   );
 
+  const reduceMotion = useReducedMotion();
+
   return (
     <aside className="flex shrink-0 flex-col gap-6 lg:w-60">
       {/* Site identity */}
@@ -149,7 +152,7 @@ export function Sidebar({
                 <motion.span
                   layoutId="sortActiveIndicator"
                   className="absolute inset-0 rounded-md bg-primary"
-                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  transition={reduceMotion ? shelfInstant : shelfIndicator}
                 />
               )}
               <span className="relative z-10">{label}</span>
@@ -177,7 +180,7 @@ export function Sidebar({
               <motion.span
                 layoutId="categoryActiveIndicator"
                 className="absolute inset-0 rounded-lg bg-primary"
-                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                transition={reduceMotion ? shelfInstant : shelfIndicator}
               />
             )}
             <span className="relative z-10">{t("allGames")}</span>
@@ -199,7 +202,7 @@ export function Sidebar({
                 <motion.span
                   layoutId="categoryActiveIndicator"
                   className="absolute inset-0 rounded-lg bg-primary"
-                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  transition={reduceMotion ? shelfInstant : shelfIndicator}
                 />
               )}
               <span className="relative z-10">{t(`categoryNames.${cat}`)}</span>

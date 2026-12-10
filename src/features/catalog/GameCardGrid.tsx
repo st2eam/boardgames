@@ -284,7 +284,7 @@ export function GameCardGrid({ games, covers }: Props) {
           <button
             aria-pressed={selectedCategory === null}
             onClick={() => setSelectedCategory(null)}
-            className={`cursor-pointer shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-all focus:outline-none focus:ring-2 focus:ring-accent/50 ${
+            className={`cursor-pointer shrink-0 rounded-full px-3 py-1.5 min-h-11 text-xs font-medium transition-colors duration-150 ease-shelf focus:outline-none focus:ring-2 focus:ring-accent/50 ${
               selectedCategory === null
                 ? "bg-primary text-white"
                 : "bg-stone-100 text-stone-600 hover:bg-amber-50"
@@ -299,7 +299,7 @@ export function GameCardGrid({ games, covers }: Props) {
               onClick={() =>
                 setSelectedCategory(selectedCategory === cat ? null : cat)
               }
-              className={`cursor-pointer shrink-0 rounded-full px-3 py-1.5 text-xs font-medium capitalize transition-all focus:outline-none focus:ring-2 focus:ring-accent/50 ${
+              className={`cursor-pointer shrink-0 rounded-full px-3 py-1.5 min-h-11 text-xs font-medium capitalize transition-colors duration-150 ease-shelf focus:outline-none focus:ring-2 focus:ring-accent/50 ${
                 selectedCategory === cat
                   ? "bg-primary text-white"
                   : "bg-stone-100 text-stone-600 hover:bg-amber-50"
@@ -312,7 +312,7 @@ export function GameCardGrid({ games, covers }: Props) {
           <div className="ml-auto flex shrink-0 items-center gap-1">
             <button
               onClick={() => setSortMode("english")}
-              className={`cursor-pointer shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all ${
+              className={`cursor-pointer shrink-0 rounded-full px-2.5 py-1 min-h-11 text-[11px] font-medium transition-colors duration-150 ease-shelf ${
                 sortMode === "english"
                   ? "bg-primary text-white"
                   : "bg-stone-100 text-stone-500 hover:bg-amber-50"
@@ -322,7 +322,7 @@ export function GameCardGrid({ games, covers }: Props) {
             </button>
             <button
               onClick={() => setSortMode("chinese")}
-              className={`cursor-pointer shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all ${
+              className={`cursor-pointer shrink-0 rounded-full px-2.5 py-1 min-h-11 text-[11px] font-medium transition-colors duration-150 ease-shelf ${
                 sortMode === "chinese"
                   ? "bg-primary text-white"
                   : "bg-stone-100 text-stone-500 hover:bg-amber-50"
@@ -332,7 +332,7 @@ export function GameCardGrid({ games, covers }: Props) {
             </button>
             <button
               onClick={() => setSortMode("bggRank")}
-              className={`cursor-pointer shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all ${
+              className={`cursor-pointer shrink-0 rounded-full px-2.5 py-1 min-h-11 text-[11px] font-medium transition-colors duration-150 ease-shelf ${
                 sortMode === "bggRank"
                   ? "bg-primary text-white"
                   : "bg-stone-100 text-stone-500 hover:bg-amber-50"
@@ -478,7 +478,7 @@ export function GameCardGrid({ games, covers }: Props) {
             })}
           </CatalogMasonry>
         ) : (
-          <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-border bg-white/60 px-6 py-16 text-center">
+          <div className="flex flex-col items-center gap-4 shelf-panel border-dashed px-6 py-16 text-center">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-accent">
               <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
@@ -518,7 +518,7 @@ export function GameCardGrid({ games, covers }: Props) {
             )}
             <button
               onClick={clearFilters}
-              className="cursor-pointer rounded-xl bg-accent-dark px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-primary"
+              className="shelf-button shelf-button-primary"
             >
               {t("clearFilters")}
             </button>

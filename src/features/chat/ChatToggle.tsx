@@ -56,7 +56,7 @@ export function ChatToggle({ scope, locale }: Props) {
           if (isOpen) closeChat();
           else setIsOpen(true);
         }}
-        className="fixed right-4 bottom-4 z-40 flex size-14 cursor-pointer items-center justify-center rounded-2xl bg-primary text-white shadow-dialog transition-colors hover:bg-primary-dark"
+        className="shelf-icon-button shelf-button-primary fixed right-4 bottom-4 z-40 size-14 shadow-dialog"
         aria-label={t("open")}
         aria-haspopup="dialog"
         aria-expanded={isOpen}

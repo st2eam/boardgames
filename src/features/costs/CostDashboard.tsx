@@ -277,7 +277,7 @@ export function CostDashboard({
       {categoryData.length > 0 && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
           <StaggerChild index={4} className="lg:col-span-3">
-            <section className="h-full rounded-2xl border border-border bg-white p-6 transition-shadow duration-300 hover:shadow-card-hover">
+            <section className="h-full shelf-panel p-5 sm:p-6">
               <h2 className="font-heading text-lg font-semibold text-primary">
                 {locale === "zh" ? "钱花在哪" : "Where the money went"}
               </h2>
@@ -351,7 +351,7 @@ export function CostDashboard({
 
       {monthlySpending.length > 0 && (
         <StaggerChild index={6}>
-          <section className="rounded-2xl border border-border bg-white p-6 transition-shadow duration-300 hover:shadow-card-hover">
+          <section className="shelf-panel p-5 sm:p-6">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
               <div>
                 <h2 className="font-heading text-lg font-semibold text-primary">
@@ -412,7 +412,7 @@ export function CostDashboard({
 
       {topGames.length > 0 && (
         <StaggerChild index={7}>
-          <section className="rounded-2xl border border-border bg-white p-6 transition-shadow duration-300 hover:shadow-card-hover">
+          <section className="shelf-panel p-5 sm:p-6">
             <h2 className="font-heading text-lg font-semibold text-primary">
               {locale === "zh" ? "最贵的几款" : "Most expensive games"}
             </h2>
@@ -442,7 +442,7 @@ export function CostDashboard({
 
       {/* Detailed List */}
       <StaggerChild index={6}>
-        <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-card">
+        <div className="shelf-panel overflow-hidden">
           <div className="border-b border-border bg-linear-to-r from-primary-light/40 to-transparent px-6 py-5">
             <h2 className="font-heading text-lg font-semibold text-primary">
               {t("detailedList")}
@@ -463,7 +463,7 @@ export function CostDashboard({
               <p className="text-sm text-primary/50">{t("noData")}</p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="shelf-table-scroll" role="region" aria-label={t("detailedList")} tabIndex={0}>
               <table className="w-full">
                 <thead>
                   <tr className="text-left text-xs font-medium uppercase tracking-wider text-primary/40">

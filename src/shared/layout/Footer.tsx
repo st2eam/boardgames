@@ -10,7 +10,7 @@ export function Footer() {
   if (/\/games\/[^/]+\/play\/?$/.test(pathname)) return null;
 
   return (
-    <footer className="border-t border-border bg-primary-light/30">
+    <footer className="border-t border-border bg-inset">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-6 text-center sm:flex-row sm:justify-between sm:px-6 lg:px-8">
         <p className="text-sm font-medium text-stone-500">
           {t("home.title")}
@@ -20,7 +20,7 @@ export function Footer() {
             href="https://github.com/st2eam/boardgames"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-stone-500 hover:text-primary transition-colors"
+            className="shelf-link"
           >
             GitHub
           </a>

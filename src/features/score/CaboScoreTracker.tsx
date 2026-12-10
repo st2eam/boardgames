@@ -181,13 +181,13 @@ export function CaboScoreTracker({ locale }: Props) {
                 prev.map((pl, idx) => (idx === i ? { ...pl, name: e.target.value } : pl))
               )
             }
-            className="min-w-0 rounded-lg border border-stone-200 bg-white px-1.5 py-1.5 text-center text-sm font-medium text-stone-700 focus:border-accent focus:outline-none"
+            className="min-w-0 shelf-field px-1.5 py-1.5 text-center text-sm font-medium text-stone-700 focus:border-accent focus:outline-none"
           />
         ))}
       </div>
 
       {/* Score table */}
-      <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+      <div className="shelf-panel shelf-table-scroll" role="region" aria-label={zh ? "计分表" : "Score table"} tabIndex={0}>
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-stone-100 bg-stone-50">
@@ -323,7 +323,7 @@ export function CaboScoreTracker({ locale }: Props) {
           )}
           <button
             onClick={addRound}
-            className="w-full rounded-lg bg-accent-dark px-4 py-2 text-sm font-medium text-white hover:bg-primary transition-colors"
+            className="w-full shelf-button shelf-button-primary"
           >
             {zh ? "确认回合" : "Confirm Round"}
           </button>

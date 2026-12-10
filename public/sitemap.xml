@@ -561,6 +561,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://st2eam.github.io/boardgames/zh/games/catan/tutorial/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://st2eam.github.io/boardgames/zh/games/catan-china-map/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

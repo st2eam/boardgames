@@ -18,7 +18,7 @@ function loadJson(filePath) {
 
 function loadMd(filePath) {
   if (fs.existsSync(filePath)) {
-    return fs.readFileSync(filePath, "utf-8");
+    return fs.readFileSync(filePath, "utf-8").replace(/\r\n/g, "\n");
   }
   return null;
 }
@@ -33,15 +33,8 @@ function stripGuideMarkers(markdown) {
     .replace(/^\s*<!--\s*rule-details\s*-->\s*(?:\r?\n|$)/gim, "");
 }
 
-function preserveRuleNewlines(markdown, previous) {
-  if (!previous) return markdown;
-  const newline = previous.includes("\r\n") ? "\r\n" : "\n";
-  return markdown.replace(/\r\n|\n/g, newline);
-}
-
 async function main() {
   validateGameContent();
-  fs.mkdirSync(PUBLIC, { recursive: true });
   fs.mkdirSync(path.join(PUBLIC, "rules"), { recursive: true });
 
   const index = loadJson(path.join(CONTENT, "index.json"));
@@ -53,14 +46,10 @@ async function main() {
 
     const rulesByLocale = {};
     const rulesFile = path.join(PUBLIC, "rules", `${slug}.json`);
-    const previousRules = fs.existsSync(rulesFile) ? loadJson(rulesFile) : null;
     for (const locale of locales) {
       const rules = loadMd(path.join(CONTENT, slug, locale, "rules.md"));
       if (rules) {
-        rulesByLocale[locale] = preserveRuleNewlines(
-          stripGuideMarkers(rules),
-          previousRules?.[locale]
-        );
+        rulesByLocale[locale] = stripGuideMarkers(rules);
       }
     }
 

@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "npm run prebuild",
     "dev": "next dev",
-    "prebuild": "node scripts/generate-game-data.mjs",
+    "prebuild": "node scripts/generate-game-data.mjs && node scripts/generate-seo.mjs --public-only",
     "build": "next build",
     "build:cached": "node scripts/build-cached.mjs",
     "postbuild": "node scripts/generate-sw-precache.mjs && node scripts/generate-seo.mjs",

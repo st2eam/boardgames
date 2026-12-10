@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito, Noto_Sans_SC } from "next/font/google";
-import { SITE_NAME, SITE_URL, getDefaultOgImage } from "@/lib/seo";
+import { BASE_PATH, SITE_NAME, SITE_URL, getDefaultOgImage } from "@/lib/seo";
 import "./globals.css";
 import type { ReactNode } from "react";
 
@@ -36,8 +36,11 @@ export const metadata: Metadata = {
   description:
     "Bilingual board game rules reference — interactive rules, score trackers, trainers, and AI Q&A.",
   applicationName: SITE_NAME,
-  manifest: "/boardgames/manifest.json",
-  icons: { apple: "/boardgames/icons/icon-180.png" },
+  manifest: `${BASE_PATH}/manifest.json`,
+  icons: {
+    icon: { url: `${BASE_PATH}/icons/icon-192.png`, type: "image/png", sizes: "192x192" },
+    apple: `${BASE_PATH}/icons/icon-180.png`,
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

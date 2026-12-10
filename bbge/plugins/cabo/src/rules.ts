@@ -4,7 +4,6 @@ import {
   abilityKind,
   buildCaboDeck,
   sumSlots,
-  type CaboCard,
 } from "./cards";
 import type {
   CaboAction,

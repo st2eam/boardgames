@@ -7,7 +7,7 @@ description: Build UI for The Game Shelf using existing Tailwind tokens. Use whe
 
 Read [`docs/decisions/ADR-002-keep-tailwind-not-antd.md`](../../../docs/decisions/ADR-002-keep-tailwind-not-antd.md). Tokens live in `src/app/globals.css`.
 
-Visual skills (`design-taste-frontend`, etc.) are **references**. Conflict → this design system wins.
+Use [Impeccable](../impeccable/SKILL.md) for visual review and this design system for project UI.
 
 ## Tokens
 

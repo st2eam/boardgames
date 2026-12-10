@@ -385,7 +385,7 @@ Notification
 
 - Colors/spacing via theme CSS variables (`--bbge-primary`, …)
 - Strings via `metadata.i18n` or Runtime `t(key)` — **no hardcoded player-facing copy** in components when avoidable
-- When building UI, follow companion skills (`ui-ux-pro-max`, etc.) per [SKILL.md](SKILL.md)
+- For table and lobby UI, follow the companion skills listed in [SKILL.md](SKILL.md).
 
 ### 8.4 Dispatch rules
 

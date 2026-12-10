@@ -19,9 +19,8 @@ no-JavaScript fallback.
 
 ## Read before changing code
 
-1. Read [`docs/architecture.md`](../../../docs/architecture.md),
-   [`docs/rules-guide-system.md`](../../../docs/rules-guide-system.md), and
-   [`docs/rule-writing-style.md`](../../../docs/rule-writing-style.md).
+1. Read [`docs/architecture.md`](../../../docs/architecture.md) and
+   [`docs/rules-guide-system.md`](../../../docs/rules-guide-system.md).
 2. Read [`../page-development/SKILL.md`](../page-development/SKILL.md),
    [`../component-development/SKILL.md`](../component-development/SKILL.md),
    and [`../testing/SKILL.md`](../testing/SKILL.md) when code or UI changes are

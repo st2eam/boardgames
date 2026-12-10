@@ -37,8 +37,8 @@ and follow UI skills (do not invent a parallel design system):
 
 | Skill | When |
 |-------|------|
-| `.agents/skills/ui-ux-pro-max/SKILL.md` | Plan/build/review UI: palette, type, layout, components |
-| `.agents/skills/design-taste-frontend/SKILL.md` | Anti-slop landing/lobby polish |
+| [Component development](../component-development/SKILL.md) | Project palette, typography, layout, and components |
+| [Impeccable](../impeccable/SKILL.md) | Visual design and review for tables and lobbies |
 | `.agents/skills/frontend-design/SKILL.md` or user `frontend-design` | Distinctive production UI |
 | Project tokens | Prefer existing Game Shelf tokens (`primary` / `accent` / `surface`) when embedding in this repo |
 

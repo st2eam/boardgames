@@ -34,26 +34,14 @@
 
 ## Build
 
-```
-content/games ──► GameRepository / GameFactory ──► app/[locale] ──► features
-       │
-       └──► prebuild (generate-game-data) ──► public/data ──► client fetch
-```
-
-| Hook | Script | 产物 |
-|------|--------|------|
-| `prebuild` | `generate-game-data.mjs` | `games-meta.json`、`rules/<slug>.json`、`cover-manifest.json` |
-| `build` | `next build` | `out/` |
-| `postbuild` | `generate-sw-precache.mjs`、`generate-seo.mjs` | SW precache、sitemap |
-
-源码分层：页面 `src/app/[locale]/`（Server Components），UI `src/features/`，布局 `src/shared/layout/`。
+开发和生产构建都会从 `content/games/` 生成规则数据、封面清单和 SEO 文件。生产构建将静态站点导出到 `out/`。开发时可以用 `npm run build:cached` 复用匹配的导出。构建细节见 [架构文档](docs/architecture.md#build-pipeline)。
 
 ## Local
 
 Node.js >= 22。
 
 ```bash
-npm install
+npm ci
 npm run dev     # Turbopack
 npm run build   # 静态导出到 out/
 ```
@@ -83,8 +71,7 @@ npm run preview:lan
 |------|------|
 | [`docs/architecture.md`](docs/architecture.md) | 分层、双平面、红线 |
 | [`docs/development-guide.md`](docs/development-guide.md) | 改动方式 |
-| [`docs/rules-guide-system.md`](docs/rules-guide-system.md) | 单 Markdown 交互规则协议 |
-| [`docs/rule-writing-style.md`](docs/rule-writing-style.md) | 双语规则与交互标记写法 |
+| [`docs/rules-guide-system.md`](docs/rules-guide-system.md) | 交互规则协议和双语写法 |
 | [`AGENTS.md`](AGENTS.md) | Agent 入口 / skill 路由 |
 | [`.agents/skills/add-game`](.agents/skills/add-game/SKILL.md) | 新增游戏 |
 | [`docs/score-system.md`](docs/score-system.md) | 记分器准入（默认跳过） |

@@ -871,6 +871,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://st2eam.github.io/boardgames/zh/games/7-wonders/tutorial/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://st2eam.github.io/boardgames/zh/games/palm-island/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

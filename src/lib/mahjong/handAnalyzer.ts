@@ -1,6 +1,5 @@
-import { TILE_COUNT, isNumbered, getTileDef } from "./tiles";
-import type { Suit } from "./tiles";
-import type { WinMethod, WaitType, PairType, MeldInput } from "./scoring";
+import { TILE_COUNT, isNumbered } from "./tiles";
+import type { WaitType, PairType, MeldInput } from "./scoring";
 import { YAKU_LIST, calculateScore } from "./scoring";
 import type { CalcInput, ScoreBreakdown } from "./scoring";
 
@@ -419,7 +418,6 @@ export function getWaitTypeForTile(d: Decomposition, agariTile: number): WaitTyp
     if (m.type === "shuntsu") {
       const sorted = [...m.tiles].sort((a, b) => a - b);
       const pos = sorted.indexOf(agariTile);
-      const posInSuit = agariTile % 9;
 
       // Kanchan: middle tile
       if (pos === 1) return "kanchan";

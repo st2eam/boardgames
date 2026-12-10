@@ -1,6 +1,6 @@
 "use client";
 
-import { TILE_DEFS, TILE_COUNT } from "@/lib/mahjong";
+import { TILE_COUNT } from "@/lib/mahjong";
 import { MahjongTile } from "@/features/trainer/MahjongTile";
 
 interface Props {

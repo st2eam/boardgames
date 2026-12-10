@@ -1,7 +1,7 @@
 import type { Card, Rank, Suit } from "../blackjack/cards";
 import { SUITS } from "../blackjack/cards";
 import type { Position, CardLabel } from "./strategy";
-import { POSITIONS, CARD_LABELS, getCorrectAction, getHandLabel } from "./strategy";
+import { POSITIONS, getCorrectAction, getHandLabel } from "./strategy";
 import type { PreflopAction } from "./strategy";
 
 export interface PreflopScenario {

@@ -327,12 +327,6 @@ export function finishRound(state: LoveLetterState, events: Event[]): void {
   });
 }
 
-function maybeEnd(state: LoveLetterState, events: Event[]): void {
-  if (alive(state).length <= 1) {
-    finishRound(state, events);
-  }
-}
-
 export function createLoveLetterState(
   config: LoveLetterConfig,
   ctx: ApplyContext,

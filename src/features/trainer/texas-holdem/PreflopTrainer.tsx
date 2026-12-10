@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback } from "react";
 import { generatePreflopScenario, ACTION_NAMES, POSITION_NAMES } from "@/lib/texas-holdem";
 import type { PreflopAction, PreflopScenario } from "@/lib/texas-holdem";
 import { PlayingCard } from "../blackjack/PlayingCard";

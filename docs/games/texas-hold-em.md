@@ -3,7 +3,7 @@
 Per-game design for the Browser Board Game Engine playable slice.  
 Platform: [`.agents/skills/browser-board-game-engine/`](../../.agents/skills/browser-board-game-engine/).  
 Shelf: [`docs/architecture.md`](../architecture.md).  
-UI skill: `.agents/skills/ui-ux-pro-max` (felt table, clear bet affordances, motion feedback).
+The felt table, betting controls, and motion feedback follow the [project component conventions](../../.agents/skills/component-development/SKILL.md).
 
 | | |
 |---|---|
@@ -108,7 +108,7 @@ GameHeader [开始游戏] → /games/texas-hold-em/play/
 
 ---
 
-## 8. UI / motion (ui-ux-pro-max)
+## 8. UI / motion
 
 - Felt green oval, warm Shelf chrome (`primary` / `accent` / `surface`) — not purple AI-slop
 - Seats around table; active seat ring; D / S / B badges; stack + street bet chips

@@ -1,6 +1,6 @@
 # Architecture Blueprint
 
-Cross-feature map of The Game Shelf. Day-to-day: [`CLAUDE.md`](../CLAUDE.md). How to change code: [`development-guide.md`](development-guide.md). Folders: [`project-structure.md`](project-structure.md). Patterns: [`design-patterns.md`](design-patterns.md).
+This document maps the layers and extension points of The Game Shelf. See [`CLAUDE.md`](../CLAUDE.md) for daily commands, [`development-guide.md`](development-guide.md) for workflows, and [`design-patterns.md`](design-patterns.md) for patterns used in the project.
 
 ## Overview
 
@@ -9,7 +9,7 @@ Static Next.js App Router site (`output: "export"`, `basePath: "/boardgames"`, `
 ```
 content/games ──► GameRepository / GameFactory ──► app/[locale] pages ──► features
        │                                                              │
-       └──► prebuild (generate-game-data) ──► public/data ──► client fetch (chat, covers)
+       └──► predev / prebuild ──► public/data ──► client fetch (chat, covers)
 ```
 
 **Dependency direction:** `content` → `lib/content` → `pages` → `features` → `lib/<domain>` / `bbge`. Do not reverse that arrow.
@@ -26,15 +26,15 @@ Rules:
 - Pages never invent a parallel content loader ([ADR-003](decisions/ADR-003-content-repository-no-axios.md)).
 - Client fetches always use the `/boardgames/` prefix.
 - Covers use `cover-manifest.json` only — no multi-extension `<img>` probing.
-- `public/data/` is **generated**; edit `content/` (or cover files under `public/images/games/`), then rebuild.
+- Edit `content/` or the cover files under `public/images/games/`. The next `npm run dev` or `npm run build` regenerates the ignored `public/data/` files and cover thumbnails.
 
 ## Build pipeline
 
 | Hook | Script | Output |
 |------|--------|--------|
-| `prebuild` | `scripts/generate-game-data.mjs` | `games-meta.json`, `rules/<slug>.json`, `cover-manifest.json` |
+| `predev`, `prebuild` | `generate-game-data.mjs`, `generate-seo.mjs --public-only` | Metadata, per-game rule JSON, cover and thumbnail manifests, thumbnails, sitemap and robots under `public/` |
 | `build` | `next build` | static export under `out/` |
-| `postbuild` | `generate-sw-precache.mjs`, `generate-seo.mjs` | SW precache list, sitemap/robots |
+| `postbuild` | `generate-sw-precache.mjs`, `generate-seo.mjs` | SW precache list, sitemap and robots in `out/` |
 
 `node scripts/build-cached.mjs` (also `npm run build:cached`) can reuse a completed
 local `out/` when the working files, environment, npm installation and export
@@ -56,7 +56,7 @@ inside `node_modules`.
 | `src/lib/chat/` | Chat persistence helpers only — not React providers |
 | `src/types/game.ts` | Shared content/feature types — do not add `src/lib/content/types.ts` |
 | `bbge/` | Playable engine — do not fold into `features/` |
-| `scripts/` | Lifecycle hooks only (prebuild / postbuild / icon regen) |
+| `scripts/` | Build hooks, content validation, and maintenance tools including the course crawler |
 
 在线邀请链路的协议、恢复边界和测试要求见 [BBGE 邀请联机规范](bbge-networking.md)。
 移动端桌面区域和滚动边界见 [BBGE 移动端界面规范](bbge-mobile-ui.md)。
@@ -75,6 +75,8 @@ Stack ADRs: [no Vite SPA](decisions/ADR-001-next-static-export.md), [no Ant Desi
 | Chat | runtime `public/data` | `ChatToggle` | `features/chat` | `src/lib/ai/`, `src/lib/chat/` |
 | Catalog | summaries | `[locale]/page.tsx` | `features/catalog` | — |
 | Costs | `meta.price` | `…/costs/page.tsx` | `features/costs` | — |
+
+The rules feature owns the table of contents, exports, related games, and the play entry point. The catalog feature owns filtering, cards, the sidebar, and cover display. The chat feature owns the launcher, dialog, and provider.
 
 Pattern for gated features: config exists in content → `generateStaticParams` filters → page loads config → registry (or single component) renders client UI.
 
@@ -120,7 +122,7 @@ If the gate passes:
 - Preserve `basePath` / trailing slashes in links and SEO helpers (`src/lib/seo.ts`).
 - Service worker: network-first for HTML/`/data/`; do not break navigation fallbacks; do not auto-reload on first `controllerchange`.
 - Do not reintroduce monolithic `games-index.json`.
-- Do not add Ant Design, Less, axios, Zustand, or empty per-feature `services/` folders.
+- Do not add Ant Design, Less, axios, Zustand, or empty per-feature `services/`, `store/`, or `repositories/` folders.
 
 ## Related docs & skills
 
@@ -128,7 +130,6 @@ If the gate passes:
 |-------------|----------|
 | [`CLAUDE.md`](../CLAUDE.md) | Commands, i18n quirks, family system, cover/chat overview |
 | [`development-guide.md`](development-guide.md) | How to change the repo |
-| [`project-structure.md`](project-structure.md) | Directory roles |
 | [`design-patterns.md`](design-patterns.md) | Patterns in use |
 | [`docs/decisions/`](decisions/) | ADRs |
 | [`.cursor/rules/code-modification.mdc`](../.cursor/rules/code-modification.mdc) | Layer / feature wiring while editing |

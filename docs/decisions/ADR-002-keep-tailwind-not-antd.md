@@ -22,5 +22,5 @@ That template’s own UI rule still applies: if a UI skill defaults to shadcn/An
 ## Consequences
 
 - New UI uses existing tokens only; no new palette unless the user asks.
-- Visual skills (`design-taste-frontend`, etc.) are references, not a license to restyle the stack.
+- Use [Impeccable](../../.agents/skills/impeccable/SKILL.md) for visual review and the [component conventions](../../.agents/skills/component-development/SKILL.md) for implementation.
 - Component skill: [`.agents/skills/component-development`](../../.agents/skills/component-development/SKILL.md).

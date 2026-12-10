@@ -206,7 +206,7 @@ export function GoTsumegoTrainer({ config, locale }: Props) {
             <button
               onClick={handleCheck}
               disabled={Object.keys(playedStones).length === 0}
-              className="cursor-pointer flex-1 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90 disabled:opacity-40 disabled:cursor-default transition-colors"
+              className="cursor-pointer flex-1 shelf-button shelf-button-primary disabled:opacity-40 disabled:cursor-default transition-colors"
             >
               {locale === "zh" ? "检查答案" : "Check"}
             </button>
@@ -214,7 +214,7 @@ export function GoTsumegoTrainer({ config, locale }: Props) {
         ) : (
           <button
             onClick={handleNext}
-            className="cursor-pointer flex-1 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
+            className="cursor-pointer flex-1 shelf-button shelf-button-primary transition-colors"
           >
             {locale === "zh" ? "下一题" : "Next Problem"}
           </button>

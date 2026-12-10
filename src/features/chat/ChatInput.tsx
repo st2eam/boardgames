@@ -3,10 +3,13 @@
 import { useState, useRef, useEffect } from "react";
 import { useChat } from "@/features/chat/ChatProvider";
 import { useTranslations } from "next-intl";
+import { motion, useReducedMotion } from "motion/react";
+import { shelfPress } from "@/shared/ui/shelf-motion";
 
 export function ChatInput({ placeholder }: { placeholder?: string }) {
   const { sendMessage, isStreaming, apiKey } = useChat();
   const t = useTranslations("chat");
+  const reduceMotion = useReducedMotion();
   const [input, setInput] = useState("");
   const [isOffline, setIsOffline] = useState(
     () => typeof navigator !== "undefined" && !navigator.onLine,
@@ -68,12 +71,14 @@ export function ChatInput({ placeholder }: { placeholder?: string }) {
           placeholder={placeholder ?? t("placeholder")}
           disabled={isStreaming}
           autoComplete="off"
-          className="flex-1 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-accent/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:opacity-50 transition-colors"
+          className="shelf-field min-w-0 flex-1 px-3 py-2 text-sm disabled:opacity-50"
         />
-        <button
+        <motion.button
           type="submit"
+          whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+          transition={shelfPress}
           disabled={!input.trim() || isStreaming}
-          className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-accent-dark text-white shadow-sm shadow-accent/20 transition-all hover:bg-primary hover:shadow-accent/30 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none active:scale-95"
+          className="shelf-icon-button shelf-button-primary"
           aria-label={t("save")}
         >
           {isStreaming ? (
@@ -110,7 +115,7 @@ export function ChatInput({ placeholder }: { placeholder?: string }) {
               <path d="M22 2 11 13" />
             </svg>
           )}
-        </button>
+        </motion.button>
       </div>
     </form>
   );

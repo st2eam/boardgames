@@ -44,7 +44,7 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <div className="shelf-page max-w-7xl">
         <h1 className="sr-only">{t("allGames")}</h1>
         <GameCardGrid games={games} covers={covers} />
       </div>

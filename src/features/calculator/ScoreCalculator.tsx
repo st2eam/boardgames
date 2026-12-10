@@ -331,7 +331,7 @@ export function ScoreCalculator({ locale }: Props) {
 
       {/* Not a valid winning hand yet - but tiles complete */}
       {isComplete && isWin && agariTile !== null && !analysisResult && (
-        <div className="rounded-xl border border-dashed border-border bg-surface/50 p-6 text-center text-sm text-muted-foreground">
+        <div className="shelf-panel border-dashed p-6 text-center text-sm text-muted-foreground">
           {lang === "zh" ? "未检测到有效役种" : "No valid yaku detected"}
         </div>
       )}
@@ -342,7 +342,7 @@ export function ScoreCalculator({ locale }: Props) {
           <button
             type="button"
             onClick={handleReset}
-            className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface transition-colors"
+            className="shelf-button"
           >
             {lang === "zh" ? "重置" : "Reset"}
           </button>

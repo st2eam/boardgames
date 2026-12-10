@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { ShelfSelectionIndicator } from "@/shared/ui/ShelfSelectionIndicator";
 import type { RuleDocument, RuleSection, RuleSidebar } from "@/types/game";
 import { stripRuleDocumentMarkers } from "@/lib/content/ruleMarkers";
 import { MarkdownRenderer } from "./MarkdownRenderer";
@@ -364,6 +365,7 @@ export function RuleDocumentExperience({ locale, rulesMd, document }: { locale: 
   const lang = locale === "zh" ? "zh" : "en";
   const t = labels[lang];
   const [mode, setMode] = useState<"guide" | "full">("guide");
+  const modeIndicatorId = useId();
   const [invalidHash, setInvalidHash] = useState(false);
   const knownIds = useMemo(() => {
     const ids = new Set<string>();
@@ -397,15 +399,25 @@ export function RuleDocumentExperience({ locale, rulesMd, document }: { locale: 
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 print:hidden">
-        <div className="flex rounded-xl border border-border bg-white p-1" role="group" aria-label={lang === "zh" ? "规则阅读模式" : "Rules reading mode"}>
-          <button type="button" aria-pressed={mode === "guide"} onClick={() => changeMode("guide")} className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold ${controlFocus} ${mode === "guide" ? currentControl : idleControl}`}>{t.guide}</button>
-          <button type="button" aria-pressed={mode === "full"} onClick={() => changeMode("full")} className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold ${controlFocus} ${mode === "full" ? currentControl : idleControl}`}>{t.full}</button>
+        <div className="shelf-segments" role="group" aria-label={lang === "zh" ? "规则阅读模式" : "Rules reading mode"}>
+          {(["guide", "full"] as const).map((option) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={mode === option}
+              onClick={() => changeMode(option)}
+              className={`shelf-segment text-sm font-semibold ${controlFocus}`}
+            >
+              {mode === option && <ShelfSelectionIndicator id={modeIndicatorId} />}
+              {t[option]}
+            </button>
+          ))}
         </div>
         <p className="text-sm text-stone-600">{mode === "guide" ? t.guideHint : t.fullHint}</p>
       </div>
       {invalidHash ? <div role="alert" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-primary-dark"><span>{t.invalid}</span><button type="button" onClick={() => changeMode("guide")} className="min-h-11 rounded-lg border border-amber-300 bg-white px-3 py-2 font-semibold hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-accent/40">{t.returnToGuide}</button></div> : null}
       {mode === "full" ? (
-        <article id="rules-full" className="rounded-2xl border border-border bg-white p-5 shadow-card sm:p-8"><MarkdownRenderer content={stripRuleDocumentMarkers(rulesMd)} tocContent={rulesMd} /></article>
+        <article id="rules-full" className="shelf-panel p-5 sm:p-8"><MarkdownRenderer content={stripRuleDocumentMarkers(rulesMd)} tocContent={rulesMd} /></article>
       ) : (
         <div className="rules-guide-experience max-w-3xl space-y-10">
           {document.introMd ? <div><MarkdownRenderer content={withoutH1(document.introMd)} /></div> : null}

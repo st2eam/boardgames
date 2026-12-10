@@ -100,7 +100,7 @@ export default async function GamePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="shelf-page max-w-5xl">
         <div className="max-w-3xl">
           <GameHeader
             meta={game.meta}

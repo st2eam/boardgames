@@ -28,10 +28,10 @@ export function BackToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className={`cursor-pointer fixed right-4 bottom-20 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-white border border-border shadow-card text-stone-600 hover:text-primary hover:border-amber-300 hover:shadow-card-hover transition-all duration-300 motion-reduce:transition-none ${
+      className={`shelf-icon-button fixed right-4 bottom-20 z-30 shadow-card transition-opacity duration-150 ease-shelf motion-reduce:transition-none ${
         show
-          ? "translate-y-0 opacity-100 scale-100"
-          : "translate-y-4 opacity-0 scale-90 pointer-events-none"
+          ? "opacity-100"
+          : "invisible opacity-0 pointer-events-none"
       }`}
       aria-label={t("backToTop")}
       tabIndex={show ? 0 : -1}

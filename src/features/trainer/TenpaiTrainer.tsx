@@ -140,7 +140,7 @@ export function TenpaiTrainer({ config, locale }: TenpaiTrainerProps) {
             type="button"
             onClick={handleSubmit}
             disabled={selectedAnswers.length === 0}
-            className="rounded-lg bg-accent-dark px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed"
+            className="shelf-button shelf-button-primary disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {locale === "zh" ? "提交答案" : "Submit Answer"}
           </button>
@@ -148,7 +148,7 @@ export function TenpaiTrainer({ config, locale }: TenpaiTrainerProps) {
           <button
             type="button"
             onClick={handleNext}
-            className="rounded-lg bg-accent-dark px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary"
+            className="shelf-button shelf-button-primary"
           >
             {locale === "zh" ? "下一题" : "Next Question"}
           </button>

@@ -53,11 +53,11 @@ export default async function ScorePage({ params }: Props) {
   const gameName = meta.name[locale as "en" | "zh"] ?? meta.name.en;
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="shelf-page max-w-3xl">
       <div className="mb-6">
         <Link
           href={`/${locale}/games/${slug}/`}
-          className="inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent/80 transition-colors"
+          className="shelf-link"
         >
           <svg
             className="h-3.5 w-3.5"

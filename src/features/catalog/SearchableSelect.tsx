@@ -63,7 +63,7 @@ export function SearchableSelect({
       }}
     >
       <div
-        className="flex min-h-[36px] cursor-pointer flex-wrap items-center gap-1 rounded-lg border border-stone-200 bg-white px-2 py-1.5 transition-colors hover:border-stone-300 focus-within:border-stone-400 focus-within:ring-1 focus-within:ring-stone-300"
+        className="shelf-field flex cursor-text flex-wrap items-center gap-1 px-3 py-1.5 focus-within:border-primary"
         onClick={() => {
           inputRef.current?.focus();
           setOpen(true);
@@ -116,7 +116,7 @@ export function SearchableSelect({
       </div>
 
       {open && (
-        <div id={optionsId} role="group" aria-label={placeholder} className="absolute left-0 right-0 z-50 mt-1 max-h-48 overflow-y-auto rounded-lg border border-stone-200 bg-white shadow-lg">
+        <div id={optionsId} role="group" aria-label={placeholder} className="shelf-overlay shelf-reveal absolute left-0 right-0 z-50 mt-1 max-h-48 overflow-y-auto p-1">
           {filtered.length === 0 ? (
             <p role="status" className="px-3 py-2 text-xs text-stone-600">{t("noMatchingFilters")}</p>
           ) : (

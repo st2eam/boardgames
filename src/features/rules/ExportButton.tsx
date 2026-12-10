@@ -120,9 +120,11 @@ export function ExportButton({ markdown, gameName, slug }: Props) {
   return (
     <div ref={ref} className="relative">
       <button
+        type="button"
         onClick={() => setOpen(!open)}
-        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-white px-3 py-2 text-sm font-medium text-stone-600 shadow-sm transition-all hover:border-stone-300 hover:bg-stone-50 hover:text-stone-800"
+        className="shelf-button"
         aria-label={t("export")}
+        aria-expanded={open}
       >
         <svg
           className="h-4 w-4"
@@ -140,12 +142,13 @@ export function ExportButton({ markdown, gameName, slug }: Props) {
         {t("export")}
       </button>
 
-      <div className={`absolute right-0 z-20 mt-1.5 w-44 rounded-xl border border-border bg-white py-1.5 shadow-lg transition-all duration-200 origin-top-right motion-reduce:transition-none ${
-        open ? "scale-100 opacity-100" : "scale-95 opacity-0 pointer-events-none"
-      }`}>
+      <div
+        hidden={!open}
+        className={`shelf-overlay absolute right-0 z-20 mt-1.5 w-44 p-1 ${open ? "shelf-reveal" : ""}`}
+      >
           <button
             onClick={exportPDF}
-            className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2 text-left text-sm text-stone-700 transition-colors hover:bg-stone-50"
+            className="shelf-link min-h-11 w-full rounded-button px-3 text-left hover:bg-inset"
           >
             <svg
               className="h-4 w-4 text-rose-500"
@@ -164,7 +167,7 @@ export function ExportButton({ markdown, gameName, slug }: Props) {
           </button>
           <button
             onClick={downloadMarkdown}
-            className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2 text-left text-sm text-stone-700 transition-colors hover:bg-stone-50"
+            className="shelf-link min-h-11 w-full rounded-button px-3 text-left hover:bg-inset"
           >
             <svg
               className="h-4 w-4 text-blue-500"
@@ -186,7 +189,7 @@ export function ExportButton({ markdown, gameName, slug }: Props) {
               href={cardDownloadUrl}
               download
               onClick={() => setOpen(false)}
-              className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-stone-700 transition-colors hover:bg-stone-50"
+              className="shelf-link min-h-11 w-full rounded-button px-3 text-left hover:bg-inset"
             >
               <svg
                 className="h-4 w-4 text-amber-500"

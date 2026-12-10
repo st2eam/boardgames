@@ -203,7 +203,7 @@ export function PreflopTrainer({ locale }: Props) {
               <button
                 type="button"
                 onClick={handleNext}
-                className="mt-3 rounded-lg bg-accent-dark px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary"
+                className="mt-3 shelf-button shelf-button-primary"
               >
                 {lang === "zh" ? "下一题" : "Next"}
               </button>

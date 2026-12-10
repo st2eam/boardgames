@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import type { RankingLocale } from "@/types/rankings";
+import { ShelfSelectionIndicator } from "@/shared/ui/ShelfSelectionIndicator";
 import { TutorialLessonReader, type TutorialLesson } from "./TutorialLessonReader";
 
 interface TutorialPanel {
@@ -49,6 +50,7 @@ function TabBar({ entries, label, activeId, onSelect, compact = false }: {
   compact?: boolean;
 }) {
   const [focusedId, setFocusedId] = useState<string | null>(null);
+  const indicatorId = useId();
 
   useEffect(() => {
     const selected = document.getElementById(tabId(activeId));
@@ -78,7 +80,7 @@ function TabBar({ entries, label, activeId, onSelect, compact = false }: {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocusedId(null);
       }}
       className={compact
-        ? "flex gap-0.5 overflow-x-auto overscroll-x-contain py-2 [scrollbar-width:thin] min-[380px]:gap-1"
+        ? "shelf-segments mt-2 flex overflow-x-auto overscroll-x-contain [scrollbar-width:thin]"
         : "grid auto-cols-fr grid-flow-col border-b border-border sm:flex sm:gap-5"}
     >
       {entries.map((entry, index) => {
@@ -99,9 +101,10 @@ function TabBar({ entries, label, activeId, onSelect, compact = false }: {
             }}
             onKeyDown={(event) => moveFocus(event, index)}
             className={`min-h-11 cursor-pointer py-2 text-sm font-semibold leading-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none ${compact
-              ? "min-w-11 shrink-0 whitespace-nowrap rounded-lg border border-transparent px-1 text-primary hover:bg-primary-light aria-selected:border-accent-dark aria-selected:bg-accent-light aria-selected:text-primary-dark min-[380px]:px-2 sm:px-4"
+              ? "shelf-segment min-w-11 shrink-0 whitespace-nowrap px-2 sm:px-4"
               : "border-b-2 border-transparent px-2 text-primary hover:border-border hover:bg-primary-light aria-selected:border-accent-dark aria-selected:text-primary-dark sm:px-4"}`}
           >
+            {compact && selected && <ShelfSelectionIndicator id={indicatorId} />}
             {entry.label}
           </button>
         );

@@ -196,13 +196,13 @@ export function RankingsTable({ rankings, locale, imageBase }: {
             value={query}
             onChange={(event) => { setQuery(event.target.value); cancelClose(); setDetail(null); }}
             placeholder={copy.search}
-            className="min-h-11 w-full rounded-lg border border-border bg-white pl-9 pr-3 text-base text-primary-dark placeholder:text-stone-500 sm:text-sm"
+            className="shelf-field w-full pl-9 pr-3 text-base sm:text-sm"
           />
         </label>
       </div>
       <p className="mb-3 text-sm text-stone-700">{copy.hint}</p>
 
-      <div className="rounded-xl border border-border bg-white">
+      <div className="shelf-panel shelf-table-scroll">
         <table className="w-full table-fixed border-collapse text-left">
           <caption className="sr-only">{copy[category]}</caption>
           <thead className="border-b border-border text-xs font-semibold text-stone-700">

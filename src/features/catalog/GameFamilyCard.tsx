@@ -81,7 +81,7 @@ export function GameFamilyCard({ games, sortMode, covers, priorityCover }: Props
       <div className="relative">
         <Link
           href={`/${locale}/games/${base.slug}/`}
-          className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-card-hover hover:border-amber-300/60"
+          className="relative flex h-full flex-col overflow-hidden shelf-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shelf-card-link"
         >
           <GameCover
             cover={covers[base.slug]}
@@ -160,7 +160,7 @@ export function GameFamilyCard({ games, sortMode, covers, priorityCover }: Props
             }}
             aria-expanded={expanded}
             aria-label={expanded ? "Collapse variants" : "Show variants"}
-            className={`absolute -top-2 -right-2 z-10 flex cursor-pointer items-center gap-1 rounded-full border-2 border-white px-2.5 py-1 text-[11px] font-bold shadow-md transition-all hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+            className={`absolute -top-2 -right-2 z-10 flex cursor-pointer items-center gap-1 rounded-full border-2 border-white px-2.5 py-1 text-[11px] font-bold shadow-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               expanded
                 ? "bg-primary text-white"
                 : "bg-violet-500 text-white"
@@ -201,7 +201,7 @@ export function GameFamilyCard({ games, sortMode, covers, priorityCover }: Props
               <Link
                 key={game.slug}
                 href={`/${locale}/games/${game.slug}/`}
-                className="flex items-center gap-3 rounded-xl border border-border bg-white p-3 shadow-sm transition-all hover:border-amber-300/60 hover:shadow-md motion-safe:hover:-translate-y-0.5"
+                className="flex items-center gap-3 shelf-panel shelf-card-link p-3"
               >
                 <GameCover
                   cover={covers[game.slug]}

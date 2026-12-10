@@ -114,7 +114,7 @@ export function JustWildScoreTracker({ locale }: Props) {
   return (
     <div className="space-y-4">
       {/* Player count selector */}
-      <div className="flex items-center gap-3 rounded-xl border border-stone-200 bg-white p-3">
+      <div className="shelf-panel flex items-center gap-3 p-3">
         <span className="text-sm font-medium text-stone-700">
           {zh ? "玩家数" : "Players"}
         </span>
@@ -164,7 +164,7 @@ export function JustWildScoreTracker({ locale }: Props) {
                     )
                   )
                 }
-                className="w-20 min-w-0 rounded-lg border border-stone-200 px-2 py-1.5 text-center text-sm font-medium text-stone-700 focus:border-accent focus:outline-none"
+                className="shelf-field w-20 min-w-0 px-2 text-center text-sm font-medium tabular-nums"
               />
 
               {/* Score input */}

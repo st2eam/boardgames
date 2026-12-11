@@ -1,6 +1,7 @@
 import { useState, useSyncExternalStore } from "react";
 
 export type SortMode = "english" | "chinese" | "bggRank";
+export const DEFAULT_SORT_MODE: SortMode = "bggRank";
 
 interface CatalogFilters {
   searchQuery: string;
@@ -20,7 +21,7 @@ function readFilters(search: string): CatalogFilters {
     selectedTags: new Set((params.get("tag") ?? "").split(",").filter(Boolean)),
     selectedCategory: params.get("cat"),
     selectedPlayerCount: Number.isFinite(playerCount) ? playerCount : null,
-    sortMode: sort === "chinese" || sort === "bggRank" ? sort : "english",
+    sortMode: sort === "english" || sort === "chinese" || sort === "bggRank" ? sort : DEFAULT_SORT_MODE,
     sortDir: params.get("dir") === "desc" ? "desc" : "asc",
   };
 }
@@ -59,7 +60,7 @@ function createFilterStore() {
       tag: [...next.selectedTags].join(","),
       cat: next.selectedCategory,
       players: next.selectedPlayerCount?.toString(),
-      sort: next.sortMode === "english" ? null : next.sortMode,
+      sort: next.sortMode === DEFAULT_SORT_MODE ? null : next.sortMode,
       dir: next.sortDir === "asc" ? null : next.sortDir,
     };
     for (const [key, value] of Object.entries(values)) {

@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import type { GameSummary } from "@/types/game";
 import type { CatalogCover } from "@/lib/content/catalogCovers";
-import { useCatalogFilters, type SortMode } from "./useCatalogFilters";
+import { DEFAULT_SORT_MODE, useCatalogFilters, type SortMode } from "./useCatalogFilters";
 import { useTranslations, useLocale } from "next-intl";
 import { GameCard } from "./GameCard";
 import { GameFamilyCard } from "./GameFamilyCard";
@@ -254,7 +254,7 @@ export function GameCardGrid({ games, covers }: Props) {
     updateFilters({ selectedTags: next });
   };
 
-  const priorityCover = !hasActiveFilters && sortMode === "english" && sortDir === "asc"
+  const priorityCover = !hasActiveFilters && sortMode === DEFAULT_SORT_MODE && sortDir === "asc"
     ? gridItems.find((item) => covers[item.type === "family" ? item.games[0].slug : item.game.slug])
     : undefined;
 

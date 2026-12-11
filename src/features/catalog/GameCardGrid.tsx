@@ -311,6 +311,16 @@ export function GameCardGrid({ games, covers }: Props) {
           {/* Mobile: sort toggle */}
           <div className="ml-auto flex shrink-0 items-center gap-1">
             <button
+              onClick={() => setSortMode("bggRank")}
+              className={`cursor-pointer shrink-0 rounded-full px-2.5 py-1 min-h-11 text-[11px] font-medium transition-colors duration-150 ease-shelf ${
+                sortMode === "bggRank"
+                  ? "bg-primary text-white"
+                  : "bg-stone-100 text-stone-500 hover:bg-amber-50"
+              }`}
+            >
+              BGG
+            </button>
+            <button
               onClick={() => setSortMode("english")}
               className={`cursor-pointer shrink-0 rounded-full px-2.5 py-1 min-h-11 text-[11px] font-medium transition-colors duration-150 ease-shelf ${
                 sortMode === "english"
@@ -329,16 +339,6 @@ export function GameCardGrid({ games, covers }: Props) {
               }`}
             >
               中文
-            </button>
-            <button
-              onClick={() => setSortMode("bggRank")}
-              className={`cursor-pointer shrink-0 rounded-full px-2.5 py-1 min-h-11 text-[11px] font-medium transition-colors duration-150 ease-shelf ${
-                sortMode === "bggRank"
-                  ? "bg-primary text-white"
-                  : "bg-stone-100 text-stone-500 hover:bg-amber-50"
-              }`}
-            >
-              BGG
             </button>
             <button
               onClick={toggleSortDir}

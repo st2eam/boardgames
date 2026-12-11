@@ -135,9 +135,9 @@ export function Sidebar({
         </div>
         <div className="flex gap-1">
           {([
+            ["bggRank", t("sortByBggRank")],
             ["english", t("sortEnglish")],
             ["chinese", t("sortChinese")],
-            ["bggRank", t("sortByBggRank")],
           ] as const).map(([mode, label]) => (
             <button
               key={mode}

@@ -131,8 +131,10 @@ Do **not** hardcode a second game inside `PlayShell.tsx`.
 6. LLM (opt.) → src/lib/bbge/llmSeats.ts map pluginId → flash Action seat
                  (locale-aware speak; append opts.battleLog via battleLogPromptBlock)
 7. Shelf      → content/games/<slug>/play.json { pluginId, pluginVersion }
-8. Verify     → npm run test:bbge && npm run build → push origin/main
+8. Verify     → apply the play checks and publication steps linked below
 ```
+
+Follow the [verification checklist](../testing/SKILL.md), including the BBGE suite and any affected network or mobile flows.
 
 **PluginPlayModule** (`bbge/ui` registry): rules + table + event log + mock AI.
 **PlayShell** owns lobby / PeerJS / HostSession / privacy / AI pacing / **battleLog injection** only.

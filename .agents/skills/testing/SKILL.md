@@ -1,32 +1,37 @@
 ---
 name: testing
-description: What to run before claiming a Game Shelf change is done. Use when finishing features, refactors, or BBGE work. lint + build always; test:bbge when play/engine changes.
+description: Choose and verify checks for Game Shelf repository changes before publishing. Use for code, game content, tooling and documentation changes.
 ---
 
 # Testing / verify
 
-This repo is a static export. There is no app-wide unit-test suite. Verification is **lint + production build**, plus BBGE tests when the engine changed.
+Use this checklist as the shared verification entry point. Combine all applicable rows. Reuse a passing result for unchanged inputs in the same task. Rerun affected checks when their inputs change.
 
-## Always
+## Baseline
+
+Inspect `git diff --check` and the intended files. For documentation or agent guidance, check links, examples, front matter and consistency with the commands in `package.json`. Game content counts as build input, even when it is Markdown.
+
+Always run lint and the production build before publishing repository changes.
 
 ```bash
 npm run lint
 npm run build
 ```
 
-`build` runs `prebuild` (game data, covers) and `postbuild` (SW precache, sitemap).
+`build` runs `prebuild` (game data, covers and SEO) and `postbuild` (SW precache and SEO). Check the static output for new routes.
 
-## When play / `bbge/` / play plugins / `src/lib/bbge` change
+## Additional checks
 
-```bash
-npm run test:bbge
-```
+| Affected area | Required checks |
+|---|---|
+| Rules parser or document structure | `npm run test:rules` for the parser. For game rules also run `node scripts/validate-game-content.mjs` and compare mechanics, numbers and exceptions in both locales. |
+| Play, engine, plugins, `bbge/`, `src/lib/bbge` | `npm run test:bbge` |
+| UI layout or interaction | Check the changed flow on mobile and desktop, including keyboard and visible focus. Run `npm run test:mobile` for changes affecting the mobile flows covered by Playwright. |
+| LAN or public multiplayer networking | `npm run test:network` using the configured preview servers and Playwright browsers. |
 
 ## Done means
 
-- [ ] Lint clean
-- [ ] Build succeeds
-- [ ] New SSG routes appear in the build output if you added pages
-- [ ] Commit + push per `.cursor/rules/verify-then-push.mdc` (local git identity `st2eam`)
+- [ ] Report failures, warnings and checks blocked by missing prerequisites. Do not claim a skipped required check passed.
+- [ ] Only after applicable checks pass, follow the [publication workflow](../../../.cursor/rules/verify-then-push.mdc).
 
 Do not skip `build` after content or route changes. Do not add a token/axios test harness.

@@ -329,7 +329,7 @@ Minimum implementation checklist for a new playable slug:
 6. **LLM (optional)** — map `pluginId` → seat factory in `src/lib/bbge/llmSeats.ts` (`deepseek-v4-flash`, Actions only; accept `locale`)
 7. **Battle log → AI** — DeepSeek seat must read `opts.battleLog` (PlayShell injects it; use `battleLogPromptBlock` from `src/lib/bbge/aiBattleLog.ts`)
 8. **Shelf** — `play.json` `{ pluginId, pluginVersion [, defaultEdition, editions] }`
-9. **Tests / verify** — `npm run test:bbge` + `npm run build` → **push `main` directly**
+9. **Tests / verify** — include the play checks in the [verification checklist](../testing/SKILL.md).
 
 Reference: Love Letter `loveLetterPlayModule` + [`docs/games/love-letter.md`](../../../docs/games/love-letter.md).
 
@@ -363,9 +363,7 @@ Update these files to reflect the new game:
 
 ### Step 8: Build and verify
 
-```bash
-npm run build
-```
+Run the [verification checklist](../testing/SKILL.md) for game content and any affected features.
 
 The `prebuild` script (`scripts/generate-game-data.mjs`) auto-generates `public/data/games-meta.json` and `public/data/rules/{slug}.json` from all `meta.json` / rules files. Verify:
 
@@ -550,7 +548,7 @@ If you're adding a DLC to a game that was previously standalone (no `family` fie
 - [ ] `play.json` evaluated — only if shipping BBGE online play (+ `docs/games/{slug}.md` + plugin)
 - [ ] Slug registered in `content/games/index.json`
 - [ ] `README.md` / `README-en.md` 文首规模数字已按 `print-project-stats` 更新（无游戏清单）
-- [ ] `npm run build` succeeds (`npm run test:bbge` if playable)
+- [ ] Applicable [verification checks](../testing/SKILL.md) pass, including the production build
 - [ ] Visual check: card renders; links, hybrid rules, mobile/keyboard flow, and AI chat work; Play first in header if `hasPlay`
 - [ ] Reminded user about missing cover / `bggRank` / `price`; applied BGG fallback for rank if still unanswered
 
@@ -622,6 +620,6 @@ DeepSeek on play seats exists to return legal JSON **Actions** (`deepseek-v4-fla
 
 Mobile/desktop battle logs must use `@bbge/ui` `BattleLogList` (auto-scroll + `overflow-y-auto` + `scrollbar-gutter`) inside a height-bounded flex parent. Mobile sheets use `PlaySideSheet` (`h-[70dvh]`). A parent with only `max-h-*` and no fixed height often never scrolls — that was the 6 nimmt! bug vs Hold’em.
 
-### Git: push `main` directly
+### Publication
 
-For this repo, after verify (`test:bbge` / `build`), **commit and push `origin/main`**. Do not open a feature-branch PR unless the user asks.
+Follow the repository [publication workflow](../../../.cursor/rules/verify-then-push.mdc). Do not open a feature-branch PR unless the user asks.

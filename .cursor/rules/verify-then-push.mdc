@@ -1,14 +1,14 @@
 ---
-description: After changes pass verification, commit and push without waiting to be asked
+description: Publish verified boardgames changes within the requested scope
 alwaysApply: true
 ---
 
 # Verify Then Push
 
-When finishing a task that changes the repo:
+Apply only to requested repository changes. Respect read-only, local-only, dry-run, branch and confirmation instructions. Do not publish personal configuration or backups.
 
-1. Run appropriate verification (`npm run build`, targeted checks, or the relevant test/lint for the change).
-2. If verification passes, **commit and push to `origin` immediately** — do not wait for the user to say "PUSH".
-3. Still follow the git safety protocol: never force-push, never amend pushed commits, never update git config, use HEREDOC commit messages.
-4. If verification fails, fix first; only push after it passes.
-5. Summarize what was pushed in the reply (commit hash + short message).
+1. Complete the [verification checklist](../../.agents/skills/testing/SKILL.md). Fix failures and rerun affected checks before publishing.
+2. Review the staged diff. Include only the intended changes. Follow [Git identity](git-identity.mdc) before every commit. The only permitted Git configuration corrections are the two repository-local identity fields.
+3. For ordinary verified work on `main`, commit and push to `origin/main` immediately without another prompt. Use a Conventional Commit with a shell-appropriate here-document or here-string. A push to `main` triggers GitHub Pages. Follow an explicitly requested branch or PR workflow instead when applicable.
+4. If the destination is unclear, the upstream diverged or a push is rejected, report the issue. Never force-push or rewrite a published commit.
+5. Report the commit hash, short description, checks and actual push status.

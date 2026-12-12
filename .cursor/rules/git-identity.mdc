@@ -12,16 +12,15 @@ All commits in **boardgames** must be authored as:
 
 ## Before every commit
 
-1. Ensure local config (do **not** change global git config):
+1. Before creating or rewriting a commit, check `git config user.name` and `git config user.email`. If a value differs, correct only that field in this repository.
 
 ```bash
 git config --local user.name "st2eam"
 git config --local user.email "379403404@qq.com"
 ```
 
-2. If the commit would use any other identity, **stop**, fix local config, then commit.
-
-3. If a wrong-author commit was already created in this session, rewrite it (`commit --amend --reset-author` or rebase) and use `--force-with-lease` only when a history rewrite is required and the user asked (or after a mistaken push under verify-then-push).
+2. Recheck after any correction. Stop if the effective author or committer is still wrong.
+3. Report an incorrect published identity without rewriting history. Follow the [publication workflow](verify-then-push.mdc).
 
 ## Do not
 

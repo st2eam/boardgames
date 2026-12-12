@@ -210,9 +210,8 @@ library.
 6. **Validate and inspect:** run `node scripts/validate-game-content.mjs`,
    inspect the canonical page in both locales, test default state, switching,
    deep links, keyboard, mobile rails, full mode, print, and no-JS fallback.
-7. **Verify the project:** run `npm run lint` and `npm run build`; run
-   `npm run test:bbge` only when the playable engine changed. Then follow the
-   repository’s verify-then-push rule.
+7. **Verify the project:** follow the [verification checklist](../testing/SKILL.md)
+   for content, parser and UI changes as applicable. Reuse the validation from step 6.
 
 ## Completion checklist
 
@@ -228,8 +227,7 @@ library.
 - [ ] Both locales have equivalent facts, images, structure, and coverage.
 - [ ] Full rules, print, export, no-JS, TOC, metadata, family links, and chat
       remain intact.
-- [ ] `node scripts/validate-game-content.mjs`, `npm run lint`, and
-      `npm run build` pass.
+- [ ] Content validation and all applicable project checks pass.
 
 Do not call a result complete when it is only a styled mockup. It must be
 backed by the real bilingual Markdown, survive static export, and remain useful

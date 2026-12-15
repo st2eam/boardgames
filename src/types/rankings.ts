@@ -5,7 +5,20 @@ export type RankingStyle =
   | "spies" | "alliances" | "guild" | "cycling" | "command"
   | "contracts" | "council" | "tech" | "fremen" | "combat";
 
+interface EntryText {
+  name: string;
+  note: string;
+  stats?: string;
+  ability?: string;
+  base?: string;
+  basis?: string;
+}
+
 export interface RankingEntry {
+  boxes?: string[];
+  tags?: Record<string, string[]>;
+  alias?: string;
+  plate?: boolean;
   id: string;
   tier: RankingTier;
   source: string;
@@ -14,17 +27,11 @@ export interface RankingEntry {
   videoAt?: number;
   style?: RankingStyle;
   details?: RankingCardDetails;
-  en: { name: string; note: string };
-  zh: { name: string; note: string };
+  en: EntryText;
+  zh: EntryText;
 }
 
-export interface Rankings {
-  cards: RankingEntry[];
-  leaders: RankingEntry[];
-  tech: RankingEntry[];
-  contracts: RankingEntry[];
-  intrigues: RankingEntry[];
-}
+export type Rankings = Record<string, RankingEntry[]>;
 
 export type RankingFaction = "emperor" | "guild" | "sisterhood" | "fremen";
 export type RankingAccess = RankingFaction | "landsraad" | "city" | "spiceTrade" | "spy";

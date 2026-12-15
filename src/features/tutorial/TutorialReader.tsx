@@ -1,4 +1,3 @@
-import { rankingCopy } from "@/features/rankings/copy";
 import type { RankingLocale } from "@/types/rankings";
 import { MarkdownRenderer } from "@/features/rules/MarkdownRenderer";
 import { RulesToc } from "@/features/rules/RulesToc";
@@ -15,6 +14,7 @@ interface Props {
   markdown: string;
   coverSrc?: string;
   rankingsHref?: string;
+  rankingsTitle?: string;
   games: { slug: string; name: string }[];
 }
 
@@ -47,7 +47,7 @@ function TutorialContent({ markdown, tabbed = false }: {
   );
 }
 
-export async function TutorialReader({ locale, gameName, markdown, coverSrc, rankingsHref, games }: Props) {
+export async function TutorialReader({ locale, gameName, markdown, coverSrc, rankingsHref, rankingsTitle, games }: Props) {
   const t = await getTranslations({ locale, namespace: "game" });
   const [firstLesson] = extractToc(markdown);
   const { entries } = splitTutorial(markdown, "tab");
@@ -132,7 +132,7 @@ export async function TutorialReader({ locale, gameName, markdown, coverSrc, ran
             )}
             {rankingsHref && (
               <Link href={rankingsHref} className="inline-flex min-h-11 items-center rounded-lg border border-primary-light/55 px-4 text-sm font-semibold text-white hover:bg-white/10">
-                {rankingCopy[locale].title}
+                {rankingsTitle}
               </Link>
             )}
           </div>}

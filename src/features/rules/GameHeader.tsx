@@ -13,6 +13,7 @@ interface Props {
   hasScore: boolean;
   hasTrainer: boolean;
   tutorialHref?: string;
+  rankingsHref?: string;
   hasCalculator: boolean;
   trainerType?: string;
   rules?: string;
@@ -35,7 +36,7 @@ const tagLabels: Record<string, Record<"en" | "zh", string>> = {
   board: { en: "Board", zh: "版图" },
 };
 
-export function GameHeader({ meta, hasPlay, playConfig, hasScore, hasTrainer, tutorialHref, hasCalculator, trainerType, rules }: Props) {
+export function GameHeader({ meta, hasPlay, playConfig, hasScore, hasTrainer, tutorialHref, rankingsHref, hasCalculator, trainerType, rules }: Props) {
   const locale = useLocale();
   const t = useTranslations("game");
   const tc = useTranslations("common");
@@ -102,6 +103,11 @@ export function GameHeader({ meta, hasPlay, playConfig, hasScore, hasTrainer, tu
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25v-.008Zm2.25-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H12.75v-.008Zm0 2.25h.008v.008H12.75v-.008Zm2.25-4.5h.008v.008H15v-.008Zm0 2.25h.008v.008H15v-.008ZM3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z" />
               </svg>
               {t("openCalculator")}
+            </Link>
+          )}
+          {rankingsHref && (
+            <Link href={rankingsHref} className="shelf-button bg-inset">
+              {locale === "zh" ? "强度榜" : "Tier list"}
             </Link>
           )}
           {tutorialHref && (

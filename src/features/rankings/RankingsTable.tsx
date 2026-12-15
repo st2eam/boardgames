@@ -4,10 +4,9 @@ import { AnimatePresence } from "motion/react";
 import Image from "next/image";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RankingEntry, RankingLocale, Rankings, RankingTier } from "@/types/rankings";
-import { rankingCopy } from "./copy";
+import { GuideCard } from "./GuideCard";
+import { guide, label } from "./guides";
 import { RankingsPreview, type PreviewMode } from "./RankingsPreview";
-
-const categories = ["cards", "leaders", "tech", "contracts", "intrigues"] as const;
 
 const tiers: RankingTier[] = ["S", "A", "B", "C", "D", "unrated"];
 const tierColors = {
@@ -26,22 +25,32 @@ interface Detail {
   keyboard?: boolean;
 }
 
-function subscribeToHash(onChange: () => void) {
+function subscribeToLocation(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
-  return () => window.removeEventListener("hashchange", onChange);
+  window.addEventListener("popstate", onChange);
+  window.addEventListener("rankingboxchange", onChange);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener("rankingboxchange", onChange);
+  };
 }
 
-function selectedList(): keyof Rankings {
-  return categories.find((kind) => window.location.hash === `#${kind}`) ?? "cards";
-}
-
-export function RankingsTable({ rankings, locale, imageBase }: {
+export function RankingsTable({ rankings, locale, imageBase, slug }: {
+  slug: string;
   rankings: Rankings;
   locale: RankingLocale;
   imageBase: string;
 }) {
-  const copy = rankingCopy[locale];
-  const category = useSyncExternalStore(subscribeToHash, selectedList, (): keyof Rankings => "cards");
+  const copy = guide(slug, locale);
+  const categories = Object.keys(rankings);
+  const hash = useSyncExternalStore(subscribeToLocation, () => location.hash, () => "");
+  const category = categories.find((key) => hash === `#${key}`) ?? categories[0];
+  const initialBox = useSyncExternalStore(subscribeToLocation, () => new URLSearchParams(location.search).get("box"), () => null);
+  const box = copy.boxes.find((value: string) => value === initialBox) ?? "";
+  const [filters, setFilters] = useState<Record<string, string>>({});
+  const filterKeys: string[] = (copy.filters as Record<string, string[]>)[category] ?? [];
+  const editorial = copy.boxes.length > 0;
   const detailId = useId();
   const searchId = useId();
   const [query, setQuery] = useState("");
@@ -55,9 +64,12 @@ export function RankingsTable({ rankings, locale, imageBase }: {
   const hoverDismissedAt = useRef<typeof mousePosition.current>(undefined);
   const needle = query.trim().toLocaleLowerCase();
   const entries = rankings[category].filter((entry) => {
-    return entry.zh.name.toLocaleLowerCase().includes(needle) || entry.en.name.toLocaleLowerCase().includes(needle);
+    if (box && !entry.boxes?.includes(box)) return false;
+    if (filterKeys.some((key) => filters[key] && !entry.tags?.[key]?.includes(filters[key]))) return false;
+    return [entry.zh.name, entry.en.name, entry.alias, entry.id, entry.zh.ability, entry.en.ability]
+      .some((field) => field?.toLocaleLowerCase().includes(needle));
   });
-  const portrait = category === "cards" || category === "intrigues";
+  const portrait = editorial || category === "cards" || category === "intrigues";
 
   function cancelClose() {
     clearTimeout(closeTimer.current);
@@ -87,6 +99,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
       clearTimeout(previewTimer.current);
       setDetail(null);
       setQuery("");
+      setFilters({});
     }
 
     window.addEventListener("hashchange", resetPreview);
@@ -188,10 +201,10 @@ export function RankingsTable({ rankings, locale, imageBase }: {
               key={kind}
               href={`#${kind}`}
               aria-current={kind === category ? "true" : undefined}
-              className={`inline-flex min-h-11 items-center justify-center rounded-md font-semibold sm:min-h-10 sm:flex-auto sm:flex-row sm:gap-1.5 sm:px-3 ${locale === "zh" ? "flex-1 flex-col" : "grow basis-[30%] gap-1 text-[0.8125rem] sm:text-sm"} ${kind === category ? "bg-primary-dark text-white" : "text-primary hover:bg-primary-light"}`}
+              className={`inline-flex min-h-11 items-center justify-center rounded-md font-semibold sm:min-h-10 sm:flex-auto sm:flex-row sm:gap-1.5 sm:px-3 ${editorial ? "grow basis-[22%] flex-col px-1 sm:basis-auto" : locale === "zh" ? "flex-1 flex-col" : "grow basis-[30%] gap-1 text-[0.8125rem] sm:text-sm"} ${kind === category ? "bg-primary-dark text-white" : "text-primary hover:bg-primary-light"}`}
               onClick={() => { cancelClose(); setDetail(null); setQuery(""); }}
             >
-              {copy[kind]} <span className="font-normal tabular-nums opacity-85">{rankings[kind].filter((entry) => entry.tier !== "unrated").length}</span>
+              {copy.category(kind)} <span className="font-normal tabular-nums opacity-85">{rankings[kind].filter((entry) => entry.tier !== "unrated").length}</span>
             </a>
           ))}
         </nav>
@@ -211,16 +224,51 @@ export function RankingsTable({ rankings, locale, imageBase }: {
           />
         </label>
       </div>
-      <p className="mb-3 text-sm leading-relaxed text-stone-700">{copy.context[category]}</p>
+      {editorial && (
+        <div className="mb-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          {["box", ...filterKeys].map((key) => {
+            const options = key === "box" ? copy.boxes :
+              Array.from(new Set(rankings[category].flatMap((entry) => entry.tags?.[key] ?? [])));
+            return (
+              <select
+                key={key}
+                style={{ minHeight: "2.75rem" }}
+                aria-label={label(key, locale)}
+                value={key === "box" ? box : filters[key] ?? ""}
+                className="shelf-field min-h-11 min-w-0 px-3 py-2 text-base sm:text-sm"
+                onChange={(event) => {
+                  const value = event.target.value;
+                  cancelClose();
+                  setDetail(null);
+                  if (key === "box") {
+                    const url = new URL(location.href);
+                    if (value) url.searchParams.set("box", value);
+                    else url.searchParams.delete("box");
+                    history.replaceState(null, "", url);
+                    window.dispatchEvent(new Event("rankingboxchange"));
+                  } else {
+                    setFilters({ ...filters, [key]: value });
+                  }
+                }}
+              >
+                <option value="">{label(key, locale)}</option>
+                {options.map((option) => <option key={option} value={option}>{label(option, locale)}</option>)}
+              </select>
+            );
+          })}
+          <span role="status" className="self-center text-sm text-stone-700">{entries.length} {locale === "zh" ? "项" : "entries"}</span>
+        </div>
+      )}
+      <p className="mb-3 text-sm leading-relaxed text-stone-700">{copy.contextFor(category)}</p>
 
       <div className="shelf-panel shelf-table-scroll">
         <table className="w-full table-fixed border-collapse text-left">
-          <caption className="sr-only">{copy[category]}</caption>
+          <caption className="sr-only">{copy.category(category)}</caption>
           <thead className="border-b border-border text-xs font-semibold text-stone-700">
             <tr>
               <th scope="col" className="w-17 px-1 py-3 text-center sm:w-26">{copy.tier}</th>
               <th scope="col" className="px-3 py-3 sm:px-5">
-                {copy[category]}
+                {copy.category(category)}
                 <span className="ml-3 hidden font-normal sm:inline">{copy.hint}</span>
               </th>
             </tr>
@@ -237,7 +285,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
                     <span className="mt-1 block text-xs tabular-nums">{row.length}</span>
                   </th>
                   <td className="px-2 py-3 sm:px-5 sm:py-4">
-                    <ul className={`grid min-w-0 gap-x-2.5 gap-y-4 sm:gap-x-3.5 ${portrait ? "grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9" : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"}`}>
+                    <ul className={`grid min-w-0 gap-x-2.5 gap-y-4 sm:gap-x-3.5 ${editorial ? "grid-cols-2 min-[430px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-8" : portrait ? "grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9" : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"}`}>
                       {row.map((entry) => {
                         const name = entry[locale].name.split("（")[0];
                         const active = detail?.entry.id === entry.id;
@@ -277,13 +325,15 @@ export function RankingsTable({ rankings, locale, imageBase }: {
                               }}
                             >
                               <span className={`relative block w-full overflow-hidden rounded-[5px] bg-primary-light ring-offset-2 transition-shadow group-hover:ring-2 group-hover:ring-accent ${portrait ? "aspect-[5/7]" : category === "leaders" ? "aspect-[10/7]" : "aspect-[11/7]"} ${active ? "ring-2 ring-accent" : ""}`}>
-                                <Image
+                                {editorial ? (
+                                  <GuideCard entry={entry} category={category} locale={locale} imageSrc={`${imageBase}/${entry.id}.webp`} />
+                                ) : <Image
                                   src={`${imageBase}/${entry.id}.webp`}
                                   alt=""
                                   fill
                                   unoptimized
                                   className="object-contain"
-                                />
+                                />}
                               </span>
                               <span className="block w-full text-balance break-words text-xs font-semibold leading-tight">{name}</span>
                             </button>
@@ -311,6 +361,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
             locale={locale}
             mode={detail.mode}
             imageSrc={`${imageBase}/${detail.entry.id}.webp`}
+            imageBase={imageBase}
             panel={panel}
             closeButton={closeButton}
             onPointerEnter={cancelClose}

@@ -1,3 +1,4 @@
+import { guide } from "@/features/rankings/guides";
 import { rankingCopy } from "@/features/rankings/copy";
 import { RankingsTable } from "@/features/rankings/RankingsTable";
 import { routing } from "@/i18n/routing";
@@ -22,7 +23,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!GameRepository.hasRankings(slug)) notFound();
-  const copy = rankingCopy[locale];
+  const copy = guide(slug, locale);
 
   return buildPageMetadata({
     locale,
@@ -37,7 +38,7 @@ export default async function RankingsPage({ params }: Props) {
   const { locale, slug } = await params;
   const rankings = GameRepository.getRankings(slug);
   if (!rankings) notFound();
-  const copy = rankingCopy[locale];
+  const copy = guide(slug, locale);
 
   return (
     <div lang={locale} className="shelf-page max-w-7xl">
@@ -55,15 +56,24 @@ export default async function RankingsPage({ params }: Props) {
         <p className="mt-2 text-sm font-semibold text-primary">{copy.edition}</p>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-stone-700">{copy.description}</p>
       </header>
-      <RankingsTable rankings={rankings} locale={locale} imageBase={`${BASE_PATH}/images/tier-lists/${slug}`} />
+      <RankingsTable slug={slug} rankings={rankings} locale={locale} imageBase={`${BASE_PATH}/images/tier-lists/${slug}`} />
       <footer className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs leading-relaxed text-stone-700">
-        {locale === "zh" && <span>{rankingCopy.zh.translatedNames}</span>}
-        <span>
-          {copy.credit} <a href="https://dunecardshub.com/legal" className="underline underline-offset-2">Dune Cards Hub</a>
-        </span>
-        <a href="https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_BLOODLINES_Rulebook.pdf" className="underline underline-offset-2">
-          {copy.rules}
-        </a>
+        {copy.sources.length ? (
+          <>
+            <p className="w-full max-w-3xl">{copy.method}</p>
+            {copy.sources.map(([title, url]) => <a key={url} href={url} className="underline underline-offset-2">{title}</a>)}
+          </>
+        ) : (
+          <>
+            {locale === "zh" && <span>{rankingCopy.zh.translatedNames}</span>}
+            <span>
+              {copy.credit} <a href="https://dunecardshub.com/legal" className="underline underline-offset-2">Dune Cards Hub</a>
+            </span>
+            <a href="https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_BLOODLINES_Rulebook.pdf" className="underline underline-offset-2">
+              {copy.rules}
+            </a>
+          </>
+        )}
       </footer>
     </div>
   );

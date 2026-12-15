@@ -84,3 +84,46 @@ test.describe("desktop rankings", () => {
     await expect(preview.getByRole("img")).toHaveCount(0);
   });
 });
+
+for (const [slug, category, expected, box, count, query, name] of [
+  ["ark-nova", "animals", 160, "marine", 32, "529", "公主海葵"],
+  ["wingspan", "birds", 436, "european", 81, "Bonelli", "白腹隼雕"],
+] as const) {
+  test(`${slug} preserves the shared rating when filtered and opens in one tap`, async ({ page }) => {
+    await page.goto(`/boardgames/zh/games/${slug}/rankings/#${category}`);
+    const cards = page.locator("tbody button");
+    await expect(cards).toHaveCount(expected);
+    const card = page.getByRole("button", { name, exact: true });
+    const row = card.locator("xpath=ancestor::tr").getByRole("rowheader");
+    const tier = (await row.innerText())[0];
+    await page.getByRole("combobox", { name: "全部盒子" }).selectOption(box);
+    await expect(cards).toHaveCount(count);
+    await page.reload();
+    await expect(cards).toHaveCount(count);
+    await page.getByRole("searchbox").fill(query);
+    await expect(cards).toHaveCount(1);
+    await expect(row).toContainText(tier);
+    await card.tap();
+    const preview = page.locator("aside[aria-labelledby]");
+    await expect(preview.getByText(/原创图鉴卡/)).toBeVisible();
+    await expect(preview.getByText("点评", { exact: true })).toBeInViewport();
+    await expect(preview.getByText("依据", { exact: true })).toBeVisible();
+    await expect(preview.getByRole("button", { name: /详情/ })).toHaveCount(0);
+    await preview.getByRole("button", { name: "关闭说明" }).tap();
+    await expect(preview).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  });
+}
+
+test("box updates share one entry and category changes clear local filters", async ({ page }) => {
+  await page.goto("/boardgames/zh/games/wingspan-asia/");
+  await page.getByRole("link", { name: "强度榜", exact: true }).click();
+  await expect(page.locator("tbody button")).toHaveCount(90);
+  await page.getByRole("combobox", { name: "全部栖息地" }).selectOption("Forest");
+  await page.locator('a[href="#bonus"]').click();
+  await expect(page.locator("tbody button")).toHaveCount(14);
+  await page.getByRole("searchbox").fill("Anatomist");
+  await expect(page.locator("tbody button")).toHaveCount(1);
+  await page.getByRole("combobox", { name: "全部盒子" }).selectOption("");
+  await expect(page.locator("tbody button")).toHaveCount(1);
+});

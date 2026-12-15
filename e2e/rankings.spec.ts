@@ -24,6 +24,17 @@ test("each Dune list keeps its video tiers, source links and search", async ({ p
     expect(await table.locator("tbody tr").evaluateAll((rows) =>
       rows.map((row) => row.querySelectorAll("button").length),
     )).toEqual(counts);
+    // A loaded thumbnail can still be clipped if WebKit uses its intrinsic height.
+    const thumbnail = table.locator("tbody img").first();
+    await expect(thumbnail).toHaveCSS("object-fit", "contain");
+    const edgeMismatch = await thumbnail.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      const frame = image.parentElement!.getBoundingClientRect();
+      const rect = image.getBoundingClientRect();
+      return Math.max(...(["top", "right", "bottom", "left"] as const)
+        .map((edge) => Math.abs(rect[edge] - frame[edge])));
+    });
+    expect(edgeMismatch, `${category} thumbnail must fit its frame`).toBeLessThanOrEqual(1);
     await expect(page.getByRole("link", { name: `B 站原片 P${part}` })).toHaveAttribute("href", `https://www.bilibili.com/video/BV1mypG6gEzx/?p=${part}`);
     await search.fill("no matching card");
     await expect(table.getByText("没有匹配的条目。")).toBeVisible();

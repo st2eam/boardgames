@@ -282,14 +282,13 @@ export function RankingsTable({ rankings, locale, imageBase }: {
                                   : { entry, anchor, pinned: true, keyboard });
                               }}
                             >
-                              <span className={`block w-full overflow-hidden rounded-[5px] bg-primary-light ring-offset-2 transition-shadow group-hover:ring-2 group-hover:ring-accent ${portrait ? "aspect-[5/7]" : category === "leaders" ? "aspect-[10/7]" : "aspect-[11/7]"} ${active ? "ring-2 ring-accent" : ""}`}>
+                              <span className={`relative block w-full overflow-hidden rounded-[5px] bg-primary-light ring-offset-2 transition-shadow group-hover:ring-2 group-hover:ring-accent ${portrait ? "aspect-[5/7]" : category === "leaders" ? "aspect-[10/7]" : "aspect-[11/7]"} ${active ? "ring-2 ring-accent" : ""}`}>
                                 <Image
                                   src={`${imageBase}/${entry.id}.webp`}
                                   alt=""
-                                  width={portrait ? 193 : 330}
-                                  height={portrait ? 272 : 231}
+                                  fill
                                   unoptimized
-                                  className="h-full w-full object-contain"
+                                  className="object-contain"
                                 />
                               </span>
                               <span className="block w-full text-balance break-words text-xs font-semibold leading-tight">{name}</span>

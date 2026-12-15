@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" role="img" aria-labelledby="title">
+  <title id="title">Take two medals / 围地拿走两枚奖章</title>
+  <rect width="720" height="304" rx="20" fill="#FAFAF5"/>
+  <defs>
+    <g id="blue">
+      <rect x="-36" y="-33" width="72" height="72" rx="16" fill="#274968"/>
+      <rect x="-36" y="-39" width="72" height="72" rx="16" fill="#4979A6"/>
+      <rect x="-30" y="-33" width="60" height="60" rx="11" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none"/>
+    </g>
+    <g id="red">
+      <path fill="#934733" d="M-36-19 -16-33H16L36-19V25L16 39H-16L-36 25Z"/>
+      <path fill="#C75740" d="M-36-25 -16-39H16L36-25V19L16 33H-16L-36 19Z"/>
+      <path stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" d="M-30-22 -14-33H14L30-22V16L14 27H-14L-30 16Z"/>
+    </g>
+  </defs>
+  <g fill="#5D4037" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" text-anchor="middle" font-size="23" font-weight="600">
+    <defs>
+      <g id="medal">
+        <path d="M-16 5 -22 37 -4 30 0 38 5 30 22 37 16 5Z" fill="#AC673D"/>
+        <circle r="25" fill="#FFDF78" stroke="#C4952A" stroke-width="4"/>
+        <path d="M0-18 5-6 18-5 8 4 11 16 0 9 -11 16 -8 4 -18-5 -5-6Z" fill="#A6741B"/>
+      </g>
+    </defs>
+    <rect x="76" y="64" width="202" height="148" fill="#F2EADD" stroke="#B7A28F" stroke-width="11"/>
+    <g transform="translate(76 64)">
+      <use href="#blue"/>
+      <text y="12" font-size="42" fill="#fff">2</text>
+    </g>
+    <g transform="translate(76 212)">
+      <use href="#blue"/>
+      <text y="12" font-size="42" fill="#fff">6</text>
+    </g>
+    <g transform="translate(278 212)">
+      <use href="#blue"/>
+      <text y="12" font-size="42" fill="#fff">1</text>
+    </g>
+    <g transform="translate(278 64)">
+      <use href="#red"/>
+      <text y="12" font-size="42" fill="#fff">3</text>
+    </g>
+    <use href="#medal" x="146" y="135"/><use href="#medal" x="208" y="135"/>
+    <path d="M319 138H393M373 117 395 138 373 159" fill="none" stroke="#C4952A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="438" y="64" width="202" height="148" fill="#F2EADD" stroke="#B7A28F" stroke-width="11"/>
+    <g transform="translate(438 64)">
+      <use href="#blue"/>
+      <text y="12" font-size="42" fill="#fff">2</text>
+    </g>
+    <g transform="translate(438 212)">
+      <use href="#blue"/>
+      <text y="12" font-size="42" fill="#fff">6</text>
+    </g>
+    <g transform="translate(640 212)">
+      <use href="#blue"/>
+      <text y="12" font-size="42" fill="#fff">1</text>
+    </g>
+    <g transform="translate(650 74)">
+      <use href="#red"/>
+      <text y="12" font-size="42" fill="#fff">3</text>
+    </g>
+    <rect x="597" y="18" width="86" height="90" rx="21" stroke="#C4952A" stroke-width="6" fill="#fff"/>
+    <g transform="translate(640 64)">
+      <use href="#blue"/>
+      <text y="12" font-size="42" fill="#fff">5</text>
+    </g>
+    <g fill="none" stroke="#B7A28F" stroke-width="3" stroke-dasharray="6 5">
+      <circle cx="508" cy="135" r="25"/><circle cx="570" cy="135" r="25"/>
+    </g>
+    <text x="177" y="287">还差一角 / One to go</text>
+    <text x="539" y="287">拿走 2 枚 / Take 2</text>
+  </g>
+</svg>

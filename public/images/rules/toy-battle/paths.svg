@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" role="img" aria-labelledby="title">
+  <title id="title">Paths from blue HQ / 从蓝方总部出发</title>
+  <rect width="720" height="304" rx="20" fill="#FAFAF5"/>
+  <defs>
+    <g id="blue">
+      <rect x="-36" y="-33" width="72" height="72" rx="16" fill="#274968"/>
+      <rect x="-36" y="-39" width="72" height="72" rx="16" fill="#4979A6"/>
+      <rect x="-30" y="-33" width="60" height="60" rx="11" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none"/>
+    </g>
+    <g id="red">
+      <path fill="#934733" d="M-36-19 -16-33H16L36-19V25L16 39H-16L-36 25Z"/>
+      <path fill="#C75740" d="M-36-25 -16-39H16L36-25V19L16 33H-16L-36 19Z"/>
+      <path stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" d="M-30-22 -14-33H14L30-22V16L14 27H-14L-30 16Z"/>
+    </g>
+  </defs>
+  <g fill="#5D4037" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" text-anchor="middle" font-size="23" font-weight="600">
+    <path d="M108 152 222 76H453M108 152 222 228H453" fill="none" stroke="#DFD6C7" stroke-width="20" stroke-linejoin="round"/>
+    <path d="M108 152 222 76H453M108 152 222 228H305" fill="none" stroke="#C4952A" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M349 228H453" stroke="#8D6E63" stroke-width="5" stroke-dasharray="10 10"/>
+    <path d="M61 117V92H83V109H98V92H120V109H135V92H157V117L150 127V195H68V127Z" fill="#4979A6" stroke="#274968" stroke-width="4" stroke-linejoin="round"/>
+    <text x="109" y="158" fill="#fff" font-size="30">HQ</text>
+    <text x="109" y="230">总部</text>
+    <g transform="translate(262 76)">
+      <use href="#blue"/>
+      <text y="12" font-size="42" fill="#fff">2</text>
+    </g>
+    <g transform="translate(262 228)">
+      <use href="#red"/>
+      <text y="12" font-size="42" fill="#fff">3</text>
+    </g>
+    <path d="M341 214L369 242M369 214L341 242" stroke="#934733" stroke-width="7" stroke-linecap="round"/>
+    <rect x="416" y="38" width="76" height="76" rx="15" stroke="#C4952A" stroke-width="6" fill="#FFF5D7"/>
+    <rect x="416" y="190" width="76" height="76" rx="15" stroke="#8D6E63" stroke-width="4" stroke-dasharray="8 5" fill="#fff"/>
+    <g font-size="36"><text x="454" y="89">A</text><text x="454" y="241">B</text></g>
+    <text x="601" y="71">可以放</text><text x="601" y="101">Reachable</text>
+    <text x="601" y="223">路线中断</text><text x="601" y="253">Blocked</text>
+  </g>
+</svg>

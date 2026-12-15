@@ -105,7 +105,14 @@ for (const [slug, category, expected, box, count, query, name] of [
     await expect(row).toContainText(tier);
     await card.tap();
     const preview = page.locator("aside[aria-labelledby]");
-    await expect(preview.getByText(/原创图鉴卡/)).toBeVisible();
+    const image = preview.getByRole("img", { name, exact: true });
+    await expect(image).toBeInViewport();
+    await expect(image).toHaveCSS("object-fit", "contain");
+    const thumbnail = card.locator("img");
+    await expect(thumbnail).toHaveAttribute("src", /\/thumb\//);
+    const full = (await thumbnail.getAttribute("src"))!.replace("/thumb/", "/");
+    await expect(image).toHaveAttribute("src", full);
+    await image.evaluate((img: HTMLImageElement) => img.decode());
     await expect(preview.getByText("点评", { exact: true })).toBeInViewport();
     await expect(preview.getByText("依据", { exact: true })).toBeVisible();
     await expect(preview.getByRole("button", { name: /详情/ })).toHaveCount(0);

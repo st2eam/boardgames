@@ -2,7 +2,6 @@ import Image from "next/image";
 import { motion, useIsPresent, useReducedMotion } from "motion/react";
 import { Fragment, type RefObject } from "react";
 import type { RankingEntry, RankingLocale, Rankings } from "@/types/rankings";
-import { GuideCard } from "./GuideCard";
 import { label } from "./guides";
 import { rankingCopy } from "./copy";
 import { RankingCardEffects } from "./RankingCardEffects";
@@ -16,7 +15,7 @@ interface Props {
   locale: RankingLocale;
   mode: PreviewMode;
   imageSrc: string;
-  imageBase: string;
+  reverseSrc?: string;
   panel: RefObject<HTMLElement | null>;
   closeButton: RefObject<HTMLButtonElement | null>;
   onPointerEnter: () => void;
@@ -26,7 +25,7 @@ interface Props {
 }
 
 export function RankingsPreview({
-  id, category, entry, locale, mode, imageSrc, imageBase, panel, closeButton, onPointerEnter, onPointerLeave, onToggle, onClose,
+  id, category, entry, locale, mode, imageSrc, reverseSrc, panel, closeButton, onPointerEnter, onPointerLeave, onToggle, onClose,
 }: Props) {
   const copy = rankingCopy[locale];
   const isPresent = useIsPresent();
@@ -36,10 +35,14 @@ export function RankingsPreview({
   const text = entry[locale];
   const editorial = !!entry.boxes;
   const box = entry.boxes?.map((value) => label(value, locale)).join(" / ");
-  const metadata = [tier, box, editorial && (zh ? "原创图鉴卡" : "Original guide"), entry.module && copy.modules[entry.module]].filter(Boolean).join(" · ");
+  const metadata = [tier, box, entry.module && copy.modules[entry.module]].filter(Boolean).join(" · ");
   const mobile = mode === "mobile";
   const expanded = mobile || mode === "details";
-  const portrait = category === "cards" || category === "intrigues";
+  const portrait = (editorial && category !== "maps") || category === "cards" || category === "intrigues";
+  const [width, height] = category === "maps" ? [2048, 1080]
+    : category === "birds" ? [428, 535]
+    : category === "bonus" ? [388, 596]
+    : editorial ? [450, 626] : portrait ? [193, 272] : [330, 231];
 
   return (
     <motion.aside
@@ -75,24 +78,37 @@ export function RankingsPreview({
         </button>
       </div>
       <div id={`${id}-content`} className={`px-4 py-3 ${mobile ? "landscape:grid landscape:grid-cols-[2fr_3fr] landscape:items-start landscape:gap-x-4" : ""}`}>
-        {expanded && editorial && <GuideCard large entry={entry} locale={locale} category={category} imageSrc={imageSrc} />}
-        {expanded && !editorial && (
+        {expanded && reverseSrc ? (
+          <div className="mb-3 grid grid-cols-2 gap-2">
+            {[imageSrc, reverseSrc].map((src, index) => (
+              <Image
+                key={src}
+                src={src}
+                alt={`${text.name} ${index ? "II" : "I"}`}
+                width={295}
+                height={410}
+                unoptimized
+                className="h-auto w-full rounded-md"
+              />
+            ))}
+          </div>
+        ) : expanded && (
           <Image
             src={imageSrc}
             alt={entry[locale].name}
-            width={portrait ? 193 : 330}
-            height={portrait ? 272 : 231}
+            width={width}
+            height={height}
             unoptimized
             className={`mx-auto h-auto rounded-md object-contain ${mobile
               ? "mb-3 max-h-[40dvh] w-auto landscape:mb-0 landscape:max-h-[60dvh]"
-              : portrait ? "mb-3 w-40" : "mb-3 w-full"}`}
+              : editorial && portrait ? "mb-3 max-h-[40dvh] w-auto" : portrait ? "mb-3 w-40" : "mb-3 w-full"}`}
           />
         )}
         <div id={`${id}-text`} className="text-sm leading-relaxed">
           {editorial && (
             <p className="mb-2 font-semibold">
               {entry[zh ? "en" : "zh"].name} · #{entry.id}
-              {!expanded && <span className="block font-normal">{text.stats} · {text.ability}</span>}
+              <span className="block font-normal">{text.stats} · {text.ability}</span>
             </p>
           )}
           <p className="text-stone-700">
@@ -105,11 +121,6 @@ export function RankingsPreview({
             <div className="mt-2 space-y-1.5 text-stone-700">
               <p><strong className="mr-2">{zh ? "依据" : "Basis"}</strong>{text.basis}</p>
               <p><strong className="mr-2">{zh ? "版本" : "Edition"}</strong>{text.base}</p>
-              {entry.plate && (
-                <a className="inline-block py-1 underline underline-offset-2" href={`${imageBase}/credits.html#b${entry.id}`}>
-                  {zh ? "历史博物画 · 作者与许可" : "Historical plate · credit and licence"}
-                </a>
-              )}
             </div>
           )}
           {entry.style && <p className="mt-2"><span className="mr-2 font-bold">{copy.strategy}</span>{copy.styles[entry.style]}</p>}

@@ -4,7 +4,6 @@ import { AnimatePresence } from "motion/react";
 import Image from "next/image";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RankingEntry, RankingLocale, Rankings, RankingTier } from "@/types/rankings";
-import { GuideCard } from "./GuideCard";
 import { guide, label } from "./guides";
 import { RankingsPreview, type PreviewMode } from "./RankingsPreview";
 
@@ -69,7 +68,20 @@ export function RankingsTable({ rankings, locale, imageBase, slug }: {
     return [entry.zh.name, entry.en.name, entry.alias, entry.id, entry.zh.ability, entry.en.ability]
       .some((field) => field?.toLocaleLowerCase().includes(needle));
   });
-  const portrait = editorial || category === "cards" || category === "intrigues";
+  const portrait = (editorial && category !== "maps") || category === "cards" || category === "intrigues";
+  const aspect = category === "maps" ? "aspect-[256/135]"
+    : category === "birds" ? "aspect-[4/5]"
+    : category === "bonus" ? "aspect-[13/20]"
+    : portrait ? "aspect-[5/7]" : category === "leaders" ? "aspect-[10/7]" : "aspect-[11/7]";
+
+  function cardImage(id: string, thumbnail = false) {
+    const base = thumbnail && editorial ? `${imageBase}/thumb` : imageBase;
+    if (category === "actions") return `${base}/${id}-I.webp`;
+    if (slug !== "ark-nova" || category === "maps") return `${base}/${id}.webp`;
+    // The Marine Worlds projects are only available in English.
+    const language = Number(id) >= 133 && Number(id) <= 139 ? "en" : locale;
+    return `${base}/${language}/${id}.webp`;
+  }
 
   function cancelClose() {
     clearTimeout(closeTimer.current);
@@ -285,7 +297,7 @@ export function RankingsTable({ rankings, locale, imageBase, slug }: {
                     <span className="mt-1 block text-xs tabular-nums">{row.length}</span>
                   </th>
                   <td className="px-2 py-3 sm:px-5 sm:py-4">
-                    <ul className={`grid min-w-0 gap-x-2.5 gap-y-4 sm:gap-x-3.5 ${editorial ? "grid-cols-2 min-[430px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-8" : portrait ? "grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9" : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"}`}>
+                    <ul className={`grid min-w-0 gap-x-2.5 gap-y-4 sm:gap-x-3.5 ${category === "maps" ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : editorial ? "grid-cols-2 min-[430px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-8" : portrait ? "grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9" : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"}`}>
                       {row.map((entry) => {
                         const name = entry[locale].name.split("（")[0];
                         const active = detail?.entry.id === entry.id;
@@ -324,16 +336,14 @@ export function RankingsTable({ rankings, locale, imageBase, slug }: {
                                   : { entry, anchor, mode: mobile ? "mobile" : "pinned", keyboard });
                               }}
                             >
-                              <span className={`relative block w-full overflow-hidden rounded-[5px] bg-primary-light ring-offset-2 transition-shadow group-hover:ring-2 group-hover:ring-accent ${portrait ? "aspect-[5/7]" : category === "leaders" ? "aspect-[10/7]" : "aspect-[11/7]"} ${active ? "ring-2 ring-accent" : ""}`}>
-                                {editorial ? (
-                                  <GuideCard entry={entry} category={category} locale={locale} imageSrc={`${imageBase}/${entry.id}.webp`} />
-                                ) : <Image
-                                  src={`${imageBase}/${entry.id}.webp`}
+                              <span className={`relative block w-full overflow-hidden rounded-[5px] bg-primary-light ring-offset-2 transition-shadow group-hover:ring-2 group-hover:ring-accent ${aspect} ${active ? "ring-2 ring-accent" : ""}`}>
+                                <Image
+                                  src={cardImage(entry.id, true)}
                                   alt=""
                                   fill
                                   unoptimized
                                   className="object-contain"
-                                />}
+                                />
                               </span>
                               <span className="block w-full text-balance break-words text-xs font-semibold leading-tight">{name}</span>
                             </button>
@@ -360,8 +370,8 @@ export function RankingsTable({ rankings, locale, imageBase, slug }: {
             entry={detail.entry}
             locale={locale}
             mode={detail.mode}
-            imageSrc={`${imageBase}/${detail.entry.id}.webp`}
-            imageBase={imageBase}
+            imageSrc={cardImage(detail.entry.id)}
+            reverseSrc={category === "actions" ? `${imageBase}/${detail.entry.id}-II.webp` : undefined}
             panel={panel}
             closeButton={closeButton}
             onPointerEnter={cancelClose}

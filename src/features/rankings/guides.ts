@@ -57,23 +57,25 @@ export function guide(slug: string, locale: RankingLocale) {
     ...copy,
     title: ark ? (zh ? "方舟动物园强度榜" : "Ark Nova tier list") : (zh ? "展翅翱翔强度榜" : "Wingspan tier list"),
     edition: (zh ? "3–4 人 · 本体＋" : "3–4 players · Base + ") + (ark ? label("marine", locale) : zh ? "欧洲、大洋洲、亚洲" : "Europe, Oceania, Asia"),
-    description: zh ? "本站按扩展全开的常规局评级，同档不分先后。筛选盒子只改变显示范围。点开原创图鉴卡，可看能力摘要、选牌建议和本体差异。" : "Editorial ratings assume all listed expansions. Box filters preserve ratings. Entries within a tier are tied. Open an original guide card for timing, conditions and base-game differences.",
+    description: zh ? "本站按扩展全开的常规局评级，同档不分先后。筛选盒子只改变显示范围。点开卡牌，可看能力摘要、选牌建议和本体差异。" : "Editorial ratings assume all listed expansions. Box filters preserve ratings. Entries within a tier are tied. Open a card for timing, conditions and base-game differences.",
     search: zh ? "搜中英文名、编号或能力" : "Name, ID or ability",
     boxes: ark ? ["core", "marine"] : ["core", "european", "oceania", "asia"],
     filters: ark ? { animals: ["animal", "continent", "start"] } : { birds: ["habitat", "color", "start"] },
     category: (key: string) => label(key, locale),
     contextFor: (key: string) => contexts[key]?.[zh ? 0 : 1],
     method: ark
-      ? zh ? "参考岩田会长的本体动物与赞助榜、No Wonders 双人对局分析，按多人抢位、全桌触发和浪潮刷新调整。双人样本仅供参考。替换牌按新版计，在两盒均可查到。图鉴为本站绘制，部分名称为译名。" : "Iwata’s base animal and sponsor rankings and No Wonders’ two-player analysis inform our assessment of competition, table triggers and waves. Revisions are rated once and listed in both boxes. Original guide graphics."
-      : zh ? "以 Wingsplain 的鸟牌榜和奖励榜为参考，结合数字版对局分析，按多人触发、共享收益、花蜜和行动成本调整。低使用率不直接等于弱。中文鸟名参考 IOC，部分与实体版不同。图鉴采用历史博物画或示意图标，未使用原卡图。" : "Based on Wingsplain rankings and digital play analysis. We consider shared gains, between-turn triggers, nectar and action costs. Low usage alone does not imply weakness. Historical bird plates or symbolic drawings, all in original layouts.",
+      ? zh ? "参考岩田会长的本体动物与赞助榜、No Wonders 双人对局分析，按多人抢位、全桌触发和浪潮刷新调整。双人样本仅供参考。替换牌按新版计，在两盒均可查到。图片来自 Ark Nova Fan Hub 和 Ark Nova Cards，部分项目牌仅有英文图。" : "Iwata’s base animal and sponsor rankings and No Wonders’ two-player analysis inform our assessment of competition, table triggers and waves. Revisions are rated once and listed in both boxes. Images from Ark Nova Fan Hub and Ark Nova Cards. Action cards and maps use the Chinese edition."
+      : zh ? "以 Wingsplain 的鸟牌榜和奖励榜为参考，结合数字版对局分析，按多人触发、共享收益、花蜜和行动成本调整。低使用率不直接等于弱。中文鸟名参考 IOC，部分与实体版不同。鸟图取自 Steam 社区的数字版图鉴，奖励牌图来自 Wingsearch。" : "Based on Wingsplain rankings and digital play analysis. We consider shared gains, between-turn triggers, nectar and action costs. Low usage alone does not imply weakness. Bird images are from the Chinese digital edition guide on Steam. Bonus card images are from Wingsearch.",
     sources: ark ? [
       ["Ark Nova", "https://www.feuerland-spiele.de/en/games/arche-nova/"],
       ["Marine Worlds", "https://ludex.dev/ark-nova/marine-worlds/"],
-      ["Ark Nova Cards", "https://arknova.ender-wiggin.com/zh-CN/cards"],
+      ["Ark Nova Fan Hub", "https://arknova.ender-wiggin.com/zh-CN"],
+      ["Ark Nova Cards", "https://ssimeonoff.github.io/ark-nova.html"],
       [label("animals", locale), "https://note.com/fond_marten1324/n/n3e96530c2310?hl=en"],
       [label("sponsors", locale), "https://note.com/fond_marten1324/n/nd3c0a6b7e511?hl=en"],
       ["No Wonders", "https://www.youtube.com/watch?v=NTsAbHt_Nr4"],
     ] : [
+      [zh ? "Steam 数字版图鉴" : "Steam bird guide", "https://steamcommunity.com/sharedfiles/filedetails/?id=3825466302"],
       ["Wingsearch", "https://navarog.github.io/wingsearch/"],
       ["IOC", "https://www.worldbirdnames.org/ioc-lists/master-list-2/"],
       [label("birds", locale), "https://wingsplain.com/wingspan-bird-card-tier-list/"],

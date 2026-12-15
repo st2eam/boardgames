@@ -18,7 +18,6 @@ export interface RankingEntry {
   boxes?: string[];
   tags?: Record<string, string[]>;
   alias?: string;
-  plate?: boolean;
   id: string;
   tier: RankingTier;
   source: string;

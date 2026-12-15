@@ -18,7 +18,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Papasula abbotti Abbott's Booby Abbott's Booby",
       "zh": {
         "name": "粉嘴鲣鸟",
@@ -55,7 +54,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Melanerpes formicivorus",
       "zh": {
         "name": "橡树啄木鸟",
@@ -92,7 +90,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Recurvirostra americana",
       "zh": {
         "name": "褐胸反嘴鹬",
@@ -129,7 +126,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Botaurus lentiginosus",
       "zh": {
         "name": "美洲麻鳽",
@@ -166,7 +162,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Fulica americana",
       "zh": {
         "name": "美洲骨顶",
@@ -205,7 +200,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Corvus brachyrhynchos",
       "zh": {
         "name": "短嘴鸦",
@@ -242,7 +236,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Spinus tristis",
       "zh": {
         "name": "北美金翅雀",
@@ -279,7 +272,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Falco sparverius",
       "zh": {
         "name": "美洲隼",
@@ -316,7 +308,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Haematopus palliatus",
       "zh": {
         "name": "美洲斑蛎鹬",
@@ -354,7 +345,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Turdus migratorius",
       "zh": {
         "name": "旅鸫",
@@ -391,7 +381,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pelecanus erythrorhynchos",
       "zh": {
         "name": "美洲鹈鹕",
@@ -429,7 +418,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Scolopax minor",
       "zh": {
         "name": "小丘鹬",
@@ -466,7 +454,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Anhinga anhinga",
       "zh": {
         "name": "美洲蛇鹈",
@@ -505,7 +492,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Calypte anna",
       "zh": {
         "name": "安氏蜂鸟",
@@ -542,7 +528,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Myiarchus cinerascens",
       "zh": {
         "name": "灰喉蝇霸鹟",
@@ -580,7 +565,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Chalcophaps indica",
       "zh": {
         "name": "绿翅金鸠",
@@ -619,7 +603,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Eudynamys scolopaceus",
       "zh": {
         "name": "噪鹃",
@@ -656,7 +639,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Fratercula arctica",
       "zh": {
         "name": "北极海鹦",
@@ -693,7 +675,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Ichthyaetus audouinii",
       "zh": {
         "name": "奥氏鸥",
@@ -730,7 +711,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Anthus novaeseelandiae Australasian Pipit Australasian Pipit",
       "zh": {
         "name": "新西兰鹨",
@@ -767,7 +747,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Spatula rhynchotis",
       "zh": {
         "name": "黑顶琵嘴鸭",
@@ -805,7 +784,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Threskiornis moluccus Australian Ibis Australian Ibis",
       "zh": {
         "name": "澳洲白鹮",
@@ -842,7 +820,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Gymnorhina tibicen",
       "zh": {
         "name": "澳洲钟鹊",
@@ -881,7 +858,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Aegotheles cristatus",
       "zh": {
         "name": "澳洲裸鼻夜鹰",
@@ -920,7 +896,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Corvus coronoides",
       "zh": {
         "name": "澳洲渡鸦",
@@ -957,7 +932,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Acrocephalus australis",
       "zh": {
         "name": "澳洲苇莺",
@@ -994,7 +968,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Tadorna tadornoides",
       "zh": {
         "name": "棕胸麻鸭",
@@ -1031,7 +1004,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Taeniopygia castanotis",
       "zh": {
         "name": "斑胸草雀",
@@ -1068,7 +1040,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cyanistes cyanus",
       "zh": {
         "name": "灰蓝山雀",
@@ -1105,7 +1076,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ammodramus bairdii",
       "zh": {
         "name": "贝氏草鹀",
@@ -1142,7 +1112,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Haliaeetus leucocephalus",
       "zh": {
         "name": "白头海雕",
@@ -1179,7 +1148,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Icterus galbula",
       "zh": {
         "name": "橙腹拟鹂",
@@ -1218,7 +1186,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Tyto alba",
       "zh": {
         "name": "西仓鸮",
@@ -1256,7 +1223,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Hirundo rustica",
       "zh": {
         "name": "家燕",
@@ -1293,7 +1259,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Strix varia",
       "zh": {
         "name": "横斑林鸮",
@@ -1330,7 +1295,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Bucephala islandica",
       "zh": {
         "name": "巴氏鹊鸭",
@@ -1368,7 +1332,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ploceus philippinus",
       "zh": {
         "name": "黄胸织雀",
@@ -1405,7 +1368,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Panurus biarmicus",
       "zh": {
         "name": "文须雀",
@@ -1443,7 +1405,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Vireo bellii",
       "zh": {
         "name": "贝氏莺雀",
@@ -1480,7 +1441,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Megaceryle alcyon",
       "zh": {
         "name": "白腹鱼狗",
@@ -1519,7 +1479,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Thryomanes bewickii",
       "zh": {
         "name": "比氏苇鹪鹩",
@@ -1556,7 +1515,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Dicrurus macrocercus",
       "zh": {
         "name": "黑卷尾",
@@ -1593,7 +1551,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Anous minutus",
       "zh": {
         "name": "玄燕鸥",
@@ -1630,7 +1587,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Phoenicurus ochruros",
       "zh": {
         "name": "赭红尾鸲",
@@ -1667,7 +1623,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Rynchops niger",
       "zh": {
         "name": "黑剪嘴鸥",
@@ -1705,7 +1660,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ciconia nigra",
       "zh": {
         "name": "黑鹳",
@@ -1742,7 +1696,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cygnus atratus",
       "zh": {
         "name": "黑天鹅",
@@ -1779,7 +1732,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Chlidonias niger",
       "zh": {
         "name": "黑浮鸥",
@@ -1816,7 +1768,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Coragyps atratus",
       "zh": {
         "name": "黑头美洲鹫",
@@ -1853,7 +1804,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Dryocopus martius",
       "zh": {
         "name": "黑啄木鸟",
@@ -1890,7 +1840,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Dendrocygna autumnalis",
       "zh": {
         "name": "黑腹树鸭",
@@ -1927,7 +1876,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pica hudsonia",
       "zh": {
         "name": "北美喜鹊",
@@ -1964,7 +1912,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Nycticorax nycticorax",
       "zh": {
         "name": "夜鹭",
@@ -2001,7 +1948,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Chroicocephalus ridibundus",
       "zh": {
         "name": "红嘴鸥",
@@ -2039,7 +1985,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Oriolus chinensis",
       "zh": {
         "name": "黑枕黄鹂",
@@ -2076,7 +2021,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Himantopus mexicanus",
       "zh": {
         "name": "黑颈长脚鹬",
@@ -2113,7 +2057,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Elanus axillaris",
       "zh": {
         "name": "澳洲鸢",
@@ -2150,7 +2093,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Limosa limosa",
       "zh": {
         "name": "黑尾塍鹬",
@@ -2187,7 +2129,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Gavia arctica",
       "zh": {
         "name": "黑喉潜鸟",
@@ -2226,7 +2167,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Passerina caerulea",
       "zh": {
         "name": "斑翅蓝彩鹀",
@@ -2263,7 +2203,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cyanocitta cristata",
       "zh": {
         "name": "冠蓝鸦",
@@ -2302,7 +2241,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Monticola solitarius",
       "zh": {
         "name": "蓝矶鸫",
@@ -2339,7 +2277,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Polioptila caerulea",
       "zh": {
         "name": "灰蓝蚋莺",
@@ -2377,7 +2314,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Vermivora cyanoptera",
       "zh": {
         "name": "蓝翅虫森莺",
@@ -2415,7 +2351,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Luscinia svecica",
       "zh": {
         "name": "蓝喉歌鸲",
@@ -2452,7 +2387,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Rhyticeros plicatus",
       "zh": {
         "name": "蓝喉皱盔犀鸟",
@@ -2489,7 +2423,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Dolichonyx oryzivorus",
       "zh": {
         "name": "刺歌雀",
@@ -2528,7 +2461,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Aquila fasciata",
       "zh": {
         "name": "白腹隼雕",
@@ -2565,7 +2497,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Haliastur indus",
       "zh": {
         "name": "栗鸢",
@@ -2602,7 +2533,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Fringilla montifringilla",
       "zh": {
         "name": "燕雀",
@@ -2639,7 +2569,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Euphagus cyanocephalus",
       "zh": {
         "name": "蓝头黑鹂",
@@ -2676,7 +2605,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Antigone rubicunda",
       "zh": {
         "name": "澳洲鹤",
@@ -2713,7 +2641,6 @@
           "open"
         ]
       },
-      "plate": false,
       "alias": "Molothrus aeneus Bronzed Cowbird Bronzed Cowbird",
       "zh": {
         "name": "铜色牛鹂",
@@ -2752,7 +2679,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Falco berigora Brown Falcon Brown Falcon",
       "zh": {
         "name": "褐隼",
@@ -2789,7 +2715,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pelecanus occidentalis",
       "zh": {
         "name": "褐鹈鹕",
@@ -2826,7 +2751,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Lanius cristatus",
       "zh": {
         "name": "红尾伯劳",
@@ -2863,7 +2787,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Molothrus ater",
       "zh": {
         "name": "褐头牛鹂",
@@ -2902,7 +2825,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Melopsittacus undulatus",
       "zh": {
         "name": "虎皮鹦鹉",
@@ -2939,7 +2861,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pyrrhula pyrrhula",
       "zh": {
         "name": "红腹灰雀",
@@ -2976,7 +2897,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Athene cunicularia",
       "zh": {
         "name": "穴小鸮",
@@ -3015,7 +2935,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Psaltriparus minimus",
       "zh": {
         "name": "短嘴长尾山雀",
@@ -3054,7 +2973,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Gymnogyps californianus",
       "zh": {
         "name": "加州神鹫",
@@ -3092,7 +3010,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Callipepla californica",
       "zh": {
         "name": "珠颈斑鹑",
@@ -3130,7 +3047,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Branta canadensis",
       "zh": {
         "name": "加拿大黑雁",
@@ -3167,7 +3083,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Poecile carolinensis",
       "zh": {
         "name": "卡罗山雀",
@@ -3204,7 +3119,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Thryothorus ludovicianus",
       "zh": {
         "name": "卡罗苇鹪鹩",
@@ -3242,7 +3156,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Corvus corone",
       "zh": {
         "name": "小嘴乌鸦",
@@ -3279,7 +3192,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Haemorhous cassinii",
       "zh": {
         "name": "卡氏朱雀",
@@ -3316,7 +3228,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Peucaea cassinii Cassin's Sparrow Cassin's Sparrow",
       "zh": {
         "name": "卡氏猛雀鹀",
@@ -3354,7 +3265,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Bombycilla cedrorum",
       "zh": {
         "name": "雪松太平鸟",
@@ -3391,7 +3301,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Setophaga cerulea",
       "zh": {
         "name": "蓝林莺",
@@ -3428,7 +3337,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cettia cetti",
       "zh": {
         "name": "宽尾树莺",
@@ -3465,7 +3373,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Calcarius ornatus",
       "zh": {
         "name": "栗领铁爪鹀",
@@ -3502,7 +3409,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Corvus cryptoleucus Chihuahuan Raven 奇瓦瓦渡鸦 Chihuahuan Raven 奇瓦瓦渡鸦",
       "zh": {
         "name": "白颈渡鸦",
@@ -3541,7 +3447,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Chaetura pelagica",
       "zh": {
         "name": "烟囱雨燕",
@@ -3579,7 +3484,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Spizella passerina",
       "zh": {
         "name": "棕顶雀鹀",
@@ -3616,7 +3520,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Aechmophorus clarkii Clark's Grebe Clark's Grebe",
       "zh": {
         "name": "克氏䴙䴘",
@@ -3653,7 +3556,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Nucifraga columbiana",
       "zh": {
         "name": "北美星鸦",
@@ -3690,7 +3592,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Periparus ater",
       "zh": {
         "name": "煤山雀",
@@ -3729,7 +3630,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Nymphicus hollandicus",
       "zh": {
         "name": "鸡尾鹦鹉",
@@ -3766,7 +3666,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Turdus merula",
       "zh": {
         "name": "欧乌鸫",
@@ -3805,7 +3704,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Buteo buteo",
       "zh": {
         "name": "欧亚鵟",
@@ -3843,7 +3741,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Fringilla coelebs",
       "zh": {
         "name": "苍头燕雀",
@@ -3881,7 +3778,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Phylloscopus collybita",
       "zh": {
         "name": "叽喳柳莺",
@@ -3919,7 +3815,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Cuculus canorus",
       "zh": {
         "name": "大杜鹃",
@@ -3957,7 +3852,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Bucephala clangula",
       "zh": {
         "name": "鹊鸭",
@@ -3996,7 +3890,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Quiscalus quiscula",
       "zh": {
         "name": "拟八哥",
@@ -4033,7 +3926,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cissa chinensis",
       "zh": {
         "name": "蓝绿鹊",
@@ -4071,7 +3963,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Aegithina tiphia",
       "zh": {
         "name": "黑翅雀鹎",
@@ -4108,7 +3999,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Alcedo atthis",
       "zh": {
         "name": "普通翠鸟",
@@ -4145,7 +4035,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ixobrychus minutus",
       "zh": {
         "name": "小苇鳽",
@@ -4182,7 +4071,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Gavia immer",
       "zh": {
         "name": "普通潜鸟",
@@ -4219,7 +4107,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Mergus merganser",
       "zh": {
         "name": "普通秋沙鸭",
@@ -4256,7 +4143,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Gallinula chloropus",
       "zh": {
         "name": "黑水鸡",
@@ -4293,7 +4179,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Acridotheres tristis",
       "zh": {
         "name": "家八哥",
@@ -4332,7 +4217,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Chordeiles minor",
       "zh": {
         "name": "美洲夜鹰",
@@ -4371,7 +4255,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Luscinia megarhynchos",
       "zh": {
         "name": "新疆歌鸲",
@@ -4410,7 +4293,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Corvus corax",
       "zh": {
         "name": "渡鸦",
@@ -4447,7 +4329,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Actitis hypoleucos",
       "zh": {
         "name": "矶鹬",
@@ -4485,7 +4366,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Sturnus vulgaris",
       "zh": {
         "name": "紫翅椋鸟",
@@ -4522,7 +4402,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Apus apus",
       "zh": {
         "name": "普通雨燕",
@@ -4560,7 +4439,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Orthotomus sutorius",
       "zh": {
         "name": "长尾缝叶莺",
@@ -4597,7 +4475,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Anas crecca",
       "zh": {
         "name": "绿翅鸭",
@@ -4634,7 +4511,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Geothlypis trichas",
       "zh": {
         "name": "黄喉地莺",
@@ -4671,7 +4547,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Accipiter cooperii",
       "zh": {
         "name": "库氏鹰",
@@ -4708,7 +4583,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Psilopogon haemacephalus",
       "zh": {
         "name": "赤胸拟啄木鸟",
@@ -4745,7 +4619,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Sitta whiteheadi",
       "zh": {
         "name": "科西嘉䴓",
@@ -4782,7 +4655,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Paradisaea raggiana Count Raggi's Bird-of-Paradise Count Raggi's Bird-of-Paradise",
       "zh": {
         "name": "新几内亚极乐鸟",
@@ -4819,7 +4691,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Nipponia nippon",
       "zh": {
         "name": "朱鹮",
@@ -4856,7 +4727,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Galerida cristata",
       "zh": {
         "name": "凤头百灵",
@@ -4893,7 +4763,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ocyphaps lophotes",
       "zh": {
         "name": "冠鸠",
@@ -4930,7 +4799,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Epthianura tricolor",
       "zh": {
         "name": "绯红澳䳭",
@@ -4968,7 +4836,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Junco hyemalis",
       "zh": {
         "name": "暗眼灯草鹀",
@@ -5005,7 +4872,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Rhodospiza obsoleta",
       "zh": {
         "name": "巨嘴沙雀",
@@ -5042,7 +4908,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Oenanthe deserti",
       "zh": {
         "name": "漠䳭",
@@ -5079,7 +4944,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Spiza americana",
       "zh": {
         "name": "美洲雀",
@@ -5116,7 +4980,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Phalacrocorax auritus",
       "zh": {
         "name": "角鸬鹚",
@@ -5153,7 +5016,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Picoides pubescens",
       "zh": {
         "name": "绒啄木鸟",
@@ -5190,7 +5052,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Prunella modularis",
       "zh": {
         "name": "林岩鹨",
@@ -5227,7 +5088,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Sialia sialis",
       "zh": {
         "name": "东蓝鸲",
@@ -5264,7 +5124,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Aquila heliaca",
       "zh": {
         "name": "白肩雕",
@@ -5303,7 +5162,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Tyrannus tyrannus",
       "zh": {
         "name": "东王霸鹟",
@@ -5342,7 +5200,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Sayornis phoebe",
       "zh": {
         "name": "灰胸长尾霸鹟",
@@ -5380,7 +5237,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Platycercus eximius",
       "zh": {
         "name": "东澳玫瑰鹦鹉",
@@ -5417,7 +5273,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Megascops asio",
       "zh": {
         "name": "东美角鸮",
@@ -5454,7 +5309,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Psophodes olivaceus Eastern Whipbird Eastern Whipbird",
       "zh": {
         "name": "绿啸冠鸫",
@@ -5491,7 +5345,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Falco eleonorae",
       "zh": {
         "name": "艾氏隼",
@@ -5530,7 +5383,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Dromaius novaehollandiae Emu Emu",
       "zh": {
         "name": "鸸鹋",
@@ -5567,7 +5419,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Streptopelia decaocto",
       "zh": {
         "name": "灰斑鸠",
@@ -5604,7 +5455,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Fulica atra",
       "zh": {
         "name": "白骨顶",
@@ -5642,7 +5492,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Bubo bubo",
       "zh": {
         "name": "雕鸮",
@@ -5680,7 +5529,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Oriolus oriolus",
       "zh": {
         "name": "金黄鹂",
@@ -5718,7 +5566,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Picus viridis",
       "zh": {
         "name": "绿啄木鸟",
@@ -5757,7 +5604,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Falco subbuteo",
       "zh": {
         "name": "燕隼",
@@ -5794,7 +5640,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Upupa epops",
       "zh": {
         "name": "戴胜",
@@ -5831,7 +5676,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Garrulus glandarius",
       "zh": {
         "name": "松鸦",
@@ -5870,7 +5714,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Falco tinnunculus",
       "zh": {
         "name": "红隼",
@@ -5907,7 +5750,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pica pica",
       "zh": {
         "name": "欧亚喜鹊",
@@ -5944,7 +5786,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Circus aeruginosus",
       "zh": {
         "name": "白头鹞",
@@ -5981,7 +5822,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Nucifraga caryocatactes",
       "zh": {
         "name": "北星鸦",
@@ -6018,7 +5858,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Sitta europaea",
       "zh": {
         "name": "普通䴓",
@@ -6055,7 +5894,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Accipiter nisus",
       "zh": {
         "name": "雀鹰",
@@ -6093,7 +5931,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Passer montanus",
       "zh": {
         "name": "麻雀",
@@ -6130,7 +5967,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Certhia familiaris",
       "zh": {
         "name": "旋木雀",
@@ -6167,7 +6003,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Merops apiaster",
       "zh": {
         "name": "黄喉蜂虎",
@@ -6205,7 +6040,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Carduelis carduelis",
       "zh": {
         "name": "红额金翅雀",
@@ -6242,7 +6076,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pernis apivorus",
       "zh": {
         "name": "鹃头蜂鹰",
@@ -6279,7 +6112,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Erithacus rubecula",
       "zh": {
         "name": "欧亚鸲",
@@ -6316,7 +6148,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Coracias garrulus",
       "zh": {
         "name": "蓝胸佛法僧",
@@ -6355,7 +6186,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Streptopelia turtur",
       "zh": {
         "name": "欧斑鸠",
@@ -6392,7 +6222,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Buteo regalis",
       "zh": {
         "name": "锈色鵟",
@@ -6430,7 +6259,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Serinus pusillus",
       "zh": {
         "name": "金额丝雀",
@@ -6469,7 +6297,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Corvus ossifragus",
       "zh": {
         "name": "鱼鸦",
@@ -6506,7 +6333,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Athene blewitti",
       "zh": {
         "name": "林斑小鸮",
@@ -6543,7 +6369,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Sterna forsteri Forster's Tern Forster's Tern",
       "zh": {
         "name": "弗氏燕鸥",
@@ -6581,7 +6406,6 @@
           "open"
         ]
       },
-      "plate": false,
       "alias": "Leucophaeus pipixcan Franklin's Gull 富兰克林鸥 Franklin's Gull 富兰克林鸥",
       "zh": {
         "name": "弗氏鸥",
@@ -6619,7 +6443,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Eolophus roseicapilla 玫瑰凤头鹦鹉",
       "zh": {
         "name": "粉红凤头鹦鹉",
@@ -6656,7 +6479,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Regulus regulus",
       "zh": {
         "name": "戴菊",
@@ -6694,7 +6516,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Aquila chrysaetos",
       "zh": {
         "name": "金雕",
@@ -6732,7 +6553,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Chrysolophus pictus",
       "zh": {
         "name": "红腹锦鸡",
@@ -6769,7 +6589,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cisticola exilis",
       "zh": {
         "name": "金头扇尾莺",
@@ -6808,7 +6627,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Erythrura gouldiae",
       "zh": {
         "name": "七彩文鸟",
@@ -6846,7 +6664,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Prinia gracilis",
       "zh": {
         "name": "优雅山鹪莺",
@@ -6883,7 +6700,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Grandala coelicolor",
       "zh": {
         "name": "蓝大翅鸲",
@@ -6920,7 +6736,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Ammodramus savannarum",
       "zh": {
         "name": "黄胸草鹀",
@@ -6959,7 +6774,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Dumetella carolinensis",
       "zh": {
         "name": "灰嘲鸫",
@@ -6998,7 +6812,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Motacilla cinerea",
       "zh": {
         "name": "灰鹡鸰",
@@ -7035,7 +6848,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ardea herodias",
       "zh": {
         "name": "大蓝鹭",
@@ -7072,7 +6884,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Phalacrocorax carbo",
       "zh": {
         "name": "普通鸬鹚",
@@ -7109,7 +6920,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Myiarchus crinitus",
       "zh": {
         "name": "大冠蝇霸鹟",
@@ -7146,7 +6956,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Podiceps cristatus",
       "zh": {
         "name": "凤头䴙䴘",
@@ -7183,7 +6992,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ardea alba",
       "zh": {
         "name": "大白鹭",
@@ -7220,7 +7028,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Buceros bicornis",
       "zh": {
         "name": "双角犀鸟",
@@ -7257,7 +7064,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Bubo virginianus",
       "zh": {
         "name": "美洲雕鸮",
@@ -7294,7 +7100,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ardeotis nigriceps",
       "zh": {
         "name": "印度鹭鸨",
@@ -7331,7 +7136,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Dendrocopos major",
       "zh": {
         "name": "大斑啄木鸟",
@@ -7368,7 +7172,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Parus major",
       "zh": {
         "name": "欧亚大山雀",
@@ -7405,7 +7208,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Leptoptilos dubius",
       "zh": {
         "name": "大秃鹳",
@@ -7442,7 +7244,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Phoenicopterus roseus",
       "zh": {
         "name": "大红鹳",
@@ -7479,7 +7280,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Tympanuchus cupido",
       "zh": {
         "name": "草原松鸡",
@@ -7516,7 +7316,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Geococcyx californianus",
       "zh": {
         "name": "走鹃",
@@ -7554,7 +7353,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Merops orientalis",
       "zh": {
         "name": "绿喉蜂虎",
@@ -7591,7 +7389,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Butorides virescens",
       "zh": {
         "name": "南美绿鹭",
@@ -7629,7 +7426,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Phasianus colchicus versicolor",
       "zh": {
         "name": "绿雉",
@@ -7666,7 +7462,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Nettapus pulchellus",
       "zh": {
         "name": "绿棉凫",
@@ -7705,7 +7500,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cracticus torquatus",
       "zh": {
         "name": "灰钟鹊",
@@ -7742,7 +7536,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ardea cinerea",
       "zh": {
         "name": "苍鹭",
@@ -7779,7 +7572,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Colluricincla harmonica",
       "zh": {
         "name": "灰鵙鹟",
@@ -7816,7 +7608,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Anas gracilis Grey Teal Grey Teal",
       "zh": {
         "name": "灰鸭",
@@ -7853,7 +7644,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Gerygone igata",
       "zh": {
         "name": "灰噪刺莺",
@@ -7890,7 +7680,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Lonchura caniceps Grey-Headed Mannikin Grey-Headed Mannikin",
       "zh": {
         "name": "灰头文鸟",
@@ -7927,7 +7716,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Anser anser Greylag Goose Greylag Goose",
       "zh": {
         "name": "灰雁",
@@ -7964,7 +7752,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Gyps fulvus",
       "zh": {
         "name": "兀鹫",
@@ -8001,7 +7788,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Coccothraustes coccothraustes",
       "zh": {
         "name": "锡嘴雀",
@@ -8038,7 +7824,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Catharus guttatus",
       "zh": {
         "name": "隐夜鸫",
@@ -8076,7 +7861,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Lophophorus impejanus",
       "zh": {
         "name": "棕尾虹雉",
@@ -8114,7 +7898,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Corvus cornix",
       "zh": {
         "name": "冠小嘴乌鸦",
@@ -8151,7 +7934,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Lophodytes cucullatus",
       "zh": {
         "name": "棕胁秋沙鸭",
@@ -8188,7 +7970,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Setophaga citrina",
       "zh": {
         "name": "黑枕威森莺",
@@ -8225,7 +8006,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Eremophila alpestris",
       "zh": {
         "name": "角百灵",
@@ -8264,7 +8044,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Chrysococcyx basalis",
       "zh": {
         "name": "霍氏金鹃",
@@ -8301,7 +8080,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Mirafra javanica",
       "zh": {
         "name": "歌百灵",
@@ -8340,7 +8118,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Corvus splendens",
       "zh": {
         "name": "家鸦",
@@ -8379,7 +8156,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Haemorhous mexicanus",
       "zh": {
         "name": "家朱雀",
@@ -8416,7 +8192,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Passer domesticus",
       "zh": {
         "name": "家麻雀",
@@ -8454,7 +8229,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Troglodytes aedon",
       "zh": {
         "name": "莺鹪鹩",
@@ -8491,7 +8265,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ibidorhyncha struthersii",
       "zh": {
         "name": "鹮嘴鹬",
@@ -8528,7 +8301,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Columbina inca",
       "zh": {
         "name": "印加地鸠",
@@ -8567,7 +8339,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pavo cristatus",
       "zh": {
         "name": "蓝孔雀",
@@ -8604,7 +8375,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Gyps indicus Indian Vulture Indian Vulture",
       "zh": {
         "name": "印度兀鹫",
@@ -8642,7 +8412,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Passerina cyanea",
       "zh": {
         "name": "靛蓝彩鹀",
@@ -8679,7 +8448,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Baeolophus ridgwayi Juniper Titmouse Juniper Titmouse",
       "zh": {
         "name": "林山雀",
@@ -8717,7 +8485,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Nestor notabilis",
       "zh": {
         "name": "啄羊鹦鹉",
@@ -8754,7 +8521,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Larus dominicanus",
       "zh": {
         "name": "黑背鸥",
@@ -8791,7 +8557,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Hemiphaga novaeseelandiae",
       "zh": {
         "name": "新西兰鸠",
@@ -8829,7 +8594,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Charadrius vociferus",
       "zh": {
         "name": "双领鸻",
@@ -8866,7 +8630,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Rallus elegans",
       "zh": {
         "name": "王秧鸡",
@@ -8903,7 +8666,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Anthornis melanura Korimako Korimako",
       "zh": {
         "name": "新西兰吸蜜鸟",
@@ -8940,7 +8702,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Strigops habroptila",
       "zh": {
         "name": "鸮面鹦鹉",
@@ -8979,7 +8740,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Corvus macrorhynchos",
       "zh": {
         "name": "大嘴乌鸦",
@@ -9018,7 +8778,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Dacelo novaeguineae",
       "zh": {
         "name": "笑翠鸟",
@@ -9055,7 +8814,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Passerina amoena Lazuli Bunting Lazuli Bunting",
       "zh": {
         "name": "白腹蓝彩鹀",
@@ -9092,7 +8850,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Fregata ariel",
       "zh": {
         "name": "白斑军舰鸟",
@@ -9130,7 +8887,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Sylvia curruca",
       "zh": {
         "name": "白喉林莺",
@@ -9167,7 +8923,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Meliphaga lewinii",
       "zh": {
         "name": "利氏吸蜜鸟",
@@ -9206,7 +8961,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Melospiza lincolnii",
       "zh": {
         "name": "林氏带鹀",
@@ -9243,7 +8997,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Tetrax tetrax",
       "zh": {
         "name": "小鸨",
@@ -9280,7 +9033,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Egretta garzetta",
       "zh": {
         "name": "白鹭",
@@ -9317,7 +9069,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Tachybaptus ruficollis",
       "zh": {
         "name": "小䴙䴘",
@@ -9355,7 +9106,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Athene noctua",
       "zh": {
         "name": "纵纹腹小鸮",
@@ -9392,7 +9142,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Eudyptula minor",
       "zh": {
         "name": "小企鹅",
@@ -9429,7 +9178,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Microcarbo melanoleucos Little Pied Cormorant Little Pied Cormorant",
       "zh": {
         "name": "小斑鸬鹚",
@@ -9466,7 +9214,6 @@
           "open"
         ]
       },
-      "plate": false,
       "alias": "Charadrius dubius Little Ringed Plover Little Ringed Plover",
       "zh": {
         "name": "金眶鸻",
@@ -9504,7 +9251,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Lanius ludovicianus",
       "zh": {
         "name": "呆头伯劳",
@@ -9541,7 +9287,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Aegithalos caudatus",
       "zh": {
         "name": "北长尾山雀",
@@ -9578,7 +9323,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Grallina cyanoleuca",
       "zh": {
         "name": "鹊鹩",
@@ -9616,7 +9360,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Lophochroa leadbeateri Major Mitchell's Cockatoo Major Mitchell's Cockatoo",
       "zh": {
         "name": "米切尔少校凤头鹦鹉",
@@ -9653,7 +9396,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Anas platyrhynchos",
       "zh": {
         "name": "绿头鸭",
@@ -9691,7 +9433,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Leipoa ocellata",
       "zh": {
         "name": "斑塚雉",
@@ -9729,7 +9470,6 @@
           "open"
         ]
       },
-      "plate": false,
       "alias": "Aix galericulata Mandarin Duck Mandarin Duck",
       "zh": {
         "name": "鸳鸯",
@@ -9766,7 +9506,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Chenonetta jubata",
       "zh": {
         "name": "鬃林鸭",
@@ -9803,7 +9542,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Ptilinopus perousii",
       "zh": {
         "name": "多色果鸠",
@@ -9841,7 +9579,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Vanellus miles",
       "zh": {
         "name": "白颈麦鸡",
@@ -9879,7 +9616,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ictinia mississippiensis",
       "zh": {
         "name": "密西西比灰鸢",
@@ -9916,7 +9652,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Dicaeum hirundinaceum",
       "zh": {
         "name": "澳洲啄花鸟",
@@ -9953,7 +9688,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Sylvia subalpina",
       "zh": {
         "name": "地中海林莺",
@@ -9990,7 +9724,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Circus pygargus",
       "zh": {
         "name": "乌灰鹞",
@@ -10027,7 +9760,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Sialia currucoides Mountain Bluebird Mountain Bluebird",
       "zh": {
         "name": "山蓝鸲",
@@ -10064,7 +9796,6 @@
           "open"
         ]
       },
-      "plate": false,
       "alias": "Poecile gambeli Mountain Chickadee Mountain Chickadee",
       "zh": {
         "name": "北美白眉山雀",
@@ -10103,7 +9834,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Zenaida macroura",
       "zh": {
         "name": "哀鸽",
@@ -10140,7 +9870,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Biziura lobata Musk Duck Musk Duck",
       "zh": {
         "name": "麝鸭",
@@ -10177,7 +9906,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cygnus olor",
       "zh": {
         "name": "疣鼻天鹅",
@@ -10214,7 +9942,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Phylidonyris novaehollandiae",
       "zh": {
         "name": "黄翅澳蜜鸟",
@@ -10252,7 +9979,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Manorina melanocephala Noisy Miner Noisy Miner",
       "zh": {
         "name": "黑额矿吸蜜鸟",
@@ -10290,7 +10016,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Apteryx mantelli North Island Brown Kiwi North Island Brown Kiwi",
       "zh": {
         "name": "北岛褐几维",
@@ -10327,7 +10052,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Colinus virginianus",
       "zh": {
         "name": "山齿鹑",
@@ -10364,7 +10088,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cardinalis cardinalis",
       "zh": {
         "name": "主红雀",
@@ -10402,7 +10125,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Colaptes auratus",
       "zh": {
         "name": "北扑翅䴕",
@@ -10439,7 +10161,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Morus bassanus",
       "zh": {
         "name": "北鲣鸟",
@@ -10476,7 +10197,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Accipiter gentilis",
       "zh": {
         "name": "苍鹰",
@@ -10514,7 +10234,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Circus hudsonius",
       "zh": {
         "name": "北鹞",
@@ -10553,7 +10272,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Mimus polyglottos",
       "zh": {
         "name": "小嘲鸫",
@@ -10590,7 +10308,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Spatula clypeata",
       "zh": {
         "name": "琵嘴鸭",
@@ -10628,7 +10345,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cinnyris jugularis",
       "zh": {
         "name": "菲律宾花蜜鸟",
@@ -10665,7 +10381,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Megapodius reinwardt",
       "zh": {
         "name": "橙脚塚雉",
@@ -10702,7 +10417,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Phodilus badius",
       "zh": {
         "name": "栗鸮",
@@ -10740,7 +10454,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Copsychus saularis",
       "zh": {
         "name": "鹊鸲",
@@ -10777,7 +10490,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pandion haliaetus",
       "zh": {
         "name": "鹗",
@@ -10814,7 +10526,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Anas superciliosa",
       "zh": {
         "name": "太平洋黑鸭",
@@ -10851,7 +10562,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Passerina ciris",
       "zh": {
         "name": "丽彩鹀",
@@ -10888,7 +10598,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Loxia pytyopsittacus",
       "zh": {
         "name": "鹦交嘴雀",
@@ -10926,7 +10635,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Geopelia placida",
       "zh": {
         "name": "戈氏姬地鸠",
@@ -10964,7 +10672,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Falco peregrinus",
       "zh": {
         "name": "游隼",
@@ -11001,7 +10708,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Psittrichas fulgidus",
       "zh": {
         "name": "彼氏鹦鹉",
@@ -11038,7 +10744,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Centropus phasianinus",
       "zh": {
         "name": "雉鸦鹃",
@@ -11075,7 +10780,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pithecophaga jefferyi",
       "zh": {
         "name": "菲律宾雕",
@@ -11112,7 +10816,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Podilymbus podiceps",
       "zh": {
         "name": "斑嘴巨䴙䴘",
@@ -11149,7 +10852,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Dryocopus pileatus",
       "zh": {
         "name": "北美黑啄木鸟",
@@ -11186,7 +10888,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Spinus pinus",
       "zh": {
         "name": "松金翅雀",
@@ -11223,7 +10924,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Malacorhynchus membranaceus",
       "zh": {
         "name": "红耳鸭",
@@ -11260,7 +10960,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pedionomus torquatus",
       "zh": {
         "name": "领鹑",
@@ -11297,7 +10996,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Phoenicurus fuliginosus",
       "zh": {
         "name": "红尾水鸲",
@@ -11334,7 +11032,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Astrapia stephaniae",
       "zh": {
         "name": "公主长尾风鸟",
@@ -11372,7 +11069,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Protonotaria citrea",
       "zh": {
         "name": "蓝翅黄森莺",
@@ -11409,7 +11105,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Porphyrio martinicus",
       "zh": {
         "name": "紫青水鸡",
@@ -11446,7 +11141,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ardea purpurea",
       "zh": {
         "name": "草鹭",
@@ -11484,7 +11178,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Progne subis",
       "zh": {
         "name": "紫崖燕",
@@ -11521,7 +11214,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Sitta pygmaea",
       "zh": {
         "name": "小䴓",
@@ -11558,7 +11250,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Porphyrio melanotus",
       "zh": {
         "name": "澳洲紫水鸡",
@@ -11595,7 +11286,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Trichoglossus moluccanus",
       "zh": {
         "name": "彩虹吸蜜鹦鹉",
@@ -11633,7 +11323,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Amandava amandava",
       "zh": {
         "name": "红梅花雀",
@@ -11670,7 +11359,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Loxia curvirostra",
       "zh": {
         "name": "红交嘴雀",
@@ -11709,7 +11397,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Gallus gallus",
       "zh": {
         "name": "红原鸡",
@@ -11748,7 +11435,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Milvus milvus",
       "zh": {
         "name": "赤鸢",
@@ -11785,7 +11471,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Calidris canutus",
       "zh": {
         "name": "红腹滨鹬",
@@ -11822,7 +11507,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Anthochaera carunculata",
       "zh": {
         "name": "红垂蜜鸟",
@@ -11859,7 +11543,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Malurus melanocephalus",
       "zh": {
         "name": "红背细尾鹩莺",
@@ -11896,7 +11579,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Lanius collurio",
       "zh": {
         "name": "红背伯劳",
@@ -11933,7 +11615,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Melanerpes carolinus",
       "zh": {
         "name": "红腹啄木鸟",
@@ -11970,7 +11651,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Sitta canadensis",
       "zh": {
         "name": "红胸䴓",
@@ -12007,7 +11687,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Petroica goodenovii",
       "zh": {
         "name": "红头鸲鹟",
@@ -12044,7 +11723,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Picoides borealis",
       "zh": {
         "name": "红顶啄木鸟",
@@ -12081,7 +11759,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Grus japonensis",
       "zh": {
         "name": "丹顶鹤",
@@ -12118,7 +11795,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Vireo olivaceus",
       "zh": {
         "name": "红眼莺雀",
@@ -12157,7 +11833,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Melanerpes erythrocephalus",
       "zh": {
         "name": "红头啄木鸟",
@@ -12194,7 +11869,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Alectoris rufa",
       "zh": {
         "name": "红腿石鸡",
@@ -12231,7 +11905,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Recurvirostra novaehollandiae",
       "zh": {
         "name": "红颈反嘴鹬",
@@ -12268,7 +11941,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Buteo lineatus",
       "zh": {
         "name": "赤肩鵟",
@@ -12307,7 +11979,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Buteo jamaicensis",
       "zh": {
         "name": "红尾鵟",
@@ -12344,7 +12015,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pycnonotus cafer",
       "zh": {
         "name": "黑喉红臀鹎",
@@ -12382,7 +12052,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Vanellus indicus",
       "zh": {
         "name": "肉垂麦鸡",
@@ -12420,7 +12089,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Agelaius phoeniceus",
       "zh": {
         "name": "红翅黑鹂",
@@ -12459,7 +12127,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Aprosmictus erythropterus",
       "zh": {
         "name": "红翅鹦鹉",
@@ -12497,7 +12164,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Sericulus chrysocephalus",
       "zh": {
         "name": "黄头辉亭鸟",
@@ -12534,7 +12200,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Cerorhinca monocerata",
       "zh": {
         "name": "角嘴海雀",
@@ -12571,7 +12236,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Larus delawarensis",
       "zh": {
         "name": "环嘴鸥",
@@ -12608,7 +12272,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Columba livia",
       "zh": {
         "name": "原鸽",
@@ -12645,7 +12308,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Corvus frugilegus",
       "zh": {
         "name": "秃鼻乌鸦",
@@ -12682,7 +12344,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pheucticus ludovicianus",
       "zh": {
         "name": "玫胸斑翅雀",
@@ -12720,7 +12381,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Psittacula krameri",
       "zh": {
         "name": "红领绿鹦鹉",
@@ -12757,7 +12417,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Platalea ajaja",
       "zh": {
         "name": "粉红琵鹭",
@@ -12796,7 +12455,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pastor roseus",
       "zh": {
         "name": "粉红椋鸟",
@@ -12833,7 +12491,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Platalea regia",
       "zh": {
         "name": "澳洲琵鹭",
@@ -12870,7 +12527,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Regulus calendula",
       "zh": {
         "name": "红冠戴菊",
@@ -12909,7 +12565,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Archilochus colubris",
       "zh": {
         "name": "红喉北蜂鸟",
@@ -12946,7 +12601,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Oxyura jamaicensis",
       "zh": {
         "name": "棕硬尾鸭",
@@ -12983,7 +12637,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Tadorna ferruginea",
       "zh": {
         "name": "赤麻鸭",
@@ -13021,7 +12674,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Calidris pugnax",
       "zh": {
         "name": "流苏鹬",
@@ -13058,7 +12710,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Nycticorax caledonicus",
       "zh": {
         "name": "棕夜鹭",
@@ -13095,7 +12746,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ninox rufa",
       "zh": {
         "name": "棕鹰鸮",
@@ -13133,7 +12783,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Conopophila albogularis",
       "zh": {
         "name": "棕斑蚊蜜鸟",
@@ -13172,7 +12821,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Todiramphus sanctus",
       "zh": {
         "name": "白眉翡翠",
@@ -13210,7 +12858,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Antigone canadensis",
       "zh": {
         "name": "沙丘鹤",
@@ -13247,7 +12894,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Antigone antigone Sarus Crane Sarus Crane",
       "zh": {
         "name": "赤颈鹤",
@@ -13284,7 +12930,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Tragopan satyra",
       "zh": {
         "name": "红胸角雉",
@@ -13321,7 +12966,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Passerculus sandwichensis",
       "zh": {
         "name": "稀树草鹀",
@@ -13358,7 +13002,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Locustella luscinioides",
       "zh": {
         "name": "鸲蝗莺",
@@ -13395,7 +13038,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Sayornis saya",
       "zh": {
         "name": "棕腹长尾霸鹟",
@@ -13433,7 +13075,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Lonchura punctulata",
       "zh": {
         "name": "斑文鸟",
@@ -13470,7 +13111,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Tyrannus forficatus",
       "zh": {
         "name": "剪尾王霸鹟",
@@ -13507,7 +13147,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Certhia brachydactyla",
       "zh": {
         "name": "短趾旋木雀",
@@ -13546,7 +13185,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Zosterops lateralis",
       "zh": {
         "name": "灰胸绣眼鸟",
@@ -13583,7 +13221,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pericrocotus cinnamomeus",
       "zh": {
         "name": "小山椒鸟",
@@ -13621,7 +13258,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Mergellus albellus",
       "zh": {
         "name": "斑头秋沙鸭",
@@ -13659,7 +13295,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Plectrophenax nivalis",
       "zh": {
         "name": "雪鹀",
@@ -13696,7 +13331,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Egretta thula Snowy Egret Snowy Egret",
       "zh": {
         "name": "雪鹭",
@@ -13734,7 +13368,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Bubo scandiacus",
       "zh": {
         "name": "雪鸮",
@@ -13773,7 +13406,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Melospiza melodia",
       "zh": {
         "name": "歌带鹀",
@@ -13811,7 +13443,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Petroica australis",
       "zh": {
         "name": "新西兰鸲鹟",
@@ -13848,7 +13479,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Casuarius casuarius",
       "zh": {
         "name": "双垂鹤鸵",
@@ -13885,7 +13515,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Dicrurus bracteatus",
       "zh": {
         "name": "蓝点辉卷尾",
@@ -13923,7 +13552,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Malurus splendens",
       "zh": {
         "name": "辉蓝细尾鹩莺",
@@ -13960,7 +13588,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Calidris pygmaea",
       "zh": {
         "name": "勺嘴鹬",
@@ -13997,7 +13624,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Zapornia tabuensis Spotless Crake Spotless Crake",
       "zh": {
         "name": "无斑田鸡",
@@ -14036,7 +13662,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Streptopelia chinensis",
       "zh": {
         "name": "珠颈斑鸠",
@@ -14073,7 +13698,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Strix occidentalis Spotted Owl Spotted Owl",
       "zh": {
         "name": "斑林鸮",
@@ -14110,7 +13734,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Actitis macularius Spotted Sandpiper Spotted Sandpiper",
       "zh": {
         "name": "斑腹矶鹬",
@@ -14148,7 +13771,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Pipilo maculatus Spotted Towhee Spotted Towhee",
       "zh": {
         "name": "斑唧鹀",
@@ -14185,7 +13807,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Anthus spragueii",
       "zh": {
         "name": "斯氏鹨",
@@ -14222,7 +13843,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ardeola ralloides",
       "zh": {
         "name": "白翅黄池鹭",
@@ -14259,7 +13879,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Urocissa ornata",
       "zh": {
         "name": "斯里兰卡蓝鹊",
@@ -14296,7 +13915,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Batrachostomus moniliger Sri Lanka Frogmouth Sri Lanka Frogmouth",
       "zh": {
         "name": "领蛙口夜鹰",
@@ -14333,7 +13951,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cyanocitta stelleri",
       "zh": {
         "name": "暗冠蓝鸦",
@@ -14370,7 +13987,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Pelargopsis capensis",
       "zh": {
         "name": "鹳嘴翡翠",
@@ -14407,7 +14023,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Coturnix pectoralis",
       "zh": {
         "name": "澳洲鹌鹑",
@@ -14444,7 +14059,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cacatua galerita",
       "zh": {
         "name": "葵花鹦鹉",
@@ -14481,7 +14095,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Menura novaehollandiae",
       "zh": {
         "name": "华丽琴鸟",
@@ -14518,7 +14131,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Buteo swainsoni",
       "zh": {
         "name": "斯氏鵟",
@@ -14557,7 +14169,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Podargus strigoides",
       "zh": {
         "name": "茶色蛙口夜鹰",
@@ -14594,7 +14205,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Galerida theklae Thekla's Lark Thekla's Lark",
       "zh": {
         "name": "短嘴凤头百灵",
@@ -14631,7 +14241,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Tachycineta bicolor",
       "zh": {
         "name": "双色树燕",
@@ -14668,7 +14277,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Bucanetes githagineus",
       "zh": {
         "name": "沙雀",
@@ -14705,7 +14313,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Cygnus buccinator Trumpeter Swan Trumpeter Swan",
       "zh": {
         "name": "黑嘴天鹅",
@@ -14742,7 +14349,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Baeolophus bicolor",
       "zh": {
         "name": "美洲凤头山雀",
@@ -14781,7 +14387,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Cathartes aura",
       "zh": {
         "name": "红头美洲鹫",
@@ -14818,7 +14423,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Linaria flavirostris",
       "zh": {
         "name": "黄嘴朱顶雀",
@@ -14855,7 +14459,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Prosthemadera novaeseelandiae",
       "zh": {
         "name": "簇胸吸蜜鸟",
@@ -14892,7 +14495,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Eumyias thalassinus Verditer Flycatcher Verditer Flycatcher",
       "zh": {
         "name": "铜蓝鹟",
@@ -14929,7 +14531,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Chrysococcyx xanthorhynchus",
       "zh": {
         "name": "紫金鹃",
@@ -14968,7 +14569,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Tachycineta thalassina",
       "zh": {
         "name": "紫绿树燕",
@@ -15007,7 +14607,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Aquila audax",
       "zh": {
         "name": "楔尾雕",
@@ -15045,7 +14644,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Hirundo neoxena",
       "zh": {
         "name": "迎燕",
@@ -15082,7 +14680,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Sturnella neglecta",
       "zh": {
         "name": "西草地鹨",
@@ -15119,7 +14716,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Piranga ludoviciana",
       "zh": {
         "name": "黄腹丽唐纳雀",
@@ -15157,7 +14753,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Ciconia ciconia",
       "zh": {
         "name": "白鹳",
@@ -15195,7 +14790,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Motacilla alba",
       "zh": {
         "name": "白鹡鸰",
@@ -15232,7 +14826,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Dendrocopos leucotos",
       "zh": {
         "name": "白背啄木鸟",
@@ -15270,7 +14863,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Haliaeetus leucogaster",
       "zh": {
         "name": "白腹海雕",
@@ -15307,7 +14899,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Sitta carolinensis",
       "zh": {
         "name": "白胸䴓",
@@ -15344,7 +14935,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Artamus leucoryn",
       "zh": {
         "name": "白胸燕鵙",
@@ -15381,7 +14971,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Leptopoecile sophiae",
       "zh": {
         "name": "花彩雀莺",
@@ -15418,7 +15007,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Garrulax leucolophus",
       "zh": {
         "name": "白冠噪鹛",
@@ -15457,7 +15045,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Zonotrichia leucophrys",
       "zh": {
         "name": "白冠带鹀",
@@ -15494,7 +15081,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Egretta novaehollandiae White-Faced Heron White-Faced Heron",
       "zh": {
         "name": "白脸鹭",
@@ -15531,7 +15117,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Plegadis chihi",
       "zh": {
         "name": "白脸彩鹮",
@@ -15568,7 +15153,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Oxyura leucocephala",
       "zh": {
         "name": "白头硬尾鸭",
@@ -15605,7 +15189,6 @@
           "open"
         ]
       },
-      "plate": true,
       "alias": "Cinclus cinclus",
       "zh": {
         "name": "河乌",
@@ -15644,7 +15227,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Halcyon smyrnensis",
       "zh": {
         "name": "白胸翡翠",
@@ -15681,7 +15263,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Grus americana",
       "zh": {
         "name": "美洲鹤",
@@ -15719,7 +15300,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Meleagris gallopavo",
       "zh": {
         "name": "火鸡",
@@ -15756,7 +15336,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Tringa semipalmata",
       "zh": {
         "name": "斑翅鹬",
@@ -15795,7 +15374,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Rhipidura leucophrys Willie-Wagtail Willie-Wagtail",
       "zh": {
         "name": "黑白扇尾鹟",
@@ -15832,7 +15410,6 @@
           "open"
         ]
       },
-      "plate": false,
       "alias": "Poecile montanus Willow Tit Willow Tit",
       "zh": {
         "name": "褐头山雀",
@@ -15869,7 +15446,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Gallinago delicata Wilson's Snipe Wilson's Snipe",
       "zh": {
         "name": "美洲沙锥",
@@ -15906,7 +15482,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Oceanites oceanicus",
       "zh": {
         "name": "黄蹼洋海燕",
@@ -15944,7 +15519,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Aix sponsa 木鸭 美洲鸳鸯 木鸭 美洲鸳鸯",
       "zh": {
         "name": "林鸳鸯",
@@ -15981,7 +15555,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Mycteria americana",
       "zh": {
         "name": "黑头鹮鹳",
@@ -16018,7 +15591,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Anarhynchus frontalis",
       "zh": {
         "name": "弯嘴鸻",
@@ -16055,7 +15627,6 @@
           "later"
         ]
       },
-      "plate": false,
       "alias": "Ixobrychus sinensis Yellow Bittern Yellow Bittern",
       "zh": {
         "name": "黄苇鳽",
@@ -16092,7 +15663,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Sphyrapicus varius",
       "zh": {
         "name": "黄腹吸汁啄木鸟",
@@ -16129,7 +15699,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Coccyzus americanus",
       "zh": {
         "name": "黄嘴美洲鹃",
@@ -16168,7 +15737,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Icteria virens",
       "zh": {
         "name": "黄胸大䳭莺",
@@ -16205,7 +15773,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Xanthocephalus xanthocephalus",
       "zh": {
         "name": "黄头黑鹂",
@@ -16242,7 +15809,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Setophaga coronata",
       "zh": {
         "name": "黄腰白喉林莺",
@@ -16280,7 +15846,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Emberiza citrinella",
       "zh": {
         "name": "黄鹀",
@@ -16317,7 +15882,6 @@
           "later"
         ]
       },
-      "plate": true,
       "alias": "Geopelia striata",
       "zh": {
         "name": "斑姬地鸠",

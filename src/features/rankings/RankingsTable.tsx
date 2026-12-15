@@ -5,8 +5,9 @@ import Image from "next/image";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RankingEntry, RankingLocale, Rankings, RankingTier } from "@/types/rankings";
 import { rankingCopy } from "./copy";
-import { RankingsPreview } from "./RankingsPreview";
-import { categories, finalBoards, reviewVideo } from "./video";
+import { RankingsPreview, type PreviewMode } from "./RankingsPreview";
+
+const categories = ["cards", "leaders", "tech", "contracts", "intrigues"] as const;
 
 const tiers: RankingTier[] = ["S", "A", "B", "C", "D", "unrated"];
 const tierColors = {
@@ -21,9 +22,8 @@ const tierColors = {
 interface Detail {
   entry: RankingEntry;
   anchor: HTMLButtonElement;
-  pinned: boolean;
+  mode: PreviewMode;
   keyboard?: boolean;
-  showEffects?: boolean;
 }
 
 function subscribeToHash(onChange: () => void) {
@@ -58,8 +58,6 @@ export function RankingsTable({ rankings, locale, imageBase }: {
     return entry.zh.name.toLocaleLowerCase().includes(needle) || entry.en.name.toLocaleLowerCase().includes(needle);
   });
   const portrait = category === "cards" || category === "intrigues";
-  const video = reviewVideo(category);
-  const board = finalBoards[category];
 
   function cancelClose() {
     clearTimeout(closeTimer.current);
@@ -69,13 +67,13 @@ export function RankingsTable({ rankings, locale, imageBase }: {
   function scheduleClose() {
     cancelClose();
     closeTimer.current = setTimeout(() => {
-      setDetail((current) => current?.pinned ? current : null);
+      setDetail((current) => current?.mode === "preview" ? null : current);
     }, 150);
   }
 
   function preview(entry: RankingEntry, anchor: HTMLButtonElement, delay = 0) {
     cancelClose();
-    const show = () => setDetail((current) => current?.pinned ? current : { entry, anchor, pinned: false });
+    const show = () => setDetail((current) => current && current.mode !== "preview" ? current : { entry, anchor, mode: "preview" });
     if (delay) {
       previewTimer.current = setTimeout(show, delay);
     } else {
@@ -100,11 +98,16 @@ export function RankingsTable({ rankings, locale, imageBase }: {
   }, []);
 
   useLayoutEffect(() => {
+    if (panel.current) panel.current.scrollTop = 0;
+  }, [detail?.entry.id]);
+
+  useLayoutEffect(() => {
     if (!detail || !panel.current) return;
     const popover = panel.current;
     const anchor = detail.anchor;
 
     function position() {
+      if (detail?.mode === "mobile") return;
       const box = (anchor.closest("li") ?? anchor).getBoundingClientRect();
       const margin = 12;
       const { offsetWidth: width, offsetHeight: height } = popover;
@@ -142,7 +145,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
     }
 
     function onScroll() {
-      if (!detail?.pinned) {
+      if (detail?.mode === "preview") {
         dismiss(false);
         return;
       }
@@ -208,17 +211,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
           />
         </label>
       </div>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 text-sm leading-relaxed text-stone-700">
-        <p>{copy.context[category]}</p>
-        <div className="flex flex-wrap gap-x-4 font-semibold text-primary">
-          <a className="inline-flex min-h-10 items-center underline underline-offset-4" href={video.href}>
-            {copy.video} {video.label}
-          </a>
-          <a className="inline-flex min-h-10 items-center underline underline-offset-4" href={board.href}>
-            {copy.finalBoard} {board.label}
-          </a>
-        </div>
-      </div>
+      <p className="mb-3 text-sm leading-relaxed text-stone-700">{copy.context[category]}</p>
 
       <div className="shelf-panel shelf-table-scroll">
         <table className="w-full table-fixed border-collapse text-left">
@@ -277,9 +270,10 @@ export function RankingsTable({ rankings, locale, imageBase }: {
                                 cancelClose();
                                 const anchor = event.currentTarget;
                                 const keyboard = event.detail === 0;
-                                setDetail((current) => current?.pinned && current.entry.id === entry.id
+                                const mobile = window.matchMedia("(width < 40rem), (pointer: coarse)").matches;
+                                setDetail((current) => current?.entry.id === entry.id && current.mode !== "preview"
                                   ? null
-                                  : { entry, anchor, pinned: true, keyboard });
+                                  : { entry, anchor, mode: mobile ? "mobile" : "pinned", keyboard });
                               }}
                             >
                               <span className={`relative block w-full overflow-hidden rounded-[5px] bg-primary-light ring-offset-2 transition-shadow group-hover:ring-2 group-hover:ring-accent ${portrait ? "aspect-[5/7]" : category === "leaders" ? "aspect-[10/7]" : "aspect-[11/7]"} ${active ? "ring-2 ring-accent" : ""}`}>
@@ -315,7 +309,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
             category={category}
             entry={detail.entry}
             locale={locale}
-            showEffects={detail.showEffects === true}
+            mode={detail.mode}
             imageSrc={`${imageBase}/${detail.entry.id}.webp`}
             panel={panel}
             closeButton={closeButton}
@@ -323,7 +317,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
             onPointerLeave={scheduleClose}
             onToggle={() => {
               cancelClose();
-              setDetail({ ...detail, pinned: true, showEffects: !detail.showEffects, keyboard: false });
+              setDetail({ ...detail, mode: detail.mode === "details" ? "pinned" : "details", keyboard: false });
             }}
             onClose={() => {
               cancelClose();

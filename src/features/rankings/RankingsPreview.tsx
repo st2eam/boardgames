@@ -4,14 +4,15 @@ import { Fragment, type RefObject } from "react";
 import type { RankingEntry, RankingLocale, Rankings } from "@/types/rankings";
 import { rankingCopy } from "./copy";
 import { RankingCardEffects } from "./RankingCardEffects";
-import { reviewVideo } from "./video";
+
+export type PreviewMode = "preview" | "pinned" | "details" | "mobile";
 
 interface Props {
   id: string;
   category: keyof Rankings;
   entry: RankingEntry;
   locale: RankingLocale;
-  showEffects: boolean;
+  mode: PreviewMode;
   imageSrc: string;
   panel: RefObject<HTMLElement | null>;
   closeButton: RefObject<HTMLButtonElement | null>;
@@ -22,14 +23,15 @@ interface Props {
 }
 
 export function RankingsPreview({
-  id, category, entry, locale, showEffects, imageSrc, panel, closeButton, onPointerEnter, onPointerLeave, onToggle, onClose,
+  id, category, entry, locale, mode, imageSrc, panel, closeButton, onPointerEnter, onPointerLeave, onToggle, onClose,
 }: Props) {
   const copy = rankingCopy[locale];
   const isPresent = useIsPresent();
   const reduceMotion = useReducedMotion();
   const tier = entry.tier === "unrated" ? copy.tiers.unrated : entry.tier;
   const metadata = [tier, entry.module && copy.modules[entry.module]].filter(Boolean).join(" · ");
-  const video = entry.videoAt === undefined ? null : reviewVideo(category, entry.videoAt);
+  const mobile = mode === "mobile";
+  const expanded = mobile || mode === "details";
   const portrait = category === "cards" || category === "intrigues";
 
   return (
@@ -44,7 +46,9 @@ export function RankingsPreview({
       aria-labelledby={`${id}-title`}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
-      className="fixed inset-x-3 bottom-3 z-50 max-h-[75dvh] origin-bottom overflow-y-auto overscroll-contain rounded-xl border border-border bg-white text-primary-dark shadow-dialog sm:inset-auto sm:left-[var(--detail-x)] sm:top-[var(--detail-y)] sm:w-[21rem] sm:origin-[var(--detail-origin)]"
+      className={`fixed inset-x-3 bottom-3 z-50 origin-bottom overflow-y-auto overscroll-contain rounded-xl border border-border bg-white text-primary-dark shadow-dialog ${mobile
+        ? "mx-auto max-h-[90dvh] max-w-md landscape:max-w-2xl"
+        : "max-h-[75dvh] sm:inset-auto sm:left-[var(--detail-x)] sm:top-[var(--detail-y)] sm:w-[21rem] sm:origin-[var(--detail-origin)]"}`}
     >
       <div className="sticky top-0 z-10 flex items-start justify-between gap-2 border-b border-border/70 bg-white px-4 pb-2.5 pt-3.5">
         <div className="min-w-0">
@@ -55,7 +59,7 @@ export function RankingsPreview({
           ref={closeButton}
           type="button"
           aria-label={copy.close}
-          className="-mr-2 -mt-1 grid size-10 shrink-0 place-items-center rounded-md hover:bg-primary-light"
+          className="-mr-2 -mt-1 grid size-11 shrink-0 place-items-center rounded-md hover:bg-primary-light"
           onClick={onClose}
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className="size-4">
@@ -63,49 +67,45 @@ export function RankingsPreview({
           </svg>
         </button>
       </div>
-      <div className="px-4 py-3">
-        <div id={`${id}-effects`} hidden={!showEffects}>
-          {showEffects && (
-            <>
-              <Image
-                src={imageSrc}
-                alt={entry[locale].name}
-                width={portrait ? 193 : 330}
-                height={portrait ? 272 : 231}
-                unoptimized
-                className={`mx-auto h-auto rounded-md ${portrait ? "w-40" : "w-full"}`}
-              />
-              <RankingCardEffects entry={entry} locale={locale} />
-            </>
-          )}
-        </div>
-        <div
-          id={`${id}-text`}
-          className={`text-sm leading-relaxed ${showEffects ? "mt-3 border-t border-border/70 pt-3" : ""}`}
-        >
-          {entry.style && <p className="mb-2"><span className="mr-2 font-bold">{copy.strategy}</span>{copy.styles[entry.style]}</p>}
+      <div id={`${id}-content`} className={`px-4 py-3 ${mobile ? "landscape:grid landscape:grid-cols-[2fr_3fr] landscape:items-start landscape:gap-x-4" : ""}`}>
+        {expanded && (
+          <Image
+            src={imageSrc}
+            alt={entry[locale].name}
+            width={portrait ? 193 : 330}
+            height={portrait ? 272 : 231}
+            unoptimized
+            className={`mx-auto h-auto rounded-md object-contain ${mobile
+              ? "mb-3 max-h-[40dvh] w-auto landscape:mb-0 landscape:max-h-[60dvh]"
+              : portrait ? "mb-3 w-40" : "mb-3 w-full"}`}
+          />
+        )}
+        <div id={`${id}-text`} className="text-sm leading-relaxed">
           <p className="text-stone-700">
             <span className="mr-2 font-bold text-primary-dark">{copy.strength}</span>
             {entry[locale].note.split("**").map((part, index) =>
               index % 2 === 1 ? <strong key={index}>{part}</strong> : <Fragment key={index}>{part}</Fragment>,
             )}
           </p>
+          {entry.style && <p className="mt-2"><span className="mr-2 font-bold">{copy.strategy}</span>{copy.styles[entry.style]}</p>}
         </div>
+        {expanded && entry.details && (
+          <div className="col-span-full">
+            <RankingCardEffects entry={entry} locale={locale} />
+          </div>
+        )}
       </div>
-      <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-x-3 border-t border-border/70 bg-white px-4">
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-expanded={showEffects}
-          aria-controls={`${id}-effects`}
-          className="-ml-2 min-h-11 rounded-md px-2 text-xs font-bold text-primary hover:bg-primary-light"
-        >
-          {showEffects ? copy.hideDetails : copy.details}
-        </button>
-        {video && (
-          <a href={video.href} aria-label={`${copy.video} ${video.label}`} className="inline-flex min-h-11 items-center text-xs font-bold tabular-nums text-primary underline underline-offset-2">
-            {video.label}
-          </a>
+      <div className={`flex items-center border-t border-border/70 bg-white px-4 ${mobile ? "justify-end" : "sticky bottom-0 justify-between"}`}>
+        {!mobile && (
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={expanded}
+            aria-controls={`${id}-content`}
+            className="-ml-2 min-h-11 rounded-md px-2 text-xs font-bold text-primary hover:bg-primary-light"
+          >
+            {expanded ? copy.hideDetails : copy.details}
+          </button>
         )}
         <a href={entry.source} className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold underline underline-offset-2">
           {copy.source}

@@ -1,6 +1,6 @@
 export type RankingLocale = "en" | "zh";
-export type RankingTier = "S" | "A" | "B" | "C";
-export type RankingModule = "choam" | "tech" | "reserve";
+export type RankingTier = "S" | "A" | "B" | "C" | "D" | "unrated";
+export type RankingModule = "choam" | "tech" | "reserve" | "ix" | "shaddam";
 export type RankingStyle =
   | "spies" | "alliances" | "guild" | "cycling" | "command"
   | "contracts" | "council" | "tech" | "fremen" | "combat";
@@ -11,7 +11,8 @@ export interface RankingEntry {
   source: string;
   cost?: number;
   module?: RankingModule;
-  style: RankingStyle;
+  videoAt?: number;
+  style?: RankingStyle;
   details?: RankingCardDetails;
   en: { name: string; note: string };
   zh: { name: string; note: string };
@@ -20,6 +21,9 @@ export interface RankingEntry {
 export interface Rankings {
   cards: RankingEntry[];
   leaders: RankingEntry[];
+  tech: RankingEntry[];
+  contracts: RankingEntry[];
+  intrigues: RankingEntry[];
 }
 
 export type RankingFaction = "emperor" | "guild" | "sisterhood" | "fremen";

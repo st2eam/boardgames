@@ -6,13 +6,16 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalSto
 import type { RankingEntry, RankingLocale, Rankings, RankingTier } from "@/types/rankings";
 import { rankingCopy } from "./copy";
 import { RankingsPreview } from "./RankingsPreview";
+import { categories, finalBoards, reviewVideo } from "./video";
 
-const tiers: RankingTier[] = ["S", "A", "B", "C"];
+const tiers: RankingTier[] = ["S", "A", "B", "C", "D", "unrated"];
 const tierColors = {
   S: "bg-accent-light text-primary-dark",
-  A: "bg-[#eee0cc] text-primary-dark",
+  A: "bg-inset text-primary-dark",
   B: "bg-primary-light text-primary",
-  C: "bg-stone-100 text-stone-700",
+  C: "bg-surface text-primary",
+  D: "bg-stone-100 text-stone-700",
+  unrated: "text-muted-foreground",
 };
 
 interface Detail {
@@ -29,7 +32,7 @@ function subscribeToHash(onChange: () => void) {
 }
 
 function selectedList(): keyof Rankings {
-  return window.location.hash === "#leaders" ? "leaders" : "cards";
+  return categories.find((kind) => window.location.hash === `#${kind}`) ?? "cards";
 }
 
 export function RankingsTable({ rankings, locale, imageBase }: {
@@ -40,6 +43,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
   const copy = rankingCopy[locale];
   const category = useSyncExternalStore(subscribeToHash, selectedList, (): keyof Rankings => "cards");
   const detailId = useId();
+  const searchId = useId();
   const [query, setQuery] = useState("");
   const [detail, setDetail] = useState<Detail | null>(null);
   const previewTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -53,7 +57,9 @@ export function RankingsTable({ rankings, locale, imageBase }: {
   const entries = rankings[category].filter((entry) => {
     return entry.zh.name.toLocaleLowerCase().includes(needle) || entry.en.name.toLocaleLowerCase().includes(needle);
   });
-  const portrait = category === "cards";
+  const portrait = category === "cards" || category === "intrigues";
+  const video = reviewVideo(category);
+  const board = finalBoards[category];
 
   function cancelClose() {
     clearTimeout(closeTimer.current);
@@ -82,6 +88,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
       clearTimeout(closeTimer.current);
       clearTimeout(previewTimer.current);
       setDetail(null);
+      setQuery("");
     }
 
     window.addEventListener("hashchange", resetPreview);
@@ -171,27 +178,28 @@ export function RankingsTable({ rankings, locale, imageBase }: {
 
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <nav aria-label={copy.title} className="flex gap-1 rounded-lg border border-border bg-white p-1 text-sm">
-          {(["cards", "leaders"] as const).map((kind) => (
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <nav aria-label={copy.title} className="flex w-full flex-wrap gap-1 rounded-lg border border-border bg-white p-1 text-sm sm:w-auto">
+          {categories.map((kind) => (
             <a
               key={kind}
               href={`#${kind}`}
               aria-current={kind === category ? "true" : undefined}
-              className={`inline-flex min-h-9 items-center gap-2 rounded-md px-3 font-semibold ${kind === category ? "bg-primary-dark text-white" : "text-primary hover:bg-primary-light"}`}
+              className={`inline-flex min-h-11 items-center justify-center rounded-md font-semibold sm:min-h-10 sm:flex-auto sm:flex-row sm:gap-1.5 sm:px-3 ${locale === "zh" ? "flex-1 flex-col" : "grow basis-[30%] gap-1 text-[0.8125rem] sm:text-sm"} ${kind === category ? "bg-primary-dark text-white" : "text-primary hover:bg-primary-light"}`}
               onClick={() => { cancelClose(); setDetail(null); setQuery(""); }}
             >
-              {copy[kind]} <span className="font-normal tabular-nums opacity-85">{rankings[kind].length}</span>
+              {copy[kind]} <span className="font-normal tabular-nums opacity-85">{rankings[kind].filter((entry) => entry.tier !== "unrated").length}</span>
             </a>
           ))}
         </nav>
-        <label className="relative block w-full sm:w-64">
+        <label htmlFor={searchId} className="relative block w-full lg:w-64">
           <span className="sr-only">{copy.search}</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-primary">
             <circle cx="10.8" cy="10.8" r="6.3" />
             <path d="m15.4 15.4 4.1 4.1" strokeLinecap="round" />
           </svg>
           <input
+            id={searchId}
             type="search"
             value={query}
             onChange={(event) => { setQuery(event.target.value); cancelClose(); setDetail(null); }}
@@ -200,15 +208,28 @@ export function RankingsTable({ rankings, locale, imageBase }: {
           />
         </label>
       </div>
-      <p className="mb-3 text-sm text-stone-700">{copy.hint}</p>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 text-sm leading-relaxed text-stone-700">
+        <p>{copy.context[category]}</p>
+        <div className="flex flex-wrap gap-x-4 font-semibold text-primary">
+          <a className="inline-flex min-h-10 items-center underline underline-offset-4" href={video.href}>
+            {copy.video} {video.label}
+          </a>
+          <a className="inline-flex min-h-10 items-center underline underline-offset-4" href={board.href}>
+            {copy.finalBoard} {board.label}
+          </a>
+        </div>
+      </div>
 
       <div className="shelf-panel shelf-table-scroll">
         <table className="w-full table-fixed border-collapse text-left">
           <caption className="sr-only">{copy[category]}</caption>
           <thead className="border-b border-border text-xs font-semibold text-stone-700">
             <tr>
-              <th scope="col" className="w-15 px-1 py-3 text-center sm:w-26">{copy.tier}</th>
-              <th scope="col" className="px-3 py-3 sm:px-5">{copy[category]}</th>
+              <th scope="col" className="w-17 px-1 py-3 text-center sm:w-26">{copy.tier}</th>
+              <th scope="col" className="px-3 py-3 sm:px-5">
+                {copy[category]}
+                <span className="ml-3 hidden font-normal sm:inline">{copy.hint}</span>
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
@@ -218,8 +239,9 @@ export function RankingsTable({ rankings, locale, imageBase }: {
               return (
                 <tr key={tier}>
                   <th scope="row" className={`border-r border-border px-1 pb-6 pt-4 text-center align-top sm:pt-5 ${tierColors[tier]}`}>
-                    <span className="block text-3xl font-semibold leading-none sm:text-4xl">{tier}</span>
-                    <span className="mt-1.5 block text-[0.6875rem] font-medium sm:text-xs">{copy.tiers[tier]}</span>
+                    {tier !== "unrated" && <span className="mb-1.5 block text-3xl font-semibold leading-none sm:text-4xl">{tier}</span>}
+                    <span className="block text-[0.6875rem] font-medium sm:text-xs">{copy.tiers[tier]}</span>
+                    <span className="mt-1 block text-xs tabular-nums">{row.length}</span>
                   </th>
                   <td className="px-2 py-3 sm:px-5 sm:py-4">
                     <ul className={`grid min-w-0 gap-x-2.5 gap-y-4 sm:gap-x-3.5 ${portrait ? "grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9" : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"}`}>
@@ -260,7 +282,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
                                   : { entry, anchor, pinned: true, keyboard });
                               }}
                             >
-                              <span className={`block w-full overflow-hidden rounded-[5px] bg-primary-light ring-offset-2 transition-shadow group-hover:ring-2 group-hover:ring-accent ${portrait ? "aspect-[5/7]" : "aspect-[10/7]"} ${active ? "ring-2 ring-accent" : ""}`}>
+                              <span className={`block w-full overflow-hidden rounded-[5px] bg-primary-light ring-offset-2 transition-shadow group-hover:ring-2 group-hover:ring-accent ${portrait ? "aspect-[5/7]" : category === "leaders" ? "aspect-[10/7]" : "aspect-[11/7]"} ${active ? "ring-2 ring-accent" : ""}`}>
                                 <Image
                                   src={`${imageBase}/${entry.id}.webp`}
                                   alt=""
@@ -270,7 +292,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
                                   className="h-full w-full object-contain"
                                 />
                               </span>
-                              <span className="block w-full break-words text-xs font-semibold leading-tight">{name}</span>
+                              <span className="block w-full text-balance break-words text-xs font-semibold leading-tight">{name}</span>
                             </button>
                           </li>
                         );
@@ -291,6 +313,7 @@ export function RankingsTable({ rankings, locale, imageBase }: {
         {detail && (
           <RankingsPreview
             id={detailId}
+            category={category}
             entry={detail.entry}
             locale={locale}
             showEffects={detail.showEffects === true}

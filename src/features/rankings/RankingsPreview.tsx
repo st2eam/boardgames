@@ -1,12 +1,14 @@
 import Image from "next/image";
 import { motion, useIsPresent, useReducedMotion } from "motion/react";
 import { Fragment, type RefObject } from "react";
-import type { RankingEntry, RankingLocale } from "@/types/rankings";
+import type { RankingEntry, RankingLocale, Rankings } from "@/types/rankings";
 import { rankingCopy } from "./copy";
 import { RankingCardEffects } from "./RankingCardEffects";
+import { reviewVideo } from "./video";
 
 interface Props {
   id: string;
+  category: keyof Rankings;
   entry: RankingEntry;
   locale: RankingLocale;
   showEffects: boolean;
@@ -20,12 +22,15 @@ interface Props {
 }
 
 export function RankingsPreview({
-  id, entry, locale, showEffects, imageSrc, panel, closeButton, onPointerEnter, onPointerLeave, onToggle, onClose,
+  id, category, entry, locale, showEffects, imageSrc, panel, closeButton, onPointerEnter, onPointerLeave, onToggle, onClose,
 }: Props) {
   const copy = rankingCopy[locale];
   const isPresent = useIsPresent();
   const reduceMotion = useReducedMotion();
-  const metadata = [entry.tier, entry.module && copy.modules[entry.module]].filter(Boolean).join(" · ");
+  const tier = entry.tier === "unrated" ? copy.tiers.unrated : entry.tier;
+  const metadata = [tier, entry.module && copy.modules[entry.module]].filter(Boolean).join(" · ");
+  const video = entry.videoAt === undefined ? null : reviewVideo(category, entry.videoAt);
+  const portrait = category === "cards" || category === "intrigues";
 
   return (
     <motion.aside
@@ -65,10 +70,10 @@ export function RankingsPreview({
               <Image
                 src={imageSrc}
                 alt={entry[locale].name}
-                width={entry.cost === undefined ? 330 : 193}
-                height={entry.cost === undefined ? 231 : 272}
+                width={portrait ? 193 : 330}
+                height={portrait ? 272 : 231}
                 unoptimized
-                className={`mx-auto h-auto rounded-md ${entry.cost === undefined ? "w-56" : "w-28"}`}
+                className={`mx-auto h-auto rounded-md ${portrait ? "w-40" : "w-full"}`}
               />
               <RankingCardEffects entry={entry} locale={locale} />
             </>
@@ -78,8 +83,8 @@ export function RankingsPreview({
           id={`${id}-text`}
           className={`text-sm leading-relaxed ${showEffects ? "mt-3 border-t border-border/70 pt-3" : ""}`}
         >
-          <p><span className="mr-2 font-bold">{copy.strategy}</span>{copy.styles[entry.style]}</p>
-          <p className="mt-2 text-stone-700">
+          {entry.style && <p className="mb-2"><span className="mr-2 font-bold">{copy.strategy}</span>{copy.styles[entry.style]}</p>}
+          <p className="text-stone-700">
             <span className="mr-2 font-bold text-primary-dark">{copy.strength}</span>
             {entry[locale].note.split("**").map((part, index) =>
               index % 2 === 1 ? <strong key={index}>{part}</strong> : <Fragment key={index}>{part}</Fragment>,
@@ -88,16 +93,19 @@ export function RankingsPreview({
         </div>
       </div>
       <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-x-3 border-t border-border/70 bg-white px-4">
-        {entry.details && (
-          <button
-            type="button"
-            onClick={onToggle}
-            aria-expanded={showEffects}
-            aria-controls={`${id}-effects`}
-            className="-ml-2 min-h-11 rounded-md px-2 text-xs font-bold text-primary hover:bg-primary-light"
-          >
-            {showEffects ? copy.hideDetails : copy.details}
-          </button>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={showEffects}
+          aria-controls={`${id}-effects`}
+          className="-ml-2 min-h-11 rounded-md px-2 text-xs font-bold text-primary hover:bg-primary-light"
+        >
+          {showEffects ? copy.hideDetails : copy.details}
+        </button>
+        {video && (
+          <a href={video.href} aria-label={`${copy.video} ${video.label}`} className="inline-flex min-h-11 items-center text-xs font-bold tabular-nums text-primary underline underline-offset-2">
+            {video.label}
+          </a>
         )}
         <a href={entry.source} className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold underline underline-offset-2">
           {copy.source}

@@ -1,6 +1,6 @@
-# CABO — BBGE Play Design
+# CABO — Game Engine Play Design
 
-Per-game design for the Browser Board Game Engine playable slice.  
+Per-game design for Game Engine.
 Platform: [`.agents/skills/browser-board-game-engine/`](../../.agents/skills/browser-board-game-engine/).  
 Shelf: [`docs/architecture.md`](../architecture.md).
 
@@ -12,7 +12,7 @@ Shelf: [`docs/architecture.md`](../architecture.md).
 | **Match** | Cumulative to **100** (lowest wins); exactly **100 → 50** once per player |
 | **Players** | **2–4** |
 | **Play UI** | BGA-style DOM table (`CaboTable`) |
-| **Card art** | `public/images/bbge/cabo/cabo_00.webp` … `cabo_13.webp`, `cabo_back.webp` |
+| **Card art** | `public/images/game-engine/cabo/cabo_00.webp` … `cabo_13.webp`, `cabo_back.webp` |
 
 ---
 
@@ -68,11 +68,11 @@ Host **下一轮** / **再来一局** via `continueMatch` (keeps cumulative scor
 ## 5. Testing
 
 ```bash
-npm run test:bbge -- --run bbge/plugins/cabo
+npm run test:game-engine -- --run src/game-engine/plugins/cabo
 ```
 
 ---
 
 ## 6. Content bind
 
-`content/games/cabo/play.json` → `pluginId: "cabo"`. Score tracker page uses separate `cabo-multi` component; play uses BBGE plugin.
+`content/games/cabo/play.json` → `pluginId: "cabo"`. Score tracker page uses separate `cabo-multi` component; play uses Game Engine plugin.

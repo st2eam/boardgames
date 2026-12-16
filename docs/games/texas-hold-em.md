@@ -1,6 +1,6 @@
-# Texas Hold'em — BBGE Play Design
+# Texas Hold'em — Game Engine Play Design
 
-Per-game design for the Browser Board Game Engine playable slice.  
+Per-game design for Game Engine.
 Platform: [`.agents/skills/browser-board-game-engine/`](../../.agents/skills/browser-board-game-engine/).  
 Shelf: [`docs/architecture.md`](../architecture.md).  
 The felt table, betting controls, and motion feedback follow the [project component conventions](../../.agents/skills/component-development/SKILL.md).
@@ -13,7 +13,7 @@ The felt table, betting controls, and motion feedback follow the [project compon
 | **Match** | **Cash session**: hands repeat until host leaves; host deals **下一手** |
 | **Players** | **2–9** |
 | **Play UI** | BGA-style DOM oval table + Motion (deal / flip / fold / bet) |
-| **Card art** | `public/images/bbge/texas-holdem/*` from `texas-hold-em-cards.zip` |
+| **Card art** | `src/game-engine/plugins/texas-holdem/ui/PlayingCard.tsx` renders ranks and suits directly |
 | **AI** | Aggressive pot-odds mock (`createAggressiveHoldemSeat`) + DeepSeek; `battleLog` in prompt |
 
 ---
@@ -30,7 +30,7 @@ until the room is dissolved.
 
 | Topic | Choice |
 |-------|--------|
-| Approach | A — PlayShell + `bbge/plugins/texas-holdem` + PeerJS |
+| Approach | A — PlayShell + `src/game-engine/plugins/texas-holdem` + PeerJS |
 | Stakes | Lobby **custom**: `smallBlind`, `bigBlind`, `startingStack` (defaults 1/2/200) |
 | AI | Host DeepSeek `deepseek-v4-flash` + aggressive pot-odds mock; illegal → feedback retry once; `opts.battleLog` |
 | Bubbles | Every bet action shows seat bubble（中文：弃牌 / 过牌 / 跟注 / 加注至…）inside seat chip |
@@ -70,7 +70,7 @@ Synced via `HostSession.setGameConfig` + lobby broadcast (like Love Letter editi
 |-------|----------|
 | Mock | Smash strong made hands; with air/draws call or raise when pot odds are good; river blocker bluffs via deterministic mix |
 | LLM | Same persona — not tight-TAG; model returns Action + varied `speak` (prompt: bluff/deceive, don’t narrate hole cards); uses battle log |
-| Fallback | `@bbge/ai` `createMockTexasHoldemSeat` mirrors pot-odds bias |
+| Fallback | `createAggressiveHoldemSeat` in `src/game-engine/plugins/texas-holdem/mockSeat.ts` |
 
 ---
 
@@ -123,7 +123,7 @@ GameHeader [开始游戏] → /games/texas-hold-em/play/
 ## 9. Testing
 
 ```bash
-npm run test:bbge
+npm run test:game-engine
 ```
 
 Determinism, HU blinds, multiway side pot, hand rank, showdown reveal, TAG seat, 9-max smoke.

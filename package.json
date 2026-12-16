@@ -14,8 +14,8 @@
     "start": "next start",
     "lint": "eslint",
     "test:rules": "vitest run --config vitest.rules.config.ts",
-    "test:bbge": "vitest run --config bbge/vitest.config.ts",
-    "test:bbge:watch": "vitest --config bbge/vitest.config.ts",
+    "test:game-engine": "vitest run --config vitest.game-engine.config.mts",
+    "test:game-engine:watch": "vitest --config vitest.game-engine.config.mts",
     "test:mobile": "playwright test",
     "test:network": "playwright test --config playwright.network.config.ts"
   },

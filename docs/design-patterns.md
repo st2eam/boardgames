@@ -30,7 +30,7 @@ Do not add a pattern unless it isolates a real variation point. Template: proble
 - **Variation:** New chat scope, new `score.json` `type`, new trainer `type`.
 - **Boundary:** `GlobalChatStrategy` / `GameChatStrategy`; `features/score/registry.tsx`; `features/trainer/registry.tsx`.
 - **Extend:** Add a case + component; do not grow a generic calculator (score gate).
-- **Test:** Registry switch + one happy-path UI; BBGE/LLM strategies have their own tests where they exist.
+- **Test:** Registry switch + one happy-path UI; Game Engine/LLM strategies have their own tests where they exist.
 
 ## Adapter
 
@@ -40,13 +40,13 @@ Do not add a pattern unless it isolates a real variation point. Template: proble
 - **Extend:** New adapter implementing the same chat port; swap at the provider.
 - **Test:** Adapter unit tests or a recorded SSE fixture — not page tests.
 
-## Plugin (BBGE)
+## Plugin (Game Engine)
 
 - **Problem:** Online tables share host/runtime but games do not share rules.
 - **Variation:** New playable slug.
-- **Boundary:** `bbge/plugins/<id>/` + `registerPlayModule` + `play.json`.
-- **Extend:** Follow the BBGE skill; do not import plugins from `app/`.
-- **Test:** `npm run test:bbge`.
+- **Boundary:** `src/game-engine/plugins/<id>/` + `playModules` in [`src/features/play/registry.ts`](../src/features/play/registry.ts) + `play.json`.
+- **Extend:** Follow the Game Engine skill; do not import plugins from `app/`.
+- **Test:** `npm run test:game-engine`.
 
 ## Context (not Zustand)
 

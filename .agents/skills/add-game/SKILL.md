@@ -50,7 +50,7 @@ content/games/{slug}/
 ├── score.json      # only if multi-player running totals — see add-score-tracker
 ├── trainer.json    # if applicable — trainer config
 ├── calculator.json # if applicable — score calculator config (e.g., riichi fan/fu)
-├── play.json       # if applicable — BBGE online play binding
+├── play.json       # if applicable — Game Engine online play binding
 ├── en/
 │   └── rules.md    # required
 └── zh/
@@ -256,21 +256,21 @@ Evaluate whether the game benefits from a dedicated trainer mode. **Create `trai
 
 Currently supported trainer types: `tenpai` (Mahjong-based). For new trainer types, you would need to implement a new engine in `src/`.
 
-### Step 6d: Evaluate and create play.json (BBGE online play — if applicable)
+### Step 6d: Evaluate and create play.json (Game Engine online play — if applicable)
 
-**Create `play.json` only when shipping a real Host-authoritative online table** via the Browser Board Game Engine. Content-only games (rules / flow / score / trainer) do **not** need this.
+**Create `play.json` only when shipping a real Host-authoritative online table** via the Game Engine. Content-only games (rules / flow / score / trainer) do **not** need this.
 
 **Create `play.json` if ANY of these apply (and the user wants play):**
 
 - Players should finish a real match in-browser (Host + invite link / hotseat / AI)
 - Rules are discrete enough for a deterministic plugin (`Action` → `apply` → `Event`)
-- You will implement (or reuse) a `bbge` plugin + table UI
+- You will implement (or reuse) a Game Engine plugin + table UI
 
 **Skip `play.json` if:**
 
 - Only documenting rules / decision tree / score / trainer
 - No plugin yet (do not add an empty `play.json` “for later”)
-- The game needs engine features not yet in BBGE (ask before inventing a second runtime)
+- The game needs engine features not yet in Game Engine (ask before inventing a second runtime)
 
 #### Content binding
 
@@ -322,12 +322,12 @@ and write / update **`docs/games/{slug}.md`** (per-game play design).
 Minimum implementation checklist for a new playable slug:
 
 1. **Design** — `docs/games/{slug}.md` (scope, Actions, privacy, AI, UI layout)
-2. **Plugin** — `bbge/plugins/{pluginId}/` pure rules + `projectView` (no network / no DeepSeek)
+2. **Plugin** — `src/game-engine/plugins/{pluginId}/` pure rules + `projectView` (no network / no DeepSeek)
 3. **Table UI** — implement `PluginTableProps` (BGA-style DOM recommended)
-4. **Play module** — export `PluginPlayModule` (`id`, `plugin`, `Table`, `formatEvents`, `createMockSeat`, optional `tryAutoAiAction`)
-5. **Register** — `registerPlayModule(...)` in `src/lib/bbge/registerPlayPlugins.ts` (do **not** edit `PlayShell` per game)
-6. **LLM (optional)** — map `pluginId` → seat factory in `src/lib/bbge/llmSeats.ts` (`deepseek-v4-flash`, Actions only; accept `locale`)
-7. **Battle log → AI** — DeepSeek seat must read `opts.battleLog` (PlayShell injects it; use `battleLogPromptBlock` from `src/lib/bbge/aiBattleLog.ts`)
+4. **Play module** — export `PluginPlayModule` in `playModule.ts`. Bind the rules, table, events, and `mockSeat.ts`. Declare editions, player limits, and rematch options here.
+5. **Register** — add the module to `playModules` in `src/features/play/registry.ts`. The page resolves the module by `pluginId` and passes it to `PlayShell`.
+6. **LLM (optional)** — add a seat in `src/features/play/ai/` and bind its factory in the same registry entry (`deepseek-v4-flash`, Actions only, accepts `locale`).
+7. **Battle log → AI** — DeepSeek seat must read `opts.battleLog` (PlayShell injects it; use `battleLogPromptBlock` from `src/features/play/ai/aiBattleLog.ts`)
 8. **Shelf** — `play.json` `{ pluginId, pluginVersion [, defaultEdition, editions] }`
 9. **Tests / verify** — include the play checks in the [verification checklist](../testing/SKILL.md).
 
@@ -345,7 +345,7 @@ Reference: Love Letter `loveLetterPlayModule` + [`docs/games/love-letter.md`](..
 | AI battle log | PlayShell passes chronological `battleLog: string[]` (every seat’s recent actions). **Every new DeepSeek seat must append it** via `battleLogPromptBlock` so the model can read the table |
 | AI speak language | Default **简体中文** when `locale !== "en"`; casual table talk — Action JSON `type` stays English (`fold`/`playCard`/…), speak text should avoid English jargon |
 | Hold'em speak | Model returns Action + `speak`. Prompt asks for varied bluffy table talk (no Host phrase pool / no speak filter) |
-| Battle log UI | Use shared **`BattleLogList`** + **`PlaySideSheet`** from `@bbge/ui` (fixed `70dvh` mobile sheet). Do **not** hand-roll a max-height-only log that cannot scroll |
+| Battle log UI | Use shared **`BattleLogList`** + **`PlaySideSheet`** from `@/game-engine/ui` (fixed `70dvh` mobile sheet). Do **not** hand-roll a max-height-only log that cannot scroll |
 | Seat bubbles | `formatEvents` → `speakerId` + `bubble`; keep bubbles **inside** seat chrome on mobile (overflow parents clip absolute `-top-*` bubbles) |
 | Editions | Prefer one plugin + `edition` config over forking plugins for close variants |
 | Layout | Viewport-locked play page; scroll **inside** seat/log panels only |
@@ -357,7 +357,7 @@ Update these files to reflect the new game:
 
 1. **`README.md` / `README-en.md`**：用 `node scripts/print-project-stats.mjs` 核对后，只改文首规模数字（游戏 / 决策树 / 记分 / 训练 / 计算器 / 对局）。不要往 README 里加游戏清单。
 
-2. **If playable (BBGE):** add/update `docs/games/{slug}.md` and `docs/games/README.md` status row. Keep aligned with the running table UI / Actions.
+2. **If playable (Game Engine):** add/update `docs/games/{slug}.md` and `docs/games/README.md` status row. Keep aligned with the running table UI / Actions.
 
 3. **Update the global AI prompt** if the game count or series info changed noticeably. The prompt is auto-generated from `games-meta.json`, so just running `npm run build` syncs it — no manual edit needed.
 
@@ -545,7 +545,7 @@ If you're adding a DLC to a game that was previously standalone (no `family` fie
 - [ ] `score.json` evaluated — **default skip**; created only per add-score-tracker gate
 - [ ] `trainer.json` evaluated — created if game has trainable skills
 - [ ] `calculator.json` added for games with score calculators (if applicable)
-- [ ] `play.json` evaluated — only if shipping BBGE online play (+ `docs/games/{slug}.md` + plugin)
+- [ ] `play.json` evaluated — only if shipping Game Engine online play (+ `docs/games/{slug}.md` + plugin)
 - [ ] Slug registered in `content/games/index.json`
 - [ ] `README.md` / `README-en.md` 文首规模数字已按 `print-project-stats` 更新（无游戏清单）
 - [ ] Applicable [verification checks](../testing/SKILL.md) pass, including the production build
@@ -602,23 +602,23 @@ The tenpai trainer generates hands by:
 
 If adding new trainer types, ensure the generation algorithm always produces a solvable puzzle with at least one valid answer.
 
-### play.json / BBGE: do not leak private info on Host
+### play.json / Game Engine: do not leak private info on Host
 
 Host browsers hold the full authoritative state. The **UI must still** call `projectView(viewerId)` for the controlling **local** seat only. Never `getView(currentPlayerId)` when current is AI or a remote guest — that paints their hand on the host screen.
 
 Pass-and-play: switch controlling seat only among seats added as local hotseat humans.
 
-### play.json / BBGE: LLM is for Actions
+### play.json / Game Engine: LLM is for Actions
 
 DeepSeek on play seats exists to return legal JSON **Actions** (`deepseek-v4-flash`). Do not treat table chat as the AI feature. Site rules chat (Game Shelf assistant) is separate and may use a different model.
 
-### play.json / BBGE: battle log in the prompt
+### play.json / Game Engine: battle log in the prompt
 
 `PlayShell` already feeds every AI `think()` call with `opts.battleLog` — recent `formatEvents` lines for **all players** (UI-only “thinking…” lines stripped). New LLM seats **must** include that block in the user prompt (`battleLogPromptBlock`). Skipping it makes the AI blind to prior rounds.
 
-### play.json / BBGE: shared log UI
+### play.json / Game Engine: shared log UI
 
-Mobile/desktop battle logs must use `@bbge/ui` `BattleLogList` (auto-scroll + `overflow-y-auto` + `scrollbar-gutter`) inside a height-bounded flex parent. Mobile sheets use `PlaySideSheet` (`h-[70dvh]`). A parent with only `max-h-*` and no fixed height often never scrolls — that was the 6 nimmt! bug vs Hold’em.
+Mobile/desktop battle logs must use `@/game-engine/ui` `BattleLogList` (auto-scroll + `overflow-y-auto` + `scrollbar-gutter`) inside a height-bounded flex parent. Mobile sheets use `PlaySideSheet` (`h-[70dvh]`). A parent with only `max-h-*` and no fixed height often never scrolls — that was the 6 nimmt! bug vs Hold’em.
 
 ### Publication
 

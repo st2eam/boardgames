@@ -1,4 +1,4 @@
-# Per-game play designs (BBGE)
+# Per-game play designs (Game Engine)
 
 One design doc per playable slug (or shared family when one plugin serves editions):
 
@@ -21,7 +21,7 @@ Platform skill: [`.agents/skills/browser-board-game-engine/`](../../.agents/skil
 Shelf feature map: [`docs/architecture.md`](../architecture.md).  
 Add-game skill (content + play checklist): [`.agents/skills/add-game/SKILL.md`](../../.agents/skills/add-game/SKILL.md).
 
-Keep these docs aligned with the running Play UI and plugin Actions when behavior changes.
+The site binds each plugin and its optional model factory in [`src/features/play/registry.ts`](../../src/features/play/registry.ts). Each [game plugin](../../src/game-engine/plugins/) declares lobby and rematch settings in `playModule.ts` and implements offline AI in `mockSeat.ts`. Keep these docs aligned with the running Play UI and plugin Actions when behavior changes.
 
 ---
 
@@ -29,7 +29,7 @@ Keep these docs aligned with the running Play UI and plugin Actions when behavio
 
 All playables use Host-only `AiSeat`: DeepSeek `deepseek-v4-flash` when a key is present, else the plugin/mock heuristic. Illegal LLM actions get one feedback retry, then mock fallback.
 
-**Every LLM `think` receives `opts.battleLog`** — chronological `formatEvents` lines for all seats (recent ~100; UI “thinking…” noise stripped). New DeepSeek seats **must** append `battleLogPromptBlock` (`src/lib/bbge/aiBattleLog.ts`). `speak` defaults to 简体中文 when `locale !== "en"` (Action JSON types stay English).
+**Every LLM `think` receives `opts.battleLog`** — chronological `formatEvents` lines for all seats (recent ~100; UI “thinking…” noise stripped). New DeepSeek seats **must** append `battleLogPromptBlock` (`src/features/play/ai/aiBattleLog.ts`). `speak` defaults to 简体中文 when `locale !== "en"` (Action JSON types stay English).
 
 | Plugin | Mock / heuristic | LLM persona |
 |--------|------------------|-------------|
@@ -41,6 +41,6 @@ All playables use Host-only `AiSeat`: DeepSeek `deepseek-v4-flash` when a key is
 | `uno` | Prefer action cards; call UNO; stack in No Mercy | Table talk human — pressure next seat + battle log |
 | `trio` | Chase current value via own extremes / center | Memory human — track returned cards + battle log |
 
-**UI:** battle logs use shared `@bbge/ui` `BattleLogList` + mobile `PlaySideSheet` (`70dvh`).
+**UI:** battle logs use shared `@/game-engine/ui` `BattleLogList` + mobile `PlaySideSheet` (`70dvh`).
 
 Mocks must stay **deterministic** (no `Math.random()`); use hash mixes over seat/cards/street when mixing frequencies.

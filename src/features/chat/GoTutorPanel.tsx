@@ -51,7 +51,9 @@ function GoTutorPanelInner({
     clearHistory,
   } = useChat();
   const [input, setInput] = useState("");
-  const [showKey, setShowKey] = useState(false);
+  // Prompt once on entry. An explicit dismissal must work even without a saved key.
+  const [showKey, setShowKey] = useState<boolean>();
+  const keyDialogOpen = showKey ?? (apiKeyLoaded && !apiKey);
 
   const submit = async () => {
     const msg = input.trim();
@@ -136,7 +138,7 @@ function GoTutorPanelInner({
         </button>
       </form>
 
-      {showKey || (apiKeyLoaded && !apiKey) ? (
+      {keyDialogOpen ? (
         <ApiKeyModal onClose={() => setShowKey(false)} />
       ) : null}
     </div>

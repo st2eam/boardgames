@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { WebSocket, WebSocketServer } from "ws";
-import { LAN_ENDPOINT } from "../bbge/network/src/lan-endpoint.mjs";
+import { LAN_ENDPOINT } from "../src/game-engine/network/room-protocol.mjs";
 
 export function attachLanRelay(server) {
   const rooms = new Map();

@@ -36,7 +36,7 @@ npm run preview:lan
 2. Open a supported game, start play, and share the invite link with guests on that network.
 3. Start the match after everyone joins. Keep the preview server and host tab open for the duration.
 
-A built LAN preview can run offline. The public site uses PeerJS invitations. See the [network protocol](docs/bbge-networking.md) for connection and recovery details.
+A built LAN preview can run offline. The public site uses PeerJS invitations. See the [network protocol](docs/game-engine-networking.md) for connection and recovery details.
 
 ## Deployment
 
@@ -51,6 +51,6 @@ Use the [add-game skill](.agents/skills/add-game/SKILL.md) to register a game, e
 | [Architecture](docs/architecture.md) | Directory roles, data flow, and extension points |
 | [Development guide](docs/development-guide.md) | Code and content changes |
 | [Score system](docs/score-system.md) | When to add a dedicated tracker |
-| [Playable game specs](docs/games/) | BBGE plugins and table behavior |
+| [Playable game specs](docs/games/) | Game Engine plugins and table behavior |
 | [Testing skill](.agents/skills/testing/SKILL.md) | Build, lint, and regression checks |
 | [Agent instructions](AGENTS.md) | Project workflows and local skills |

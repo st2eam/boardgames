@@ -10,9 +10,7 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   transpilePackages: ["pixi.js", "@pixi/react", "gsap"],
   turbopack: { root: __dirname },
-  // Allow importing BBGE packages from /bbge outside src/
   experimental: {
-    externalDir: true,
     globalNotFound: true,
     turbopackFileSystemCacheForBuild: true,
   },

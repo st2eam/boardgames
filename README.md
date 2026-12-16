@@ -4,7 +4,7 @@
 
 静态导出的中英双语桌游规则站：[st2eam.github.io/boardgames](https://st2eam.github.io/boardgames/)。无 CMS、无 API routes、无运行时 Node；内容以文件为源，构建时生成静态页，部署在 GitHub Pages（`basePath: /boardgames`）。
 
-规模（`content/games/`，可用 `node scripts/print-project-stats.mjs` 核对）：**81** 款游戏（含扩展/变体）、单 Markdown 交互规则、**4** 记分器、**5** 训练器、**1** 番符计算器、**8** 款 BBGE 对局。
+规模（`content/games/`，可用 `node scripts/print-project-stats.mjs` 核对）：**81** 款游戏（含扩展/变体）、单 Markdown 交互规则、**4** 记分器、**5** 训练器、**1** 番符计算器、**9** 款游戏支持在线对局（Game Engine）。
 
 ## Features
 
@@ -13,7 +13,7 @@
 - **交互规则。** 每份 Markdown 用显式 `rule-section`、`rule-ui`、`rule-item`、`rule-choices` 注释声明 TAB、主题侧边栏和真正的分支决策；默认进入交互指南，也可切换完整规则。
 - **记分器准入。** 仅多人跨回合累计（CABO、海盐折纸、6 nimmt!、Just Wild）。终局分类加总不做；默认不写 `score.json`。见 [`docs/score-system.md`](docs/score-system.md)。
 - **训练 / 计算。** 麻将听牌、21 点基本策略、德州翻前、围棋死活；日麻番符计算器。领域逻辑在 `src/lib/<domain>/`，UI 经 registry 挂载。
-- **BBGE 对局。** 房主浏览器主持对局，支持 PeerJS 公网邀请和局域网邀请；情书、德州、6 nimmt!、围棋、CABO、UNO、TRIO、拉密。邀请联机使用 revision 快照、动作确认与刷新恢复；设计稿在 [`docs/games/`](docs/games/)，联机规范在 [`docs/bbge-networking.md`](docs/bbge-networking.md)，运行时在 `bbge/`。
+- **在线对局。** 房主浏览器主持对局，支持 PeerJS 公网邀请和局域网邀请。可玩的游戏有情书、德州、6 nimmt!、围棋、CABO、UNO、TRIO、拉密和超级巨型幸运盒子。联机使用 revision 快照和动作确认，访客刷新后可恢复座位。详见[各游戏设计](docs/games/)、[联机规范](docs/game-engine-networking.md)和 [Game Engine 源码](src/game-engine/)。
 - **客户端 LLM。** 浏览器直连 DeepSeek Anthropic Messages API；工具上下文来自站内 Markdown（`games-meta.json` + `rules/<slug>.json`），并可用服务端 `web_search`。Key 与历史存 IndexedDB（`idb-keyval`）。
 - **Catalog。** next-intl `[locale]` 路由（无 middleware）；系列用 `family` 堆叠；分类 / 标签 / 人数筛选。
 - **静态托管约束。** PWA：HTML 与 `/data/` network-first。封面走 `cover-manifest.json`，缺图占位、不探测多后缀，避免 404。规则可导出 PDF / Markdown。
@@ -27,7 +27,7 @@
 | i18n | next-intl | 静态导出不能用 middleware；`[locale]` 目录路由 |
 | 规则渲染 | react-markdown + remark-gfm | RSC，规则页无客户端 JS |
 | 内容 | `content/games/` | 无 axios / Zustand；状态在 feature 内 |
-| 对局 | `bbge/` + PeerJS / WebSocket | 与 `features/` 分离 |
+| 对局 | `src/game-engine/` + PeerJS / WebSocket | `src/features/play/registry.ts` 绑定插件 |
 | 部署 | GitHub Actions → Pages | [`deploy.yml`](.github/workflows/deploy.yml) |
 
 分层与红线：[`docs/architecture.md`](docs/architecture.md)。ADR：[001](docs/decisions/ADR-001-next-static-export.md) 静态导出、[002](docs/decisions/ADR-002-keep-tailwind-not-antd.md) Tailwind、[003](docs/decisions/ADR-003-content-repository-no-axios.md) Repository。
@@ -75,5 +75,5 @@ npm run preview:lan
 | [`AGENTS.md`](AGENTS.md) | Agent 入口 / skill 路由 |
 | [`.agents/skills/add-game`](.agents/skills/add-game/SKILL.md) | 新增游戏 |
 | [`docs/score-system.md`](docs/score-system.md) | 记分器准入（默认跳过） |
-| [`docs/games/`](docs/games/) | BBGE 对局设计 |
+| [`docs/games/`](docs/games/) | Game Engine 对局设计 |
 | [`docs/decisions/`](docs/decisions/) | ADR |

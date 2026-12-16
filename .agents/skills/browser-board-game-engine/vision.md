@@ -1,4 +1,4 @@
-# Browser Board Game Engine (BBGE) — Vision
+# Game Engine — Vision
 
 Platform identity, philosophy, subsystem catalog, and long-term vision.
 
@@ -67,7 +67,7 @@ Everything is replayable.
 # High-Level Architecture
 
 ```
-Browser Board Game Engine
+Game Engine
 
 ├── Runtime
 ├── Networking
@@ -920,7 +920,7 @@ docs/
 
 # Long-Term Vision
 
-The Browser Board Game Engine should become a universal browser-native tabletop platform.
+The Game Engine should become a universal browser-native tabletop platform.
 
 Developers should be able to create an entirely new board game by writing a plugin without modifying the engine.
 

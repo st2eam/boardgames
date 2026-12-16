@@ -31,7 +31,7 @@ function snapshotInputs() {
     stdio: ["ignore", "pipe", "ignore"],
   }).split("\0").filter(Boolean);
   // Public assets and content can be consumed by Next even if Git ignores them.
-  const buildFiles = ["src", "bbge", "content", "messages", "public", "scripts"].flatMap((dir) =>
+  const buildFiles = ["src", "content", "messages", "public", "scripts"].flatMap((dir) =>
     readdirSync(join(root, dir), { recursive: true, withFileTypes: true })
       .filter((entry) => !entry.isDirectory() && !entry.name.endsWith(".tsbuildinfo"))
       .map((entry) => relative(root, join(entry.parentPath, entry.name)).replaceAll("\\", "/"))

@@ -19,23 +19,7 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"],
-      "@bbge/core": ["./bbge/core/src"],
-      "@bbge/engine": ["./bbge/engine/src"],
-      "@bbge/runtime": ["./bbge/runtime/src"],
-      "@bbge/network": ["./bbge/network/src"],
-      "@bbge/ai": ["./bbge/ai/src"],
-      "@bbge/ui": ["./bbge/ui/src"],
-      "@bbge/love-letter": ["./bbge/plugins/love-letter/src"],
-      "@bbge/texas-holdem": ["./bbge/plugins/texas-holdem/src"],
-      "@bbge/six-nimmt": ["./bbge/plugins/six-nimmt/src"],
-      "@bbge/go": ["./bbge/plugins/go/src"],
-      "@bbge/go/*": ["./bbge/plugins/go/src/*"],
-      "@bbge/cabo": ["./bbge/plugins/cabo/src"],
-      "@bbge/uno": ["./bbge/plugins/uno/src"],
-      "@bbge/trio": ["./bbge/plugins/trio/src"],
-      "@bbge/rummikub": ["./bbge/plugins/rummikub/src"],
-      "@bbge/super-mega-lucky-box": ["./bbge/plugins/super-mega-lucky-box/src"]
+      "@/*": ["./src/*"]
     }
   },
   "include": [

@@ -5,7 +5,7 @@
 - Plugin id and content slug: **super-mega-lucky-box**
 - One four-round match, 1–6 seats; solo uses the official solo Moon score and rating.
 - Simultaneous choices are resolved independently for each player's board.
-- Host authority, P2P invitations, recovery, hotseat, and AI seats use the shared BBGE shell.
+- Host authority, P2P invitations, recovery, hotseat, and AI seats use the shared Game Engine shell.
 - No online score tracker or trainer. The game's own final table shows round totals and Moon tiebreaks.
 - The lobby states that the 60 numbered Lucky Box faces are fixed transcriptions of the physical cards.
 
@@ -38,7 +38,7 @@ The player projection contains that player's private draft offers, but exposes o
 
 ## Shared shell behavior
 
-- PlayShell discovers the module from play.json; no dedicated route or game-specific shell branch.
+- `PlayPageClient` resolves the `play.json` plugin ID in `src/features/play/registry.ts` and passes the module to the shared `PlayShell`.
 - Simultaneous pacing lets the existing host submit multiple AI decisions in one selection window.
 - For local human seats, the shell keeps the active choice in view and prompts before revealing the next hotseat player's private view.
 - The module's automatic advance handles only deterministic reveal, scoring, and round setup actions; all player decisions remain validated plugin actions.

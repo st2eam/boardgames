@@ -12,7 +12,7 @@ content/games ──► GameRepository / GameFactory ──► app/[locale] page
        └──► predev / prebuild ──► public/data ──► client fetch (chat, covers)
 ```
 
-**Dependency direction:** `content` → `lib/content` → `pages` → `features` → `lib/<domain>` / `bbge`. Do not reverse that arrow.
+**Dependency direction:** `content` → `lib/content` → `pages` → `features` → `lib/<domain>` / `src/game-engine`. Do not reverse that arrow.
 
 ## Dual data plane
 
@@ -47,7 +47,7 @@ inside `node_modules`.
 | Path | Role |
 |------|------|
 | `content/games/` | Source of truth: `index.json`, per-game `meta.json`, bilingual `rules.md` (including interaction directives), optional `score.json` / `trainer.json` / `calculator.json` / `play.json`; no `flow.json` or `guide.json` |
-| `docs/games/<slug>.md` | Per-game **playable (BBGE)** design specs |
+| `docs/games/<slug>.md` | Per-game **playable (Game Engine)** design specs |
 | `src/app/[locale]/` | **Server Components** — load data, SEO, hand props to feature UI |
 | `src/features/` | Feature UI (`catalog`, `rules`, `score`, `trainer`, `calculator`, `play`, `chat`, `costs`) |
 | `src/shared/layout/` | Header, Footer, BackToTop |
@@ -55,11 +55,12 @@ inside `node_modules`.
 | `src/lib/<domain>/` | Pure(ish) game logic: `mahjong`, `blackjack`, `texas-holdem`, `go`, `score`, `ai` |
 | `src/lib/chat/` | Chat persistence helpers only — not React providers |
 | `src/types/game.ts` | Shared content/feature types — do not add `src/lib/content/types.ts` |
-| `bbge/` | Playable engine — do not fold into `features/` |
+| [`src/game-engine/`](../src/game-engine/) | Shared `core`, `runtime`, `network`, `ui`, and `ai.ts` modules. Each game owns its rules, table, and offline AI in `plugins/<pluginId>/`. |
+| [`src/features/play/registry.ts`](../src/features/play/registry.ts) | The static `playModules` registry binds each plugin to its optional model factory. `PlayPageClient` resolves the entry and passes it to `PlayShell`. |
 | `scripts/` | Build hooks, content validation, and maintenance tools including the course crawler |
 
-在线邀请链路的协议、恢复边界和测试要求见 [BBGE 邀请联机规范](bbge-networking.md)。
-移动端桌面区域和滚动边界见 [BBGE 移动端界面规范](bbge-mobile-ui.md)。
+在线邀请链路的协议、恢复边界和测试要求见 [Game Engine 邀请联机规范](game-engine-networking.md)。
+移动端桌面区域和滚动边界见 [Game Engine 移动端界面规范](game-engine-mobile-ui.md)。
 
 Stack ADRs: [no Vite SPA](decisions/ADR-001-next-static-export.md), [no Ant Design/Less](decisions/ADR-002-keep-tailwind-not-antd.md), [no axios/Zustand](decisions/ADR-003-content-repository-no-axios.md).
 
@@ -71,7 +72,7 @@ Stack ADRs: [no Vite SPA](decisions/ADR-001-next-static-export.md), [no Ant Desi
 | Score | `score.json` | `…/score/page.tsx` | [`score/registry.tsx`](../src/features/score/registry.tsx) ([gate](score-system.md)) | `src/lib/score/` |
 | Trainer | `trainer.json` | `…/trainer/page.tsx` | [`trainer/registry.tsx`](../src/features/trainer/registry.tsx) | `src/lib/<game>/` |
 | Calculator | `calculator.json` | `…/calculator/page.tsx` | `features/calculator` | `src/lib/mahjong/` |
-| Play (BBGE) | `play.json` | `…/play/page.tsx` | `features/play` → bbge runtime | `bbge/*` + [`docs/games/`](games/) |
+| Play (Game Engine) | `play.json` | `…/play/page.tsx` | `features/play/registry.ts` → `PlayShell` | `src/game-engine/*` + [`docs/games/`](games/) |
 | Chat | runtime `public/data` | `ChatToggle` | `features/chat` | `src/lib/ai/`, `src/lib/chat/` |
 | Catalog | summaries | `[locale]/page.tsx` | `features/catalog` | — |
 | Costs | `meta.price` | `…/costs/page.tsx` | `features/costs` | — |
@@ -80,17 +81,17 @@ The rules feature owns the table of contents, exports, related games, and the pl
 
 Pattern for gated features: config exists in content → `generateStaticParams` filters → page loads config → registry (or single component) renders client UI.
 
-### Adding a BBGE playable game
+### Adding a playable game with Game Engine
 
-Follow **[add-game Step 6d](../.agents/skills/add-game/SKILL.md)** + **[BBGE skill](../.agents/skills/browser-board-game-engine/SKILL.md)**:
+Follow **[add-game Step 6d](../.agents/skills/add-game/SKILL.md)** + **[Game Engine skill](../.agents/skills/browser-board-game-engine/SKILL.md)**:
 
 1. Design `docs/games/<slug>.md`
-2. Plugin + `PluginPlayModule` under `bbge/plugins/<pluginId>/`
+2. Implement rules and offline AI (`mockSeat.ts`) in `src/game-engine/plugins/<pluginId>/`. Declare editions, player limits, and rematch options in `playModule.ts`.
 3. Table UI uses shared `BattleLogList` + `PlaySideSheet` for 战报
-4. `registerPlayModule` in `src/lib/bbge/registerPlayPlugins.ts`
-5. Optional LLM factory in `src/lib/bbge/llmSeats.ts`
+4. Add the `PluginPlayModule` to `playModules` in `src/features/play/registry.ts`.
+5. If the game supports a model, implement its seat in `src/features/play/ai/` and bind the factory in the same registry entry.
 6. `content/games/<slug>/play.json` → `pluginId`
-7. `npm run test:bbge` + `npm run build` → push `origin/main`
+7. `npm run test:game-engine` + `npm run build` → push `origin/main`
 
 ### Adding a trainer type
 
@@ -135,11 +136,11 @@ If the gate passes:
 | [`.cursor/rules/code-modification.mdc`](../.cursor/rules/code-modification.mdc) | Layer / feature wiring while editing |
 | [`docs/score-system.md`](score-system.md) | Score tracker gate |
 | [`docs/trainer-system.md`](trainer-system.md) | Trainer anatomy |
-| [`docs/games/`](games/) | BBGE play designs |
+| [`docs/games/`](games/) | Game Engine play designs |
 | [`.agents/skills/page-development`](../.agents/skills/page-development/SKILL.md) | New App Router page |
 | [`.agents/skills/component-development`](../.agents/skills/component-development/SKILL.md) | UI + tokens |
 | [`.agents/skills/hybrid-interactive-rules`](../.agents/skills/hybrid-interactive-rules/SKILL.md) | Unified rule page + inline interactive teaching |
-| [`.agents/skills/testing`](../.agents/skills/testing/SKILL.md) | lint / build / bbge tests |
+| [`.agents/skills/testing`](../.agents/skills/testing/SKILL.md) | lint / build / Game Engine tests |
 | `.agents/skills/add-game/SKILL.md` | New game / expansion |
 | `.agents/skills/add-score-tracker` | Score tracker skip vs add |
 | `.agents/skills/add-trainer` | New trainer type |

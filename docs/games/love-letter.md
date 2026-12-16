@@ -1,6 +1,6 @@
-# Love Letter — BBGE Play Design
+# Love Letter — Game Engine Play Design
 
-Per-game design for the Browser Board Game Engine playable slice.  
+Per-game design for Game Engine.
 Platform contracts: [`.agents/skills/browser-board-game-engine/`](../../.agents/skills/browser-board-game-engine/).  
 Shelf architecture: [`docs/architecture.md`](../architecture.md).
 
@@ -10,7 +10,7 @@ Shelf architecture: [`docs/architecture.md`](../architecture.md).
 | **Convention** | Playable designs live at `docs/games/<slug>.md` |
 | **Editions** | **`classic`** · **`full`** · **`expansion`** |
 | **Play UI** | BGA-style DOM table (`LoveLetterTable` + `ui/bga/*`), not Pixi |
-| **Card art** | `public/images/bbge/love-letter/*` from `love-letter-cards` pack (by **role**) |
+| **Card art** | `public/images/game-engine/love-letter/*` from `love-letter-cards` pack (by **role**) |
 
 ---
 
@@ -114,7 +114,7 @@ GameHeader [开始游戏] → /play/?edition=<default>
 ## 7. Testing
 
 ```bash
-npm run test:bbge
+npm run test:game-engine
 ```
 
 ---

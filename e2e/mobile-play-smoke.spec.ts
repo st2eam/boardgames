@@ -87,6 +87,29 @@ test("Go lobby shows player limits and keeps the selected edition", async ({ pag
   await expect(page.getByText("座位已满")).toBeVisible();
 });
 
+test("Go tutor can be dismissed without saving a model key", async ({ page }) => {
+  await page.goto(routePath({ slug: "go" }));
+  await expect(page.getByTestId("lobby-seat")).toHaveCount(1);
+  await page.getByRole("button", { name: "加 AI" }).click();
+  await page.getByRole("button", { name: "开始游戏" }).click();
+  const dock = page.getByTestId("go-action-dock");
+  await dock.getByRole("button", { name: /^聊天/ }).click();
+  await page.getByRole("button", { name: "围棋老师", exact: true }).click();
+
+  const settings = page.getByRole("dialog", { name: "设置 API Key" });
+  await expect(settings).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(settings).toBeHidden();
+  const reopen = page.getByRole("button", { name: "API", exact: true });
+  await reopen.click();
+  await settings.getByRole("button", { name: "取消" }).click();
+  await expect(settings).toBeHidden();
+  await expect(reopen).toBeFocused();
+  await page.getByRole("button", { name: "收起", exact: true }).click();
+  await expect(reopen).toBeHidden();
+  await expect(dock).toBeVisible();
+});
+
 for (const slug of ["uno", "rummikub", "go"]) {
   test(`${slug} keeps the play controls in the landscape viewport`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "phone-landscape");

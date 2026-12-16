@@ -30,7 +30,7 @@ For UI implementation, use the local Impeccable and component guidance for desig
 | New game content | [`.agents/skills/add-game`](.agents/skills/add-game/SKILL.md) |
 | Score tracker | [`.agents/skills/add-score-tracker`](.agents/skills/add-score-tracker/SKILL.md) — default skip |
 | Trainer | [`.agents/skills/add-trainer`](.agents/skills/add-trainer/SKILL.md) |
-| BBGE play | [`.agents/skills/browser-board-game-engine`](.agents/skills/browser-board-game-engine/SKILL.md) |
+| Game Engine play | [`.agents/skills/browser-board-game-engine`](.agents/skills/browser-board-game-engine/SKILL.md) |
 | Verify repository changes | [`.agents/skills/testing`](.agents/skills/testing/SKILL.md) |
 
 The stack is **Next.js static export + Tailwind**. Follow the [architecture decisions](docs/decisions/) for stack constraints and see [`CLAUDE.md`](CLAUDE.md) for daily commands. Edit source content in `content/games/` and let the build regenerate `public/data/`. When polishing bilingual rules, verify that the two versions agree on mechanics, numbers, and exceptions.

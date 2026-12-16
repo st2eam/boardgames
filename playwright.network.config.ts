@@ -1,13 +1,14 @@
 import { networkInterfaces } from "node:os";
 import { defineConfig } from "@playwright/test";
+import { LAN_ENDPOINT } from "./src/game-engine/network/room-protocol.mjs";
 
-const lanAddress = process.env.BBGE_LAN_ADDRESS ?? Object.values(networkInterfaces())
+const lanAddress = process.env.GAME_ENGINE_LAN_ADDRESS ?? Object.values(networkInterfaces())
   .flat()
   .find((address) => address?.family === "IPv4" && !address.internal)?.address;
-if (!lanAddress) throw new Error("Connect to a local network or set BBGE_LAN_ADDRESS.");
+if (!lanAddress) throw new Error("Connect to a local network or set GAME_ENGINE_LAN_ADDRESS.");
 
 const lanUrl = `http://${lanAddress}:3479`;
-const publicUrl = process.env.BBGE_PUBLIC_URL ?? "http://127.0.0.1:3480";
+const publicUrl = process.env.GAME_ENGINE_PUBLIC_URL ?? "http://127.0.0.1:3480";
 
 export default defineConfig({
   testDir: "./e2e",
@@ -26,9 +27,9 @@ export default defineConfig({
     {
       command: "npm run preview:lan",
       env: { PREVIEW_PORT: "3479" },
-      url: `${lanUrl}/boardgames/_bbge/lan`,
+      url: `${lanUrl}${LAN_ENDPOINT}`,
     },
-    ...(!process.env.BBGE_PUBLIC_URL ? [{
+    ...(!process.env.GAME_ENGINE_PUBLIC_URL ? [{
       command: "npm run preview:static",
       env: { PREVIEW_PORT: "3480" },
       url: `${publicUrl}/boardgames/en/`,

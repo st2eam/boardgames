@@ -1,6 +1,6 @@
-# BBGE Architecture
+# Game Engine Architecture
 
-Technical architecture for the Browser Board Game Engine: modules, data flow,
+Technical architecture for the Game Engine: modules, data flow,
 synchronization, and lifecycle. Platform vision and package catalog live in
 [vision.md](vision.md). Plugin contracts live in [plugin-api.md](plugin-api.md).
 
@@ -39,7 +39,8 @@ synchronization, and lifecycle. Platform vision and package catalog live in
 **Dependency rules**
 
 - `ui` → may read state/events; must not call `applyAction` except via Runtime API
-- `plugins` → `core` + `engine` helpers only; never `network` / `ui` / DOM
+- Plugin rules use `core` and pure game helpers. Only the plugin table imports shared UI.
+- The site registry binds plugins and model factories. Engine code stays independent of that registry.
 - `runtime` → loads plugin, owns host loop; never embeds game-specific rules
 - `network` / `sync` → transport Actions/Events/Diffs/Snapshots; never interpret rules
 
@@ -47,7 +48,7 @@ synchronization, and lifecycle. Platform vision and package catalog live in
 
 ## 3. Module responsibilities
 
-### 3.1 Core (`packages/core`)
+### 3.1 Core (`src/game-engine/core`)
 
 - Shared TypeScript types: `GameState`, `Action`, `Event`, `PlayerId`, `Phase`
 - Seeded PRNG (`createRng(seed)`)
@@ -55,7 +56,7 @@ synchronization, and lifecycle. Platform vision and package catalog live in
 - Action/Event envelope schemas (Zod)
 - Pure utilities (id generation from counters/seed — not `Math.random()`)
 
-### 3.2 Runtime (`packages/runtime`)
+### 3.2 Runtime (`src/game-engine/runtime`)
 
 Owns:
 
@@ -68,7 +69,7 @@ Owns:
 
 Does **not** own: victory conditions, legal moves, scoring formulas.
 
-### 3.3 Engine domains (`packages/engine/*`)
+### 3.3 Engine domains (conceptual)
 
 Reusable **rule-agnostic** primitives plugins compose:
 
@@ -84,20 +85,20 @@ Reusable **rule-agnostic** primitives plugins compose:
 
 Engine code must stay game-agnostic (e.g. “draw from deck”, not “Love Letter discard”).
 
-### 3.4 Events (`packages/events`)
+### 3.4 Events (conceptual)
 
 - Append-only event log
 - Typed event bus for local subscribers (UI, audio, debug)
 - Serialization for network/replay
 
-### 3.5 Sync (`packages/sync`)
+### 3.5 Sync (conceptual)
 
 - Action ordering (host sequence numbers)
 - Diff generation / application
 - Snapshot create/restore for join/reconnect
 - Conflict policy: host wins; clients reconcile by applying host stream
 
-### 3.6 Network (`packages/network`)
+### 3.6 Network (`src/game-engine/network`)
 
 Transports only:
 
@@ -105,12 +106,12 @@ Transports only:
 - Heartbeat, reconnect, host migration hooks
 - Envelope: `{ type, seq, payload }` — no rule knowledge
 
-### 3.7 Replay (`packages/replay`)
+### 3.7 Replay (conceptual)
 
 Records: `seed`, ordered `Action[]`, optional `Event[]`, timeline markers.
 Reconstruct: `createGame(seed)` + fold `applyAction` in order.
 
-### 3.8 Persistence (`packages/…` or runtime module)
+### 3.8 Persistence (conceptual)
 
 - IndexedDB autosave / manual save
 - Import/export of replay or serialized state
@@ -306,38 +307,32 @@ UI scrubbing seeks by rebuilding or by cached snapshots at keyframes.
 
 ---
 
-## 8. Package layout (target)
+## 8. Repository layout
 
 ```
-packages/
-  core/          # types, rng, schemas
-  runtime/       # lifecycle + host loop
-  network/       # transports
-  sync/          # seq, diff, snapshot
-  events/        # event log + bus
-  state/         # optional shared state helpers
-  replay/
-  animation/
-  audio/
-  assets/
-  plugins/       # plugin loader (not game rules)
-  engine/        # board cards tiles dice resources turns actions
-  ui/
-  sdk/
-plugins/         # texas-holdem, avalon, love-letter, …
-themes/
-examples/
-docs/
+src/game-engine/
+  core/               # state, actions, events, seeded RNG
+  runtime/            # host session and action processing
+  network/            # message validation and transports
+  ai.ts               # shared AI seat contract
+  ui/                 # shared lobby, table, and session controls
+  plugins/<pluginId>/ # rules, table, offline AI, playModule.ts, tests
+src/features/play/
+  PlayPageClient.tsx  # reads page options and supplies the module to PlayShell
+  registry.ts         # playModules binds each module to its optional model factory
+  ai/                 # DeepSeek seats and prompt helpers
+public/images/game-engine/<pluginId>/
 ```
 
-Scaffold engine packages under `bbge/` or top-level `packages/`. **Playable UI
-entry is embedded in The Game Shelf** — see §9.
+Use `@/game-engine/<module>` and `@/game-engine/plugins/<pluginId>` for imports.
+The [plugin layout](plugin-api.md) keeps each game’s edition settings, player
+limits, and rematch behavior beside its rules.
 
 ---
 
 ## 9. Game Shelf UI entry (normative)
 
-BBGE does **not** ship a separate app shell homepage for v1. Players start a
+Game Engine does **not** ship a separate app shell homepage for v1. Players start a
 match from the existing rules site game page, in the same interactive button
 group as Score / Trainer / Calculator. Rule teaching is embedded directly in
 the game page and has no separate Flow button or route.
@@ -364,7 +359,7 @@ Game page header actions:
     play ★       score      trainer    calculator
 ```
 
-- Only render the Play button when the game has a BBGE plugin binding (`hasPlay`).
+- Only render the Play button when the game has a Game Engine plugin binding (`hasPlay`).
 - When implementing `GameHeader`, render the Play `Link` **before** Score/Trainer/…
   — do not append it after Calculator.
 - Style: primary/accent CTA for Play (strongest in the row); peers keep existing
@@ -405,21 +400,21 @@ Wiring (mirror existing features):
 | `GameRepository.hasPlayConfig(slug)` | `exists(play.json)` |
 | `GameFactory` / `GameSummary` | `hasPlay: boolean` (+ optional `pluginId`) |
 | `games/[slug]/page.tsx` | pass `hasPlay` + `playConfig` into `GameHeader` |
-| `games/[slug]/play/page.tsx` | Server page → client BBGE shell; `generateStaticParams` only for slugs with `play.json` |
+| `games/[slug]/play/page.tsx` | Server page → client Game Engine shell; `generateStaticParams` only for slugs with `play.json` |
 | `messages/en.json` + `zh.json` | `game.play` / `game.startGame` labels |
 
 Rules Markdown / `meta.json` stay the Game Shelf source of truth for content;
-`play.json` binds slug → BBGE plugin (+ optional edition list). Engine packages
+`play.json` binds slug → Game Engine plugin (+ optional edition list). Engine packages
 hold runtime; game rules stay in `plugins/<pluginId>/`.
 
 ### 9.3 Play page composition
 
 ```
 /[locale]/games/[slug]/play/
-  └── PlayShell (client)
-        ├── session Create / Lobby (Runtime UI — seats, host/join, ready)
-        ├── plugin.ui.LobbyOptions   (from play.json → pluginId)
-        └── after Start → plugin.ui.Table + engine components
+  └── PlayPageClient → getPlayModule(pluginId) → { playModule, createModelSeat }
+        └── PlayShell
+              ├── lobby and seats using plugin configuration
+              └── active game → module.Table + shared components
 ```
 
 Lifecycle on this route = architecture §4 (`Create → Lobby → …`).
@@ -430,9 +425,9 @@ v1 deep link: shareable room URL (signaling id) for WebRTC join — see §11.
 | Concern | Location |
 |---------|----------|
 | Button visibility + static route | Game Shelf `src/` + `content/.../play.json` |
-| Host loop, sync, RNG, replay | BBGE `packages/runtime` etc. |
-| Rules / actions / victory | BBGE `plugins/<pluginId>` |
-| Table / lobby options UI | Plugin `ui` module composing `packages/ui` |
+| Host loop, sync, RNG, replay | `src/game-engine/runtime/` and `src/game-engine/core/` |
+| Rules / actions / victory | `src/game-engine/plugins/<pluginId>/` |
+| Table / lobby options UI | Plugin `playModule.ts` and `ui/` using `@/game-engine/ui` |
 
 Do not put Hold'em/Avalon rules into `GameHeader` or the play `page.tsx` —
 only mount the shell and resolve `pluginId` from `play.json`.
@@ -463,7 +458,7 @@ From The Game Shelf **Love Letter** page → **开始游戏** (first in `GameHea
 → Host creates a room → friends join via shareable link → optional **AI seats**
 → complete one full match.
 
-Stack approach: **A** — Shelf shell + `bbge/*` packages + light signaling
+Stack approach: **A** — Shelf shell + `src/game-engine/*` packages + light signaling
 (PeerJS cloud or equivalent) + Host-authoritative WebRTC data channel. No
 first-party game server (static export constraint).
 
@@ -502,7 +497,7 @@ Details: [plugin-api.md §16](plugin-api.md).
 ### 11.5 In scope (shipped)
 
 - `play.json` + `hasPlay` + Play button first in `GameHeader` + homepage Play Now
-- `bbge` core / runtime / network (PeerJS) / ui (`PlayShell`) / ai
+- `src/game-engine/` core / runtime / network (PeerJS) / ui (`PlayShell`) / ai.ts
 - Love Letter plugin: Full Game deal/play/guess/eliminate/victory
 - Pending: Chancellor resolve; Priest peek + `acknowledgePriest`
 - Next seat draws immediately after a completed play
@@ -510,7 +505,7 @@ Details: [plugin-api.md §16](plugin-api.md).
   felt, hand dock, player panels with discard history, log, chat; Motion draw/play;
   card zoom lightbox
 - Lobby: seats, join, hotseat / AI, ready, start
-- `projectView` privacy; illegal Action UX; `npm run test:bbge`
+- `projectView` privacy; illegal Action UX; `npm run test:game-engine`
 
 ### 11.6 Explicitly out of scope (v1)
 

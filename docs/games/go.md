@@ -1,13 +1,13 @@
-# Go (围棋) — BBGE Play Design
+# Go (围棋) — Game Engine Play Design
 
 | | |
 |---|---|
 | **Status** | Shipped MVP on `main` — Host / AI / hotseat + in-table Go Teacher chat |
-| **Plugin** | `bbge/plugins/go` (`pluginId: go`) |
+| **Plugin** | `src/game-engine/plugins/go` (`pluginId: go`) |
 | **Editions** | **`9x9`** (default) · **`13x13`** · **`19x19`** |
 | **Players** | Exactly **2** |
 | **Play UI** | Board-first (`GoTable` + fluid SVG `GoBoard`); thin toolbar |
-| **Teacher** | Toggle drawer `GoTutorPanel` (collapsed by default); live `boardAscii` |
+| **Teacher** | [`GoTableWithTutor`](../../src/features/play/GoTableWithTutor.tsx) adds the `GoTutorPanel` drawer to the plugin table. The drawer starts collapsed and reads live `boardAscii`. |
 
 Platform: [`.agents/skills/browser-board-game-engine/`](../../.agents/skills/browser-board-game-engine/).
 
@@ -46,9 +46,8 @@ Rules / trainer → **开始游戏** → lobby pick board size → human vs AI (
 | Layer | Behavior |
 |-------|----------|
 | Policy (`chooseGoPolicyAction`) | Math brain: capture / save-atari / atari threats / eye-fill penalty / opening shape + Chinese-area 1-ply on a shortlist |
-| Mock (`createStrategicGoSeat`) | Thin wrapper over the policy |
+| Mock (`createStrategicGoSeat`) | `src/game-engine/plugins/go/mockSeat.ts` wraps the policy for offline play and fallback |
 | LLM (`DeepSeekGoSeat`) | **Hybrid**: policy picks Action; DeepSeek only writes `speak` (locale `zh` → 简体中文). Speak → seat bubbles + battle log (same as Hold'em) |
-| Fallback (`@bbge/ai` mock) | Lighter adjacency heuristics (no board engine) |
 | Teacher | In-table `GoTutorPanel` (no floating FAB); live `boardAscii`; tutoring only — does not auto-move unless asked |
 
 Board fills the play viewport; status banner height is pinned to avoid layout jump.

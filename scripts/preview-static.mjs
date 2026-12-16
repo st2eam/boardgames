@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { networkInterfaces } from "node:os";
 import { extname, join, resolve, sep } from "node:path";
-import { LAN_CAPABILITY, LAN_ENDPOINT } from "../bbge/network/src/lan-endpoint.mjs";
+import { LAN_CAPABILITY, LAN_ENDPOINT } from "../src/game-engine/network/room-protocol.mjs";
 
 const root = resolve("out");
 const port = Number(process.env.PREVIEW_PORT ?? 3000);

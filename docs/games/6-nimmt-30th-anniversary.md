@@ -1,6 +1,6 @@
-# 6 nimmt! — BBGE Play Design
+# 6 nimmt! — Game Engine Play Design
 
-Per-game design for the Browser Board Game Engine playable slice.  
+Per-game design for Game Engine.
 Platform: [`.agents/skills/browser-board-game-engine/`](../../.agents/skills/browser-board-game-engine/).  
 Shelf: [`docs/architecture.md`](../architecture.md).
 
@@ -28,7 +28,7 @@ play until end condition → host rematch (same mode).
 
 | Topic | Choice |
 |-------|--------|
-| Approach | A — PlayShell + `bbge/plugins/six-nimmt` + PeerJS |
+| Approach | A — PlayShell + `src/game-engine/plugins/six-nimmt` + PeerJS |
 | Modes | Lobby `edition` / `mode` string (same channel as Love Letter editions) |
 | Simultaneous | Selecting: AI think in parallel; reveal when all locked |
 | Buffalo specials | Face-up market + `beginPlace`; Take7/Stop/Replace/First/Last wired; Insert/Push/Sort payload-ready, UI minimal |
@@ -75,7 +75,7 @@ play until end condition → host rematch (same mode).
 ## 6. Testing
 
 ```bash
-npm run test:bbge -- --run bbge/plugins/six-nimmt
+npm run test:game-engine -- --run src/game-engine/plugins/six-nimmt
 ```
 
 ---

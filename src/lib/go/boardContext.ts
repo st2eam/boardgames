@@ -127,7 +127,7 @@ export function goTutorSuggestedPrompts(
       ];
 }
 
-/** Live BBGE game dump for the Go teacher chat. */
+/** Live Game Engine game dump for the Go teacher chat. */
 export function formatGoPlayContext(opts: {
   size: number;
   boardAscii: string;

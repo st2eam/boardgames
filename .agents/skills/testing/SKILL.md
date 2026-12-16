@@ -25,7 +25,7 @@ npm run build
 | Affected area | Required checks |
 |---|---|
 | Rules parser or document structure | `npm run test:rules` for the parser. For game rules also run `node scripts/validate-game-content.mjs` and compare mechanics, numbers and exceptions in both locales. |
-| Play, engine, plugins, `bbge/`, `src/lib/bbge` | `npm run test:bbge` |
+| Play, engine, plugins, `src/game-engine/`, `src/features/play/` | `npm run test:game-engine` |
 | UI layout or interaction | Check the changed flow on mobile and desktop, including keyboard and visible focus. Run `npm run test:mobile` for changes affecting the mobile flows covered by Playwright. |
 | LAN or public multiplayer networking | `npm run test:network` using the configured preview servers and Playwright browsers. |
 

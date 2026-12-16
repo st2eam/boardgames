@@ -1,4 +1,4 @@
-# UNO (BBGE)
+# UNO (Game Engine)
 
 One plugin `uno` with editions: `classic` | `flip` | `no-mercy`.
 

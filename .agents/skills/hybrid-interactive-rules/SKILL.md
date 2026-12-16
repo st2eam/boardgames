@@ -1,6 +1,6 @@
 ---
 name: hybrid-interactive-rules
-description: Design, author, or refactor the canonical Game Shelf rule page where one bilingual Markdown document powers complete reading and embedded interactive guidance. Use when adding rule-ui directives, changing RuleDocumentExperience, or auditing setup, tabs, sidebars, decisions, exports, and deep links. Do not use for BBGE play tables, score trackers, or trainers.
+description: Design, author, or refactor the canonical Game Shelf rule page where one bilingual Markdown document powers complete reading and embedded interactive guidance. Use when adding rule-ui directives, changing RuleDocumentExperience, or auditing setup, tabs, sidebars, decisions, exports, and deep links. Do not use for Game Engine play tables, score trackers, or trainers.
 ---
 
 # Hybrid interactive rules

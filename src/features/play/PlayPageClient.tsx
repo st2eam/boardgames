@@ -2,12 +2,9 @@
 
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { PlayShell } from "@bbge/ui";
+import { PlayShell } from "@/game-engine/ui";
 import { loadApiKey } from "@/lib/chat/api-key-storage";
-import { ensurePlayPluginsRegistered } from "@/lib/bbge/registerPlayPlugins";
-import { getLlmSeatFactory } from "@/lib/bbge/llmSeats";
-
-ensurePlayPluginsRegistered();
+import { getPlayModule } from "./registry";
 
 interface Props {
   locale: string;
@@ -16,7 +13,7 @@ interface Props {
   pluginId: string;
   /** From play.json default when URL omits ?edition= */
   defaultEdition?: string;
-  /** Allowed edition ids from play.json (empty → soft defaults) */
+  /** If omitted, the plugin accepts its own supported editions. */
   editionIds?: string[];
 }
 
@@ -31,31 +28,11 @@ export function PlayPageClient({
   const search = useSearchParams();
   const room = search.get("room");
   const editionParam = search.get("edition");
-  const allowed = new Set(
-    editionIds.length
-      ? editionIds
-      : [
-          "classic",
-          "full",
-          "expansion",
-          "premium",
-          "9x9",
-          "13x13",
-          "19x19",
-          "pro",
-          "fan",
-          "buffalo",
-          "flip",
-          "no-mercy",
-          "simple",
-          "spicy",
-        ],
-  );
-  const edition = allowed.has(editionParam ?? "")
-    ? editionParam!
-    : allowed.has(defaultEdition)
-      ? defaultEdition
-      : (editionIds[0] ?? "full");
+  const { playModule, createModelSeat } = getPlayModule(pluginId);
+  // The content can restrict editions. Otherwise the plugin validates the URL value.
+  const allowed = (id: string) => !editionIds.length || editionIds.includes(id);
+  const fallback = allowed(defaultEdition) ? defaultEdition : editionIds[0];
+  const edition = editionParam && allowed(editionParam) ? editionParam : fallback;
 
   // Lock document scroll on play — overflow only inside seat/log containers.
   useEffect(() => {
@@ -75,15 +52,16 @@ export function PlayPageClient({
     <div className="h-full min-h-0 overflow-hidden">
       <PlayShell
         locale={locale}
-        slug={slug}
         gameName={gameName}
-        pluginId={pluginId}
+        playModule={playModule}
         edition={edition}
         key={room ?? "host"}
         roomIdFromUrl={room}
         lanInvite={search.get("network") === "lan"}
         loadApiKey={loadApiKey}
-        createDeepSeekSeat={getLlmSeatFactory(pluginId, locale, slug)}
+        createModelSeat={
+          createModelSeat ? (id, apiKey) => createModelSeat(id, apiKey, locale, slug) : undefined
+        }
       />
     </div>
   );

@@ -1,0 +1,85 @@
+import type { ComponentType } from "react";
+import type { Action, Event, GamePlugin, PlayerId } from "@/game-engine/core";
+import type { AiSeat } from "@/game-engine/ai";
+import type { AiChatMessage } from "@/game-engine/runtime";
+
+export type PlayLogEntry = {
+  id: string;
+  at: number;
+  text: string;
+  tone?: "info" | "warn" | "win";
+  /** Seat that should show an avatar speech bubble */
+  speakerId?: string;
+  /** First-person line next to avatar (action or chat) */
+  bubble?: string;
+};
+
+/** Props every plugin table UI must accept (PlayShell contract). */
+export interface PluginTableProps {
+  locale: string;
+  view: unknown;
+  /** Seat this client may view / act as */
+  myId: string;
+  disabled?: boolean;
+  thinkingId?: string | null;
+  /** Simultaneous pacing: multiple AI seats thinking at once. */
+  thinkingIds?: string[] | null;
+  /** Host-only detail for “what is AI thinking” hover (not broadcast). */
+  thinkingDetail?: string | null;
+  onAction: (action: Action) => void;
+  /** Host: start another match with the same seats (finished phase). */
+  onRematch?: () => void;
+  playLog: PlayLogEntry[];
+  chat: AiChatMessage[];
+  onChat?: (text: string) => void;
+  nameOf?: (id: string) => string;
+}
+
+type LocalizedText = { en: string; zh: string };
+
+type LobbyStakes = { smallBlind: number; bigBlind: number; startingStack: number };
+
+/** Games opt in to the controls and constraints their lobby needs. */
+interface PluginLobby {
+  notice?: LocalizedText;
+  editions?: {
+    options: readonly { id: string; label: LocalizedText; hint: LocalizedText }[];
+    normalize: (edition?: string) => string;
+    maxPlayers?: (edition: string) => number;
+  };
+  startSeatError?: (count: number, edition: string, locale: string) => string | undefined;
+  stakes?: {
+    initial: LobbyStakes;
+    normalize: (stakes: LobbyStakes) => LobbyStakes;
+  };
+}
+
+/** The site supplies the selected game and its presentation to PlayShell. */
+export interface PluginPlayModule {
+  id: string;
+  plugin: GamePlugin;
+  Table: ComponentType<PluginTableProps>;
+  lobby?: PluginLobby;
+  rematch?: {
+    keepSessionLog: boolean;
+    message: LocalizedText;
+  };
+  formatEvents: (
+    events: Event[],
+    locale: string,
+    names?: Record<string, string>,
+  ) => PlayLogEntry[];
+  createMockSeat: (id: PlayerId) => AiSeat;
+  /**
+   * Optional deterministic Action when AI should not call LLM
+   * (e.g. acknowledge a private reveal modal).
+   */
+  tryAutoAiAction?: (view: unknown, playerId: PlayerId) => Action | null;
+  /**
+   * Host-only paced advance (e.g. 6 nimmt! stepped card placement).
+   * Not tied to an AI seat — PlayShell submits with the host player id.
+   */
+  tryAutoAdvance?: (view: unknown) => Action | null;
+  /** Prefix for PeerJS room ids (default `game-engine`) */
+  roomIdPrefix?: string;
+}

@@ -252,7 +252,7 @@ npm run lint
 npm run build
 ```
 
-只有 BBGE 对局或插件发生变化时才运行 `npm run test:bbge`。规则页改动还应
+只有 Game Engine 对局或插件发生变化时才运行 `npm run test:game-engine`。规则页改动还应
 检查默认状态、Tab/侧边栏切换、键盘焦点、深链、完整规则、打印、移动端和
 无 JavaScript 回退。完成验证后按 `.cursor/rules/verify-then-push.mdc` 提交并推送。
 

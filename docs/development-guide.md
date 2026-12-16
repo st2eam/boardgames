@@ -49,7 +49,7 @@ Use [`.agents/skills/component-development/SKILL.md`](../.agents/skills/componen
 
 - Score: [`.agents/skills/add-score-tracker`](../.agents/skills/add-score-tracker/SKILL.md) — **default skip**.
 - Trainer: [`.agents/skills/add-trainer`](../.agents/skills/add-trainer/SKILL.md) + [`trainer-system.md`](trainer-system.md).
-- Play: [`.agents/skills/browser-board-game-engine`](../.agents/skills/browser-board-game-engine/SKILL.md). Leave `bbge/` as its own tree.
+- Play: [`.agents/skills/browser-board-game-engine`](../.agents/skills/browser-board-game-engine/SKILL.md). Keep game modules in `src/game-engine/plugins/` and their site bindings in `src/features/play/registry.ts`.
 
 ## Forbidden
 
@@ -63,4 +63,4 @@ Use [`.agents/skills/component-development/SKILL.md`](../.agents/skills/componen
 
 ## Verify
 
-[`.agents/skills/testing/SKILL.md`](../.agents/skills/testing/SKILL.md): `npm run lint`, `npm run build`; `npm run test:bbge` if play/engine changed. Then commit + push per `.cursor/rules/verify-then-push.mdc`.
+[`.agents/skills/testing/SKILL.md`](../.agents/skills/testing/SKILL.md): `npm run lint`, `npm run build`; `npm run test:game-engine` if play/engine changed. Then commit + push per `.cursor/rules/verify-then-push.mdc`.

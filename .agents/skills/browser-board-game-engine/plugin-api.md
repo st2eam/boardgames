@@ -1,4 +1,4 @@
-# BBGE Plugin API
+# Game Engine Plugin API
 
 Plugin developer handbook. Plugins define **rules only**. They never touch
 networking, DOM, Pixi, or themes directly.
@@ -14,20 +14,26 @@ A **GamePlugin** is rules-only. To mount it in The Game Shelf PlayShell, also
 export a **`PluginPlayModule`** and register it (do not fork PlayShell):
 
 ```ts
-// bbge/plugins/<id>/playModule.ts
+// src/game-engine/plugins/<id>/playModule.ts
 export const myPlayModule: PluginPlayModule = {
   id: "my-game",
   plugin: myPlugin,
   Table: MyTable,           // PluginTableProps
   formatEvents,             // Event[] → PlayLogEntry[]
   createMockSeat,           // offline / fallback AI
-  tryAutoAiAction?,         // optional non-LLM AI steps
+  // Optional hooks and lobby settings depend on the game.
 };
 ```
 
-Shelf: `registerPlayModule(myPlayModule)` in
-`src/lib/bbge/registerPlayPlugins.ts`. Optional LLM Action factory in
-`src/lib/bbge/llmSeats.ts`. Content: `play.json` → `{ "pluginId": "my-game" }`.
+Declare editions and player limits in `lobby` and rematch settings in `rematch`
+inside the plugin’s `playModule.ts`.
+Add the module and optional model factory to `playModules` in
+[`src/features/play/registry.ts`](../../../src/features/play/registry.ts).
+Set `"pluginId": "my-game"` in `play.json`. The page resolves the registry
+entry through `getPlayModule(pluginId)` and passes the selected module to `PlayShell`.
+
+For example, the corresponding `playModules` array entry with model support is
+`{ playModule: myPlayModule, createModelSeat: createDeepSeekMyGameSeat }`.
 
 ---
 
@@ -50,7 +56,7 @@ The Runtime loads the plugin, runs the host pipeline, and broadcasts results.
 
 1. **Pure apply** — `validateAction` / `applyAction` must be deterministic and side-effect free (no I/O, no `Math.random()`, no timers).
 2. **Immutable state** — return a new state (Immer `produce` is fine).
-3. **No networking** — do not import `packages/network`.
+3. **No networking** — do not import `@/game-engine/network`.
 4. **No rendering** — do not create React/Pixi nodes inside apply; expose UI via extension points (see §8).
 5. **Seeded RNG only** — use `ctx.rng` from the Runtime.
 6. **Actions are the only intent** — everything a player can do is an Action type.
@@ -373,7 +379,7 @@ interface TableProps {
 }
 ```
 
-### 8.2 Reusable components (engine `packages/ui`)
+### 8.2 Reusable components (engine `@/game-engine/ui`)
 
 Prefer these before inventing new primitives:
 
@@ -383,7 +389,7 @@ Notification
 
 ### 8.3 Theming & i18n
 
-- Colors/spacing via theme CSS variables (`--bbge-primary`, …)
+- Colors/spacing via theme CSS variables (`--color-table-cream`, `--color-table-rail`)
 - Strings via `metadata.i18n` or Runtime `t(key)` — **no hardcoded player-facing copy** in components when avoidable
 - For table and lobby UI, follow the companion skills listed in [SKILL.md](SKILL.md).
 
@@ -462,23 +468,19 @@ export const loveLetterPlugin: GamePlugin = {
 ## 12. Folder convention
 
 ```
-plugins/<plugin-id>/
-  package.json
-  src/
-    index.ts          # exports GamePlugin
-    state.ts          # types + initial state
-    actions.ts        # action creators + zod schemas
-    rules/            # pure reducers
-    projectView.ts
-    ui/
-      Table.tsx
-      LobbyOptions.tsx
+src/game-engine/plugins/<pluginId>/
+  index.ts           # public exports
+  plugin.ts          # GamePlugin
+  playModule.ts      # PluginPlayModule and lobby configuration
+  mockSeat.ts        # deterministic offline AI
+  state.ts
+  rules.ts
+  projectView.ts
+  ui/
+    MyGameTable.tsx
+    formatEvents.ts
   tests/
-    determinism.test.ts
-  assets/
-  locales/
-    en.json
-    zh.json
+    rules.test.ts
 ```
 
 ### 12.1 Game Shelf binding
@@ -502,7 +504,7 @@ Product/engine design for each playable game: `docs/games/<slug>.md`
 
 - `id` is stable forever; `version` follows semver.
 - Runtime may refuse plugins with incompatible `enginePeerDependency`.
-- Breaking changes to shared Action/Event envelopes bump BBGE major; plugins declare supported engine range.
+- Breaking changes to shared Action/Event envelopes require a new Game Engine major version. Plugins declare their supported range.
 
 ---
 
@@ -516,7 +518,7 @@ Product/engine design for each playable game: `docs/games/<slug>.md`
 | Reading `localStorage` in validate | Pass config via `createGame` |
 | Mutating state in React `useEffect` | `dispatch(Action)` |
 | Encoding networking in plugin | Runtime transport |
-| Copy-pasting Card UI per game | Compose `packages/ui` |
+| Copy-pasting Card UI per game | Compose `@/game-engine/ui` |
 
 ---
 
@@ -562,18 +564,18 @@ interface AiSeat {
 }
 ```
 
-Canonical types: `bbge/ai/src/ai-seat.ts`.
+Canonical types: `src/game-engine/ai.ts`.
 
 ### 16.3 Implementation notes (Game Shelf)
 
 - Prefer wrapping existing `DeepSeekAdapter` (thinking blocks → `ai/thinking`)
-- Prompting is **seat-policy** under Shelf (`src/lib/bbge/DeepSeek*Seat.ts`),
-  mapped in `llmSeats.ts` — still **outside** `applyAction`
+- Implement model prompts in `src/features/play/ai/DeepSeek*Seat.ts` and bind
+  the seat factory in `src/features/play/registry.ts`. Keep `applyAction` pure.
 - Model **`deepseek-v4-flash`**, `thinking: disabled`; LLM job is **Actions** +
   optional `speak` (locale: zh → 简体中文口语; JSON `type` stays English)
 - **`opts.battleLog`**: PlayShell passes recent `formatEvents` texts for every
   seat. New DeepSeek seats **must** append `battleLogPromptBlock` from
-  `src/lib/bbge/aiBattleLog.ts`
+  `src/features/play/ai/aiBattleLog.ts`
 - Table UI: thinking activity on that seat; battle log via `BattleLogList` /
   `PlaySideSheet`
 - **No API key:** Host may still add AI seats — **mock** heuristic

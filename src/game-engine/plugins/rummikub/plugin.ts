@@ -40,9 +40,7 @@ export const rummikubPlugin: GamePlugin<
     return validateRummikubAction(state, action);
   },
 
-  applyAction(state, action, ctx) {
-    return applyRummikubAction(state, action, ctx);
-  },
+  applyAction: applyRummikubAction,
 
   checkVictory(state) {
     return checkRummikubVictory(state);

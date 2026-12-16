@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Action } from "@/game-engine/core";
 import type { PluginTableProps } from "@/game-engine/ui";
@@ -209,7 +209,7 @@ export function LoveLetterTable({
     });
   };
 
-  const status = useMemo(() => {
+  function getStatus() {
     if (view.phase === "finished") {
       const reason =
         view.endReason === "last_standing"
@@ -313,26 +313,9 @@ export function LoveLetterTable({
       tone: "you" as const,
       text: zh ? "确认无误后点击「打出」" : "Confirm, then press Play",
     };
-  }, [
-    view,
-    actorId,
-    thinkingId,
-    isMyTurn,
-    selectedCardId,
-    selectedTargetIds,
-    targetsOk,
-    needsTarget,
-    needsGuess,
-    needsPeek,
-    peekOk,
-    tSpec,
-    selected,
-    locale,
-    zh,
-    nameOf,
-    priestPending,
-    myPriestReveal,
-  ]);
+  }
+
+  const status = getStatus();
 
   const playCard = () => {
     if (!selectedCardId || !canPlay || !selected) return;

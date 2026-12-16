@@ -5,6 +5,7 @@ import { ShelfSelectionIndicator } from "@/shared/ui/ShelfSelectionIndicator";
 import type { RuleDocument, RuleSection, RuleSidebar } from "@/types/game";
 import { stripRuleDocumentMarkers } from "@/lib/content/ruleMarkers";
 import { MarkdownRenderer } from "./MarkdownRenderer";
+import { RuleImageSizes } from "./RuleIllustration";
 
 type Lang = "en" | "zh";
 
@@ -397,7 +398,7 @@ export function RuleDocumentExperience({ locale, rulesMd, document }: { locale: 
   };
 
   return (
-    <>
+    <RuleImageSizes.Provider value={document.imageSizes}>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 print:hidden">
         <div className="shelf-segments" role="group" aria-label={lang === "zh" ? "规则阅读模式" : "Rules reading mode"}>
           {(["guide", "full"] as const).map((option) => (
@@ -425,6 +426,6 @@ export function RuleDocumentExperience({ locale, rulesMd, document }: { locale: 
         </div>
       )}
       <noscript><article className="mt-10 rounded-xl border border-border bg-white p-6 sm:p-8"><MarkdownRenderer content={stripRuleDocumentMarkers(rulesMd)} tocContent={rulesMd} /></article></noscript>
-    </>
+    </RuleImageSizes.Provider>
   );
 }

@@ -130,7 +130,6 @@ export function ScoreCalculator({ locale }: Props) {
       <StepSection
         step={1}
         title={lang === "zh" ? "选择手牌" : "Select Hand Tiles"}
-        locale={lang}
         done={isComplete}
       >
         <HandPicker hand={hand} maxTiles={14} locale={locale} onHandChange={handleHandChange} />
@@ -146,7 +145,6 @@ export function ScoreCalculator({ locale }: Props) {
         <StepSection
           step={2}
           title={lang === "zh" ? "选择和牌" : "Select Winning Tile"}
-          locale={lang}
           done={agariTile !== null}
         >
           <AgariSelector hand={hand} agariTile={agariTile} locale={locale} onSelect={setAgariTile} />
@@ -158,7 +156,6 @@ export function ScoreCalculator({ locale }: Props) {
         <StepSection
           step={3}
           title={lang === "zh" ? "对局设置" : "Game Context"}
-          locale={lang}
           done
         >
           <div className="space-y-3">
@@ -243,7 +240,6 @@ export function ScoreCalculator({ locale }: Props) {
         <StepSection
           step={4}
           title={lang === "zh" ? "特殊条件" : "Special Conditions"}
-          locale={lang}
           done
         >
           <div className="rounded-lg border border-border bg-surface p-3">
@@ -356,10 +352,9 @@ export function ScoreCalculator({ locale }: Props) {
 // Helper components
 // ============================================================
 
-function StepSection({ step, title, locale, done, children }: {
+function StepSection({ step, title, done, children }: {
   step: number;
   title: string;
-  locale: "en" | "zh";
   done: boolean;
   children: React.ReactNode;
 }) {

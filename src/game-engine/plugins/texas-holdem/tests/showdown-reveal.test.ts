@@ -27,7 +27,7 @@ function setup(n: number, seed = "sd-1") {
 function act(state: HoldemState, action: HoldemAction) {
   const v = validateHoldemAction(state, action);
   expect(v).toBe(true);
-  return applyHoldemAction(state, action, { rng: createRng("x") }).state;
+  return applyHoldemAction(state, action).state;
 }
 
 /** Check / call only until finished — forces showdown when 2+ remain. */
@@ -91,7 +91,7 @@ describe("showdown reveal", () => {
             ? call
             : null;
       expect(action).not.toBeNull();
-      const result = applyHoldemAction(s, action!, { rng: createRng("x") });
+      const result = applyHoldemAction(s, action!);
       s = result.state;
       events = result.events as typeof events;
     }

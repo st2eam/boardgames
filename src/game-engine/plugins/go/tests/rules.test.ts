@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { createRng } from "@/game-engine/core";
 import { tryPlay, scoreChinese, emptyBoard } from "../board";
 import {
   applyGoAction,
@@ -9,18 +8,13 @@ import {
 } from "../rules";
 import type { GoAction } from "../state";
 
-const ctx = { rng: createRng("go-test"), now: 1 };
-
 function fresh() {
-  return createGoState(
-    {
-      playerIds: ["a", "b"],
-      playerNames: { a: "A", b: "B" },
-      edition: "9x9",
-      seed: "go-test",
-    },
-    ctx,
-  );
+  return createGoState({
+    playerIds: ["a", "b"],
+    playerNames: { a: "A", b: "B" },
+    edition: "9x9",
+    seed: "go-test",
+  });
 }
 
 describe("go board", () => {
@@ -88,15 +82,12 @@ describe("go rules", () => {
   });
 
   it("creates 19x19 with komi 7.5", () => {
-    const s = createGoState(
-      {
-        playerIds: ["a", "b"],
-        playerNames: { a: "A", b: "B" },
-        edition: "19x19",
-        seed: "go-19",
-      },
-      ctx,
-    );
+    const s = createGoState({
+      playerIds: ["a", "b"],
+      playerNames: { a: "A", b: "B" },
+      edition: "19x19",
+      seed: "go-19",
+    });
     expect(s.size).toBe(19);
     expect(s.edition).toBe("19x19");
     expect(s.komi).toBe(7.5);
@@ -110,7 +101,7 @@ describe("go rules", () => {
       payload: { row: 4, col: 4 },
     };
     expect(validateGoAction(s, act)).toBe(true);
-    const r = applyGoAction(s, act, ctx);
+    const r = applyGoAction(s, act);
     s = r.state;
     expect(s.board[4]![4]).toBe("black");
     expect(s.players[s.toActIndex]!.id).toBe("b");
@@ -122,12 +113,10 @@ describe("go rules", () => {
     s = applyGoAction(
       s,
       { type: "pass", playerId: "a", payload: {} },
-      ctx,
     ).state;
     const end = applyGoAction(
       s,
       { type: "pass", playerId: "b", payload: {} },
-      ctx,
     );
     expect(end.state.phase).toBe("finished");
     expect(end.state.scores).not.toBeNull();
@@ -139,7 +128,6 @@ describe("go rules", () => {
     const r = applyGoAction(
       s,
       { type: "resign", playerId: "a", payload: {} },
-      ctx,
     );
     expect(r.state.winners).toEqual(["b"]);
     expect(r.state.endReason).toBe("resign");

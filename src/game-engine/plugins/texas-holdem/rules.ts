@@ -518,7 +518,6 @@ export function validateHoldemAction(
 export function applyHoldemAction(
   state: HoldemState,
   action: HoldemAction,
-  _ctx: ApplyContext,
 ): { state: HoldemState; events: Event[] } {
   const events: Event[] = [];
   const next = produce(state, (draft) => {

@@ -199,7 +199,6 @@ export function validateRummikubAction(
 export function applyRummikubAction(
   state: RummikubState,
   action: RummikubAction,
-  _ctx: ApplyContext,
 ): { state: RummikubState; events: Event[] } {
   const events: Event[] = [];
   const next = produce(state, (draft) => {

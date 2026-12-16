@@ -13,6 +13,7 @@ interface Props {
 }
 
 const STORAGE_KEY = "nimmt-score-tracker";
+const DEFAULT_PLAYERS = 4;
 const TARGET = 66;
 const MIN_PLAYERS = 2;
 const MAX_PLAYERS = 10;
@@ -21,20 +22,20 @@ function getTotal(player: PlayerData): number {
   return player.rounds.reduce((sum, r) => sum + r, 0);
 }
 
+function createPlayers(count: number, zh: boolean): PlayerData[] {
+  return Array.from({ length: count }, (_, i) => ({
+    name: `${zh ? "玩家" : "P"}${i + 1}`,
+    rounds: [],
+  }));
+}
+
 export function NimmtScoreTracker({ locale }: Props) {
   const zh = locale === "zh";
-  const [players, setPlayers] = useState<PlayerData[]>([]);
-  const [inputs, setInputs] = useState<string[]>([]);
+  const [players, setPlayers] = useState(() => createPlayers(DEFAULT_PLAYERS, zh));
+  const [inputs, setInputs] = useState<string[]>(() => Array(DEFAULT_PLAYERS).fill(""));
   const [loaded, setLoaded] = useState(false);
-  const [playerCount, setPlayerCount] = useState(4);
+  const [playerCount, setPlayerCount] = useState(DEFAULT_PLAYERS);
   const [roundError, setRoundError] = useState("");
-
-  function createPlayers(count: number): PlayerData[] {
-    return Array.from({ length: count }, (_, i) => ({
-      name: `${zh ? "玩家" : "P"}${i + 1}`,
-      rounds: [],
-    }));
-  }
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -42,22 +43,17 @@ export function NimmtScoreTracker({ locale }: Props) {
       if (saved) {
         try {
           const parsed = JSON.parse(saved) as PlayerData[];
-          setPlayers(parsed);
-          setPlayerCount(parsed.length);
-          setInputs(Array(parsed.length).fill(""));
+          if (Array.isArray(parsed) && parsed.length >= MIN_PLAYERS && parsed.length <= MAX_PLAYERS) {
+            setPlayers(parsed);
+            setPlayerCount(parsed.length);
+            setInputs(Array(parsed.length).fill(""));
+          }
         } catch {
-          const p = createPlayers(4);
-          setPlayers(p);
-          setInputs(Array(4).fill(""));
+          // Keep the initial players when the saved game cannot be read.
         }
-      } else {
-        const p = createPlayers(4);
-        setPlayers(p);
-        setInputs(Array(4).fill(""));
       }
       setLoaded(true);
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- init once
   }, []);
 
   useEffect(() => {
@@ -70,7 +66,7 @@ export function NimmtScoreTracker({ locale }: Props) {
     (count: number) => {
       const clamped = Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, count));
       setPlayerCount(clamped);
-      const p = createPlayers(clamped);
+      const p = createPlayers(clamped, zh);
       setPlayers(p);
       setInputs(Array(clamped).fill(""));
     },
@@ -98,7 +94,7 @@ export function NimmtScoreTracker({ locale }: Props) {
   }, [inputs, playerCount, zh]);
 
   const resetAll = useCallback(() => {
-    const p = createPlayers(playerCount);
+    const p = createPlayers(playerCount, zh);
     setPlayers(p);
     setInputs(Array(playerCount).fill(""));
   }, [zh, playerCount]);

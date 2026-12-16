@@ -38,11 +38,12 @@ export function PlayLogChatPanel({
   const zh = locale === "zh";
   const [text, setText] = useState("");
   const chatRef = useRef<HTMLDivElement>(null);
+  const lastMessageAt = chat[chat.length - 1]?.at;
 
   useEffect(() => {
     const el = chatRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [chat.length, chat[chat.length - 1]?.at]);
+  }, [chat.length, lastMessageAt]);
 
   return (
     <div

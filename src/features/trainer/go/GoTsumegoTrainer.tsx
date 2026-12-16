@@ -3,12 +3,13 @@
 import { useState, useCallback, useMemo } from "react";
 import type { GoTrainerConfig } from "@/lib/go/types";
 import type { GoProblem, Coord } from "@/lib/go/types";
-import { problems, getProblemsByDifficulty } from "@/lib/go/problems";
+import { getProblemsByDifficulty } from "@/lib/go/problems";
 import {
   formatGoBoardContext,
   goTutorSuggestedPrompts,
 } from "@/lib/go/boardContext";
 import { ChatToggle } from "@/features/chat/ChatToggle";
+import { useHydrated } from "@/shared/ui/useHydrated";
 import { GoBoard } from "./GoBoard";
 import { TrainerStats } from "../TrainerStats";
 
@@ -19,7 +20,13 @@ interface Props {
 
 type Phase = "playing" | "result";
 
-export function GoTsumegoTrainer({ config, locale }: Props) {
+export function GoTsumegoTrainer(props: Props) {
+  // Pick the first random puzzle only after hydration.
+  const hydrated = useHydrated();
+  return hydrated ? <GoPracticeSession {...props} /> : null;
+}
+
+function GoPracticeSession({ config, locale }: Props) {
   const [difficulty, setDifficulty] = useState(config.difficulties[0].id);
   const [problem, setProblem] = useState<GoProblem>(() => getRandom(difficulty));
   const [playedStones, setPlayedStones] = useState<Record<string, "black" | "white">>({});
@@ -35,7 +42,10 @@ export function GoTsumegoTrainer({ config, locale }: Props) {
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
-  const allStones = { ...problem.setup, ...playedStones };
+  const allStones = useMemo(
+    () => ({ ...problem.setup, ...playedStones }),
+    [problem.setup, playedStones],
+  );
 
   const handleClick = useCallback(
     (c: Coord) => {

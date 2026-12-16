@@ -1,12 +1,31 @@
 import type { Game, GameSummary } from "@/types/game";
+import { readdir } from "node:fs/promises";
+import { join } from "node:path";
+import sharp from "sharp";
 import { GameRepository } from "./GameRepository";
 import { parseRuleDocument } from "./ruleDocument";
+
+// Pass only this rulebook's dimensions to the client, never the image buffers.
+async function ruleImageSizes(slug: string, rules: string) {
+  const prefix = `/images/rules/${slug}/`;
+  if (!rules.includes(prefix)) return {};
+  const directory = join(process.cwd(), "public", "images", "rules", slug);
+  const files = (await readdir(directory)).filter((file) =>
+    /\.(svg|png|jpe?g|webp)$/i.test(file) && rules.includes(prefix + file)
+  );
+  return Object.fromEntries(await Promise.all(files.map(async (file) => {
+    const { autoOrient } = await sharp(join(directory, file)).metadata();
+    return [prefix + file, autoOrient] as const;
+  })));
+}
 
 export class GameFactory {
   static async createGame(slug: string, locale: string): Promise<Game> {
     const meta = await GameRepository.getGameMeta(slug);
     const rules = await GameRepository.getGameRules(slug, locale);
-    return { meta, rules, ruleDocument: parseRuleDocument(rules) };
+    const ruleDocument = parseRuleDocument(rules);
+    ruleDocument.imageSizes = await ruleImageSizes(slug, rules);
+    return { meta, rules, ruleDocument };
   }
 
   static async createGameSummary(slug: string): Promise<GameSummary> {

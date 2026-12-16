@@ -27,7 +27,7 @@ function setup(n: number, seed = "th-1") {
 function act(state: HoldemState, action: HoldemAction) {
   const v = validateHoldemAction(state, action);
   expect(v).toBe(true);
-  return applyHoldemAction(state, action, { rng: createRng("x") }).state;
+  return applyHoldemAction(state, action).state;
 }
 
 describe("texas-holdem rules", () => {

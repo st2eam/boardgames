@@ -22,7 +22,7 @@ function fresh(n = 2) {
     { playerIds: ids, playerNames: names, seed: "r1" },
     ctx,
   );
-  return { state, ctx, ids };
+  return { state, ids };
 }
 
 function T(
@@ -103,14 +103,13 @@ describe("Rummikub state", () => {
   });
 
   it("draw ends the turn immediately", () => {
-    const { state, ctx } = fresh(2);
+    const { state } = fresh(2);
     const actor = state.turnOrder[state.currentIndex]!;
     const legal = legalRummikubActions(state, actor);
     expect(legal.some((a) => a.type === "drawTile")).toBe(true);
     const r = applyRummikubAction(
       state,
       { type: "drawTile", playerId: actor, payload: {} },
-      ctx,
     );
     expect(r.events.some((e) => e.type === "rummikub/drew")).toBe(true);
     expect(r.state.players.find((p) => p.id === actor)!.rack.length).toBe(15);
@@ -152,7 +151,7 @@ describe("Rummikub state", () => {
 
 describe("commitTurn", () => {
   it("plays multiple new sets in one turn", () => {
-    const { state, ctx } = fresh(2);
+    const { state } = fresh(2);
     const actor = state.turnOrder[0]!;
     const run = [T("r1", "red", 10), T("r2", "red", 11), T("r3", "red", 12)];
     const group = [T("g1", "red", 7), T("g2", "blue", 7), T("g3", "black", 7)];
@@ -171,7 +170,7 @@ describe("commitTurn", () => {
       },
     };
     expect(validateRummikubAction(next, action)).toBe(true);
-    const r = applyRummikubAction(next, action, ctx);
+    const r = applyRummikubAction(next, action);
     expect(r.state.table).toHaveLength(2);
     expect(r.state.currentIndex).toBe(1);
     expect(r.state.players.find((p) => p.id === actor)!.rack).toHaveLength(1);
@@ -179,7 +178,7 @@ describe("commitTurn", () => {
   });
 
   it("allows a two-set ice totaling 30", () => {
-    const { state, ctx } = fresh(2);
+    const { state } = fresh(2);
     const actor = state.turnOrder[0]!;
     const a = [T("a1", "red", 5), T("a2", "blue", 5), T("a3", "black", 5)];
     const b = [T("b1", "red", 6), T("b2", "blue", 6), T("b3", "black", 6)];
@@ -196,7 +195,7 @@ describe("commitTurn", () => {
       payload: { groups: [a.map((t) => t.id), b.map((t) => t.id)] },
     };
     expect(validateRummikubAction(next, action)).toBe(true);
-    const r = applyRummikubAction(next, action, ctx);
+    const r = applyRummikubAction(next, action);
     expect(r.state.players.find((p) => p.id === actor)!.initialMeldDone).toBe(
       true,
     );
@@ -246,7 +245,7 @@ describe("commitTurn", () => {
   });
 
   it("lets an iced player extend and split table sets", () => {
-    const { state, ctx } = fresh(2);
+    const { state } = fresh(2);
     const actor = state.turnOrder[0]!;
     const tableSet = [
       T("t1", "red", 3),
@@ -275,7 +274,7 @@ describe("commitTurn", () => {
       },
     };
     expect(validateRummikubAction(next, action)).toBe(true);
-    const r = applyRummikubAction(next, action, ctx);
+    const r = applyRummikubAction(next, action);
     expect(r.state.table).toHaveLength(2);
     expect(r.state.players.find((p) => p.id === actor)!.rack.map((t) => t.id)).toEqual(
       ["x"],
@@ -325,7 +324,7 @@ describe("commitTurn", () => {
   });
 
   it("cannot commit after drawing", () => {
-    const { state, ctx } = fresh(2);
+    const { state } = fresh(2);
     const actor = state.turnOrder[0]!;
     const run = [T("r1", "red", 10), T("r2", "red", 11), T("r3", "red", 12)];
     const dealt = patch(state, (s) => {
@@ -338,7 +337,6 @@ describe("commitTurn", () => {
     const drawn = applyRummikubAction(
       dealt,
       { type: "drawTile", playerId: actor, payload: {} },
-      ctx,
     ).state;
     const v = validateRummikubAction(drawn, {
       type: "commitTurn",

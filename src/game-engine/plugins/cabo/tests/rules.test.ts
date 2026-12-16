@@ -21,13 +21,11 @@ function finishSetup(state: CaboState): CaboState {
         playerId: p.id,
         payload: { slotIndices: [0, 1] },
       },
-      { rng: createRng("x") },
     );
     s = peeked.state;
     const ack = applyCaboAction(
       s,
       { type: "acknowledgeModal", playerId: p.id, payload: {} },
-      { rng: createRng("x") },
     );
     s = ack.state;
   }
@@ -81,7 +79,6 @@ describe("CABO deck and setup", () => {
         playerId: "a",
         payload: { slotIndices: [0, 1] },
       },
-      { rng: createRng("x") },
     );
     state = peeked.state;
     expect(state.pendingModal?.type).toBe("setupPeek");
@@ -99,7 +96,6 @@ describe("CABO deck and setup", () => {
     const ack = applyCaboAction(
       state,
       { type: "acknowledgeModal", playerId: "a", payload: {} },
-      { rng: createRng("x") },
     );
     state = ack.state;
     expect(state.pendingModal).toBeNull();
@@ -144,7 +140,6 @@ describe("CABO deck and setup", () => {
     state = applyCaboAction(
       state,
       { type: "drawDiscard", playerId: "a", payload: {} },
-      { rng: createRng("x") },
     ).state;
     state = applyCaboAction(
       state,
@@ -153,7 +148,6 @@ describe("CABO deck and setup", () => {
         playerId: "a",
         payload: { slotIndices: [0] },
       },
-      { rng: createRng("x") },
     ).state;
     expect(state.players[0]!.slots[0]!.card.value).toBe(3);
     expect(state.players[0]!.slots[0]!.faceUp).toBe(true);
@@ -183,7 +177,6 @@ describe("CABO deck and setup", () => {
     state = applyCaboAction(
       state,
       { type: "drawDeck", playerId: "a", payload: {} },
-      { rng: createRng("x") },
     ).state;
     state = applyCaboAction(
       state,
@@ -192,7 +185,6 @@ describe("CABO deck and setup", () => {
         playerId: "a",
         payload: { slotIndices: [0] },
       },
-      { rng: createRng("x") },
     ).state;
     expect(state.players[0]!.slots[0]!.card.value).toBe(1);
     expect(state.players[0]!.slots[0]!.faceUp).toBe(false);
@@ -340,7 +332,6 @@ describe("CABO call flow", () => {
     const r = applyCaboAction(
       state,
       { type: "callCabo", playerId: "a", payload: {} },
-      { rng: createRng("cb-1") },
     );
     expect(r.state.phase).toBe("caboFinalTurns");
     expect(r.state.caboCallerId).toBe("a");

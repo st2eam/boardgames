@@ -15,17 +15,18 @@ export function GameCover({ cover, sizes, priority, gradient, className = "", ch
     <div className={`relative overflow-hidden bg-gradient-to-br ${gradient} ${className}`}>
       <GradientFallback fallbackIcon={fallbackIcon} />
       {cover && (
-        <img
-          src={cover.src}
-          srcSet={cover.srcSet}
-          sizes={cover.srcSet ? sizes : undefined}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-          loading={priority ? "eager" : "lazy"}
-          fetchPriority={priority ? "high" : undefined}
-          onError={(event) => { event.currentTarget.hidden = true; }}
-          draggable={false}
-        />
+        <picture>
+          {cover.srcSet && <source type="image/webp" srcSet={cover.srcSet} sizes={sizes} />}
+          <img
+            src={cover.src}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
+            onError={(event) => { event.currentTarget.hidden = true; }}
+            draggable={false}
+          />
+        </picture>
       )}
       {children}
     </div>

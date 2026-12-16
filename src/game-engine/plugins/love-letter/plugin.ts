@@ -7,6 +7,7 @@ import {
   finishRound,
   validateLoveLetterAction,
 } from "./rules";
+import { MIN_PLAYERS } from "./cards";
 import { projectLoveLetterView } from "./projectView";
 import type { LoveLetterAction, LoveLetterConfig, LoveLetterState } from "./state";
 import { produce } from "immer";
@@ -52,7 +53,7 @@ export const loveLetterPlugin: GamePlugin<
   name: "Love Letter",
   version: "0.1.0",
   metadata: {
-    minPlayers: 2,
+    minPlayers: MIN_PLAYERS,
     maxPlayers: 8,
     pacing: "turn",
     tags: ["cards", "deduction"],
@@ -75,9 +76,7 @@ export const loveLetterPlugin: GamePlugin<
     return validateLoveLetterAction(state, action);
   },
 
-  applyAction(state, action, ctx) {
-    return applyLoveLetterAction(state, action, ctx);
-  },
+  applyAction: applyLoveLetterAction,
 
   checkVictory(state) {
     return checkLoveLetterVictory(state);

@@ -40,9 +40,7 @@ export const texasHoldemPlugin: GamePlugin<
     return validateHoldemAction(state, action);
   },
 
-  applyAction(state, action, ctx) {
-    return applyHoldemAction(state, action, ctx);
-  },
+  applyAction: applyHoldemAction,
 
   checkVictory(state) {
     return checkHoldemVictory(state);

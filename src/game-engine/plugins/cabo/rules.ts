@@ -205,7 +205,6 @@ function applySwap(
   actorId: PlayerId,
   slotIndices: number[],
   events: Event[],
-  ctx: ApplyContext,
 ): void {
   const me = player(draft, actorId);
   const draw = draft.pendingDraw!;
@@ -663,7 +662,6 @@ export function validateCaboAction(
 export function applyCaboAction(
   state: CaboState,
   action: CaboAction,
-  ctx: ApplyContext,
 ): { state: CaboState; events: Event[] } {
   const events: Event[] = [];
   let next: CaboState;
@@ -740,7 +738,7 @@ export function applyCaboAction(
       }
 
       if (action.type === "swapWithDrawn") {
-        applySwap(draft, action.playerId, action.payload.slotIndices, events, ctx);
+        applySwap(draft, action.playerId, action.payload.slotIndices, events);
         return;
       }
 

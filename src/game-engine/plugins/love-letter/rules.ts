@@ -5,7 +5,7 @@ import {
   heartTargetForPlayers,
   maxGuessRank,
   maxPlayersForEdition,
-  minPlayersForEdition,
+  MIN_PLAYERS,
   mustPlayCountess,
   normalizeEdition,
   roleOf,
@@ -333,9 +333,8 @@ export function createLoveLetterState(
 ): LoveLetterState {
   const edition = normalizeEdition(config.edition);
   const ids = config.playerIds;
-  const minP = minPlayersForEdition(edition);
   const maxP = maxPlayersForEdition(edition);
-  if (ids.length < minP || ids.length > maxP) {
+  if (ids.length < MIN_PLAYERS || ids.length > maxP) {
     const label =
       edition === "classic"
         ? "Love Letter classic supports 2–4 players"
@@ -397,7 +396,7 @@ export function continueLoveLetterMatch(
 ): LoveLetterState {
   const edition = prev.edition;
   const ids = prev.turnOrder.slice();
-  if (ids.length < minPlayersForEdition(edition)) {
+  if (ids.length < MIN_PLAYERS) {
     throw new Error("not enough players for another round");
   }
   const resetHearts = prev.matchOver || playersAtHeartTarget(prev).length > 0;
@@ -682,7 +681,6 @@ export function validateLoveLetterAction(
 export function applyLoveLetterAction(
   state: LoveLetterState,
   action: LoveLetterAction,
-  _ctx: ApplyContext,
 ): { state: LoveLetterState; events: Event[] } {
   const events: Event[] = [];
   const next = produce(state, (draft) => {

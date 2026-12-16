@@ -30,12 +30,13 @@ export function BattleLogList({
 }: BattleLogListProps) {
   const zh = locale === "zh";
   const listRef = useRef<HTMLDivElement>(null);
+  const lastEntryId = entries[entries.length - 1]?.id;
 
   useEffect(() => {
     const el = listRef.current;
     if (!el) return;
     el.scrollTop = el.scrollHeight;
-  }, [entries.length, entries[entries.length - 1]?.id]);
+  }, [entries.length, lastEntryId]);
 
   return (
     <div

@@ -114,9 +114,7 @@ export function maxPlayersForEdition(edition: LoveLetterEdition): number {
   return 6;
 }
 
-export function minPlayersForEdition(_edition: LoveLetterEdition): number {
-  return 2;
-}
+export const MIN_PLAYERS = 2;
 
 /** Rank → role mapping for classic edition only; full/expansion cards carry role at build time. */
 export function roleOf(edition: LoveLetterEdition, rank: number): CardRole | null {

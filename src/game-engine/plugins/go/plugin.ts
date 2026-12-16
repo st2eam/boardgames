@@ -1,4 +1,4 @@
-import type { ApplyContext, GamePlugin } from "@/game-engine/core";
+import type { GamePlugin } from "@/game-engine/core";
 import {
   applyGoAction,
   checkGoVictory,
@@ -19,17 +19,13 @@ export const goPlugin: GamePlugin<GoState, GoAction, GoConfig> = {
     tags: ["abstract", "board", "go"],
   },
 
-  createGame(config: GoConfig, ctx: ApplyContext) {
-    return createGoState(config, ctx);
-  },
+  createGame: createGoState,
 
   validateAction(state, action) {
     return validateGoAction(state, action as GoAction);
   },
 
-  applyAction(state, action, ctx) {
-    return applyGoAction(state, action as GoAction, ctx);
-  },
+  applyAction: applyGoAction,
 
   checkVictory(state) {
     return checkGoVictory(state);

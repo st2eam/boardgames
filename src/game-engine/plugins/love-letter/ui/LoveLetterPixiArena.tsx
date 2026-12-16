@@ -84,12 +84,15 @@ function drawFelt(g: Graphics, w: number, h: number) {
   g.fill(0x1b5e20);
 }
 
-type Layers = {
+type ArenaScene = {
   felt: Graphics;
   seats: Container;
   cards: Container;
   ui: Container;
   overlay: Container;
+  cardVisuals: Map<string, CardVisual>;
+  seatNodes: Map<string, Container>;
+  textures: LoveLetterTextures | null;
 };
 
 export function LoveLetterPixiArena({
@@ -105,13 +108,9 @@ export function LoveLetterPixiArena({
   height = 560,
 }: LoveLetterPixiArenaProps) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const appRef = useRef<Application | null>(null);
-  const layersRef = useRef<Layers | null>(null);
-  const cardsRef = useRef<Map<string, CardVisual>>(new Map());
-  const seatNodesRef = useRef<Map<string, Container>>(new Map());
+  const sceneRef = useRef<ArenaScene | null>(null);
   const callbacksRef = useRef({ onSelectCard, onSelectTarget, interactive });
   const firstSync = useRef(true);
-  const texturesRef = useRef<LoveLetterTextures | null>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -122,16 +121,15 @@ export function LoveLetterPixiArena({
     const host = hostRef.current;
     if (!host) return;
     let destroyed = false;
-    const app = new Application();
+    let mountedApp: Application | undefined;
+    const cardVisuals = new Map<string, CardVisual>();
+    const seatNodes = new Map<string, Container>();
 
     (async () => {
-      try {
-        texturesRef.current = await loadLoveLetterTextures();
-      } catch {
-        texturesRef.current = null;
-      }
+      const textures = await loadLoveLetterTextures().catch(() => null);
       if (destroyed) return;
 
+      const app = new Application();
       await app.init({
         width,
         height,
@@ -145,11 +143,11 @@ export function LoveLetterPixiArena({
         app.destroy(true);
         return;
       }
+      mountedApp = app;
       host.replaceChildren(app.canvas);
       app.canvas.style.width = "100%";
       app.canvas.style.height = "100%";
       app.canvas.style.display = "block";
-      appRef.current = app;
 
       const felt = new Graphics();
       drawFelt(felt, width, height);
@@ -159,30 +157,27 @@ export function LoveLetterPixiArena({
       const overlay = new Container();
       overlay.eventMode = "none";
       app.stage.addChild(felt, seats, cards, ui, overlay);
-      layersRef.current = { felt, seats, cards, ui, overlay };
+      sceneRef.current = { felt, seats, cards, ui, overlay, cardVisuals, seatNodes, textures };
       firstSync.current = true;
       setReady(true);
     })();
 
     return () => {
       destroyed = true;
+      if (!mountedApp) return;
       setReady(false);
-      for (const card of cardsRef.current.values()) killCardTweens(card);
-      for (const seat of seatNodesRef.current.values()) killCardTweens(seat);
-      cardsRef.current.clear();
-      seatNodesRef.current.clear();
-      layersRef.current = null;
-      if (appRef.current) {
-        appRef.current.destroy(true, { children: true });
-        appRef.current = null;
-      }
+      for (const card of cardVisuals.values()) killCardTweens(card);
+      for (const seat of seatNodes.values()) killCardTweens(seat);
+      sceneRef.current = null;
+      mountedApp.destroy(true, { children: true });
     };
   }, [width, height]);
 
   useEffect(() => {
     if (!ready) return;
-    const layers = layersRef.current;
+    const layers = sceneRef.current;
     if (!layers) return;
+    const { cardVisuals, seatNodes, textures } = layers;
 
     const size = { width, height };
     const geom = tableGeom(size);
@@ -195,7 +190,7 @@ export function LoveLetterPixiArena({
 
     others.forEach((o, i) => {
       seenSeats.add(o.id);
-      let node = seatNodesRef.current.get(o.id);
+      let node = seatNodes.get(o.id);
       if (!node) {
         node = new Container();
         node.eventMode = "static";
@@ -224,7 +219,7 @@ export function LoveLetterPixiArena({
           }
         });
         layers.seats.addChild(node);
-        seatNodesRef.current.set(o.id, node);
+        seatNodes.set(o.id, node);
       }
 
       const pt = seatPts[i]!;
@@ -250,28 +245,28 @@ export function LoveLetterPixiArena({
       pulseGlow(node, thinkingId === o.id);
     });
 
-    for (const [id, node] of seatNodesRef.current) {
+    for (const [id, node] of seatNodes) {
       if (!seenSeats.has(id)) {
         killCardTweens(node);
         layers.seats.removeChild(node);
         node.destroy({ children: true });
-        seatNodesRef.current.delete(id);
+        seatNodes.delete(id);
       }
     }
 
     const deckKey = "__deck__";
-    let deckNode = cardsRef.current.get(deckKey);
+    let deckNode = cardVisuals.get(deckKey);
     if (!deckNode) {
       deckNode = createCardVisual({
         cardId: deckKey,
         rank: 0,
         name: "",
         faceDown: true,
-        textures: texturesRef.current,
+        textures,
       });
       deckNode.eventMode = "none";
       layers.cards.addChild(deckNode);
-      cardsRef.current.set(deckKey, deckNode);
+      cardVisuals.set(deckKey, deckNode);
     }
     deckNode.x = geom.deck.x;
     deckNode.y = geom.deck.y;
@@ -361,7 +356,7 @@ export function LoveLetterPixiArena({
     seenCards.add(deckKey);
 
     for (const p of places) {
-      let card = cardsRef.current.get(p.id);
+      let card = cardVisuals.get(p.id);
       const needRebuild =
         card &&
         (card.faceDown !== p.faceDown || (!p.faceDown && card.rank !== p.rank));
@@ -369,7 +364,7 @@ export function LoveLetterPixiArena({
         killCardTweens(card);
         layers.cards.removeChild(card);
         card.destroy({ children: true });
-        cardsRef.current.delete(p.id);
+        cardVisuals.delete(p.id);
         card = undefined;
       }
       if (!card) {
@@ -378,7 +373,7 @@ export function LoveLetterPixiArena({
           rank: p.rank,
           name: p.name,
           faceDown: p.faceDown,
-          textures: texturesRef.current,
+          textures,
         });
         const cid = p.id;
         card.on("pointertap", () => {
@@ -387,7 +382,7 @@ export function LoveLetterPixiArena({
           callbacksRef.current.onSelectCard(cid);
         });
         layers.cards.addChild(card);
-        cardsRef.current.set(p.id, card);
+        cardVisuals.set(p.id, card);
         const isOpp = p.id.startsWith("opp-");
         if (animateIn && !isOpp) {
           card.x = geom.deck.x;
@@ -420,12 +415,12 @@ export function LoveLetterPixiArena({
       }
     }
 
-    for (const [id, card] of cardsRef.current) {
+    for (const [id, card] of cardVisuals) {
       if (!seenCards.has(id)) {
         killCardTweens(card);
         layers.cards.removeChild(card);
         card.destroy({ children: true });
-        cardsRef.current.delete(id);
+        cardVisuals.delete(id);
       }
     }
 

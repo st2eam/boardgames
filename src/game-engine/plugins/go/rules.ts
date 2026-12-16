@@ -1,6 +1,5 @@
 import { produce } from "immer";
 import type {
-  ApplyContext,
   Event,
   PlayerId,
   ValidationError,
@@ -38,7 +37,7 @@ function advanceTurn(state: GoState): void {
   state.toActIndex = (state.toActIndex + 1) % state.players.length;
 }
 
-export function createGoState(config: GoConfig, _ctx: ApplyContext): GoState {
+export function createGoState(config: GoConfig): GoState {
   const edition = normalizeGoEdition(config.edition);
   const size = sizeForEdition(edition);
   const komi = config.komi ?? komiForEdition(edition);
@@ -156,7 +155,6 @@ function finishByScore(state: GoState, events: Event[]): void {
 export function applyGoAction(
   state: GoState,
   action: GoAction,
-  _ctx: ApplyContext,
 ): { state: GoState; events: Event[] } {
   const events: Event[] = [];
   const next = produce(state, (draft) => {

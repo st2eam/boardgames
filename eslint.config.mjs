@@ -7,6 +7,9 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // Local scratch files and bundled third-party design tooling.
+    ".tmp/**",
+    ".agents/skills/impeccable/scripts/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

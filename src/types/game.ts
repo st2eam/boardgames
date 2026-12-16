@@ -63,6 +63,8 @@ export interface RuleDocument {
   title: string;
   introMd: string;
   sections: RuleSection[];
+  /** Intrinsic dimensions of local illustrations, resolved during static export. */
+  imageSizes?: Record<string, { width: number; height: number }>;
 }
 
 // --- Score Tracker Types ---

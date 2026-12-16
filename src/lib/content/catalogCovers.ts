@@ -32,15 +32,16 @@ export function loadCatalogCovers(slugs: string[]): Record<string, CatalogCover>
     const extension = originals[slug];
     if (!extension) continue;
 
+    const src = `${BASE_PATH}/images/games/${slug}.${extension}`;
     const variants = thumbnails[slug];
     if (variants?.length) {
       const directory = `${BASE_PATH}/images/game-thumbnails`;
       covers[slug] = {
-        src: `${directory}/${variants[0].file}`,
+        src,
         srcSet: variants.map(({ file, width }) => `${directory}/${file} ${width}w`).join(", "),
       };
     } else {
-      covers[slug] = { src: `${BASE_PATH}/images/games/${slug}.${extension}` };
+      covers[slug] = { src };
     }
   }
 

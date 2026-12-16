@@ -13,7 +13,7 @@
       "preview:lan": "node scripts/preview-static.mjs --lan",
     "start": "next start",
     "lint": "eslint",
-    "test:rules": "vitest run --config vitest.rules.config.ts",
+    "test:rules": "vitest run --config vitest.rules.config.mts",
     "test:game-engine": "vitest run --config vitest.game-engine.config.mts",
     "test:game-engine:watch": "vitest --config vitest.game-engine.config.mts",
     "test:mobile": "playwright test",

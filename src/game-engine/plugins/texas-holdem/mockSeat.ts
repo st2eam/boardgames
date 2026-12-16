@@ -203,7 +203,6 @@ function postflopPlan(opts: {
   category: number;
   toCall: number;
   pot: number;
-  bb: number;
   mix: number;
   street: string;
   hole: Card[];
@@ -214,7 +213,6 @@ function postflopPlan(opts: {
     category,
     toCall,
     pot,
-    bb,
     mix,
     street,
     hole,
@@ -366,7 +364,6 @@ export function createAggressiveHoldemSeat(id: PlayerId): AiSeat {
           category,
           toCall,
           pot,
-          bb,
           mix: unit,
           street,
           hole,

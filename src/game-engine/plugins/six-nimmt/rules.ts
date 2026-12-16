@@ -572,11 +572,7 @@ function buildResolveItems(state: NimmtState): ResolveItem[] {
   return items;
 }
 
-function beginReveal(
-  state: NimmtState,
-  events: Event[],
-  shuffleFn: () => NimmtCard[],
-): void {
+function beginReveal(state: NimmtState, events: Event[]): void {
   if (state.mode === "buffalo") {
     const top = state.buffaloHand.shift();
     state.buffaloRevealed = top ?? null;
@@ -1049,7 +1045,7 @@ export function applyNimmtAction(
         },
       });
       const allIn = draft.players.every((p) => draft.selections[p.id] != null);
-      if (allIn) beginReveal(draft, events, shuffleFn);
+      if (allIn) beginReveal(draft, events);
       return;
     }
 

@@ -35,9 +35,7 @@ export const caboPlugin: GamePlugin<CaboState, CaboAction, CaboConfig> & {
     return validateCaboAction(state, action);
   },
 
-  applyAction(state, action, ctx) {
-    return applyCaboAction(state, action, ctx);
-  },
+  applyAction: applyCaboAction,
 
   checkVictory(state) {
     return checkCaboVictory(state);

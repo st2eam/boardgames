@@ -1,5 +1,7 @@
 import type { PluginPlayModule } from "@/game-engine/ui";
 import { GoTableWithTutor } from "./GoTableWithTutor";
+import { dunePlayModule } from "@/game-engine/plugins/dune-imperium";
+import { createDeepSeekDuneSeat } from "./ai/DeepSeekDuneSeat";
 import { loveLetterPlayModule } from "@/game-engine/plugins/love-letter";
 import { texasHoldemPlayModule } from "@/game-engine/plugins/texas-holdem";
 import { sixNimmtPlayModule } from "@/game-engine/plugins/six-nimmt";
@@ -35,6 +37,7 @@ interface PlayRegistration {
 
 // The site supplies model access and optional integrations. The engine owns play.
 export const playModules: readonly PlayRegistration[] = [
+  { playModule: dunePlayModule, createModelSeat: createDeepSeekDuneSeat },
   { playModule: loveLetterPlayModule, createModelSeat: createDeepSeekLoveLetterSeat },
   { playModule: texasHoldemPlayModule, createModelSeat: createDeepSeekTexasHoldemSeat },
   { playModule: sixNimmtPlayModule, createModelSeat: createDeepSeekSixNimmtSeat },

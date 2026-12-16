@@ -101,3 +101,67 @@ test("LAN rejects unavailable rooms and excess players", async ({ browser, baseU
   await guest.reload();
   await expect(guest.getByText(/Join failed: Room unavailable/)).toBeVisible();
 });
+
+test("Uprising syncs host options, restores a private hand and broadcasts an agent placement", async ({ browser, baseURL }, testInfo) => {
+  const lan = testInfo.project.name === "lan";
+  const origin = new URL(baseURL!).origin;
+  const [host, guest] = await Promise.all([playerPage(browser, origin, lan), playerPage(browser, origin, lan)]);
+  try {
+    await host.goto("/boardgames/en/games/dune-imperium-uprising/play/");
+    await guest.goto(await invitation(host));
+    await expect(guest.getByText("Seats 2")).toBeVisible();
+
+    const expansion = (page: Page, id: string) => page.locator(`input[name="expansions"][value="${id}"]`);
+    await expect(expansion(guest, "bloodlines")).toBeDisabled();
+    await expansion(host, "bloodlines").check();
+    await expansion(host, "technology").check();
+    await expect(expansion(guest, "bloodlines")).toBeChecked();
+    await expect(expansion(guest, "technology")).toBeChecked();
+    await expect(expansion(guest, "technology")).toBeDisabled();
+    await expansion(host, "bloodlines").uncheck();
+    await expect(expansion(guest, "technology")).not.toBeChecked();
+    await expect(expansion(guest, "bloodlines")).not.toBeChecked();
+
+    await host.getByRole("button", { name: "Add AI" }).click();
+    await expect(guest.getByText("Seats 3")).toBeVisible();
+    await host.getByRole("radio", { name: "DeepSeek" }).check();
+    await expect(guest.getByText("DeepSeek", { exact: true })).toBeVisible();
+    await expect(guest.getByRole("radio")).toHaveCount(0);
+    await host.getByRole("radio", { name: "Local" }).check();
+    await expect(guest.getByText("Local", { exact: true })).toBeVisible();
+    await host.getByRole("button", { name: "Start match" }).click();
+
+    // The leader draft starts at a random seat. Pick a leader without an extra
+    // starting intrigue card so both human hands consist of five deck cards.
+    const handCards = (page: Page) => page.getByTestId("dune-hand").getByRole("button");
+    await Promise.all([host, guest].map(async (page) => {
+      await expect(seats(page)).toHaveCount(3);
+      await page.locator('[data-action="chooseLeader"]').filter({ hasNotText: "Princess Irulan" })
+        .first().click({ timeout: 25_000 });
+      await expect(handCards(page)).toHaveCount(5, { timeout: 25_000 });
+    }));
+
+    const guestSeat = await seats(guest).filter({ hasText: "You · " }).getAttribute("data-seat-id");
+    expect(guestSeat).toBeTruthy();
+    const privateHand = () => handCards(guest).evaluateAll((cards) => cards.map((card) => card.getAttribute("data-testid")));
+    const before = await privateHand();
+    await guest.reload();
+    await expect(guest.locator(`[data-seat-id="${guestSeat}"]`)).toContainText("You · ");
+    await expect.poll(privateHand).toEqual(before);
+
+    const destination = (page: Page) => page.getByTestId("dune-map").getByRole("button")
+      .filter({ has: page.getByText("Open", { exact: true }) }).first();
+    // If the computer leads, wait for it to finish its optional follow-up actions.
+    await expect.poll(async () => await destination(host).isVisible() || await destination(guest).isVisible(),
+      { timeout: 40_000 }).toBe(true);
+    const actor = await destination(host).isVisible() ? host : guest;
+    const location = await destination(actor).getAttribute("data-testid");
+    await destination(actor).click();
+    await actor.getByTestId("dune-inspection").locator('[data-action="sendAgent"]').first().click();
+    for (const page of [host, guest]) {
+      await expect(page.getByTestId(location!)).toContainText(actor === host ? "Agents Host" : "Agents Player");
+    }
+  } finally {
+    await Promise.all([host.close(), guest.close()]);
+  }
+});

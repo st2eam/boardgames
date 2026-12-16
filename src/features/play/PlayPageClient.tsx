@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PlayShell } from "@/game-engine/ui";
 import { loadApiKey } from "@/lib/chat/api-key-storage";
+import { ChatProvider, useChat } from "@/features/chat/ChatProvider";
+import { ApiKeyModal } from "@/features/chat/ApiKeyModal";
 import { getPlayModule } from "./registry";
 
 interface Props {
@@ -15,6 +17,11 @@ interface Props {
   defaultEdition?: string;
   /** If omitted, the plugin accepts its own supported editions. */
   editionIds?: string[];
+}
+
+function ModelSettings({ onClose }: { onClose: () => void }) {
+  const { apiKeyLoaded } = useChat();
+  return apiKeyLoaded ? <ApiKeyModal onClose={onClose} /> : null;
 }
 
 export function PlayPageClient({
@@ -29,6 +36,8 @@ export function PlayPageClient({
   const room = search.get("room");
   const editionParam = search.get("edition");
   const { playModule, createModelSeat } = getPlayModule(pluginId);
+  const chooseComputerMode = !room && playModule.lobby?.chooseComputerMode;
+  const [editingKey, setEditingKey] = useState(false);
   // The content can restrict editions. Otherwise the plugin validates the URL value.
   const allowed = (id: string) => !editionIds.length || editionIds.includes(id);
   const fallback = allowed(defaultEdition) ? defaultEdition : editionIds[0];
@@ -59,10 +68,19 @@ export function PlayPageClient({
         roomIdFromUrl={room}
         lanInvite={search.get("network") === "lan"}
         loadApiKey={loadApiKey}
+        modelSettings={chooseComputerMode ? {
+          editing: editingKey,
+          open: () => setEditingKey(true),
+        } : undefined}
         createModelSeat={
           createModelSeat ? (id, apiKey) => createModelSeat(id, apiKey, locale, slug) : undefined
         }
       />
+      {chooseComputerMode && editingKey && (
+        <ChatProvider locale={locale} scope={{ type: "game", slug, gameName }}>
+          <ModelSettings onClose={() => setEditingKey(false)} />
+        </ChatProvider>
+      )}
     </div>
   );
 }

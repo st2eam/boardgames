@@ -1,0 +1,167 @@
+import type { Effect } from "./catalog";
+import { makerSpaces } from "./board";
+import { applyEffect, combineDeployment, drawCards, strength, units } from "./effects";
+import { cardById } from "./library";
+import type { DuneState, Player } from "./state";
+
+export function startRound(state: DuneState) {
+  state.phase = "actions";
+  state.currentPlayerId = state.players[state.first].id;
+  state.turn = "choose";
+  state.occupants = {};
+  state.passes = 0;
+  for (const player of state.players) {
+    player.agents = player.swordmaster ? 3 : 2;
+    player.swords = 0;
+    player.persuasion = 0;
+    player.revealed = false;
+    player.recalledSpy = false;
+    player.recruitedCommander = false;
+    player.exhausted = [];
+    drawCards(state, player, 5);
+    if (state.conflict.location && state.control[state.conflict.location] === player.id &&
+      player.garrison + player.deployed < 12) player.deployed++;
+  }
+}
+
+function awardSymbol(player: Player, symbol: string) {
+  const index = symbol === "★" ? -1 : player.symbols.indexOf(symbol);
+  if (index >= 0) {
+    player.symbols.splice(index, 1);
+    player.points++;
+  } else player.symbols.push(symbol);
+}
+
+function scoreWildcards(player: Player) {
+  while (player.symbols.length >= 2 && player.symbols.includes("★")) {
+    player.symbols.splice(player.symbols.indexOf("★"), 1);
+    const regular = player.symbols.findIndex(symbol => symbol !== "★");
+    player.symbols.splice(Math.max(regular, 0), 1);
+    player.points++;
+  }
+}
+
+export function conflictStandings(state: DuneState) {
+  const participants = state.players.filter(units).sort((a, b) => strength(b) - strength(a));
+  return participants.map(player => {
+    const power = strength(player);
+    const position = participants.findIndex(other => strength(other) === power);
+    const tied = participants.some(other => other !== player && strength(other) === power);
+    const rank = position + Number(tied);
+    // Ties drop one tier. In a three-seat match third prize is only for tied runners-up.
+    const eligible = rank < 2 || (rank === 2 && (tied || state.players.length === 4));
+    return { player, power, rank, reward: eligible ? state.conflict.rewards[rank] : undefined };
+  });
+}
+
+function resolveConflict(state: DuneState) {
+  const { symbol, location } = state.conflict;
+  for (const { player, rank, reward } of conflictStandings(state)) {
+    if (!reward) continue;
+    applyEffect(state, player, reward);
+    if (player.sandworms) applyEffect(state, player, reward);
+    if (rank === 0) {
+      awardSymbol(player, symbol);
+      if (location) state.control[location] = player.id;
+    }
+  }
+  for (const player of state.players) {
+    player.reserveCommanders += player.deployedCommanders;
+    player.deployed = player.deployedCommanders = player.sandworms = 0;
+  }
+  for (const space of makerSpaces) if (!state.occupants[space]?.length) state.spiceBonus[space]++;
+  if (state.players.some(player => player.points >= 10) || !state.conflicts.length) {
+    state.phase = "endgame";
+    for (const player of state.players) scoreWildcards(player);
+    state.currentPlayerId = state.players[state.first].id;
+    state.passes = 0;
+  } else {
+    state.round++;
+    state.first = (state.first + 1) % state.players.length;
+    state.conflict = state.conflicts.shift()!;
+    startRound(state);
+  }
+}
+
+function nextSeat(state: DuneState, from: number, eligible: (seat: Player) => boolean) {
+  for (let shift = 1; shift <= state.players.length; shift++) {
+    const candidate = state.players[(from + shift) % state.players.length];
+    if (eligible(candidate)) return candidate.id;
+  }
+  return null;
+}
+
+export function advanceTurn(state: DuneState, player: Player) {
+  const position = state.players.indexOf(player);
+  if (state.phase === "combat") {
+    if (++state.passes === state.players.filter(units).length) resolveConflict(state);
+    else state.currentPlayerId = nextSeat(state, position, other => !!units(other));
+    return;
+  }
+  if (state.phase === "endgame") {
+    if (++state.passes < state.players.length) {
+      state.currentPlayerId = nextSeat(state, position, () => true);
+      return;
+    }
+    state.phase = "finished";
+    state.currentPlayerId = null;
+    state.ranking = [...state.players].sort((a, b) =>
+      b.points - a.points || b.spice - a.spice || b.solari - a.solari ||
+      b.water - a.water || b.garrison - a.garrison || b.lastReveal - a.lastReveal
+    ).map(seat => seat.id);
+    return;
+  }
+  if (state.turn === "reveal") {
+    player.discard.push(...player.played, ...player.hand);
+    player.played = [];
+    player.hand = [];
+    player.persuasion = 0;
+  }
+  state.turn = "choose";
+  delete state.lastLocation;
+  player.recruitedCommander = false;
+  const next = nextSeat(state, position, other => !other.revealed);
+  if (next) {
+    state.currentPlayerId = next;
+    return;
+  }
+  state.phase = "combat";
+  state.passes = 0;
+  for (const other of state.players) {
+    if (other.deployedCommanders) {
+      for (const skill of other.skills) applyEffect(state, other, cardById(skill).combat);
+    }
+  }
+  state.currentPlayerId = nextSeat(state, state.first - 1, other => !!units(other));
+  if (!state.currentPlayerId) resolveConflict(state);
+}
+
+export function reveal(state: DuneState, player: Player) {
+  const previous = player.garrison;
+  state.turn = "reveal";
+  player.revealed = true;
+  player.lastReveal = state.step;
+  player.played.push(...player.hand);
+  const cards = player.hand.map(cardById);
+  player.hand = [];
+  if (player.council) player.persuasion += 2;
+  if (state.occupants.assemblyHall?.includes(player.id)) player.persuasion++;
+  // Resolve threshold bonuses only after all regular icons and passive effects.
+  const deferred: { effect: Effect; source: string }[] = [];
+  function resolve(effect: Effect | undefined, source: string) {
+    if (!effect) return;
+    if (effect.condition === "command" || effect.condition === "sixStrength") {
+      deferred.push({ effect, source });
+    } else if (effect.bonus?.condition === "command") {
+      applyEffect(state, player, { ...effect, bonus: undefined }, source);
+      deferred.push({ effect: effect.bonus, source });
+    } else applyEffect(state, player, effect, source);
+  }
+  for (const card of cards) resolve(card.reveal, card.id);
+  for (const id of [player.leader!, ...player.technologies]) resolve(cardById(id).passive, id);
+  if (player.deployedCommanders) for (const id of player.skills) resolve(cardById(id).reveal, id);
+  for (const condition of ["sixStrength", "command"]) {
+    for (const { effect, source } of deferred) if (effect.condition === condition) applyEffect(state, player, effect, source);
+  }
+  combineDeployment(state, player.garrison - previous);
+}

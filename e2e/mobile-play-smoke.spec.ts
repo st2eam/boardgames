@@ -12,6 +12,7 @@ const routes: PlayRoute[] = [
   { slug: "love-letter-premium" },
   { slug: "texas-hold-em" },
   { slug: "6-nimmt-30th-anniversary" },
+  { slug: "dune-imperium-uprising" },
   { slug: "go", edition: "9x9" },
   { slug: "go", edition: "13x13" },
   { slug: "go", edition: "19x19" },

@@ -7,17 +7,20 @@ import type {
 import { createRng } from "@/game-engine/core";
 import type { SessionPhase } from "./phases";
 
+export type ComputerMode = "local" | "external";
+
 export interface LobbySeat {
   id: PlayerId;
   name: string;
   kind: "human" | "ai";
+  /** Omitted for older games that choose a model automatically. */
+  computerMode?: ComputerMode;
   ready: boolean;
 }
 
 export interface LobbyState {
   seats: LobbySeat[];
   hostPlayerId: PlayerId;
-  seed: string;
   /** Optional game edition (e.g. love-letter classic | full); synced to guests. */
   edition?: string;
   /** Extra createGame config snapshot for lobby UI (blinds, etc.). */
@@ -46,6 +49,7 @@ export type SubmitErr = { ok: false; error: string };
 export class HostSession<TState = unknown, TAction extends Action = Action> {
   private phase: SessionPhase = "lobby";
   private lobby: LobbyState;
+  private seed: string;
   private state: TState | null = null;
   private seq = 0;
   private chat: AiChatMessage[] = [];
@@ -62,11 +66,11 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
       gameConfig?: Record<string, unknown>;
     },
   ) {
+    this.seed = opts.seed;
     this.gameConfig = opts.gameConfig ?? {};
     this.lobby = {
       seats: [],
       hostPlayerId: opts.hostPlayerId,
-      seed: opts.seed,
       edition:
         typeof this.gameConfig.edition === "string"
           ? this.gameConfig.edition
@@ -87,7 +91,7 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
   }
 
   getSeed(): string {
-    return this.lobby.seed;
+    return this.seed;
   }
 
   addHumanSeat(id: PlayerId, name: string): void {
@@ -96,10 +100,32 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
     this.lobby.seats.push({ id, name, kind: "human", ready: false });
   }
 
-  addAiSeat(id: PlayerId, name: string): void {
+  addAiSeat(id: PlayerId, name: string, computerMode?: ComputerMode): void {
     if (this.phase !== "lobby") return;
     if (this.lobby.seats.some((s) => s.id === id)) return;
-    this.lobby.seats.push({ id, name, kind: "ai", ready: true });
+    this.lobby.seats.push({ id, name, kind: "ai", ready: true, computerMode });
+  }
+
+  setComputerMode(id: PlayerId, mode: ComputerMode): boolean {
+    if (this.phase !== "lobby") return false;
+    const seat = this.lobby.seats.find((s) => s.id === id);
+    if (!seat || seat.kind !== "ai" || seat.computerMode === mode) return false;
+    seat.computerMode = mode;
+    return true;
+  }
+
+  /** Drop in-flight decisions if control changes, the hand ends or a turn passes. */
+  captureComputerTurn(id: PlayerId) {
+    const seat = this.lobby.seats.find((s) => s.id === id);
+    const seed = this.seed;
+    const sequence = this.seq;
+    if (this.phase !== "playing" || seat?.kind !== "ai") return null;
+    return {
+      mode: seat.computerMode,
+      isCurrent: () => this.phase === "playing" && this.seed === seed &&
+        this.lobby.seats.includes(seat) && seat.kind === "ai" &&
+        (this.plugin.metadata.pacing === "simultaneous" || this.seq === sequence),
+    };
   }
 
   removeSeat(id: PlayerId): void {
@@ -134,6 +160,8 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
     const seat = this.lobby.seats.find((s) => s.id === id);
     if (!seat) return false;
     if (seat.kind === "ai") return true; // already AI
+    // A disconnected human never consents to sharing their hand with a model.
+    seat.computerMode = "local";
     seat.kind = "ai";
     seat.ready = true;
     return true;
@@ -141,11 +169,13 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
 
   /** Restore a disconnected human to their existing seat without re-dealing. */
   convertToHuman(id: PlayerId, name?: string): boolean {
-    const seat = this.lobby.seats.find((s) => s.id === id);
+    const index = this.lobby.seats.findIndex((s) => s.id === id);
+    const seat = this.lobby.seats[index];
     if (!seat) return false;
-    seat.kind = "human";
-    if (name?.trim()) seat.name = name.trim().slice(0, 80);
-    if (this.phase === "lobby") seat.ready = true;
+    // Replace the seat to invalidate a pending takeover even after a second disconnect.
+    this.lobby.seats[index] = {
+      id, kind: "human", name: name?.trim().slice(0, 80) || seat.name, ready: true,
+    };
     return true;
   }
 
@@ -183,12 +213,12 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
     const playerNames = Object.fromEntries(
       this.lobby.seats.map((s) => [s.id, s.name]),
     );
-    const rng = createRng(this.lobby.seed);
+    const rng = createRng(this.seed);
     this.state = this.plugin.createGame(
       {
         playerIds,
         playerNames,
-        seed: this.lobby.seed,
+        seed: this.seed,
         ...this.gameConfig,
       },
       { rng },
@@ -207,7 +237,7 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
     if (this.lobby.seats.some((s) => s.kind === "human" && !s.ready)) {
       return { ok: false, error: "not all ready" };
     }
-    if (this.lobby.seats.some((s) => s.kind === "ai")) {
+    if (this.lobby.seats.some((s) => s.kind === "ai" && s.computerMode !== "local")) {
       const ok = await this.canStartAi();
       if (!ok) return { ok: false, error: "api key required for AI seats" };
     }
@@ -227,7 +257,7 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
     if (this.lobby.seats.length < this.plugin.metadata.minPlayers) {
       return { ok: false, error: "not enough players" };
     }
-    this.lobby.seed = seed;
+    this.seed = seed;
 
     const cont = (
       this.plugin as GamePlugin<TState, TAction, unknown> & {
@@ -277,12 +307,12 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
     }
 
     const v = this.plugin.validateAction(this.state, action, {
-      rng: createRng(this.lobby.seed),
+      rng: createRng(this.seed),
     });
     if (v !== true) return { ok: false, error: v.error };
 
     const result = this.plugin.applyAction(this.state, action, {
-      rng: createRng(this.lobby.seed),
+      rng: createRng(this.seed),
     });
     this.state = result.state;
     this.seq += 1;

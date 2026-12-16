@@ -42,6 +42,10 @@ type LobbyStakes = { smallBlind: number; bigBlind: number; startingStack: number
 /** Games opt in to the controls and constraints their lobby needs. */
 interface PluginLobby {
   notice?: LocalizedText;
+  expansions?: readonly { id: string; label: LocalizedText; requires?: string }[];
+  chooseComputerMode?: boolean;
+  /** Hide shared-device seats when each player needs a private screen. */
+  allowHotseat?: boolean;
   editions?: {
     options: readonly { id: string; label: LocalizedText; hint: LocalizedText }[];
     normalize: (edition?: string) => string;
@@ -60,6 +64,8 @@ export interface PluginPlayModule {
   plugin: GamePlugin;
   Table: ComponentType<PluginTableProps>;
   lobby?: PluginLobby;
+  /** Shorter pauses for games that split one turn into several decisions. */
+  computerPacing?: { decisionMilliseconds: number; betweenMilliseconds: number };
   rematch?: {
     keepSessionLog: boolean;
     message: LocalizedText;

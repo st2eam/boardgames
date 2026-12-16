@@ -62,10 +62,17 @@ export class HostRoomController {
 
   private snapshot(playerId: PlayerId, events?: Event[]): RoomStateSync {
     const phase = this.opts.session.getPhase();
+    const lobby = this.opts.session.getLobby();
+    // Only settings displayed by the shared lobby can leave the host.
+    const config = lobby.gameConfig ?? {};
+    lobby.gameConfig = {};
+    for (const key of ["edition", "smallBlind", "bigBlind", "startingStack", "enabledExpansions"]) {
+      if (Object.hasOwn(config, key)) lobby.gameConfig[key] = config[key];
+    }
     return {
       revision: this.revision,
       phase,
-      lobby: this.opts.session.getLobby(),
+      lobby,
       view: phase === "lobby" ? null : this.opts.session.getView(playerId),
       chat: this.opts.session.getPublicChat(),
       ...(events?.length ? { events } : {}),

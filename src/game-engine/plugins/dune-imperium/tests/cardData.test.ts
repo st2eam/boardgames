@@ -1,0 +1,131 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { locations } from "../board";
+import { imperiumCards, intrigueCards, reserveCards, startingDeck } from "../cards";
+import type { Card, Effect, Expansion } from "../catalog";
+import { commanderSkills, contracts, technologies } from "../expansions";
+import { leaders } from "../leaders";
+import { cardById, describeCard, imageForCard, starterPosition } from "../library";
+
+const illustrated = [...imperiumCards, ...reserveCards, ...intrigueCards, ...leaders, ...contracts, ...technologies];
+const allCards = [...illustrated, ...startingDeck, ...commanderSkills];
+const timings = ["acquire", "agent", "reveal", "combat", "endgame", "passive", "round"] as const;
+
+interface GalleryEntry {
+  id: string;
+  source: string;
+  module?: string;
+  cost?: number;
+  details?: { access?: string[]; persuasion?: number; swords?: number };
+  en: { name: string };
+}
+
+describe("Dune card data", () => {
+  it("uses seven distinct starter faces and makes a ten-card starting deck", () => {
+    const positions = startingDeck.map(starterPosition);
+    expect(positions).not.toContain(undefined);
+    expect(new Set(positions).size).toBe(7);
+    expect(startingDeck.reduce((size, card) => size + (card.copies ?? 1), 0)).toBe(10);
+    expect(startingDeck.filter(card => card.agent?.signet).map(card => card.id)).toEqual(["signetRing"]);
+    const available = new Set(startingDeck.flatMap(card => card.access ?? []));
+    for (const location of locations) expect(available.has(location.access), location.id).toBe(true);
+  });
+
+  it("keeps stable identities and displays the effect of every card in both locales", () => {
+    expect(new Set(allCards.map(card => card.id)).size).toBe(allCards.length);
+    for (const card of allCards) {
+      expect(cardById(card.id)).toEqual(card);
+      for (const locale of ["en", "zh"] as const) {
+        expect(card.name[locale].trim(), card.id).not.toBe("");
+        const description = describeCard(card, locale);
+        expect(description, card.id).not.toBe("");
+        expect(description, card.id).not.toMatch(/undefined|NaN/);
+      }
+    }
+  });
+
+  it("maps 199 distinct public faces to the matching local artwork and edition", () => {
+    // Only tests read the editorial gallery. Runtime abilities never depend on ranking copy.
+    const gallery: Record<string, GalleryEntry[]> = JSON.parse(
+      readFileSync(join("content", "games", "dune-imperium", "rankings.json"), "utf8"),
+    );
+    const entries = new Map(Object.values(gallery).flat().map(entry => [entry.id, entry]));
+    expect(illustrated).toHaveLength(199);
+    for (const card of illustrated) {
+      const entry = entries.get(card.id)!;
+      expect(entry, card.id).toBeDefined();
+      expect(card.name.en.split(" · ")[0]).toBe(entry.en.name.split(" · ")[0]);
+      const image = imageForCard(card);
+      expect(image).toBe(`/boardgames/images/tier-lists/dune-imperium/${card.id}.webp`);
+      expect(existsSync(join("public", image!.slice("/boardgames/".length))), image).toBe(true);
+
+      const required: Expansion[] = [];
+      if (entry.source.includes("bloodlines-")) required.push("bloodlines");
+      if (technologies.includes(card) || entry.module === "tech") required.push("technology");
+      if (contracts.includes(card) || entry.module === "choam") required.push("choam");
+      expect(card.requires ?? [], card.id).toEqual(required);
+      entries.delete(card.id);
+    }
+    // Exclude the Jessica reverse, Ix starters and private Shaddam contracts.
+    expect([...entries.keys()].sort()).toEqual([
+      "201", "491", "492", "493", "494", "495", "496", "497", "498", "499", "500", "502", "503",
+    ]);
+    for (const entry of gallery.cards) {
+      const card = cardById(entry.id);
+      expect(card.cost).toBe(entry.cost);
+      expect(card.access ?? []).toEqual(entry.details?.access ?? []);
+      if (entry.details?.persuasion) expect(card.reveal?.persuasion).toBe(entry.details.persuasion);
+      if (entry.details?.swords) expect(card.reveal?.swords).toBe(entry.details.swords);
+    }
+  });
+
+  it("keeps the main and reserve markets separate and restricts triggers to valid spaces", () => {
+    expect(imperiumCards).toHaveLength(80);
+    expect(reserveCards.map(card => card.id)).toEqual(["537", "538"]);
+    expect(reserveCards.map(card => card.copies)).toEqual([8, 10]);
+    expect(leaders.every(card => card.agent && (card.acquire || card.passive))).toBe(true);
+    expect(intrigueCards.every(card => card.agent || card.combat || card.endgame)).toBe(true);
+    expect(technologies.every(card => card.cost && (card.acquire || card.round || card.passive))).toBe(true);
+    expect(commanderSkills).toHaveLength(14);
+    for (const skill of commanderSkills) {
+      expect(skill.requires).toEqual(["bloodlines"]);
+      expect(Boolean(skill.reveal)).not.toBe(Boolean(skill.combat));
+    }
+    const triggers = new Set([...locations.map(location => location.id), "harvestThree", "harvestFour", "spiceMustFlow", "alliance"]);
+    expect(contracts.filter(card => !card.location).map(card => card.id)).toEqual(["501", "520"]);
+    for (const contract of contracts) {
+      expect(contract.acquire).toBeDefined();
+      if (contract.location) expect(triggers.has(contract.location), contract.id).toBe(true);
+    }
+  });
+
+  it("never charges an automatic effect or asks for a disabled expansion", () => {
+    function checkEffect(card: Card, effect: Effect, allowsCost: boolean) {
+      for (const [key, value] of Object.entries(effect)) {
+        if (typeof value !== "number") continue;
+        expect(Number.isInteger(value) && value !== 0, card.id).toBe(true);
+        if (value < 0) {
+          expect(allowsCost, card.id).toBe(true);
+          expect(["water", "spice", "solari"]).toContain(key);
+        }
+      }
+      if (effect.contract || ["contract", "twoContracts", "fourContracts"].includes(effect.condition ?? "")) {
+        expect(card.requires, card.id).toContain("choam");
+      }
+      if (effect.condition === "commander") expect(card.requires, card.id).toContain("bloodlines");
+      if (effect.condition === "technology" || effect.condition === "threeTechnology") {
+        expect(card.requires, card.id).toContain("technology");
+      }
+      if (effect.bonus) checkEffect(card, effect.bonus, false);
+    }
+    for (const card of allCards) {
+      for (const timing of timings) {
+        const effect = card[timing];
+        if (!effect) continue;
+        const mayPay = timing === "round" || (intrigueCards.includes(card) && timing !== "endgame");
+        checkEffect(card, effect, mayPay);
+      }
+    }
+  });
+});

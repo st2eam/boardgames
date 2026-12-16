@@ -4,10 +4,11 @@ import { PlayModal } from "./PlayModal";
 import { Component, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Action, Event } from "@/game-engine/core";
 import { createRng } from "@/game-engine/core";
-import { HostSession, type AiChatMessage, type LobbyState } from "@/game-engine/runtime";
+import { HostSession, type AiChatMessage, type ComputerMode, type LobbyState } from "@/game-engine/runtime";
 import type { AiSeat } from "@/game-engine/ai";
 import type { RoomConnectionStatus, RoomGuestTransport, RoomHostTransport } from "@/game-engine/network";
-import { LobbyView } from "./LobbyView";
+import { ExpansionPicker, LobbyView } from "./LobbyView";
+import { createComputerSeat } from "./lobby-options";
 import type { PlayLogEntry, PluginPlayModule } from "./plugin-types";
 import { nextPendingLocalSeat } from "./hotseat";
 import {
@@ -25,6 +26,7 @@ export interface PlayShellProps {
   roomIdFromUrl?: string | null;
   lanInvite?: boolean;
   loadApiKey: () => Promise<string | null>;
+  modelSettings?: { editing: boolean; open: () => void };
   /** Shelf-provided LLM seat factory for this plugin (Action + optional speak). */
   createModelSeat?: (id: string, apiKey: string) => AiSeat;
 }
@@ -213,6 +215,7 @@ export function PlayShell({
   lanInvite = false,
   loadApiKey,
   createModelSeat,
+  modelSettings,
 }: PlayShellProps) {
   const pluginId = mod.id;
   const isHost = !roomIdFromUrl;
@@ -263,6 +266,17 @@ export function PlayShell({
   const [lanHost, setLanHost] = useState(false);
   const [guestActionPending, setGuestActionPending] = useState(false);
   const [guestRetryNonce, setGuestRetryNonce] = useState(0);
+  const requiresModel = isHost && phase === "lobby" &&
+    lobby?.seats.some((seat) => seat.computerMode === "external");
+  const [keyConfigured, setKeyConfigured] = useState(false);
+  useEffect(() => {
+    if (!requiresModel || modelSettings?.editing) return;
+    let active = true;
+    void loadApiKey().then((key) => {
+      if (active) setKeyConfigured(Boolean(key?.trim()));
+    });
+    return () => { active = false; };
+  }, [loadApiKey, requiresModel, modelSettings?.editing]);
 
   useEffect(() => {
     if (!joinNotice) return;
@@ -445,8 +459,12 @@ export function PlayShell({
     const session = new HostSession(mod.plugin, {
       seed: newSeed(),
       hostPlayerId: hostId,
-      canStartAi: async () => true,
-      gameConfig: stakes ? { ...stakes } : { edition },
+      canStartAi: async () => !mod.lobby?.chooseComputerMode ||
+        Boolean(createModelSeat && (await loadApiKey())?.trim()),
+      gameConfig: {
+        ...(stakes ? stakes : { edition }),
+        ...(mod.lobby?.expansions ? { enabledExpansions: [] } : {}),
+      },
     });
     session.addHumanSeat(hostId, displayName);
     session.setReady(hostId, true);
@@ -665,21 +683,19 @@ export function PlayShell({
 
   const resolveAiSeat = async (
     seatId: string,
+    mode?: ComputerMode,
   ): Promise<{ seat: AiSeat; isLlm: boolean }> => {
     const existing = aiRef.current.get(seatId);
-    if (existing) {
+    if (existing && (mode !== "local" || !llmSeatIdsRef.current.has(seatId))) {
       return { seat: existing, isLlm: llmSeatIdsRef.current.has(seatId) };
     }
-    const key = await loadApiKey();
-    if (key && createModelSeat) {
-      const seat = createModelSeat(seatId, key);
-      aiRef.current.set(seatId, seat);
-      llmSeatIdsRef.current.add(seatId);
-      return { seat, isLlm: true };
-    }
-    const seat = modRef.current.createMockSeat(seatId);
+    const { seat, isLlm } = await createComputerSeat(
+      seatId, mode, modRef.current.createMockSeat, loadApiKey, createModelSeat,
+    );
     aiRef.current.set(seatId, seat);
-    return { seat, isLlm: false };
+    if (isLlm) llmSeatIdsRef.current.add(seatId);
+    else llmSeatIdsRef.current.delete(seatId);
+    return { seat, isLlm };
   };
 
   /** Paced host advances requested by the plugin. */
@@ -750,6 +766,8 @@ export function PlayShell({
     const actors = parallelSelect ? pending : [pending[0]!];
 
     aiRunning.current = true;
+    const matchSeed = s.getSeed();
+    const sameMatch = () => sessionRef.current === s && s.getSeed() === matchSeed;
 
     const markThinking = (ids: string[], detail: string) => {
       setThinkingIds(ids);
@@ -778,6 +796,11 @@ export function PlayShell({
       thinkingText?: string;
       draftText?: string;
     }) => {
+      // Never show a private model response to the opposing host.
+      if (modRef.current.lobby?.chooseComputerMode) {
+        if (p.note) setThinkingDetail(p.note);
+        return;
+      }
       const parts: string[] = [];
       if (p.thinkingText?.trim()) parts.push(p.thinkingText.trim());
       else if (p.note) parts.push(p.note);
@@ -794,24 +817,20 @@ export function PlayShell({
     const battleLog = battleLogLinesForAi(playLogRef.current);
 
     /** Decide without submitting (safe to run in parallel). */
-    const decideForSeat = async (
-      current: string,
-    ): Promise<{
-      playerId: string;
-      action: Action;
-      speak?: string;
-      isLlm: boolean;
-      seat: AiSeat;
-      auto: boolean;
-    }> => {
-      const paceMs = aiThinkPaceMs();
+    const decideForSeat = async (current: string) => {
+      const turn = s.captureComputerTurn(current);
+      if (!turn) return null;
+      const isCurrent = () => sessionRef.current === s && turn.isCurrent();
+      const paceMs = modRef.current.computerPacing?.decisionMilliseconds ?? aiThinkPaceMs();
       const thinkStarted = Date.now();
       const v = s.getView(current);
       const auto = modRef.current.tryAutoAiAction?.(v, current) ?? null;
       if (auto) {
         await sleep(1600 + Math.floor(Math.random() * 1200));
-        const { seat, isLlm } = await resolveAiSeat(current);
+        if (!isCurrent()) return null;
+        const { seat, isLlm } = await resolveAiSeat(current, turn.mode);
         return {
+          isCurrent,
           playerId: current,
           action: auto,
           isLlm,
@@ -820,7 +839,8 @@ export function PlayShell({
         };
       }
 
-      const { seat, isLlm } = await resolveAiSeat(current);
+      const { seat, isLlm } = await resolveAiSeat(current, turn.mode);
+      if (!isCurrent()) return null;
       const idleMs = isLlm ? 90_000 : 8_000;
       const absoluteMaxMs = isLlm ? 15 * 60_000 : undefined;
       let action: Action;
@@ -832,7 +852,7 @@ export function PlayShell({
               battleLog,
               onProgress: (p) => {
                 ping();
-                if (!parallelSelect || actors[0] === current) {
+                if (isCurrent() && (!parallelSelect || actors[0] === current)) {
                   pushThinkProgress(p);
                 }
               },
@@ -845,33 +865,35 @@ export function PlayShell({
         action = decided.action;
         speak = decided.speak;
       } catch (err) {
+        if (!isCurrent()) return null;
         const mock = modRef.current.createMockSeat(current);
         const remaining = Math.max(0, paceMs - (Date.now() - thinkStarted));
         const [decided] = await Promise.all([
           mock.think(s.getView(current), {
             battleLog,
             onProgress: (p) => {
-              if (!parallelSelect || actors[0] === current) {
+              if (isCurrent() && (!parallelSelect || actors[0] === current)) {
                 pushThinkProgress(p);
               }
             },
           }),
           remaining > 0 ? sleep(remaining) : Promise.resolve(),
         ]);
+        if (!isCurrent()) return null;
         action = decided.action;
         speak = decided.speak;
         const why =
           err instanceof Error && /idle timeout/i.test(err.message)
             ? locale === "zh"
-              ? "LLM 长时间无响应"
-              : "LLM idle (no response)"
+              ? "模型长时间未响应"
+              : "The model stopped responding"
             : err instanceof Error && /timeout/i.test(err.message)
               ? locale === "zh"
-                ? "LLM 出牌超时"
-                : "LLM play timed out"
+                ? "模型请求超时"
+                : "The model request timed out"
               : locale === "zh"
-                ? "LLM 出牌失败"
-                : "LLM play failed";
+                ? "模型未能给出有效行动"
+                : "The model could not choose a valid action";
         setPlayLog((prev) => [
           ...prev,
           {
@@ -879,13 +901,14 @@ export function PlayShell({
             at: Date.now(),
             text:
               locale === "zh"
-                ? `${seatNames()[current] ?? current}：${why}，本回合暂用本地决策（下回合仍走 LLM）`
-                : `${seatNames()[current] ?? current}: ${why}; local decision this turn only`,
+                ? `${seatNames()[current] ?? current} · ${why}，仅这一步暂用本地决策。`
+                : `${seatNames()[current] ?? current} · ${why}. Used a local decision for this step only.`,
             tone: "warn",
           },
         ]);
       }
       return {
+        isCurrent,
         playerId: current,
         action,
         speak,
@@ -895,13 +918,8 @@ export function PlayShell({
       };
     };
 
-    const submitDecided = async (decided: {
-      playerId: string;
-      action: Action;
-      speak?: string;
-      isLlm: boolean;
-      seat: AiSeat;
-    }): Promise<boolean> => {
+    const submitDecided = async (decided: Awaited<ReturnType<typeof decideForSeat>>): Promise<boolean> => {
+      if (!decided?.isCurrent()) return true;
       const current = decided.playerId;
       const fresh = s.getView(current) as AiActorView;
       // A missing legal-action list still permits submission by the current player.
@@ -910,7 +928,7 @@ export function PlayShell({
         if (fresh.phase === "selecting" && fresh.you?.hasPlayed) return true;
       }
 
-      let action = decided.action;
+      let action = { ...decided.action, playerId: current };
       let speak = decided.speak;
       let result = s.submitAction(action);
 
@@ -945,13 +963,14 @@ export function PlayShell({
                 },
                 onProgress: (p) => {
                   ping();
-                  pushThinkProgress(p);
+                  if (decided.isCurrent()) pushThinkProgress(p);
                 },
               }),
             90_000,
             "AI illegal retry",
           );
-          action = retryDecided.action;
+          if (!decided.isCurrent()) return true;
+          action = { ...retryDecided.action, playerId: current };
           speak = retryDecided.speak;
           result = s.submitAction(action);
         } catch {
@@ -962,8 +981,10 @@ export function PlayShell({
       if (!result.ok) {
         const mock = modRef.current.createMockSeat(current);
         await sleep(400 + Math.floor(Math.random() * 400));
+        if (!decided.isCurrent()) return true;
         const retry = await mock.think(s.getView(current));
-        action = retry.action;
+        if (!decided.isCurrent()) return true;
+        action = { ...retry.action, playerId: current };
         speak = retry.speak;
         result = s.submitAction(action);
         if (!result.ok) {
@@ -977,8 +998,8 @@ export function PlayShell({
             at: Date.now(),
             text:
               locale === "zh"
-                ? `${seatNames()[current] ?? current}：LLM 重试仍非法，本回合改本地补救`
-                : `${seatNames()[current] ?? current}: LLM retry still illegal; local fix this turn`,
+                ? `${seatNames()[current] ?? current} · 模型重试后仍未给出合法行动，仅这一步暂用本地决策。`
+                : `${seatNames()[current] ?? current} · The retry was invalid. Used a local decision for this step only.`,
             tone: "warn",
           },
         ]);
@@ -986,7 +1007,7 @@ export function PlayShell({
 
       appendEvents(result.events, { stripBubbleFor: current });
       publishActionResult(result);
-      publishAiSpeak(current, result.events, speak);
+      publishAiSpeak(current, result.events, modRef.current.lobby?.chooseComputerMode ? undefined : speak);
       tick();
       return true;
     };
@@ -1037,7 +1058,7 @@ export function PlayShell({
           },
         ]);
         const decided = await decideForSeat(current);
-        if (decided.auto) {
+        if (decided?.auto) {
           setThinkingDetail(
             locale === "zh"
               ? `自动步骤：${decided.action.type}`
@@ -1046,15 +1067,22 @@ export function PlayShell({
         }
         const ok = await submitDecided(decided);
         if (!ok) return;
-        await sleep(350 + Math.floor(Math.random() * 350));
-        await sleep(aiBetweenPlaysMs());
+        const pacing = modRef.current.computerPacing;
+        if (pacing) await sleep(pacing.betweenMilliseconds);
+        else {
+          await sleep(350 + Math.floor(Math.random() * 350));
+          await sleep(aiBetweenPlaysMs());
+        }
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "AI failed");
+      if (sameMatch()) setError(e instanceof Error ? e.message : "AI failed");
     } finally {
-      clearThinking(actors);
-      aiRunning.current = false;
+      if (sameMatch()) {
+        clearThinking(actors);
+        aiRunning.current = false;
+      }
     }
+    if (!sameMatch()) return;
     await runAutoAdvanceIfNeeded();
     await runAiIfNeeded();
   }
@@ -1122,7 +1150,7 @@ export function PlayShell({
     let n = seats.filter((seat) => seat.kind === "ai").length + 1;
     while (seats.some((seat) => seat.id === `ai-${n}`)) n++;
     const id = `ai-${n}`;
-    s.addAiSeat(id, `AI ${n}`);
+    s.addAiSeat(id, `AI ${n}`, mod.lobby?.chooseComputerMode ? "local" : undefined);
     setStartError(null);
     broadcastLobby();
     return id;
@@ -1157,6 +1185,20 @@ export function PlayShell({
     hostRoomRef.current?.publishState();
   };
 
+  const onComputerModeChange = (id: string, mode: ComputerMode) => {
+    if (startPending.current || !sessionRef.current?.setComputerMode(id, mode)) return;
+    setStartError(null);
+    broadcastLobby();
+  };
+
+  const onExpansionsChange = (enabledExpansions: string[]) => {
+    const session = sessionRef.current;
+    if (startPending.current || session?.getPhase() !== "lobby") return;
+    session.setGameConfig({ enabledExpansions });
+    setStartError(null);
+    broadcastLobby();
+  };
+
   const onRemoveSeat = (playerId: string) => {
     const s = sessionRef.current;
     if (!s || s.getPhase() !== "lobby") return;
@@ -1184,6 +1226,11 @@ export function PlayShell({
   };
 
   const startSeatError = (count: number) => {
+    if (requiresModel && (!keyConfigured || !createModelSeat)) {
+      return locale === "zh"
+        ? "请先设置 DeepSeek 密钥，或将电脑改为本地算法。"
+        : "Set a DeepSeek key or switch the computer to local play.";
+    }
     const reason = mod.lobby?.startSeatError?.(count, edition, locale);
     if (reason) return reason;
     const min = mod.plugin.metadata.minPlayers;
@@ -1251,6 +1298,10 @@ export function PlayShell({
     }
     aiRunning.current = false;
     autoAdvanceRunning.current = false;
+    for (const playerId of thinkingIds) {
+      hostRoomRef.current?.broadcastAiPresence({ type: "ai/thinking", playerId, started: false });
+    }
+    setThinkingIds([]);
     setThinkingId(null);
     setThinkingDetail(null);
     const line = {
@@ -1369,7 +1420,11 @@ export function PlayShell({
             onDisplayName={setDisplayName}
             onDisplayNameCommit={onHostDisplayNameCommit}
             onAddAi={onAddAi}
-            onAddHotseat={onAddHotseat}
+            onAddHotseat={mod.lobby?.allowHotseat === false ? undefined : onAddHotseat}
+            onComputerModeChange={mod.lobby?.chooseComputerMode ? onComputerModeChange : undefined}
+            onModelSettings={modelSettings?.open}
+            expansions={mod.lobby?.expansions}
+            onExpansionsChange={onExpansionsChange}
             onStart={() => void onStart()}
             startBlockedReason={startSeatError(lobby?.seats.length ?? 0)}
             startError={startError}
@@ -1423,6 +1478,15 @@ export function PlayShell({
             <p className="mt-2 shrink-0 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950">
               {lobbyNotice}
             </p>
+          )}
+          {mod.lobby?.expansions && (
+            <div className="mt-3 shrink-0">
+              <ExpansionPicker
+                options={mod.lobby.expansions}
+                selected={lobby?.gameConfig?.enabledExpansions}
+                zh={zhUi}
+              />
+            </div>
           )}
           <label className="mt-3 block shrink-0">
             <span className="mb-1 block text-xs font-semibold text-stone-500">
@@ -1483,7 +1547,9 @@ export function PlayShell({
                           ? "你"
                           : "You"
                         : s.kind === "ai"
-                          ? "AI"
+                          ? s.computerMode === "external" ? "DeepSeek"
+                            : s.computerMode === "local" ? (zhUi ? "本地算法" : "Local")
+                              : "AI"
                           : zhUi
                             ? "玩家"
                             : "Player"}

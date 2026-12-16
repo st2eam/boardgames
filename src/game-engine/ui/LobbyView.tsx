@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import type { LobbyState } from "@/game-engine/runtime";
+import type { ComputerMode, LobbyState } from "@/game-engine/runtime";
+import { enabledExpansions, type ExpansionOptions } from "./lobby-options";
 
 export type LobbyEditionOption = {
   id: string;
@@ -20,7 +21,11 @@ interface Props {
   onDisplayName: (v: string) => void;
   onDisplayNameCommit?: () => void;
   onAddAi: () => string | undefined;
-  onAddHotseat: () => string | undefined;
+  onAddHotseat?: () => string | undefined;
+  onComputerModeChange?: (id: string, mode: ComputerMode) => void;
+  onModelSettings?: () => void;
+  expansions?: ExpansionOptions;
+  onExpansionsChange?: (selected: string[]) => void;
   onStart: () => void;
   startBlockedReason?: string;
   startError?: string | null;
@@ -45,12 +50,63 @@ interface Props {
   lobbyNotice?: string;
 }
 
+export function ExpansionPicker({
+  options, selected, zh, onChange,
+}: {
+  options: ExpansionOptions;
+  selected: unknown;
+  zh: boolean;
+  onChange?: (selected: string[]) => void;
+}) {
+  const enabled = enabledExpansions(options, selected);
+  const language = zh ? "zh" : "en";
+  return (
+    <fieldset className="min-w-0" disabled={!onChange}>
+      <legend className="font-heading text-sm font-bold text-primary-dark">
+        {zh ? "扩展内容" : "Expansions"}
+      </legend>
+      <div className="mt-1 grid gap-x-4 sm:grid-cols-2">
+        {options.map(({ id, label, requires }) => {
+          const blocked = requires && !enabled.includes(requires);
+          const prerequisite = options.find((item) => item.id === requires);
+          return (
+            <label key={id} className={`flex min-h-11 items-center gap-2 text-sm ${onChange && !blocked ? "cursor-pointer text-primary-dark" : "text-stone-600"}`}>
+              <input
+                name="expansions"
+                type="checkbox"
+                value={id}
+                checked={enabled.includes(id)}
+                disabled={Boolean(blocked)}
+                className="size-4 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                onChange={(event) => {
+                  const next = event.target.checked ? [...enabled, id] : enabled.filter((value) => value !== id);
+                  onChange?.(enabledExpansions(options, next));
+                }}
+              />
+              <span>
+                {label[language]}
+                {blocked && prerequisite && (
+                  <span className="block text-xs">
+                    {zh ? "需先启用" : "Requires "}{prerequisite.label[language]}
+                  </span>
+                )}
+              </span>
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
 function SeatCard({
   id,
   added,
   index,
   name,
   kind,
+  computerMode,
+  onComputerModeChange,
   ready,
   host,
   zh,
@@ -64,6 +120,8 @@ function SeatCard({
   index: number;
   name: string;
   kind: "human" | "ai";
+  computerMode?: ComputerMode;
+  onComputerModeChange?: (id: string, mode: ComputerMode) => void;
   ready: boolean;
   host?: boolean;
   zh: boolean;
@@ -76,7 +134,7 @@ function SeatCard({
     <div
       data-testid="lobby-seat"
       data-lobby-seat-id={id}
-      className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 ${added ? "border-accent bg-accent-light" : "border-border bg-white"}`}
+      className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 ${onComputerModeChange ? "flex-wrap" : ""} ${added ? "border-accent bg-accent-light" : "border-border bg-white"}`}
     >
       <span
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface font-heading text-xs font-bold tabular-nums text-stone-600"
@@ -84,7 +142,7 @@ function SeatCard({
       >
         {index + 1}
       </span>
-      <div
+      {!onComputerModeChange && <div
         className={[
           "flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold text-white",
           kind === "ai"
@@ -93,7 +151,7 @@ function SeatCard({
         ].join(" ")}
       >
         {kind === "ai" ? "AI" : name.slice(0, 1).toUpperCase()}
-      </div>
+      </div>}
       <div className="min-w-0 flex-1">
         <p className="truncate font-heading text-sm font-bold text-primary-dark">
           {name}
@@ -142,6 +200,28 @@ function SeatCard({
           </svg>
         </button>
       )}
+      {kind === "ai" && onComputerModeChange && (
+        <fieldset className="min-w-0 basis-full border-t border-border">
+          <legend className="sr-only">
+            {zh ? `${name} 的决策方式` : `Decision mode for ${name}`}
+          </legend>
+          <div className="flex flex-wrap justify-around gap-x-2">
+            {(["local", "external"] as const).map((mode) => (
+              <label key={mode} className="flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-medium text-primary-dark">
+                <input
+                  type="radio"
+                  name={`computer-mode-${id}`}
+                  value={mode}
+                  checked={(computerMode ?? "local") === mode}
+                  onChange={() => onComputerModeChange(id, mode)}
+                  className="size-4 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                />
+                {mode === "local" ? (zh ? "本地算法" : "Local") : "DeepSeek"}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
     </div>
   );
 }
@@ -158,6 +238,10 @@ export function LobbyView({
   onDisplayNameCommit,
   onAddAi,
   onAddHotseat,
+  onComputerModeChange,
+  onModelSettings,
+  expansions,
+  onExpansionsChange,
   onStart,
   startBlockedReason,
   startError,
@@ -346,6 +430,15 @@ export function LobbyView({
             </div>
           )}
 
+          {expansions && (
+            <ExpansionPicker
+              options={expansions}
+              selected={lobby?.gameConfig?.enabledExpansions}
+              zh={zh}
+              onChange={onExpansionsChange}
+            />
+          )}
+
           <div className="grid shrink-0 gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1 block font-heading text-xs font-bold text-stone-500">
@@ -423,6 +516,8 @@ export function LobbyView({
                 index={i}
                 name={s.name}
                 kind={s.kind}
+                computerMode={s.computerMode}
+                onComputerModeChange={onComputerModeChange}
                 ready={s.ready}
                 host={s.id === hostId}
                 zh={zh}
@@ -445,12 +540,28 @@ export function LobbyView({
               />
             ))}
           </div>
+          {onModelSettings && lobby?.seats.some((seat) => seat.computerMode === "external") && (
+            <div className="mt-3 text-xs leading-relaxed text-stone-700">
+              <p>
+                {zh
+                  ? "DeepSeek 会收到该席位可见的牌和公开战报。请求失败时，本次行动改由本地算法决定。"
+                  : "DeepSeek receives this seat’s visible cards and public log. If a request fails, the local opponent takes that action."}
+              </p>
+              <button
+                type="button"
+                className="min-h-11 cursor-pointer font-bold text-primary underline underline-offset-2"
+                onClick={onModelSettings}
+              >
+                {zh ? "设置 API 密钥" : "Set API key"}
+              </button>
+            </div>
+          )}
         </aside>
       </div>
 
       <div data-testid="lobby-actions" className="shrink-0 border-t border-border bg-surface px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4">
-        <div className="grid grid-cols-[1fr_1fr_1fr_1.25fr] gap-1.5 sm:flex sm:gap-2">
-          <button
+        <div className={`grid gap-1.5 sm:flex sm:gap-2 ${onAddHotseat ? "grid-cols-[1fr_1fr_1fr_1.25fr]" : "grid-cols-[1fr_1fr_1.25fr]"}`}>
+          {onAddHotseat && <button
             type="button"
             onClick={() => {
               if (!atCap) setAddedSeatId(onAddHotseat());
@@ -460,7 +571,7 @@ export function LobbyView({
             className="min-h-11 cursor-pointer rounded-lg border border-border bg-white px-1.5 text-xs font-bold text-primary-dark hover:bg-primary-light aria-disabled:cursor-not-allowed aria-disabled:opacity-55 sm:px-4 sm:text-sm"
           >
             {zh ? "加热座" : "Hotseat"}
-          </button>
+          </button>}
           <button
             type="button"
             onClick={() => {

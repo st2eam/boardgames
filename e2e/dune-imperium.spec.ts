@@ -1,0 +1,148 @@
+import { expect, test } from "@playwright/test";
+
+test("Uprising gates expansions and external opponents before a local match", async ({ page }) => {
+  let modelRequests = 0;
+  page.on("request", (request) => {
+    if (new URL(request.url()).hostname === "api.deepseek.com") modelRequests++;
+  });
+  await page.goto("/boardgames/zh/games/dune-imperium-uprising/play/");
+  const seats = page.getByTestId("lobby-seat");
+  const addComputer = page.getByRole("button", { name: "加 AI", exact: true });
+  const start = page.getByRole("button", { name: "开始游戏", exact: true });
+  await expect(seats).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "加热座" })).toHaveCount(0);
+  const expansions = page.getByRole("group", { name: "扩展内容" });
+  const contracts = expansions.locator('input[value="choam"]');
+  const bloodlines = expansions.locator('input[value="bloodlines"]');
+  const technology = expansions.locator('input[value="technology"]');
+  await expect(expansions.getByRole("checkbox", { checked: true })).toHaveCount(0);
+  await expect(technology).toBeDisabled();
+  await contracts.check();
+  await bloodlines.focus();
+  await page.keyboard.press("Space");
+  await expect(technology).toBeEnabled();
+  await technology.check();
+  await bloodlines.uncheck();
+  await expect(technology).not.toBeChecked();
+  await expect(technology).toBeDisabled();
+  await expect(contracts).toBeChecked();
+  await bloodlines.check();
+  await expect(technology).not.toBeChecked();
+  await technology.check();
+
+  await addComputer.click();
+  await expect(start).toBeDisabled();
+  await addComputer.click();
+  await expect(seats).toHaveCount(3);
+  await expect(page.getByRole("radio", { name: "本地算法", checked: true })).toHaveCount(2);
+  await expect(start).toBeEnabled();
+  const firstComputer = seats.nth(1);
+  await firstComputer.getByRole("radio", { name: "DeepSeek" }).check();
+  await expect(seats.nth(2).getByRole("radio", { name: "本地算法" })).toBeChecked();
+  await expect(start).toBeDisabled();
+  await expect(page.getByTestId("lobby-actions")).toContainText("请先设置 DeepSeek 密钥");
+  const settings = page.getByRole("button", { name: "设置 API 密钥" });
+  await settings.click();
+  const dialog = page.getByRole("dialog", { name: "设置 API Key" });
+  await expect(dialog.getByLabel("API Key")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(settings).toBeFocused();
+  await firstComputer.getByRole("radio", { name: "本地算法" }).check();
+  await expect(settings).toBeHidden();
+  await expect(start).toBeEnabled();
+  await expect(start).toBeInViewport({ ratio: 1 });
+  await start.click();
+  const table = page.getByTestId("dune-table");
+  await expect(table).toBeVisible();
+  const leader = table.locator('[data-testid="dune-choice"][data-action="chooseLeader"]').first();
+  // The random start order can put both computer seats ahead of the host.
+  await expect(leader).toBeEnabled({ timeout: 18_000 });
+  await leader.click();
+  await expect(leader).toBeHidden();
+  await expect(table.getByTestId("dune-map")).toBeVisible();
+  await expect(table.getByTestId("dune-action-dock")).toBeInViewport();
+  const viewport = page.viewportSize()!;
+  if (viewport.width > viewport.height && viewport.height <= 500) {
+    const restore = table.getByRole("button", { name: "收起棋桌" });
+    await expect(restore).toBeVisible();
+    expect((await table.getByTestId("dune-board").boundingBox())!.height).toBeGreaterThan(150);
+    await restore.click();
+    await table.getByRole("button", { name: "展开棋桌" }).click();
+    await expect(restore).toBeVisible();
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  expect(modelRequests).toBe(0);
+});
+
+test("Uprising falls back for just one failed DeepSeek decision in a mixed game", async ({ page }) => {
+  test.setTimeout(45_000);
+  // Fix only the match seed. AI 1 drafts last and makes the first agent move,
+  // so its next model request must be a different decision from the first.
+  await page.addInitScript(() => {
+    const fillRandom = crypto.getRandomValues.bind(crypto);
+    Object.defineProperty(crypto, "getRandomValues", {
+      configurable: true,
+      value: (bytes: Uint8Array) => bytes instanceof Uint8Array && bytes.length === 8
+        ? bytes.fill(2)
+        : fillRandom(bytes),
+    });
+  });
+
+  const requests: { seat: string; phase: string }[] = [];
+  let firstDestination: string | undefined;
+  await page.route("https://api.deepseek.com/**", async (route) => {
+    const headers = {
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "POST, OPTIONS",
+      "access-control-allow-headers": "content-type, x-api-key, anthropic-version",
+    };
+    if (route.request().method() === "OPTIONS") {
+      return route.fulfill({ status: 204, headers });
+    }
+    const body = route.request().postDataJSON();
+    const context: {
+      self: string;
+      phase: string;
+      legal: { index: number; location?: string }[];
+    } = JSON.parse(body.messages[0].content.split("\n")[0]);
+    requests.push({ seat: context.self, phase: context.phase });
+    if (requests.length === 1) return route.fulfill({ status: 503, headers, body: "Unavailable" });
+
+    const choice = context.legal.filter((option) => option.location).at(-1) ?? context.legal[0];
+    if (requests.length === 2) firstDestination = choice.location;
+    const stream = [
+      { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } },
+      { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: JSON.stringify({ index: choice.index }) } },
+      { type: "content_block_stop", index: 0 },
+      { type: "message_stop" },
+    ].map((event) => `data: ${JSON.stringify(event)}\n\n`).join("");
+    await route.fulfill({ status: 200, headers, contentType: "text/event-stream", body: stream });
+  });
+
+  await page.goto("/boardgames/zh/games/dune-imperium-uprising/play/");
+  const seats = page.getByTestId("lobby-seat");
+  await expect(seats).toHaveCount(1);
+  const add = page.getByRole("button", { name: "加 AI", exact: true });
+  await add.click();
+  await add.click();
+  await seats.nth(1).getByRole("radio", { name: "DeepSeek" }).check();
+  await page.getByRole("button", { name: "设置 API 密钥" }).click();
+  const dialog = page.getByRole("dialog", { name: "设置 API Key" });
+  await dialog.getByLabel("API Key").fill("playwright-only-placeholder");
+  await dialog.getByRole("button", { name: "保存" }).click();
+  await expect(seats.nth(2).getByRole("radio", { name: "本地算法" })).toBeChecked();
+  await page.getByRole("button", { name: "开始游戏" }).click();
+  await page.locator('[data-action="chooseLeader"]').first().click();
+  await expect.poll(() => requests.length, { timeout: 25_000 }).toBeGreaterThanOrEqual(2);
+  expect(requests.slice(0, 2)).toEqual([
+    { seat: "ai-1", phase: "leaders" },
+    { seat: "ai-1", phase: "actions" },
+  ]);
+  expect(firstDestination).toBeTruthy();
+  await expect(page.getByTestId(`dune-location-${firstDestination}`)).toContainText("驻留 AI 1", { timeout: 10_000 });
+  await page.getByRole("button", { name: "战报", exact: true }).click();
+  const log = page.getByRole("dialog", { name: "战报 / 聊天" });
+  await expect(log.getByText(/暂用本地决策/)).toHaveCount(1);
+  expect(requests.every(({ seat }) => seat === "ai-1")).toBe(true);
+});

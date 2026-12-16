@@ -36,6 +36,82 @@ function fakeHost() {
 }
 
 describe("v2 room controller", () => {
+  it("sends only public lobby options on join and on subsequent changes", () => {
+    const session = new HostSession(plugin, {
+      seed: "private-shuffle", hostPlayerId: "host",
+      gameConfig: { edition: "standard", enabledExpansions: [], privateSetting: "host-only" },
+    });
+    session.addHumanSeat("host", "Host");
+    session.addAiSeat("ai", "Computer", "local");
+    const fake = fakeHost();
+    const room = new HostRoomController({ session, transport: fake.transport, maxSeats: 3 });
+    fake.receive({ type: "joinRequest", protocolVersion: ROOM_PROTOCOL_VERSION, payload: { name: "Guest" } });
+    const accepted = fake.sent.find(({ message }) => message.type === "joinAccepted")!.message;
+    if (accepted.type !== "joinAccepted") throw new Error("Expected a lobby snapshot");
+    expect(accepted.payload.state.lobby).toMatchObject({ gameConfig: { enabledExpansions: [] } });
+    session.setGameConfig({ enabledExpansions: ["extra"] });
+    session.setComputerMode("ai", "external");
+    room.publishState();
+    const latest = fake.sent.at(-1)!.message;
+    if (latest.type !== "stateSync") throw new Error("Expected a lobby update");
+    expect(latest.payload.lobby).toMatchObject({
+      gameConfig: { edition: "standard", enabledExpansions: ["extra"] },
+      seats: expect.arrayContaining([expect.objectContaining({ id: "ai", computerMode: "external" })]),
+    });
+    expect(JSON.stringify(fake.sent)).not.toMatch(/private-shuffle|host-only/);
+    expect(session.getSeed()).toBe("private-shuffle");
+    expect(session.getGameConfig().privateSetting).toBe("host-only");
+  });
+
+  it("gates external seats, preserves selected modes and expansions across rematches", async () => {
+    let configured = false;
+    const session = new HostSession({
+      ...plugin,
+      checkVictory: (state) => state.played.length ? { kind: "draw" } : null,
+    }, {
+      seed: "first", hostPlayerId: "host", canStartAi: () => configured,
+      gameConfig: { enabledExpansions: ["extra"] },
+    });
+    session.addHumanSeat("host", "Host");
+    session.setReady("host", true);
+    session.addAiSeat("ai", "Computer", "local");
+    expect(session.setComputerMode("host", "external")).toBe(false);
+    expect(session.setComputerMode("ai", "external")).toBe(true);
+    expect((await session.start()).ok).toBe(false);
+    configured = true;
+    expect((await session.start()).ok).toBe(true);
+    expect(session.setComputerMode("ai", "local")).toBe(false);
+    session.setGameConfig({ enabledExpansions: [] });
+    const turn = session.captureComputerTurn("ai")!;
+    expect(session.submitAction({ type: "play", playerId: "host", payload: {} }).ok).toBe(true);
+    expect(session.rematch("second").ok).toBe(true);
+    expect(turn.isCurrent()).toBe(false);
+    expect(session.captureComputerTurn("ai")?.mode).toBe("external");
+    expect(session.getGameConfig().enabledExpansions).toEqual(["extra"]);
+  });
+
+  it("starts local seats without credentials and invalidates takeover decisions on reconnect", async () => {
+    const session = new HostSession(plugin, {
+      seed: "first", hostPlayerId: "host", canStartAi: () => false,
+    });
+    session.addHumanSeat("host", "Host");
+    session.setReady("host", true);
+    session.addAiSeat("computer", "Computer", "local");
+    expect((await session.start()).ok).toBe(true);
+    expect(session.captureComputerTurn("host")).toBeNull();
+    session.convertToAi("host");
+    const takeover = session.captureComputerTurn("host")!;
+    expect(takeover.mode).toBe("local");
+    expect(takeover.isCurrent()).toBe(true);
+    session.convertToHuman("host");
+    expect(takeover.isCurrent()).toBe(false);
+    session.convertToAi("host");
+    expect(takeover.isCurrent()).toBe(false);
+    const newTurn = session.captureComputerTurn("host")!;
+    expect(session.submitAction({ type: "play", playerId: "host", payload: {} }).ok).toBe(true);
+    expect(newTurn.isCurrent()).toBe(false);
+  });
+
   it("assigns the remote seat and ignores a forged action player id", async () => {
     const session = new HostSession(plugin, { seed: "test", hostPlayerId: "host" });
     session.addHumanSeat("host", "Host");

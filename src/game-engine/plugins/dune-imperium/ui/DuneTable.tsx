@@ -9,6 +9,7 @@ import { gameImageUrl } from "@/game-engine/ui/gameImageUrl";
 import { Arrakis, MarketRail, Deployment } from "./Arrakis";
 import { board } from "../board";
 import { text, type Text } from "../catalog";
+import { isTwistedIntrigue } from "../twistedIntrigues";
 import { cardById } from "../library";
 import type { DuneView, Phase } from "../state";
 import {
@@ -44,6 +45,7 @@ function Hand({ controls, selected, location, pick }: { controls: TableControls;
             data-testid={`dune-card-${id}`}
             draggable={playable && !intrigue && view.legal.some(choice => choice.type === "sendAgent" && choice.card === id)}
               aria-pressed={selected === id}
+              aria-label={isTwistedIntrigue(id) ? (language === "zh" ? "扭曲阴谋 · " : "Twisted Intrigue · ") + card.name[language] : undefined}
               title={card.name[language]}
               onDragStart={event => {event.dataTransfer.setData("text/plain",id);pick(id);}}
               onPointerDown={event => {
@@ -65,8 +67,10 @@ function Hand({ controls, selected, location, pick }: { controls: TableControls;
           >
             <CardArt card={card} language={language} className="aspect-[5/7] h-[clamp(3.25rem,9dvh,6.25rem)] short-table:h-9" />
             <span className="block w-full truncate font-semibold short-table:w-auto">
-              {intrigue && <span className="mr-1 text-primary">{language === "zh" ? "阴谋" : "Intrigue"}</span>}
-              {card.name[language]}
+              {isTwistedIntrigue(id) ? (language === "zh" ? "扭曲阴谋" : "Twisted") : <>
+                {intrigue && <span className="mr-1 text-primary">{language === "zh" ? "阴谋" : "Intrigue"}</span>}
+                {card.name[language]}
+              </>}
             </span>
           </button>
         );

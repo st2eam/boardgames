@@ -71,6 +71,15 @@ function score(choice: Choice, player: PublicPlayer, view: DuneView) {
     case "playIntrigue": {
       if (view.phase === "endgame") return 40;
       const effect = choice.effect ?? card?.[view.phase === "combat" ? "combat" : "agent"];
+      if (choice.losses) {
+        const fighting = (choice.losses.deployed ?? 0) + (choice.losses.deployedCommanders ?? 0);
+        const cost = fighting * (player.strength > opposition ? 3 : 1) +
+          (choice.losses.garrison ?? 0) + (choice.losses.commanders ?? 0) * 2;
+        const faction = factions.find(key => effect?.[key]);
+        return (faction ? influenceValue(player, faction, view) : evaluate(effect, player)) - cost;
+      }
+      if (choice.variant === "trashHand") return cardById(choice.target!).cost ? -1 : 2;
+      if (choice.variant === "deployGarrison") return player.strength <= opposition ? 5 : 1;
       if (view.phase === "combat") return player.strength > opposition + 2 ? -1 : 10 + evaluate(effect, player) -
         (choice.variant === "withdraw" ? 2 * choice.value! : 0);
       return 4 + evaluate(effect, player);

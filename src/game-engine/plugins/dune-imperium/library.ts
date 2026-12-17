@@ -1,10 +1,11 @@
 import { startingDeck, reserveCards, imperiumCards, intrigueCards } from "./cards";
+import { twistedIntrigues } from "./twistedIntrigues";
 import { leaders, reverendMother } from "./leaders";
 import { privateContracts, commanderSkills, contracts, technologies } from "./expansions";
 import { accessNames, text, type Card, type Condition, type Effect, type Text } from "./catalog";
 
 const catalog = new Map([...startingDeck, ...reserveCards, ...imperiumCards, ...intrigueCards,
-  reverendMother, ...privateContracts, ...leaders, ...commanderSkills, ...contracts, ...technologies].map(card => [card.id, card]));
+  ...twistedIntrigues, reverendMother, ...privateContracts, ...leaders, ...commanderSkills, ...contracts, ...technologies].map(card => [card.id, card]));
 
 export function cardById(id: string): Card {
   const entry = catalog.get(id);

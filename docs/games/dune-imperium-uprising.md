@@ -89,14 +89,31 @@ Imperium and 40 Intrigue cards. With all three options enabled they have
 101 and 62 respectively. Physical copies share a card definition. Purchases
 address an exact slot, including the discounted cards set aside by Manipulate.
 
+### Piter De Vries
+
+Drafting Piter shuffles a separate supply of [12 Twisted Intrigues](../../src/game-engine/plugins/dune-imperium/twistedIntrigues.ts).
+At the start of each round he draws one before anyone takes a turn. This
+does not activate Suspensor Suits. The resulting hand counts toward theft.
+A player who steals or receives one of these cards can play it normally.
+Played and exchanged Twisted Intrigues stay out of the public draw pile.
+
+The [Russian reference](https://dune-imperium.ru/piter-de-vriz/) and
+[English faces](https://dunecardshub.com/cards/481/bloodlines-twisted-intrigue-controlled)
+provide the effects. The table reuses the local leader illustration and
+shows bilingual action choices. Nine cards are plots, two are combat cards,
+and Controlled has a separate option in each phase. The host offers exact
+troop payments, including commanders. Only Shrewd restricts losses to the
+conflict. The host keeps the inspected top card and the identity of gifted
+intrigues out of public events.
+
 ### Open checks before replacing the published build
 
 - The public pool currently contains 16 distinct base contracts plus eight
   from Bloodlines. Verify the four additional base tokens against the physical
   distribution. Shaddam's two personal contracts and ten Ix starting contracts
   stay out of the public supply.
-- Y’rkoon lacks the ten Navigation cards and the four-card sequence. Piter
-  lacks the twelve Twisted Intrigues. The draft explains the limits for these seats.
+- Y’rkoon lacks the ten Navigation cards and the four-card sequence.
+  The draft explains the current limits for this seat.
 - Review individual Imperium effects and their combinations with commander
   retreats, deployment windows and simultaneous rewards against reference
   positions. Simulated games check progression and state invariants. They

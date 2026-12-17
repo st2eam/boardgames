@@ -8,11 +8,13 @@ export function startRound(state: DuneState) {
   state.phase = "actions";
   state.currentPlayerId = state.players[state.first].id;
   state.turn = "choose";
+  delete state.turnStarted;
   state.occupants = {};
   state.passes = 0;
   for (const player of state.players) {
     player.agents = player.swordmaster ? 3 : 2;
     player.swords = 0;
+    delete player.commanderSwords;
     player.recruited = player.newCommanders = player.spiceGained = 0;
     player.battleAgent = player.spentPersuasion = 0;
     player.persuasion = 0;
@@ -21,6 +23,10 @@ export function startRound(state: DuneState) {
     player.recruitedCommander = false;
     player.exhausted = [];
     drawCards(state, player, 5);
+    // Round setup is outside the active turn, so Suspensor Suits does not fire.
+    if (player.leader === "187" && state.twistedIntrigueDeck.length) {
+      player.intrigues.push(state.twistedIntrigueDeck.pop()!);
+    }
     if (state.conflict.location && state.control[state.conflict.location] === player.id &&
       player.garrison + player.deployed + player.memories < 12) {
       state.tasks.push({ type: "defend", count: 1, owner: player.id });
@@ -147,6 +153,7 @@ export function advanceTurn(state: DuneState, player: Player) {
   }
   player.recruited = player.newCommanders = player.spiceGained = player.completedThisTurn = player.deployedThisTurn = 0;
   player.protectedTroops = 0;
+  delete player.extraAccess;
   player.honorGuard = player.invitation = player.ignoreThreshold = false;
   player.noDeployment = player.recalledSpy = false;
   if (state.turn === "reveal") {
@@ -160,6 +167,7 @@ export function advanceTurn(state: DuneState, player: Player) {
     player.persuasion = 0;
   }
   state.turn = "choose";
+  delete state.turnStarted;
   delete state.lastLocation;
   player.recruitedCommander = false;
   const next = nextSeat(state, position, other => !other.revealed);
@@ -171,7 +179,9 @@ export function advanceTurn(state: DuneState, player: Player) {
   state.passes = 0;
   for (const other of state.players) {
     if (other.deployedCommanders) {
+      const before = other.swords;
       for (const skill of other.skills) applyEffect(state, other, cardById(skill).combat);
+      other.commanderSwords = other.swords - before;
     }
   }
   state.currentPlayerId = nextSeat(state, state.first - 1, other => !!units(other));

@@ -1,3 +1,5 @@
+import { isTwistedIntrigue, twistedIntrigues } from "./twistedIntrigues";
+import { resolveTwisted } from "./twistedEffects";
 import { discardCard, resolveAbility } from "./abilities";
 import { board, makerSpaces, optionsAt } from "./board";
 import { accessNames, factions, text, type Effect, type Faction } from "./catalog";
@@ -157,7 +159,7 @@ function resolveTask(state: DuneState, player: Player, choice: Choice) {
     case "defend": player.deployed++; break;
     case "exchange":
       removeOne(player.intrigues, id);
-      state.intrigueDiscard.push(id);
+      (isTwistedIntrigue(id) ? state.twistedIntrigueDiscard : state.intrigueDiscard).push(id);
       applyEffect(state, player, { intrigue: 1 });
       break;
     case "mobilize": case "retreat": {
@@ -280,6 +282,9 @@ export function playChoice(state: DuneState, player: Player, choice: Choice, man
     case "chooseLeader": {
       player.leader = choice.card!;
       removeOne(state.leaders, player.leader);
+      if (player.leader === "187") {
+        state.twistedIntrigueDeck = randomSource(state).shuffle(twistedIntrigues.map(card => card.id));
+      }
       if (player.leader === "188") state.spiceBonus.tueksSietch = 0;
       if (player.leader === "197") removeOne(player.deck, "diplomacy");
       if (player.leader === "186") { removeOne(player.deck, "signetRing"); player.water = 0; }
@@ -300,6 +305,13 @@ export function playChoice(state: DuneState, player: Player, choice: Choice, man
       const card = cardById(choice.card!);
       const timing = state.phase === "endgame" ? "endgame" : state.phase === "combat" ? "combat" : "agent";
       removeOne(player.intrigues, card.id);
+      if (isTwistedIntrigue(card.id)) {
+        state.twistedIntrigueDiscard.push(card.id);
+        resolveTwisted(state, player, choice);
+        if (card.id === "twistedWithdrawn") advanceTurn(state, player);
+        if (state.phase === "combat") state.passes = 0;
+        break;
+      }
       if (card.id === "137" || choice.variant === "breach") state.shieldWall = false;
       if (choice.effect) {
         switch (choice.variant) {

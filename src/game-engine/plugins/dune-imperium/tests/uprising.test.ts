@@ -2,11 +2,11 @@ import { describe, it, expect } from "vitest";
 import { finishRound } from "../combat";
 import { activeLocations, locations, posts } from "../board";
 import { createDuneState } from "../setup";
-import { applyDuneAction, duneAction } from "../rules";
+import { act } from "./act";
 import { legalChoices } from "../choices";
 import { current, advanceInfluence } from "../effects";
 import { projectDuneView } from "../projectView";
-import type { Choice, DuneState } from "../state";
+import type { DuneState } from "../state";
 
 function table() {
   const state = createDuneState({ seed: "uprising", playerIds: ["a", "b", "c"], playerNames: {} });
@@ -14,17 +14,6 @@ function table() {
   state.currentPlayerId = "a";
   state.players.forEach(player => player.leader = "180");
   return state;
-}
-function act(state: DuneState, fields: Partial<Choice>, manual = false) {
-  const choices = legalChoices(state);
-  const index = choices.findIndex(entry => Object.entries(fields).every(([key, value]) => entry[key as keyof Choice] === value));
-  expect(index, JSON.stringify(fields)).toBeGreaterThanOrEqual(0);
-  const action = duneAction(state.step, state.currentPlayerId!, choices, index);
-  if (manual) action.payload.manual = true;
-  const result = applyDuneAction(state, action);
-  for (const key of Object.keys(state)) if (!(key in result.state)) Reflect.deleteProperty(state, key);
-  Object.assign(state, result.state);
-  return result.events;
 }
 describe("Uprising reference positions", () => {
   it("links precisely 13 posts to 22 spaces", () => {

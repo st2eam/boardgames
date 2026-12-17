@@ -69,6 +69,7 @@ export interface Choice {
   intelligence?: string;
   slot?: number;
   taskIndex?: number;
+  losses?: Partial<Record<"garrison" | "deployed" | "commanders" | "deployedCommanders", number>>;
   effect?: Effect;
 }
 export type DuneAction = Action<string, { index: number; step: number; manual?: boolean }>;
@@ -121,8 +122,10 @@ export interface Player extends Omit<PublicPlayer, "strength" | "handCount" | "d
   completedThisTurn: number;
   deployedThisTurn: number;
   protectedTroops: number;
+  commanderSwords?: number;
   empowered?: boolean;
   invitation?: boolean;
+  extraAccess?: boolean;
   ignoreThreshold?: boolean;
   honorGuard?: boolean;
 }
@@ -148,6 +151,9 @@ export interface DuneState extends Omit<DuneView, "legal" | "prompt" | "hand" | 
   reserveDeck: string[];
   intrigueDeck: string[];
   intrigueDiscard: string[];
+  twistedIntrigueDeck: string[];
+  twistedIntrigueDiscard: string[];
+  turnStarted?: boolean;
   technologyStacks: string[][];
   contractDeck: string[];
   skillDeck: string[];

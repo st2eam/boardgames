@@ -19,6 +19,15 @@ export function abilityChoices(state: DuneState, player: Player, source: string)
   }
   const access = board[state.lastLocation ?? ""]?.access;
   switch (source) {
+    case "inspectTop": {
+      const id = player.deck.at(-1)!;
+      const face = cardById(id).name;
+      add("放回" + face.zh, "Keep " + face.en, undefined, "keepTop", id);
+      add("弃掉" + face.zh, "Discard " + face.en, undefined, "discardTop", id);
+      if (player.solari) add("付1索拉里摸取" + face.zh, "Draw " + face.en + " for 1 Solari",
+        { solari: -1, draw: 1 }, "drawTop", id);
+      return choices;
+    }
     case "smuggleSpice":
       add("在图克的穴地放1额外香料", "Add 1 bonus spice to Tuek’s Sietch", undefined, "place");
       for (const id of makerSpaces(state)) {
@@ -144,6 +153,7 @@ export function resolveAbility(state: DuneState, player: Player, source: string,
   const { target, card, effect } = choice;
   if (target === "skip") return;
   const spy = (source: string) => state.tasks.unshift({ type: "spy", count: 1, source });
+  if (source === "inspectTop" && target === "discardTop") player.discard.push(player.deck.pop()!);
   if (source === "smuggleSpice") {
     if (target === "place") state.spiceBonus.tueksSietch++;
     else state.spiceBonus[target!]--;

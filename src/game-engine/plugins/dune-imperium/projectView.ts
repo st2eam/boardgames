@@ -29,7 +29,8 @@ export function projectDuneView(state: DuneState, viewer: string | null): DuneVi
     conflict: phase === "leaders" ? { name: { zh: "尚未揭开", en: "Hidden" }, level: 1, symbol: "", rewards: [] } : conflict,
     shieldWall, occupants, control, spiceBonus, commanders, alliances, ranking,
     heldMarket: self?.heldMarket,
-    topCard: self?.technologies.includes("167") ? self.deck.at(-1) : undefined,
+    topCard: self && (self.technologies.includes("167") ||
+      (self.id === state.currentPlayerId && state.tasks[0]?.source === "inspectTop")) ? self.deck.at(-1) : undefined,
     reservedTechnology: self?.reservedTechnology,
     technologySlots: state.technologyStacks.map(stack => stack[0] ?? null),
     firstPlayerId: phase === "leaders" ? "" : state.players[state.first].id, players: state.players.map(publicSeat),

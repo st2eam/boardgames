@@ -1,9 +1,10 @@
 import type { Event, ValidationError, VictoryResult } from "@/game-engine/core";
 import { text, type Text } from "./catalog";
+import { isTwistedIntrigue } from "./twistedIntrigues";
 import { legalChoices } from "./choices";
 import { checkCombatPriority, finishRound, advanceTurn, conflictStandings } from "./combat";
 import { current } from "./effects";
-import { describeEffect } from "./library";
+import { cardById, describeEffect } from "./library";
 import type { Choice, DuneAction, DuneState } from "./state";
 import { finishDraftStep, playChoice } from "./turns";
 
@@ -37,6 +38,7 @@ export function applyDuneAction(state: DuneState, action: DuneAction) {
   const deployment = next.tasks.find(task => task.type === "deploy" && task.location);
   const interrupt = next.tasks[0]?.owner;
   const pending = interrupt ? new Set(next.tasks) : undefined;
+  if (state.phase === "actions" && !interrupt) next.turnStarted = true;
   playChoice(next, player, choice, action.payload.manual);
   if (state.phase === "actions" && choice.type !== "pass" && !interrupt) {
     const deployedAfter = player.deployed + player.deployedCommanders + player.sandworms + Number(!!player.battleAgent);
@@ -79,7 +81,10 @@ export function applyDuneAction(state: DuneState, action: DuneAction) {
   const log = (label: Text, playerId?: string) => events.push({
     type: "dune/public", payload: { label, ...(playerId ? { playerId } : {}) }, actionSeq: next.step,
   });
-  const publicLabel = ["discard","exchange","ability","resolve"].includes(choice.type)
+  // The other card in a gift, discard or trash choice stays private.
+  const publicLabel = choice.type === "playIntrigue" && choice.card && isTwistedIntrigue(choice.card)
+    ? cardById(choice.card).name
+    : ["discard","exchange","ability","resolve"].includes(choice.type)
     ? text("结算了个人选择", "Resolved a personal choice")
     : choice.type === "contract" && choice.target
     ? text("完成了换取阴谋的契约", "Completed the intrigue exchange contract")

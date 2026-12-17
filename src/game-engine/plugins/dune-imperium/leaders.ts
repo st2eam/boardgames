@@ -55,7 +55,7 @@ export const leaders: Card[] = [
   {
     id: "187", name: text("彼得·德伏莱", "Piter De Vries"),
     requires: ["bloodlines"],
-    rules: text("印戒征召的士兵本回合无法部署。专属阴谋牌组尚未接入。", "Signet recruit cannot deploy this turn. Twisted Intrigues unavailable."),
+    rules: text("每轮开始抽1张扭曲阴谋，和普通阴谋一样可被窃取。印戒征召的士兵本回合无法部署。", "Draw a Twisted Intrigue each round. It can be stolen. Your Signet recruit cannot deploy this turn."),
     agent: { troops: 1 },
   },
   {

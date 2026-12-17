@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { PlayHorizontalRail } from "@/game-engine/ui";
+import { isTwistedIntrigue } from "../twistedIntrigues";
 import { board } from "../board";
 import type { Card, Text } from "../catalog";
 import { cardById, describeCard, imageForCard, starterPosition } from "../library";
@@ -33,6 +34,17 @@ export function CardArt({ card, language, className }: {
   const [failedImage, setFailedImage] = useState<string>();
   const source = imageForCard(card);
   const position = starterPosition(card);
+  if (isTwistedIntrigue(card.id)) {
+    return (
+      <span aria-hidden="true" className={`relative block shrink-0 overflow-hidden rounded-md bg-table-rail text-table-cream ${className}`}>
+        <Image fill unoptimized alt="" src={imageForCard(cardById("187"))!}
+          className="scale-[1.7] object-cover object-[62%_center] origin-[50%_30%]" />
+        <span className="absolute inset-x-0 bottom-0 truncate border-t border-accent bg-table-rail px-0.5 py-0.5 text-center font-heading text-xs font-bold">
+          {card.name[language]}
+        </span>
+      </span>
+    );
+  }
   return (
     <span aria-hidden="true" className={`relative block shrink-0 overflow-hidden rounded-md bg-table-rail text-center text-accent-light ${className}`}>
       {!source || failedImage === source ? (
@@ -57,6 +69,8 @@ export function ChoiceButton({ controls, choice, primary = false, preview = fals
   primary?: boolean;
   preview?: boolean;
 }) {
+  const label = choice.label[controls.language];
+  const inTwistedDetails = preview && choice.type === "playIntrigue" && choice.card && isTwistedIntrigue(choice.card);
   const place = preview && choice.type === "sendAgent" && choice.location ? board[choice.location] : null;
   return (
     <button
@@ -67,7 +81,7 @@ export function ChoiceButton({ controls, choice, primary = false, preview = fals
       onClick={() => controls.submit(choice)}
       className={`shelf-button w-full rounded-xl px-3 py-2 leading-snug ${primary ? "shelf-button-primary" : ""} ${place ? "flex-col gap-1" : ""}`}
     >
-      {choice.label[controls.language]}
+      {inTwistedDetails ? label.replace(cardById(choice.card!).name[controls.language] + " · ", "") : label}
       {place && <span className="text-xs font-normal">
         {place.description[controls.language]}
         {place.combat && (controls.language === "zh" ? " · 可参战" : " · Combat")}
@@ -83,7 +97,9 @@ export function ChoiceList({ controls, choices, inspectCards = false, preview = 
   preview?: boolean;
 }) {
   return (
-    <div className="grid gap-2">
+    <div className={preview && choices.length >= 4 && choices.every(choice => choice.card && isTwistedIntrigue(choice.card))
+      ? "grid gap-2 sm:grid-cols-2 sm:[&>div:last-child:nth-child(odd)]:col-span-2"
+      : "grid gap-2"}>
       {choices.map((choice, index) => {
         const card = inspectCards && choice.card && cardById(choice.card);
         const details = controls.language === "zh" ? "详情" : "Details";
@@ -148,10 +164,10 @@ export function CardDetails({ controls, id }: { controls: TableControls; id: str
   const chinese = language === "zh";
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start short-table:flex-row short-table:items-start">
-      {source && (
+      {(source || isTwistedIntrigue(id)) && (
         <div className="w-[min(40%,12rem)] shrink-0 short-table:w-28">
           <CardArt card={card} language={language} className="aspect-[5/7] w-full" />
-          {!starterPosition(card) && (
+          {source && !starterPosition(card) && (
             <p className="mt-1 text-center text-xs text-muted-foreground">
               {chinese ? "英文牌图，效果以本局说明为准" : "Reference art. Use the effects shown here."}
             </p>

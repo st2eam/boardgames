@@ -75,17 +75,41 @@ test("Uprising gates expansions and external opponents before a local match", as
   expect(modelRequests).toBe(0);
 });
 
-async function fixMatchSeed(page: Page) {
-  await page.addInitScript(() => {
+async function fixMatchSeed(page: Page, value = 2) {
+  await page.addInitScript(seed => {
     const fillRandom = crypto.getRandomValues.bind(crypto);
     Object.defineProperty(crypto, "getRandomValues", {
       configurable: true,
       value: (bytes: Uint8Array) => bytes instanceof Uint8Array && bytes.length === 8
-        ? bytes.fill(2)
+        ? bytes.fill(seed)
         : fillRandom(bytes),
     });
-  });
+  }, value);
 }
+
+test("Piter can inspect Devious with the keyboard and choose deployment over trashing", async ({ page }) => {
+  await fixMatchSeed(page, 20);
+  await page.goto("/boardgames/zh/games/dune-imperium-uprising/play/");
+  await page.locator('input[value="bloodlines"]').check();
+  for (let seat = 1; seat < 4; seat++) {
+    await page.getByRole("button", { name: "加 AI", exact: true }).click();
+  }
+  await page.getByRole("button", { name: "开始游戏", exact: true }).click();
+  await page.locator('[data-action="chooseLeader"]').filter({ hasText: "彼得" }).click();
+  const hand = page.getByTestId("dune-hand");
+  const intrigue = hand.getByRole("button", { name: "扭曲阴谋 · 诡计" });
+  await expect(page.locator('[data-action="reveal"]')).toBeVisible({ timeout: 18_000 });
+  await intrigue.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "诡计" });
+  await expect(dialog).toContainText("扭曲阴谋 · 谋略");
+  await expect(dialog.getByRole("button", { name: /销毁匕首/ })).toBeEnabled();
+  await dialog.getByRole("button", { name: /从军营部署/ }).click();
+  await expect(intrigue).toHaveCount(0);
+  await page.getByRole("button", { name: "全派" }).click();
+  await page.locator('[data-action="deploy"]').click();
+  await expect(hand.getByRole("button")).toHaveCount(5);
+  await expect(page.locator('[data-action="reveal"]')).toBeVisible();
+});
 
 test("Esmar adds a usable Sietch beside the conflict on a four-seat board", async ({ page }) => {
   await fixMatchSeed(page);

@@ -180,3 +180,35 @@ test("Uprising syncs host options, restores a private hand and broadcasts an age
     await Promise.all([host.close(), guest.close()]);
   }
 });
+
+test("Uprising keeps Piter's Twisted Intrigue private across a guest reconnect", async ({ browser, baseURL }, testInfo) => {
+  const origin = new URL(baseURL!).origin;
+  const pages = await Promise.all(["host", "piter", "rival"].map(() =>
+    playerPage(browser, origin, testInfo.project.name === "lan")));
+  const [host, piter, rival] = pages;
+  try {
+    await host.goto("/boardgames/en/games/dune-imperium-uprising/play/");
+    const invite = await invitation(host);
+    await piter.goto(invite);
+    await expect(host.getByTestId("lobby-seat")).toHaveCount(2);
+    await rival.goto(invite);
+    await expect(host.getByTestId("lobby-seat")).toHaveCount(3);
+    await host.locator('input[value="bloodlines"]').check();
+    await expect(piter.locator('input[value="bloodlines"]')).toBeChecked();
+    await host.getByRole("button", { name: "Start match" }).click();
+    const leaders = ["Gurney Halleck", "Piter De Vries", "Lady Amber Metulli"];
+    await Promise.all(pages.map((page, index) =>
+      page.locator('[data-action="chooseLeader"]').filter({ hasText: leaders[index] }).click()));
+    const intrigue = (page: Page) => page.getByTestId("dune-hand").locator('[data-testid^="dune-card-twisted"]');
+    await expect(intrigue(piter)).toHaveCount(1);
+    const card = await intrigue(piter).getAttribute("data-testid");
+    await piter.reload();
+    await expect(intrigue(piter)).toHaveAttribute("data-testid", card!, { timeout: 20_000 });
+    for (const page of [host, rival]) {
+      await expect(page.getByTestId("dune-hand")).toBeVisible();
+      await expect(intrigue(page)).toHaveCount(0);
+    }
+  } finally {
+    await Promise.all(pages.map(page => page.close()));
+  }
+});

@@ -1,3 +1,5 @@
+import { isTwistedIntrigue } from "./twistedIntrigues";
+import { twistedOptions } from "./twistedEffects";
 import { intrigueOptions } from "./intrigueOptions";
 import { abilityChoices } from "./abilities";
 import { activeLocations, board, locations, optionsAt, posts } from "./board";
@@ -38,7 +40,8 @@ function agentChoices(state: DuneState, player: Player): Choice[] {
         const trigger = cardById(id).location;
         return trigger && board[trigger]?.access === place.access;
       });
-      if (!(empowered || contractAccess || (player.invitation && place.access === "emperor") || card.access?.includes(place.access) || (card.id === "signetRing" && player.technologies.includes("176") && factions.some(f => f === place.access)) || (spies.length && (card.access?.includes("spy") || player.leader === "185")))) continue;
+      const extraAccess = player.extraAccess && ["spiceTrade", "city", "landsraad"].includes(place.access);
+      if (!(extraAccess || empowered || contractAccess || (player.invitation && place.access === "emperor") || card.access?.includes(place.access) || (card.id === "signetRing" && player.technologies.includes("176") && factions.some(f => f === place.access)) || (spies.length && (card.access?.includes("spy") || player.leader === "185")))) continue;
       for (const [variant] of variants) {
         const suffix = variantNames[variant];
         for (const target of occupants.length ? spies : ["", ...spies]) {
@@ -185,7 +188,7 @@ function optionalActions(state: DuneState, player: Player) {
   const choices: Choice[] = [];
   const timing = state.phase === "endgame" ? "endgame" : state.phase === "combat" ? "combat" : "agent";
   for (const id of new Set(player.intrigues)) {
-    const alternatives = intrigueOptions(state, player, id);
+    const alternatives = isTwistedIntrigue(id) ? twistedOptions(state, player, id) : intrigueOptions(state, player, id);
     if (alternatives) {
       choices.push(...alternatives);
       continue;
@@ -240,7 +243,7 @@ export function legalChoices(state: DuneState): Choice[] {
   const player = current(state);
   if (state.tasks.length) {
     const first = state.tasks[0];
-    if (first.owner || state.phase !== "actions" || first.type === "skill" || first.source === "sortThree" || first.source === "bank") return taskChoices(state, player, first);
+    if (first.owner || state.phase !== "actions" || first.type === "skill" || ["sortThree", "bank", "inspectTop", "twistedDevious"].includes(first.source ?? "")) return taskChoices(state, player, first);
     const pending: Choice[] = [];
     for (const [taskIndex, task] of state.tasks.entries()) {
       if (task.owner) break;

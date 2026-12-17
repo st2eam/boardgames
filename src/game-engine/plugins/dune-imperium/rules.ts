@@ -1,6 +1,7 @@
 import type { Event, ValidationError, VictoryResult } from "@/game-engine/core";
 import { text, type Text } from "./catalog";
 import { isTwistedIntrigue } from "./twistedIntrigues";
+import { checkpoint } from "./undo";
 import { legalChoices } from "./choices";
 import { checkCombatPriority, finishRound, advanceTurn, conflictStandings } from "./combat";
 import { current, refreshDeployment, resolvePendingCommand } from "./effects";
@@ -13,6 +14,10 @@ function matchChoice(state: DuneState, action: DuneAction) {
       action.payload?.step !== state.step || !Number.isSafeInteger(action.payload.index)) return;
   if (action.payload.manual !== undefined && (typeof action.payload.manual !== "boolean" ||
       !["sendAgent", "reveal"].includes(action.type))) return;
+  // Undo is a human command outside the legal choice list used by both opponents.
+  if (action.type === "undo") return action.payload.index === -1 && state.undoSnapshot &&
+      state.undoSnapshot.currentPlayerId === action.playerId && state.undoSnapshot.step + 1 === state.step
+    ? { type: "undo", label: text("撤销上一步", "Undid the previous action") } as Choice : undefined;
   const choice = legalChoices(state)[action.payload.index];
   return choice?.type === action.type ? choice : undefined;
 }
@@ -30,7 +35,16 @@ export interface PublicLog { playerId?: string; label: Text }
 export function applyDuneAction(state: DuneState, action: DuneAction) {
   const choice = matchChoice(state, action);
   if (!choice) throw new Error("Illegal or outdated choice");
-  const next = structuredClone(state);
+  if (choice.type === "undo") {
+    const restored: DuneState = { ...structuredClone(state.undoSnapshot!), step: state.step + 1 };
+    const event: Event<"dune/public", PublicLog> = {
+      type: "dune/public", actionSeq: restored.step, payload: { playerId: action.playerId, label: choice.label },
+    };
+    return { state: restored, events: [event] };
+  }
+  const source = { ...state };
+  delete source.undoSnapshot;
+  const next = structuredClone(source);
   const player = current(next);
   next.step++;
   const deployedBefore = player.deployed + player.deployedCommanders + player.sandworms + Number(!!player.battleAgent);
@@ -110,6 +124,8 @@ export function applyDuneAction(state: DuneState, action: DuneAction) {
     if (next.phase !== "endgame") log(text("第 " + next.round + " 轮", "Round " + next.round));
   }
   if (next.phase === "finished") log(text("赢得对局", "Won the match"), next.ranking[0]);
+  const snapshot = checkpoint(state, next, choice);
+  if (snapshot) next.undoSnapshot = snapshot;
   return { state: next, events };
 }
 

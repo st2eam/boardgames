@@ -1,0 +1,80 @@
+import { describe, expect, it } from "vitest";
+import { optionsAt, board } from "../board";
+import { applyDuneAction, validateDuneAction } from "../rules";
+import { projectDuneView } from "../projectView";
+import { createDuneState } from "../setup";
+import { checkpoint } from "../undo";
+import type { DuneState } from "../state";
+import { act } from "./act";
+
+function table() {
+  const state = createDuneState({ seed:"interaction", playerIds:["a","b","c"], playerNames:{} });
+  state.phase = "actions";
+  state.currentPlayerId = "a";
+  state.players[0].leader = "198";
+  state.tasks = [{type:"deploy", count:2},{type:"spy", count:1}];
+  return state;
+}
+const undo = (state:DuneState) => ({type:"undo", playerId:"a", payload:{index:-1,step:state.step}});
+
+describe("Host checkpoints", () => {
+  it("undoes only the latest decision and does not disclose history to players or computers", () => {
+    const state = table();
+    const initial = structuredClone(state);
+    act(state,{type:"deploy",value:2});
+    const reconnect = JSON.parse(JSON.stringify(state));
+    const view = projectDuneView(reconnect,"a");
+    expect(view.canUndo).toBe(true);
+    expect(view.legal.some(x => x.type === "undo")).toBe(false);
+    expect(view).not.toHaveProperty("undoSnapshot");
+    expect(projectDuneView(state,"b").canUndo).toBe(false);
+    expect(validateDuneAction(state,{...undo(state),playerId:"b"})).not.toBe(true);
+    const restored = applyDuneAction(reconnect,undo(state)).state;
+    expect(restored).toEqual({...initial,step:2});
+    expect(validateDuneAction(restored,undo(state))).not.toBe(true);
+    expect(validateDuneAction(restored,undo(restored))).not.toBe(true);
+    act(state,{type:"spy"});
+    expect(state.undoSnapshot).not.toHaveProperty("undoSnapshot");
+    expect(applyDuneAction(state,undo(state)).state.players[0].deployed).toBe(2);
+  });
+  it.each(["draw","flip","random","pass","peek","reveal","round","other"] as const)("blocks %s", kind => {
+    const state = table();
+    const next = structuredClone(state);
+    if (kind === "draw") next.players[0].deck.pop();
+    if (kind === "flip") next.imperiumDeck.pop();
+    if (kind === "random") next.shuffleCount++;
+    if (kind === "peek") next.tasks.push({type:"ability",source:"inspectTop",count:1});
+    if (kind === "round") next.round++;
+    if (kind === "other") next.currentPlayerId = "b";
+    expect(checkpoint(state,next,{type:kind,label:{en:"",zh:""}})).toBeUndefined();
+  });
+  it("records net rewards, control and round totals before cleaning up the battlefield", () => {
+    const state = table();
+    state.phase = "combat";
+    state.tasks = [];
+    state.conflict = {...state.conflict,location:"arrakeen",rewards:[{water:1,points:1},{spice:2},{solari:1}]};
+    state.players[0].sandworms = 1;
+    state.players[0].symbols = [];
+    act(state,{type:"pass"});
+    expect(state.previousRound).toMatchObject({round:1,controller:"a",standings:[
+      {id:"a",power:3,multiplier:2,rank:0,changes:{points:2,water:2}},
+    ]});
+    expect(state.scoreHistory?.a).toEqual([2]);
+    expect(state.round).toBe(2);
+    expect(state.undoSnapshot).toBeUndefined();
+  });
+  it.each(["imperialBasin","arrakeen","spiceRefinery"])("limits worms at %s without blocking the Kynes replacement", location => {
+    const state = table();
+    const self = state.players[0];
+    self.hooks = true;
+    const available = () => optionsAt(state,self,board.haggaBasin).some(([id])=>id==="worms");
+    expect(available()).toBe(true);
+    state.conflict = { ...state.conflict, location };
+    expect(available()).toBe(false);
+    self.leader = "193";
+    expect(available()).toBe(true);
+    self.leader = "198";
+    state.shieldWall = false;
+    expect(available()).toBe(true);
+  });
+});

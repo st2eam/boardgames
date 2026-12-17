@@ -95,7 +95,7 @@ export function swordmasterPrice(seats: { swordmaster: boolean }[], player?: { l
   return (seats.some(other => other.swordmaster) ? 6 : 8) - (player?.leader === "192" ? 2 : 0) - Number(!!player?.technologies?.includes("168"));
 }
 
-export function optionsAt(state: Pick<DuneView,"conflict" | "shieldWall"> & { players: Pick<Player,"swordmaster">[] }, player: Pick<PublicPlayer,"leader" | "technologies" | "council" | "solari" | "spice" | "water" | "hooks">, place: Location) {
+export function spaceBenefits(state: Pick<DuneView,"conflict" | "shieldWall"> & { players: Pick<Player,"swordmaster">[] }, player: Pick<PublicPlayer,"leader" | "technologies" | "council" | "solari" | "spice" | "water" | "hooks">, place: Location) {
   const effects: Record<string, Effect> = place.id === tueksSietch.id
     ? { spice: place.effect, draw: { draw: 1 } }
     : { normal: place.effect };
@@ -114,5 +114,9 @@ export function optionsAt(state: Pick<DuneView,"conflict" | "shieldWall"> & { pl
       if ((effect.solari ?? 0) < 0) effects[key] = { ...effect, solari: effect.solari! + 1 };
     }
   }
-  return Object.entries(effects).filter(([, effect]) => canPay(player, effect));
+  return Object.entries(effects);
+}
+
+export function optionsAt(...args: Parameters<typeof spaceBenefits>) {
+  return spaceBenefits(...args).filter(([, effect]) => canPay(args[1], effect));
 }

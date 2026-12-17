@@ -7,7 +7,7 @@ import type { Card, Effect, Expansion } from "../catalog";
 import { commanderSkills, contracts, technologies } from "../expansions";
 import { navigationCards } from "../navigationCards";
 import { leaders } from "../leaders";
-import { cardById, describeCard, imageForCard, starterPosition } from "../library";
+import { cardById, describeCard, imageForCard } from "../library";
 
 const illustrated = [...imperiumCards, ...reserveCards, ...intrigueCards, ...leaders, ...contracts, ...technologies];
 const allCards = [...illustrated, ...startingDeck, ...commanderSkills, ...navigationCards];
@@ -24,7 +24,11 @@ interface GalleryEntry {
 
 describe("Dune card data", () => {
   it("uses seven distinct starter faces and makes a ten-card starting deck", () => {
-    const positions = startingDeck.map(starterPosition);
+    const positions = startingDeck.map(imageForCard);
+    for (const path of positions) {
+      expect(path).toMatch(/starter-cards\/.+\.png$/);
+      expect(existsSync(join("public", path!.slice("/boardgames/".length)))).toBe(true);
+    }
     expect(positions).not.toContain(undefined);
     expect(new Set(positions).size).toBe(7);
     expect(startingDeck.reduce((size, card) => size + (card.copies ?? 1), 0)).toBe(10);

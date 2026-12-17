@@ -14,16 +14,13 @@ export function cardById(id: string): Card {
   return entry;
 }
 
-const illustrations = ["convincingArgument", "dagger", "diplomacy", "duneTheDesertPlanet",
-  "reconnaissance", "seekAllies", "signetRing"];
-
-export function starterPosition(card: Card) {
-  const index = illustrations.indexOf(card.id);
-  return index < 0 ? undefined : (index % 3) * 50 + "% " + Math.floor(index / 3) * 50 + "%";
-}
+const starterFiles = new Map(startingDeck.map(card => [
+  card.id, card.id.replace(/[A-Z]/g, letter => "-" + letter.toLowerCase()) + ".png",
+]));
 
 export function imageForCard(card: Card) {
-  if (starterPosition(card)) return "/boardgames/images/game-engine/dune-imperium/starters.webp";
+  const file = starterFiles.get(card.id);
+  if (file) return "/boardgames/images/game-engine/dune-imperium/starter-cards/" + file;
   if (/^\d+$/.test(card.id)) return "/boardgames/images/tier-lists/dune-imperium/" + card.id + ".webp";
 }
 

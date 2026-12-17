@@ -59,6 +59,7 @@ test("Uprising gates expansions and external opponents before a local match", as
   // The random start order can put both computer seats ahead of the host.
   await expect(leader).toBeEnabled({ timeout: 18_000 });
   await leader.click();
+  await page.getByTestId("confirm-choice").click();
   await expect(leader).toBeHidden();
   await expect(table.getByTestId("dune-map")).toBeVisible();
   await expect(table.getByTestId("dune-action-dock")).toBeInViewport();
@@ -96,6 +97,7 @@ test("Y’rkoon can undo a pick and privately inspect the four ordered cards aft
   }
   await page.getByRole("button", { name: "开始游戏", exact: true }).click();
   await page.locator('[data-action="chooseLeader"]').filter({ hasText: "亚孔" }).click();
+  await page.getByTestId("confirm-choice").click();
   const plan = page.getByTestId("navigation-plan");
   const candidates = plan.getByTestId("navigation-candidate");
   await expect(candidates).toHaveCount(5);
@@ -126,6 +128,7 @@ test("Piter can inspect Devious with the keyboard and choose deployment over tra
   }
   await page.getByRole("button", { name: "开始游戏", exact: true }).click();
   await page.locator('[data-action="chooseLeader"]').filter({ hasText: "彼得" }).click();
+  await page.getByTestId("confirm-choice").click();
   const hand = page.getByTestId("dune-hand");
   const intrigue = hand.getByRole("button", { name: "扭曲阴谋 · 诡计" });
   await expect(page.locator('[data-action="reveal"]')).toBeVisible({ timeout: 18_000 });
@@ -150,6 +153,7 @@ test("Esmar adds a usable Sietch beside the conflict on a four-seat board", asyn
   }
   await page.getByRole("button", { name: "开始游戏", exact: true }).click();
   await page.locator('[data-action="chooseLeader"]').filter({ hasText: "埃斯马" }).click();
+  await page.getByTestId("confirm-choice").click();
   const sietch = page.getByTestId("dune-location-tueksSietch");
   await expect(sietch).toHaveAttribute("data-open", "true", { timeout: 18_000 });
   await expect(sietch).toBeInViewport({ ratio: 1 });
@@ -163,7 +167,6 @@ test("Esmar adds a usable Sietch beside the conflict on a four-seat board", asyn
   await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expect(dialog.getByRole("button", { name: /拿1香料/ })).toBeEnabled();
   await dialog.getByRole("button", { name: /摸1牌/ }).click();
-  await expect(dialog).toBeHidden();
   await expect(page.locator(".deployment")).toBeVisible();
 });
 
@@ -218,6 +221,7 @@ test("Uprising falls back for just one failed DeepSeek decision in a mixed game"
   await expect(seats.nth(2).getByRole("radio", { name: "本地算法" })).toBeChecked();
   await page.getByRole("button", { name: "开始游戏" }).click();
   await page.locator('[data-action="chooseLeader"]').first().click();
+  await page.getByTestId("confirm-choice").click();
   await expect.poll(() => requests.length, { timeout: 25_000 }).toBeGreaterThanOrEqual(2);
   expect(requests.slice(0, 2)).toEqual([
     { seat: "ai-1", phase: "leaders" },
@@ -229,4 +233,71 @@ test("Uprising falls back for just one failed DeepSeek decision in a mixed game"
   const log = page.getByRole("dialog", { name: "战报 / 聊天" });
   await expect(log.getByText(/暂用本地决策/)).toHaveCount(1);
   expect(requests.every(({ seat }) => seat === "ai-1")).toBe(true);
+});
+
+test("Uprising keeps the hand private until confirmation and resumes pending purchases", async ({page}) => {
+  await fixMatchSeed(page);
+  await page.goto("/boardgames/zh/games/dune-imperium-uprising/play/");
+  await page.locator('input[value="choam"]').check();
+  for (let seat=1;seat<3;seat++) await page.getByRole("button",{name:"加 AI",exact:true}).click();
+  await page.getByRole("button",{name:"开始游戏",exact:true}).click();
+  await page.locator('[data-action="chooseLeader"]').filter({hasText:"杰西卡"}).first().click();
+  await page.getByTestId("confirm-choice").click();
+  const reveal = page.locator('[data-action="reveal"]');
+  await expect(reveal).toBeVisible({timeout:18_000});
+  await expect(page.getByTestId("shield-wall")).toBeVisible();
+  const faces = page.getByTestId("dune-hand").locator('button img[src*="starter-cards/"]');
+  await expect(faces).toHaveCount(5);
+  await expect.poll(()=>faces.evaluateAll(images=>images.every(image=>(image as HTMLImageElement).naturalWidth>500))).toBe(true);
+  await expect(reveal).toBeEnabled();
+  await reveal.focus();
+  await reveal.press("Enter");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("剩余手牌");
+  await page.keyboard.press("Escape");
+  await expect(reveal).toBeFocused();
+  await expect(faces).toHaveCount(5);
+  await reveal.click();
+  await page.getByTestId("confirm-choice").click();
+  const offer = dialog.locator('[data-action="buyCard"]').first();
+  await expect(offer).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button",{name:"继续结算"}).click();
+  await offer.click();
+  await expect(dialog).toContainText("确认购买");
+  await page.keyboard.press("Escape");
+  await expect(offer).toBeVisible();
+  await offer.click();
+  await page.getByTestId("confirm-choice").click();
+  await expect(page.getByTestId("confirm-choice")).toHaveCount(0);
+});
+
+test("contract selection can be reopened and an exposed replacement prevents undo", async ({page}) => {
+  await fixMatchSeed(page);
+  await page.goto("/boardgames/zh/games/dune-imperium-uprising/play/");
+  await page.locator('input[value="choam"]').check();
+  const add = page.getByRole("button",{name:"加 AI",exact:true});
+  await add.click();
+  await add.click();
+  await page.getByRole("button",{name:"开始游戏",exact:true}).click();
+  await page.locator('[data-action="chooseLeader"]').filter({hasText:"杰西卡"}).first().click();
+  await page.getByTestId("confirm-choice").click();
+  await expect(page.locator('[data-action="reveal"]')).toBeEnabled({timeout:18_000});
+  await page.getByTestId("dune-location-dutifulService").click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("checkbox").check();
+  await dialog.locator('[data-action="sendAgent"]').first().click();
+  const benefit = dialog.locator('[data-action="resolve"]').filter({hasText:"地点"});
+  await benefit.click();
+  const offers = dialog.locator('[data-action="contract"]');
+  await expect(offers.first()).toBeVisible();
+  const undo = dialog.getByRole("button",{name:"撤销上一步"});
+  await undo.click();
+  await expect(benefit).toBeVisible();
+  await expect(offers).toHaveCount(0);
+  await expect(undo).toHaveCount(0);
+  await benefit.click();
+  await offers.first().click();
+  await expect(offers).toHaveCount(0);
+  await expect(page.getByRole("button",{name:"撤销上一步"})).toHaveCount(0);
 });

@@ -57,7 +57,7 @@
 .dune-seats button[data-self=true]{margin-top:auto;order:1}
 .dune-seats button b{color:var(--house);font-size:1.12em}
 .dune-seats .inventory{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.dune-seats .inventory span{background:#ffffff12;padding:3px 0;text-align:center}
+.dune-seats .inventory > span{background:#ffffff12;padding:3px 0;text-align:center}
 .dune-seats .inventory strong{display:block;font-size:1.15em}
 .dune-play .dune-dock{display:flex;align-items:center;gap:10px;background:var(--color-primary-dark);border-color:var(--color-accent-dark);color:var(--color-table-cream);padding-top:5px}
 .dune-dock .shelf-button,.deployment button,.deployment select{color:var(--color-primary-dark);background:var(--color-table-cream);min-width:44px;min-height:44px;padding:5px;border-radius:6px}
@@ -93,7 +93,7 @@
 }
 @media (max-height:500px) and (orientation:landscape) {
   .dune-dock .hand{flex:1;order:0}
-  .arrakis-map:not([data-zoom=true]) :is(.influence,.public-contracts,.shield,.destination>span:nth-child(2)){display:none}
+  .arrakis-map:not([data-zoom=true]) :is(.influence,.public-contracts,.destination>span:nth-child(2)){display:none}
   .arrakis-map:not([data-zoom=true]) .destination{font-size:11px}
 }
 

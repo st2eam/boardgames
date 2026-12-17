@@ -6,7 +6,7 @@ import { PlayHorizontalRail } from "@/game-engine/ui";
 import { isTwistedIntrigue } from "../twistedIntrigues";
 import { board } from "../board";
 import type { Card, Text } from "../catalog";
-import { cardById, describeCard, imageForCard, starterPosition } from "../library";
+import { cardById, describeCard, imageForCard } from "../library";
 import type { Choice, DuneView } from "../state";
 
 export type Inspection =
@@ -25,7 +25,7 @@ export interface TableControls {
   submit: (choice: Choice) => void;
 }
 
-/** Some cards use a single cell from the starter sheet. All card text is also available in the inspector. */
+/** All card text is also available in the inspector. */
 export function CardArt({ card, language, className }: {
   card: Card;
   language: keyof Text;
@@ -33,7 +33,6 @@ export function CardArt({ card, language, className }: {
 }) {
   const [failedImage, setFailedImage] = useState<string>();
   const source = imageForCard(card);
-  const position = starterPosition(card);
   if (isTwistedIntrigue(card.id)) {
     return (
       <span aria-hidden="true" className={`relative block shrink-0 overflow-hidden rounded-md bg-table-rail text-table-cream ${className}`}>
@@ -51,11 +50,6 @@ export function CardArt({ card, language, className }: {
         <span className="absolute inset-0 grid place-items-center overflow-hidden p-1 font-heading text-xs font-bold">
           {card.name[language]}
         </span>
-      ) : position ? (
-        <span
-          className="absolute inset-x-0 top-1/2 aspect-square -translate-y-1/2 bg-no-repeat [background-size:300%_300%]"
-          style={{ backgroundImage: `url("${source}")`, backgroundPosition: position }}
-        />
       ) : (
         <Image fill unoptimized alt="" src={source} className="object-contain" onError={() => setFailedImage(source)} />
       )}
@@ -167,7 +161,7 @@ export function CardDetails({ controls, id }: { controls: TableControls; id: str
       {(source || isTwistedIntrigue(id)) && (
         <div className="w-[min(40%,12rem)] shrink-0 short-table:w-28">
           <CardArt card={card} language={language} className="aspect-[5/7] w-full" />
-          {source && !starterPosition(card) && (
+          {source && /^\d+$/.test(id) && (
             <p className="mt-1 text-center text-xs text-muted-foreground">
               {chinese ? "英文牌图，效果以本局说明为准" : "Reference art. Use the effects shown here."}
             </p>

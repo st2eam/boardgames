@@ -66,7 +66,7 @@ export function ExpansionPicker({
         {zh ? "扩展内容" : "Expansions"}
       </legend>
       <div className="mt-1 grid gap-x-4 sm:grid-cols-2">
-        {options.map(({ id, label, requires }) => {
+        {options.map(({ id, label, requires, description }) => {
           const blocked = requires && !enabled.includes(requires);
           const prerequisite = options.find((item) => item.id === requires);
           return (
@@ -85,6 +85,7 @@ export function ExpansionPicker({
               />
               <span>
                 {label[language]}
+                {enabled.includes(id) && description && <span className="block text-xs font-normal">{description[language]}</span>}
                 {blocked && prerequisite && (
                   <span className="block text-xs">
                     {zh ? "需先启用" : "Requires "}{prerequisite.label[language]}

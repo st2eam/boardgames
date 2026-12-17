@@ -42,7 +42,7 @@ type LobbyStakes = { smallBlind: number; bigBlind: number; startingStack: number
 /** Games opt in to the controls and constraints their lobby needs. */
 interface PluginLobby {
   notice?: LocalizedText;
-  expansions?: readonly { id: string; label: LocalizedText; requires?: string }[];
+  expansions?: readonly { id: string; label: LocalizedText; description?: LocalizedText; requires?: string }[];
   chooseComputerMode?: boolean;
   /** Hide shared-device seats when each player needs a private screen. */
   allowHotseat?: boolean;

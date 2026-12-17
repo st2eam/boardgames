@@ -138,6 +138,7 @@ test("Uprising syncs host options, restores a private hand and broadcasts an age
       await expect(seats(page)).toHaveCount(3);
       await page.locator('[data-action="chooseLeader"]').filter({ hasNotText: "Princess Irulan" })
         .first().click({ timeout: 25_000 });
+      await page.getByTestId("confirm-choice").click();
       await expect(handCards(page)).toHaveCount(5, { timeout: 25_000 });
     }));
 
@@ -199,6 +200,7 @@ test("Uprising keeps Piter's intrigue and Y’rkoon's course private across gues
     const leaders = ["Gurney Halleck", "Piter De Vries", "Steersman"];
     await Promise.all(pages.map(async (page, index) => {
       await page.locator('[data-action="chooseLeader"]').filter({ hasText: leaders[index] }).click();
+      await page.getByTestId("confirm-choice").click();
       if (page !== rival) return;
       const plan = page.getByTestId("navigation-plan");
       const cards = plan.getByTestId("navigation-candidate");

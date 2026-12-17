@@ -50,6 +50,7 @@ export interface PublicPlayer {
   deckCount: number;
   intrigueCount: number;
   navigationPlayed?: string[];
+  lastReveal?: number;
   discard: string[];
 }
 export interface Conflict {
@@ -76,7 +77,22 @@ export interface Choice {
 }
 export type DuneAction = Action<string, { index: number; step: number; manual?: boolean }>;
 export interface NavigationPlan { candidates: string[]; course: string[] }
+export interface RoundResult {
+  round: number;
+  conflict: Conflict;
+  standings: {
+    id: string; power: number; rank: number; multiplier: number; reward?: Effect;
+    changes: Partial<Record<"water" | "spice" | "solari" | "points" | "garrison", number>>;
+  }[];
+  controller?: string;
+}
+
 export interface DuneView {
+  previousRound?: RoundResult;
+  scoreHistory?: Record<string, number[]>;
+  canUndo?: boolean;
+  pendingChoice?: Task["type"];
+  personalContractAvailable?: boolean;
   navigation?: NavigationPlan;
   phase: Phase;
   round: number;
@@ -147,8 +163,10 @@ export type Task = {
   count: number;
   location?: string;
 };
-export interface DuneState extends Omit<DuneView, "legal" | "prompt" | "navigation" | "hand" | "intrigues" | "players" | "technologies" | "firstPlayerId"> {
+export interface DuneState extends Omit<DuneView, "canUndo" | "pendingChoice" | "personalContractAvailable" | "legal" | "prompt" | "navigation" | "hand" | "intrigues" | "players" | "technologies" | "firstPlayerId"> {
   players: Player[];
+  undoSnapshot?: Omit<DuneState, "undoSnapshot">;
+  settlementStart?: RoundResult;
   seed: string;
   shuffleCount: number;
   first: number;

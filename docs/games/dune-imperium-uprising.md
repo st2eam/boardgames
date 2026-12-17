@@ -27,25 +27,35 @@ match. A rematch keeps the seats and options and deals again with a new seed.
 
 ## Play
 
-1. Choose a leader. Select a card image to inspect the effect used at this table.
+1. Inspect a leader, then confirm the choice.
 2. Select a hand card to highlight destinations or start from a location to
    highlight eligible cards. Dragging a card onto a location also previews
-   orders. Press Escape to cancel before submitting. Choosing the order commits
-   the payment and any spy recalls. Committed draws cannot be undone.
+   orders. Press Escape to cancel before submitting. Orders that recall spies show a separate
+   confirmation. Committed draws cannot be undone.
 3. Check **Choose effect order** in the preview or **Actions** before sending
    an agent or revealing. The host charges entry costs and queues the space,
    faction, card and qualifying contract effects. Pick the next effect in the
-   strip. A reveal allows purchases between cards. The default resolves simple
+   decision dialog. A reveal allows purchases between cards. The default resolves simple
    effects automatically. Deploy troops and commanders using the strength
    preview, or keep them in the garrison.
 4. Open **Market** for the row, reserve and available expansion items. Select
    a seat for its resources, influence, possessions and discarded cards.
-   **Combat** shows strength and this round's prizes. **Log** opens the shared
+   **Combat** shows live strength, prizes and the previous settlement. **Log** opens the shared
    battle history and chat. Activate controls with Enter or Space and close an
    inspection with Escape.
 5. Seats with participating units respond to combat in turn. Complete the round
    before checking for ten points or an empty conflict deck. Each player can
    resolve endgame intrigues before final ranking.
+
+Use **View board** to put a pending decision aside, then **Resume** to return.
+A dismissal never counts as passing. Revealing and purchasing each require
+confirmation. The host offers **Undo** only for the latest reversible decision.
+This excludes changes to hidden cards, new information, randomness, priority
+transfers and turn or round transitions. Restoring a checkpoint advances the
+step counter and appends a public undo event. No previous state is projected
+or offered to the computer seats.
+
+See the [interaction checks and missing artwork](dune-imperium-interactions.zh.md).
 
 ## Rules and information boundaries
 
@@ -71,9 +81,8 @@ The [project rules](../../content/games/dune-imperium-uprising/en/rules.md),
 and [card reference](../../content/games/dune-imperium/rankings.json) inform
 the implementation. The [existing English images](../../public/images/tier-lists/dune-imperium/)
 are visual references. The bilingual descriptions in the inspector and legal
-action labels specify the effects used here. The [desert backdrop, districts and
-starter illustrations](../../public/images/game-engine/dune-imperium/) are original
-artwork for the adaptation.
+action labels specify the effects used here. The [seven supplied starter faces](../../public/images/game-engine/dune-imperium/starter-cards/)
+are used for all ten starting cards. The original desert backdrop remains.
 
 The base board uses 22 locations, 13 observation posts and 24 connections.
 Drafting Esmar Tuek adds [Tuek’s Sietch](../../public/images/game-engine/dune-imperium/tueks-sietch.png)

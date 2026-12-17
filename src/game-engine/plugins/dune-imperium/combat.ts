@@ -66,7 +66,15 @@ export function conflictStandings(state: DuneState) {
 
 function resolveConflict(state: DuneState) {
   const { symbol, location } = state.conflict;
-  for (const { player, rank, reward } of conflictStandings(state)) {
+  const results = conflictStandings(state);
+  state.settlementStart = {
+    round: state.round, conflict: state.conflict,
+    standings: results.map(({ player, power, rank, reward }) => ({
+      id: player.id, power, rank, reward, multiplier: player.sandworms ? 2 : 1,
+      changes: { water: player.water, solari: player.solari, spice: player.spice, points: player.points, garrison: player.garrison },
+    })),
+  };
+  for (const { player, rank, reward } of results) {
     if (!reward) continue;
     const before = state.tasks.length;
     applyEffect(state, player, reward);
@@ -88,6 +96,19 @@ function resolveConflict(state: DuneState) {
 
 export function finishRound(state: DuneState) {
   delete state.resolvingRewards;
+  const result = state.settlementStart;
+  if (result) {
+    for (const row of result.standings) {
+      const player = state.players.find(seat => seat.id === row.id)!;
+      for (const key of ["water","solari","spice","points","garrison"] as const)
+        row.changes[key] = player[key] - row.changes[key]!;
+    }
+    if (result.conflict.location) result.controller = state.control[result.conflict.location];
+    state.previousRound = result;
+    delete state.settlementStart;
+  }
+  state.scoreHistory ??= Object.fromEntries(state.players.map(player => [player.id, []]));
+  for (const player of state.players) state.scoreHistory[player.id].push(player.points);
   for (const player of state.players) {
     player.battleAgent = 0;
     advanceTactics(state, player, player.deployed + player.deployedCommanders);

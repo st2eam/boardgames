@@ -7,7 +7,7 @@ import type { DuneAction, DuneConfig, DuneState } from "./state";
 export const dunePlugin: GamePlugin<DuneState, DuneAction, DuneConfig> = {
   id: "dune-imperium",
   name: "Dune: Imperium – Uprising",
-  version: "0.2.4",
+  version: "0.3.0",
   metadata: { minPlayers: 3, maxPlayers: 4, pacing: "turn", tags: ["deck-building", "worker-placement", "conflict"] },
   createGame: createDuneState,
   validateAction: validateDuneAction,

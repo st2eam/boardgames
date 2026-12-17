@@ -1,0 +1,85 @@
+[data-testid="dune-table"] {
+  .dune-resource,.dune-effect,.seat-score,.seat-influence,.dock-values,.benefit {
+    display:inline-flex;align-items:center;justify-content:center;gap:.32em;vertical-align:middle;
+  }
+  .dune-resource {font-variant-numeric:tabular-nums;white-space:nowrap;gap:.16em;line-height:1.1}
+  .dune-resource svg {width:1.36em;height:1.36em;flex:none;filter:drop-shadow(0 1px 1px #0004)}
+  .dune-resource strong {color:inherit;font:inherit;font-weight:750}
+  .dune-effect{flex-wrap:wrap;row-gap:2px}
+  .dune-seats .inventory .dune-resource {background:transparent;justify-content:start;padding-left:3px;font-size:1.08em}
+  .dune-seats .inventory .dune-resource strong {font-size:inherit}
+  .dune-seats .inventory .dune-resource .sr-only{padding:0}
+  .seat-influence {grid-column:1/-1;justify-content:space-between;border-top:1px solid #fff2;padding-top:3px;width:100%}
+  .seat-score {display:flex;justify-content:start;margin-top:3px;color:var(--color-table-cream)}
+  .dock-values{gap:8px;flex-direction:column;font-weight:bold}
+  .destination {text-shadow:0 1px 3px black}
+  .destination .benefit {font-size:clamp(10px,1.16cqw,16px)}
+  .destination[data-protected=true] {box-shadow:inset 0 -4px var(--color-amber-300)}
+  .destination .dune-resource svg {width:1.25em;height:1.25em}
+  .worm-option[data-blocked=true] {text-decoration:line-through;opacity:.55;position:relative}
+  .worm-option[data-blocked=true]:after{content:"";position:absolute;inset:45% 0 auto;height:2px;background:var(--color-red-300);rotate:-30deg}
+  .watch-post[data-recall=true]{box-shadow:0 0 0 3px var(--color-sky-300)}
+  .wall {pointer-events:none}
+  .wall[data-intact=false] {opacity:0}
+  .shield {top:81.5%;line-height:1.2;border-block:1px solid #fff6;background:#0009;padding:2px}
+  .shield[data-active=true]{color:var(--color-amber-200);background:var(--color-primary-dark)}
+  .conflict-arena .dune-resource strong{color:inherit;font-size:1em}
+  .battle-grid{grid-template-columns:1fr}
+  .prizes .dune-effect {justify-content:start}
+  .round-notice {position:absolute;z-index:8;top:30%;left:50%;translate:-50% 0;visibility:hidden;pointer-events:none;
+    text-align:center;background:var(--color-primary-dark);border-block:2px solid var(--color-accent);padding:15px 30px;
+    font-weight:bold;color:var(--color-table-cream);box-shadow:0 8px 22px #0006}
+  &:not([data-fast]) .round-notice {animation:round-notice 2s both}
+  @keyframes round-notice {0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+  .hover-card {position:fixed;pointer-events:none;z-index:12;left:50%;bottom:21dvh;transform:translateX(-50%);width:min(34dvh,18rem);box-shadow:0 10px 30px #0009}
+  .decision {width:min(40rem,calc(100vw - 2rem));background:var(--color-surface);color:var(--color-primary-dark);font-size:.9rem}
+  .decision>header {display:flex;position:sticky;top:0;z-index:2;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--color-table-rail);border-bottom:2px solid var(--color-accent);padding:4px 16px;color:var(--color-table-cream)}
+  .decision>header h2 {font:700 1.14rem var(--font-heading)}
+  .decision>header button{color:inherit;flex-shrink:0}
+  .decision .deployment{border-radius:10px;flex-wrap:wrap;color:var(--color-table-cream);gap:10px;padding:12px}
+  .decision .deployment button {padding-inline:10px}
+  .decision button:disabled{opacity:.5}
+  .decision button:focus-visible {outline:3px solid var(--color-accent);outline-offset:-3px}
+  dialog:modal {overscroll-behavior:contain}
+  dialog::backdrop {overflow:hidden;overscroll-behavior:contain}
+  @media (min-width:1051px) and (min-height:631px) {
+    .dune-dock .hand button > span:first-child {height:clamp(5.7rem,13dvh,10rem)}
+    .dune-dock .hand button{width:clamp(5.4rem,10.8dvh,8rem)}
+    .dune-seats .inventory {row-gap:.25em}
+    .dune-seats button {grid-template-columns:auto minmax(0,1fr);gap:4px}
+    .dune-seats button > span:first-child{width:clamp(46px,4vw,74px)}
+  }
+  @media (max-width:1050px),(max-height:630px) {
+    .seat-influence {display:none}
+    .dune-seats button {min-width:0;flex:1 0 auto}
+    .dune-seats button .seat-score {font-size:11px}
+    .dune-seats button .inventory {display:grid;grid-template-columns:repeat(3,1fr);font-size:10px;gap:1px}
+    .dune-seats .inventory .dune-resource{padding:0}
+    .dock-values {flex-direction:row;font-size:12px}
+    .arrakis-map:not([data-zoom=true]) .shield {display:block;font-size:10px}
+    .arrakis-map:not([data-zoom=true]) .battle-grid{font-size:10px;gap:1px}
+    .arrakis-map:not([data-zoom=true]) .conflict-arena{overflow:auto}
+    .arrakis-map:not([data-zoom=true]) .destination b .dune-resource {display:none}
+  }
+  @media (max-width:680px) and (orientation:portrait) {
+    .dune-seats button .inventory{display:none}
+    .dune-seats button[data-self=true] .inventory{display:grid}
+    .dune-seats button {font-size:11px;gap:2px}
+    .dune-dock .shelf-button{font-size:12px}
+    .dune-dock [role=status] {max-width:22vw}
+  }
+  @media (max-height:500px) and (orientation:landscape) {
+    .arrakis-map:not([data-zoom=true]) .battle-grid {grid-template-columns:1fr 1fr}
+    .dune-seats button .seat-score{display:inline-flex;margin:0 0 0 4px}
+    .dune-seats button .inventory {display:none}
+    .dune-seats button[data-self=true] .inventory {display:flex;gap:4px}
+    .arrakis-map:not([data-zoom=true]) .shield {top:83%}
+    .dune-play .dune-dock{flex-wrap:nowrap}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    &:not([data-fast]) .wall[data-intact=false]{transition:opacity .65s,transform .65s;transform:translateY(10px)}
+    &:not([data-fast]) .decision {animation:dune-decision .18s ease-out}
+    @keyframes dune-decision {from {opacity:.3;translate:0 8px}}
+  }
+}

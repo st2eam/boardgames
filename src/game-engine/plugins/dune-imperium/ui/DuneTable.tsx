@@ -7,12 +7,14 @@ import {
 } from "@/game-engine/ui";
 import { gameImageUrl } from "@/game-engine/ui/gameImageUrl";
 import { CourseActions, PlotCourse } from "./Navigation";
-import { Arrakis, MarketRail, Deployment } from "./Arrakis";
+import { Confirmation, Decision, LastConflict, Orders, ResolutionOrder } from "./ActionDialog";
+import { ResourceIcon } from "./Resources";
+import { Arrakis, MarketRail } from "./Arrakis";
 import { board } from "../board";
 import { text, type Text } from "../catalog";
 import { isTwistedIntrigue } from "../twistedIntrigues";
 import { cardById } from "../library";
-import type { DuneView, Phase } from "../state";
+import type { Choice, DuneView, Phase } from "../state";
 import {
   CardArt, CardDetails, CardRow, ChoiceButton, ChoiceList, LeaderDraft, type Inspection, type TableControls,
 } from "./DuneCards";
@@ -29,6 +31,7 @@ const phases: Record<Phase, Text> = {
 function Hand({ controls, selected, location, pick }: { controls: TableControls; selected?:string; location?:string; pick:(id:string)=>void }) {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const held = useRef(false);
+  const [hovered,setHovered] = useState<string>();
   useEffect(() => () => clearTimeout(timer.current), []);
   const { view, language, inspect } = controls;
   const cards = [...view.hand, ...view.intrigues];
@@ -48,8 +51,11 @@ function Hand({ controls, selected, location, pick }: { controls: TableControls;
               aria-pressed={selected === id}
               aria-label={isTwistedIntrigue(id) ? (language === "zh" ? "扭曲阴谋 · " : "Twisted Intrigue · ") + card.name[language] : undefined}
               title={card.name[language]}
-              onDragStart={event => {event.dataTransfer.setData("text/plain",id);pick(id);}}
+              onPointerEnter={event=>{if(event.pointerType==="mouse") setHovered(id);}}
+              onPointerLeave={()=>setHovered(undefined)}
+              onDragStart={event => {setHovered(undefined);event.dataTransfer.setData("text/plain",id);pick(id);}}
               onPointerDown={event => {
+                setHovered(undefined);
                 held.current = false;
                 if (event.pointerType !== "mouse") timer.current = setTimeout(() => {held.current = true; inspect({kind:"card",id});}, 550);
               }}
@@ -76,15 +82,11 @@ function Hand({ controls, selected, location, pick }: { controls: TableControls;
           </button>
         );
       })}
+      {hovered && cards.includes(hovered) && <span className="hover-card" aria-hidden="true">
+        <CardArt card={cardById(hovered)} language={language} className="aspect-[5/7] w-full"/>
+      </span>}
     </PlayHorizontalRail>
   );
-}
-
-function ResolutionOrder({ controls }: { controls: TableControls }) {
-  return <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2">
-    <input type="checkbox" checked={controls.manual} onChange={event => controls.setManual(event.target.checked)} />
-    {controls.language === "zh" ? "逐项结算" : "Choose effect order"}
-  </label>;
 }
 
 function Actions({ controls }: { controls: TableControls }) {
@@ -123,7 +125,7 @@ function InspectPanel({ controls, panel, back, close }: {
       case "market":
         return { title: chinese ? "公共牌列" : "Market", body: <Market controls={controls} /> };
       case "conflict":
-        return { title: chinese ? "本轮冲突" : "Conflict", body: <ConflictDetails controls={controls} /> };
+        return { title: chinese ? "本轮冲突" : "Conflict", body: <><ConflictDetails controls={controls} /><LastConflict controls={controls}/></> };
       case "actions":
         return { title: chinese ? "可用行动" : "Available actions", body: <Actions controls={controls} /> };
     }
@@ -146,18 +148,29 @@ function InspectPanel({ controls, panel, back, close }: {
 function FinalStandings({ controls }: { controls: TableControls }) {
   const { view, name, language } = controls;
   return (
-    <section className="mx-auto mt-[5dvh] max-w-lg rounded-xl bg-surface p-5">
+    <section className="mx-auto mt-[5dvh] max-w-xl rounded-xl bg-surface p-5 text-primary-dark">
       <h2 className="mb-3 font-heading text-2xl font-bold">{language === "zh" ? "最终排名" : "Final standings"}</h2>
       <ol className="list-decimal divide-y divide-border pl-5">
-        {view.ranking.map(id => (
+        {view.ranking.map(id => {
+          const seat = view.players.find(player=>player.id===id)!;
+          const history = view.scoreHistory?.[id] ?? [];
+          return (
           <li key={id} className="py-3 first:font-bold">
             <div className="flex items-center justify-between gap-3">
               <span className="wrap-anywhere">{name(id)}</span>
               <span className="shrink-0">{view.players.find(player => player.id === id)?.points} {language === "zh" ? "胜利点" : "VP"}</span>
             </div>
+            <p className="text-xs">{language==="zh"?"各轮累计":"Round totals"}　{history.join(" → ")} → {seat.points}</p>
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              {(["spice","solari","water","garrison"] as const).map(kind=>
+                <ResourceIcon key={kind} kind={kind} value={seat[kind]} language={language}/>)}
+              <span>{language==="zh"?"末轮揭示步骤":"Last reveal step"} {seat.lastReveal}</span>
+            </div>
           </li>
-        ))}
+        );})}
       </ol>
+      <p className="mb-4 text-sm">{language==="zh"?"同分依次比较香料、索拉里、水、驻军，仍相同则较晚揭示者领先。":"Ties compare spice, Solari, water, garrison, then later reveal."}</p>
+      <LastConflict controls={controls}/>
     </section>
   );
 }
@@ -170,6 +183,9 @@ function DuneSession({
   const language = chinese ? "zh" : "en";
   const [logOpen, setLogOpen] = useState(false);
   const [draft, setDraft] = useState<{step:number; card?:string; location?:string}>();
+  const [preview,setPreview] = useState<{step:number;index:number}>();
+  const [minimized,setMinimized] = useState<number>();
+  const confirmation = preview?.step===view.step ? view.legal[preview.index] : undefined;
   const [manual, setManual] = useState(false);
   const [fast, setFast] = useState(false);
   const selected = draft?.step === view.step ? draft : undefined;
@@ -188,16 +204,27 @@ function DuneSession({
   const drafting = plotting || view.legal.some(choice => choice.type === "chooseLeader");
   const myTurn = view.currentPlayerId === myId && !finished;
   const close = () => setPanels([]);
+  const decide = myTurn && !drafting && (view.pendingChoice || view.phase==="combat" || view.phase==="endgame" || player?.revealed);
+  const clear = () => { close(); cancel(); setPreview(undefined); };
+  const commit = (choice:Choice) => {
+    const index = view.legal.indexOf(choice);
+    if (index < 0 || disabled || !myTurn) return;
+    clear();
+    const ordered = manual && ["sendAgent", "reveal"].includes(choice.type);
+    onAction({ playerId: myId, type: choice.type, payload: { index, step: view.step, ...(ordered ? { manual: true } : {}) } });
+  };
+  const undo = myTurn && view.canUndo && <button type="button" className="shelf-button" disabled={disabled}
+    onClick={()=>{clear();onAction({playerId:myId,type:"undo",payload:{step:view.step,index:-1}});}}>
+    {chinese?"撤销上一步":"Undo"}
+  </button>;
   const controls: TableControls = {
     view, language, myId, name, manual, setManual, disabled: !!disabled || !myTurn,
     inspect: next => setPanels(current => [...current, next]),
     submit(choice) {
-      const index = view.legal.indexOf(choice);
-      if (index < 0 || disabled || !myTurn) return;
-      close();
-      cancel();
-      const ordered = manual && ["sendAgent", "reveal"].includes(choice.type);
-      onAction({ playerId: myId, type: choice.type, payload: { index, step: view.step, ...(ordered ? { manual: true } : {}) } });
+      if (["chooseLeader","reveal","buyCard"].includes(choice.type) || (choice.type==="sendAgent" && choice.target)) {
+        close();
+        setPreview({step:view.step,index:view.legal.indexOf(choice)});
+      } else commit(choice);
     },
   };
   const status = thinkingId
@@ -208,12 +235,11 @@ function DuneSession({
   const otherChoices = view.legal.filter(choice => choice.type !== "sendAgent" && choice.type !== "chooseLeader");
   const primary = otherChoices.find(option => ["pass","reveal"].includes(option.type));
   const orders = view.legal.filter(option => option.type === "sendAgent" && option.location === selected?.location && (!selected?.card || option.card === selected.card));
-  const extra = otherChoices.filter(option => option !== primary && option.type !== "deploy" && (option.type !== "buyCard" || option.slot! >= view.market.length + view.reserve.length) &&
-    !(option.type === "skip" && otherChoices.some(move => move.type === "deploy" && move.taskIndex === option.taskIndex)));
-  const openActions = () => controls.inspect({ kind: "actions" });
+  const openActions = () => decide ? setMinimized(undefined) : controls.inspect({ kind: "actions" });
+  const overlay = !panel && !logOpen;
   const toolbarButton = "min-h-11 min-w-11 shrink-0 cursor-pointer rounded-lg px-1 font-bold text-white hover:bg-white/15";
   return (
-    <div data-testid="dune-table" data-fast={fast || undefined} onKeyDown={event => {if (event.key === "Escape") cancel();}} className={`min-h-0 text-primary-dark [&_button:focus-visible]:outline-2 [&_button:focus-visible]:-outline-offset-2 [&_button:focus-visible]:outline-accent ${expanded
+    <div data-testid="dune-table" data-fast={fast || undefined} onKeyDown={event => {if (event.key === "Escape" && !event.currentTarget.querySelector("dialog[open]")) cancel();}} className={`min-h-0 text-primary-dark [&_button:focus-visible]:outline-2 [&_button:focus-visible]:-outline-offset-2 [&_button:focus-visible]:outline-accent ${expanded
       ? "fixed inset-0 z-50 bg-surface pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]"
       : "h-full"}`}>
       <PlayTableShell className="dune-play rounded-none!"
@@ -241,6 +267,11 @@ function DuneSession({
       >
         <div className="field" style={{ backgroundImage: 'url("' + gameImageUrl("dune-imperium","desert.webp") + '")' }} data-testid="dune-board">
           <Seats controls={controls} />
+          {view.phase==="actions" && <div role="status" className="round-notice" key={view.round}>
+            {chinese?"第 "+view.round+" 轮":"Round "+view.round} · {view.conflict.name[language]}<br/>
+            {chinese?"首玩家":"First player"} · {name(view.firstPlayerId)}
+            {view.previousRound && <span className="block">{chinese?"上轮结算可在「冲突」查看":"Open Combat for last round’s prizes"}</span>}
+          </div>}
           {finished || drafting ? <PlayScrollableRegion>
             {finished ? <FinalStandings controls={controls}/> : plotting ? <PlotCourse controls={controls}/> : <LeaderDraft controls={controls}/>}
           </PlayScrollableRegion> : <>
@@ -252,25 +283,17 @@ function DuneSession({
             <MarketRail controls={controls}/>
           </>}
         </div>
-        {selected && <div className="dune-choices" data-testid="dune-inspection">
+        {selected && !selected.location && <div className="dune-choices">
           <button className="shelf-button" onClick={cancel}>{chinese ? "取消" : "Cancel"}</button>
-          <ResolutionOrder controls={controls}/>
           {selected.card && <button className="shelf-button" onClick={() => controls.inspect({kind:"card",id:selected.card!})}>{cardById(selected.card).name[language]}</button>}
-          {!selected.location && (chinese ? "选择高亮地点" : "Choose a highlighted space")}
-          {selected.location === "tueksSietch" &&
-            <button type="button" className="shelf-button" onClick={() => controls.inspect({kind:"location",id:"tueksSietch"})}>
-              {chinese ? "查看版图" : "View tile"}
-            </button>}
-          {selected.location && <span>{board[selected.location].description[language]}</span>}
-          {orders.map((choice,index) => <ChoiceButton key={index} choice={choice} controls={controls} primary/>)}
-        </div>}
-        {!selected && otherChoices.some(option => option.type === "deploy") && <Deployment key={view.step} controls={controls}/>}
-        {!plotting && !selected && extra.length > 0 && <div className="dune-choices">
-          {extra.map((choice,index) => <ChoiceButton key={index} choice={choice} controls={controls}/>)}
+          {chinese ? "选择高亮地点" : "Choose a highlighted space"}
         </div>}
         <PlayActionDock data-testid="dune-action-dock" className="dune-dock">
           {player && !finished && view.phase !== "leaders" && <>
-            <span className="shrink-0 text-xs font-bold">{chinese ? "说服力 " : "Persuasion "}{player.persuasion}　⚔ {player.strength}</span>
+            <span className="dock-values">
+              <ResourceIcon kind="persuasion" value={player.persuasion} language={language}/>
+              <ResourceIcon kind="strength" value={player.strength} language={language}/>
+            </span>
             <Hand controls={controls} selected={selected?.card} location={selected?.location} pick={card => {
               if (selected?.card === card) cancel();
               else setDraft({step:view.step,card,location:selected?.location});
@@ -278,14 +301,21 @@ function DuneSession({
           </>}
           {plotting ? <CourseActions controls={controls} /> : <p role="status" className="line-clamp-2 min-w-0 max-w-48 flex-1 wrap-anywhere text-xs font-bold">{status}</p>}
           {finished ? <MatchResultBar locale={locale} onRematch={onRematch} /> : myTurn && !drafting && <>
-            <button type="button" disabled={controls.disabled} className="shelf-button" onClick={openActions}>{chinese ? "行动" : "Actions"}</button>
-            {primary && !selected && <div><ChoiceButton controls={controls} choice={primary} primary /></div>}
+            {undo}
+            <button type="button" disabled={controls.disabled} className="shelf-button" onClick={openActions}>
+              {decide ? (chinese?"继续结算":"Resume") : (chinese?"行动":"Actions")}
+            </button>
+            {primary && !selected && !decide && <div><ChoiceButton controls={controls} choice={primary} primary /></div>}
           </>}
         </PlayActionDock>
       </PlayTableShell>
       <PlaySideSheet locale={locale} open={logOpen} onClose={() => setLogOpen(false)} title={chinese ? "战报 / 聊天" : "Log / Chat"}>
         <PlayLogChatPanel locale={locale} playLog={playLog} chat={chat} onChat={onChat} nameOf={nameOf} />
       </PlaySideSheet>
+      {overlay && (confirmation ?
+        <Confirmation controls={controls} choice={confirmation} confirm={()=>commit(confirmation)} close={()=>setPreview(undefined)}/> :
+        selected?.location ? <Orders controls={controls} location={selected.location} choices={orders} close={cancel}/> :
+        decide && minimized!==view.step ? <Decision key={view.step} controls={controls} close={()=>setMinimized(view.step)} undo={undo}/> : null)}
       {panel && (
         <InspectPanel
           key={panels.length} controls={controls} panel={panel} close={close}

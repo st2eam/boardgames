@@ -6,32 +6,19 @@ import { gameImageUrl } from "@/game-engine/ui/gameImageUrl";
 import { useScrollActiveSeatIntoView } from "@/game-engine/ui";
 import { board, optionsAt, swordmasterPrice } from "../board";
 import { accessNames, factions, text, type Text } from "../catalog";
-import { cardById, describeEffect } from "../library";
+import { cardById } from "../library";
 import type { PublicPlayer } from "../state";
+import { EffectIcons, ResourceIcon } from "./Resources";
 import { NavigationHistory } from "./Navigation";
 import { CardArt, CardRow, ChoiceList, type TableControls } from "./DuneCards";
 
-const resourceLabels = {
-  spice: ["香料", "Spice"],
-  water: ["水", "Water"],
-  solari: ["索拉里", "Solari"],
-  agents: ["特工", "Agents"],
-  garrison: ["驻军", "Garrison"],
-  persuasion: ["说服力", "Persuasion"],
-};
-
-export function Supplies({ player, language }: { player: PublicPlayer; language: keyof Text }) {
-  const keys = Object.keys(resourceLabels) as (keyof typeof resourceLabels)[];
-  return (
-    <dl className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold tabular-nums">
-      {keys.map(key => (
-        <div key={key} className="flex items-baseline gap-1">
-          <dt className="text-primary">{resourceLabels[key][language === "zh" ? 0 : 1]}</dt>
-          <dd className="font-heading text-base font-bold">{player[key]}</dd>
-        </div>
-      ))}
-    </dl>
-  );
+const resourceLabels = ["spice","solari","water","agents","garrison","persuasion","points","strength","swords","commanders"] as const;
+export function Supplies({player,language}:{player:PublicPlayer;language:keyof Text}) {
+  return <div className="flex flex-wrap items-center gap-3 font-bold">
+    {resourceLabels.map(kind => <ResourceIcon key={kind} kind={kind} language={language} value={player[kind]}/>)}
+    <ResourceIcon kind="sandworm" language={language} value={player.sandworms}/>
+    <ResourceIcon kind="spy" language={language} value={player.spies.length}/>
+  </div>;
 }
 
 export function Seats({ controls }: { controls: TableControls }) {
@@ -48,12 +35,19 @@ export function Seats({ controls }: { controls: TableControls }) {
           {player.leader && <CardArt card={cardById(player.leader)} language={language} className="aspect-[3/2] w-12"/>}
           <span className="truncate">
             {myId === player.id && (chinese ? "你 · " : "You · ")}{name(player.id)}
-            <b className="block">{player.points} {chinese ? "分" : "VP"}　⚔ {player.strength} {player.id === view.firstPlayerId && "⚑"}</b>
+            <span className="seat-score">
+              <ResourceIcon kind="points" value={player.points} language={language}/>
+              <ResourceIcon kind="strength" value={player.strength} language={language}/>
+              {player.id === view.firstPlayerId && <span title={chinese ? "首玩家":"First player"}>⚑</span>}
+            </span>
           </span>
           <span className="inventory">
-            {([["香料","Spice",player.spice],["金","Solari",player.solari],["水","Water",player.water],
-              ["特工","Agents",player.agents],["驻军","Army",player.garrison+player.commanders],["阴谋","Plots",player.intrigueCount]] as const)
-              .map(([zh,en,n]) => <span key={en}>{chinese ? zh : en}<strong key={n}>{n}</strong></span>)}
+            {(["spice","solari","water","agents","garrison"] as const).map(kind =>
+              <ResourceIcon key={kind} kind={kind} language={language} value={player[kind]}/>)}
+            <ResourceIcon kind="intrigue" language={language} value={player.intrigueCount}/>
+          </span>
+          <span className="seat-influence">
+            {factions.map(kind => <ResourceIcon key={kind} kind={kind} language={language} value={player.influence[kind]}/>)}
           </span>
         </button>
       ))}
@@ -131,14 +125,16 @@ export function ConflictDetails({ controls }: { controls: TableControls }) {
         {conflict.name[language]} {conflict.symbol} · {chinese ? "等级 " : "Level "}{conflict.level}
       </h3>
       <ol className="list-decimal space-y-1 pl-6">
-        {conflict.rewards.map((reward, index) => <li key={index}>{describeEffect(reward, language)}</li>)}
+        {conflict.rewards.map((reward, index) => <li key={index}><EffectIcons effect={reward} language={language}/></li>)}
       </ol>
       <p className="text-xs leading-relaxed">
         {players.length === 3 && (chinese ? "三人局仅在并列第二时发放第三档奖励。" : "In a three-seat game, only a tie for second pays the third prize. ")}
         {chinese ? "沙虫让本次奖励翻倍，多条沙虫只翻倍一次。" : "One or more sandworms double your prize once."}
       </p>
       {conflict.location && <p>{chinese ? "控制 " : "Control "}{board[conflict.location]?.name[language]}</p>}
-      <p>{view.shieldWall ? (chinese ? "屏障墙完好" : "Shield Wall intact") : (chinese ? "屏障墙已破坏" : "Shield Wall breached")}</p>
+      {view.firstPlayerId && <p>{chinese?"首玩家":"First player"} · {name(view.firstPlayerId)}</p>}
+      <p>{view.shieldWall ? (chinese ? "盾墙完好" : "Shield Wall intact") : (chinese ? "盾墙已破坏" : "Shield Wall breached")}</p>
+      {view.shieldWall && conflict.location && <p className="font-semibold">{chinese?"本次冲突受盾墙保护，摧毁盾墙后才可召唤沙虫。":"Breach the Shield Wall before summoning worms in this conflict."}</p>}
       <table className="w-full table-fixed text-center text-xs tabular-nums">
         <caption className="py-2 text-left text-sm font-bold">{chinese ? "战场" : "Conflict forces"}</caption>
         <thead>
@@ -149,7 +145,7 @@ export function ConflictDetails({ controls }: { controls: TableControls }) {
         <tbody>
           {players.map(player => (
             <tr key={player.id} className="border-t border-border">
-              <th className="wrap-anywhere py-2" scope="row">{name(player.id)}</th>
+              <th className="wrap-anywhere py-2" scope="row">{player.strength>0 && "#"+(1+players.findIndex(seat=>seat.strength===player.strength))+" "}{name(player.id)}</th>
               <td>{player.deployed}</td><td>{player.deployedCommanders}</td><td>{player.sandworms}</td>
               <td>{player.swords}</td><td className="font-bold">{player.strength}</td>
             </tr>
@@ -173,6 +169,21 @@ export function Market({ controls }: { controls: TableControls }) {
       <CardRow controls={controls} title={chinese ? "技能" : "Skills"} cards={view.skills} wide />
     </div>
   );
+}
+
+export function WormNotice({controls}:{controls:TableControls}) {
+  const {view,myId,language} = controls;
+  const player = view.players.find(seat=>seat.id===myId);
+  const zh = language === "zh";
+  const location = view.conflict.location;
+  return <p className="rounded-lg border border-border bg-white p-2 text-sm text-primary-dark">
+    <ResourceIcon kind="sandworm" language={language}/> {player?.leader === "193"
+      ? (zh ? "凯恩斯改为每条沙虫精简 1 牌并获得 1 香料、1 阴谋。":"Kynes replaces each worm with a trash, spice and intrigue.")
+      : view.shieldWall && location
+        ? (zh ? "盾墙保护" + board[location].name.zh + "，本场冲突无法召唤沙虫。" : "The Shield Wall protects " + board[location].name.en + ". No worms in this conflict.")
+        : (zh ? "每条沙虫提供 3 战力，冲突奖励翻倍一次。":"Each worm adds 3 strength. Double your prize once.")}
+    {!player?.hooks && (zh ? " 在这里召唤需要制造者钩。":" Maker hooks required here.")}
+  </p>;
 }
 
 export function LocationDetails({ id, controls }: { id: string; controls: TableControls }) {
@@ -213,6 +224,7 @@ export function LocationDetails({ id, controls }: { id: string; controls: TableC
           "Esmar Tuek gains 1 Solari for visiting or 1 intrigue when another player visits."}</p>
       </>}
       <p>{place.description[language]}</p>
+      {place.worms && <WormNotice controls={controls}/>}
       {id === "swordmaster" && self && !self.swordmaster && (
         <p>{chinese ? "当前费用 " : "Your cost "}{swordmasterPrice(view.players, self)} {chinese ? "索拉里" : "Solari"}</p>
       )}

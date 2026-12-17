@@ -41,6 +41,7 @@ type LobbyStakes = { smallBlind: number; bigBlind: number; startingStack: number
 
 /** Games opt in to the controls and constraints their lobby needs. */
 interface PluginLobby {
+  banner?: { title: LocalizedText; image: string };
   notice?: LocalizedText;
   expansions?: readonly { id: string; label: LocalizedText; description?: LocalizedText; requires?: string }[];
   chooseComputerMode?: boolean;

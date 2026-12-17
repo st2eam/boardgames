@@ -35,6 +35,7 @@ export function Seats({ controls }: { controls: TableControls }) {
           {player.leader && <CardArt card={cardById(player.leader)} language={language} className="aspect-[3/2] w-12"/>}
           <span className="truncate">
             {myId === player.id && (chinese ? "你 · " : "You · ")}{name(player.id)}
+            {player.leader && <span className="seat-leader truncate">{cardById(player.leader).name[language]}</span>}
             <span className="seat-score">
               <ResourceIcon kind="points" value={player.points} language={language}/>
               <ResourceIcon kind="strength" value={player.strength} language={language}/>

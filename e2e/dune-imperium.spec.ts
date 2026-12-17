@@ -304,6 +304,11 @@ test("contract selection can be reopened and an exposed replacement prevents und
   await expect(undo).toHaveCount(0);
   await benefit.click();
   await offers.first().click();
+  await expect(dialog).toHaveAccessibleName("确认接受契约");
+  await page.keyboard.press("Escape");
+  await expect(offers.first()).toBeVisible();
+  await offers.first().click();
+  await page.getByTestId("confirm-choice").click();
   await expect(offers).toHaveCount(0);
   await expect(page.getByRole("button",{name:"撤销上一步"})).toHaveCount(0);
 });

@@ -6,7 +6,7 @@ import type { Choice } from "../state";
 import { board, optionsAt } from "../board";
 import { cardById, describeCard } from "../library";
 import { Deployment } from "./Arrakis";
-import { CardArt, CardRow, ChoiceButton, ChoiceList, type TableControls } from "./DuneCards";
+import { CardArt, CardRow, ChoiceButton, ChoiceList, ContractTerms, type TableControls } from "./DuneCards";
 import { ConflictDetails, WormNotice } from "./DuneBoard";
 import { EffectIcons, ResourceIcon } from "./Resources";
 
@@ -50,12 +50,26 @@ export function Confirmation({controls,choice,confirm,close}:{
         disabled={controls.disabled} onClick={confirm}>{zh?"确认召回并派遣":"Recall and send agent"}</button>
     </Window>;
   }
+  if (choice.type==="contract" && card) {
+    return <Window title={zh?"确认接受契约":"Confirm contract"} close={close} closeLabel={zh?"返回":"Back"}>
+      <CardArt card={card} language={language} className="mx-auto aspect-[3/2] w-full max-w-72"/>
+      <h3 className="text-xl font-bold">{card.name[language]}</h3>
+      <ContractTerms card={card} language={language}/>
+      <button type="button" className="shelf-button shelf-button-primary w-full" disabled={controls.disabled}
+        data-testid="confirm-choice" onClick={confirm}>{choice.label[language]}</button>
+    </Window>;
+  }
   const title = leader ? (zh?"确认领袖":"Confirm leader") : card ? (zh?"确认购买":"Confirm purchase") : (zh?"揭示手牌":"Reveal hand");
   return <Window title={title} close={close} closeLabel={zh?"取消":"Cancel"}>
     {card ? <>
       <CardArt card={card} language={language} className={leader?"mx-auto aspect-[3/2] w-full max-w-96":"mx-auto aspect-[5/7] w-40"}/>
       <h3 className="text-xl font-bold">{card.name[language]}</h3>
       <p>{describeCard(card,language)}</p>
+      {leader && card.id==="200" && <details>
+        <summary className="cursor-pointer py-2">{zh?"查看背面 · 圣母杰西卡":"Reverse · Reverend Mother Jessica"}</summary>
+        <CardArt card={cardById("201")} language={language} className="mx-auto aspect-[3/2] w-full max-w-96"/>
+        <p>{describeCard(cardById("201"),language)}</p>
+      </details>}
       {!leader && <p>{zh?"可用说服力":"Available persuasion"}　<ResourceIcon kind="persuasion" language={language} value={seat.persuasion}/>
         {" → "}<ResourceIcon kind="persuasion" language={language} value={seat.persuasion-choice.value!}/></p>}
     </> : <>
@@ -132,7 +146,7 @@ export function Decision({controls,close,undo}:{controls:TableControls;close:()=
         return <div key={index} className="flex flex-col gap-2 rounded-lg border border-border bg-white p-3">
           <CardArt card={face} language={language} className="mx-auto aspect-[8/5] w-40"/>
           <span>{face.name[language]}</span>
-          {face.acquire && <EffectIcons effect={face.acquire} language={language}/>}
+          <ContractTerms card={face} language={language}/>
           <ChoiceButton controls={controls} choice={choice} primary/>
         </div>;
       })}

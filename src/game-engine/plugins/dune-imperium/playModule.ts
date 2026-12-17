@@ -12,6 +12,7 @@ export const dunePlayModule: PluginPlayModule = {
   Table: DuneTable,
   computerPacing: { decisionMilliseconds: 460, betweenMilliseconds: 100 },
   lobby: {
+    banner: { title: text("沙丘：帝国：起义", "Dune · Imperium Uprising"), image: "desert.webp" },
     allowHotseat: false,
     chooseComputerMode: true,
     notice: text(

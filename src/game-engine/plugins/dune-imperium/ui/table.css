@@ -1,0 +1,181 @@
+/* Shared surface tokens stay local to Uprising. */
+[data-game-lobby="dune-imperium"], [data-testid="dune-table"] {
+  --night: #10171d;
+  --slate: #1c2931;
+  --sand: #efc585;
+  --ivory: #fff2dc;
+  --ready: #89edd9;
+  --rim: #806747;
+  --lift: 0 8px 24px #0006;
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--color-accent-dark);
+}
+[data-game-lobby="dune-imperium"] [data-testid="play-lobby"] {
+  background: var(--night);
+  border: 1px solid var(--rim);
+  border-radius: 8px;
+  .lobby-banner {
+    display: flex; align-items: end; min-height: clamp(108px,23dvh,260px);
+    background-size: cover; background-position: center 40%; border-radius: 4px;
+  }
+  .lobby-banner strong {
+    width: 100%; padding: 36px 24px 18px; background: linear-gradient(transparent,#10171df2);
+    font: 700 clamp(20px,2vw,36px) var(--font-heading); color: var(--ivory); letter-spacing: .12em;
+  }
+  @media (max-width: 1023px), (max-height: 630px) { .lobby-banner { display: none } }
+  @media (min-width: 1051px) and (min-height: 800px) {
+    & > div:first-of-type { gap: 24px; padding: 24px }
+    & section { padding: 18px }
+    & fieldset label { min-height: 58px; padding: 10px }
+    & [data-testid="lobby-seat"] { padding: 14px }
+  }
+  & > header { background: var(--slate); color: var(--sand); border-bottom: 1px solid var(--rim); letter-spacing: .1em }
+  & section, & [data-testid="lobby-seat"] { border-radius: 6px }
+  & fieldset label:has(input:checked) { background: #fae6c3; border-color: var(--rim) }
+  & [data-testid="lobby-actions"] { background: var(--color-table-cream) }
+  & button[aria-busy=true] { cursor: progress }
+  & button:not([aria-disabled=true]):enabled:active { translate: 0 1px }
+}
+[data-testid="dune-table"] {
+  background: radial-gradient(ellipse, #493825, var(--night) 77%);
+  .dune-play, .dune-play > div:first-child, .dune-play .dune-dock {
+    background: var(--night); color: var(--ivory); border-color: var(--rim);
+  }
+  .dune-play button:focus-visible { outline-color: var(--ready)!important }
+  button:enabled:active { filter: brightness(.82) }
+  button:disabled { cursor: not-allowed }
+  .table-emblem, .seat-leader, .battle-rank, .battle-name, .watch-post > .dune-resource,
+  .public-contracts button > span:first-child { display: none }
+  .dune-seats button { background: #10171df2; border-radius: 4px }
+  .dune-seats button:hover, .dune-seats button[aria-current=step] { background: var(--slate) }
+  .arrakis-map .destination[data-open=true] { outline-color: var(--ready) }
+  .arrakis-map .destination:is(:hover,:focus-visible) { outline: 2px solid white; filter: brightness(1.24) }
+  .arrakis-map .watch-post { background: var(--night); color: var(--ivory) }
+  .arrakis-map .watch-post:is([aria-pressed=true],[data-lit=true],:hover) { color: var(--night); background: var(--ready) }
+  .conflict-arena { background: #10171dee; border-color: var(--rim) }
+  .dune-dock .hand button { background: var(--slate); color: var(--ivory); border-color: transparent }
+  .dune-dock .hand button[data-playable=true] { border-color: var(--ready) }
+  .dune-dock .hand button[aria-pressed=true] { border-color: var(--night); outline-color: var(--sand) }
+  .dispatch-hint { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 12px; color: var(--ready) }
+  .dispatch-hint button:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block }
+  .dune-dock [data-thinking=true] { color: var(--sand) }
+  .market-preview { position: absolute; top: 50%; translate: 0 -50%; right: 9%; z-index: 10; width: min(29%,42dvh);
+    background: var(--night); border: 1px solid var(--sand); padding: 8px; text-align: center; box-shadow: var(--lift); pointer-events: none }
+  dialog:modal { border-radius: 8px; box-shadow: var(--lift) }
+  dialog::backdrop { background: #070d13bb }
+  .decision > header, .inspection > header {
+    background: var(--slate); color: var(--ivory); border-bottom: 2px solid var(--sand); min-height: 52px;
+  }
+  .inspection > header button { color: inherit }
+  .decision .deployment { background: var(--slate) }
+  .decision .deployment .shelf-button-primary, .dune-dock .shelf-button-primary { background: var(--sand); color: var(--night) }
+  .decision label:has(input:checked) { background: #fae6c3 }
+  .decision input { width: 20px; height: 20px }
+  .decision button:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--rim) }
+  .conflict-tabs { display: flex; margin-bottom: 12px; border-bottom: 1px solid var(--rim) }
+  .conflict-tabs button { min-height: 44px; padding-inline: 16px; cursor: pointer }
+  .conflict-tabs [aria-selected=true] { background: var(--night); color: var(--sand); font-weight: 700 }
+  .leader-draft { display: grid; gap: 16px; padding: 12px; align-items: start }
+  .leader-preview { background: #10171df2; border-block: 1px solid var(--rim); padding: 16px; display: grid; gap: 12px }
+  .leader-preview h2 { font: 700 22px var(--font-heading); color: var(--sand) }
+  .leader-preview .shelf-button { background: var(--ivory); color: var(--night) }
+  .leader-roster { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(125px,45%),1fr)); gap: 8px }
+  .leader-roster button { align-self: start; background: var(--night); border: 1px solid var(--rim); padding: 5px; font-size: 14px }
+  .leader-roster button[data-preview=true] { border-color: var(--ready); color: var(--ready); box-shadow: var(--lift) }
+  .leader-roster button > span:last-child { display: block; margin-top: 5px }
+  .standings { max-width: 960px; border-block: 3px solid var(--sand) }
+  .standings li:first-child { color: var(--color-accent-dark) }
+  @media (min-width: 720px) and (min-height: 520px) {
+    .leader-draft { grid-template-columns: minmax(0,2fr) minmax(0,3fr) }
+    .leader-preview { position: sticky; top: 0 }
+  }
+  @media (max-width: 719px), (max-height: 519px) {
+    .leader-preview { display: none }
+    .leader-roster button { font-size: 12px }
+    .dispatch-hint { flex: 1; min-width: 84px }
+    .dispatch-hint button:nth-child(2) { display: none }
+    .dispatch-hint [role=status] { font-size: 10px; line-height: 1.25 }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .dispatch-hint { flex: 0 0 118px }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:not([data-fast]) [data-thinking=true] { animation: thinking 1s ease-in-out infinite alternate }
+    @keyframes thinking { to { opacity: .6 } }
+    &:not([data-fast]) .leader-roster button { transition: border-color .15s, color .15s }
+  }
+  &[data-fast] .dune-play * { transition: none; animation: none }
+  @media (prefers-reduced-motion: reduce) {
+    .dune-play * { animation: none; transition: none }
+  }
+}
+
+/* The map uses percentages inside a single 1512 × 790 surface. Never scale
+   the drag targets, labels or observation lines independently. */
+@media (min-width:1051px) and (min-height:631px) {
+  [data-testid="dune-table"][data-expanded=true] {
+    overflow: hidden;
+    .dune-play {
+      position: absolute; top: 50%; left: 50%; width: 1920px; height: 1080px;
+      border: 0; transform: translate(-50%,-50%) scale(var(--table-scale,1));
+    }
+    .dune-play > div:first-child { height: 64px; padding-inline: 24px }
+    .dune-play > div:first-child p { font-size: 20px }
+    .dune-play > div:first-child button { font-size: 17px; padding-inline: 16px; border-radius: 4px }
+    .table-emblem { display: inline-block; color: var(--sand); letter-spacing: .23em; padding-right: 22px;
+      margin-right: 22px; border-right: 1px solid var(--rim) }
+    .leader-draft { padding: 32px; gap: 40px; grid-template-columns: 552px 1fr }
+    .leader-preview { top: 32px; gap: 24px; padding: 24px; font-size: 19px; line-height: 1.65; max-height: 880px; overflow: auto }
+    .leader-preview h2 { font-size: 30px }
+    .leader-roster { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px }
+    .leader-roster button { font-size: 18px; padding: 8px }
+    .field:has(.leader-draft,.standings) + .dune-dock { height: 80px }
+    .standings { margin-block: 36px; padding: 32px; font-size: 18px }
+    .dune-seats { flex: 0 0 268px; padding: 10px; gap: 10px; background: #10171dc9 }
+    .dune-seats button { padding: 8px; font-size: 16px; gap: 4px; flex: 0 0 185px }
+    .dune-seats button > span[aria-hidden=true]:first-child { width: 90px; max-height: 60px }
+    .dune-seats button > span.truncate:first-child { width: auto; grid-column: 1/-1; max-height: none }
+    .seat-leader { display: block; font-size: 14px; color: var(--house) }
+    .seat-score { font-size: 15px }
+    .dune-seats .inventory { row-gap: 6px }
+    .dune-seats .seat-influence { padding-top: 7px }
+    .arrakis-map .destination { font-size: 18px; gap: 6px }
+    .destination > .benefit { font-size: 17px }
+    .arrakis-map .influence { font-size: 14px; border-radius: 4px }
+    .watch-post { font-size: 13px; align-items: center; gap: 1px }
+    .watch-post > .dune-resource { display: inline-flex }
+    .arrakis-map .shield { font-size: 16px; top: 81.2%; height: 4% }
+    .public-contracts { grid-template-columns: repeat(2,minmax(0,1fr)); top: 86%; gap: 10px }
+    .public-contracts button { background: var(--night); min-width: 0 }
+    .public-contracts button > span:first-child { display: block; height: 70px }
+    .conflict-arena { font-size: 18px; padding: 16px; grid-template-columns: 3fr 2fr }
+    .conflict-arena > strong { text-align: left; border-bottom: 1px solid var(--rim); padding-bottom: 8px }
+    .battle-grid { gap: 8px; text-align: left }
+    .battle-grid > span { gap: 8px }
+    .battle-rank, .battle-name { display: inline-block; width: 28px; color: var(--sand) }
+    .battle-name { width: 94px; color: var(--ivory) }
+    .prizes { text-align: left; gap: 14px; padding-left: 20px; border-left: 1px solid var(--rim) }
+    .imperium-market { flex: 0 0 140px; background: #10171def; padding: 10px 18px; gap: 7px }
+    .imperium-market button > span { background: transparent }
+    .imperium-market button b { right: -6px; width: 28px; height: 28px; font-size: 17px; border: 1px solid #b1e5f5 }
+    .market-preview { right: 150px; width: 342px; font-size: 20px }
+    .dune-play .dune-dock { height: 226px; gap: 18px; padding: 8px 24px }
+    .dock-values { min-width: 76px; font-size: 24px; gap: 24px }
+    .dune-dock .hand { gap: 14px; height: 100%; padding: 10px }
+    .dune-dock .hand button { width: 124px; font-size: 15px; line-height: 20px }
+    .dune-dock .hand button > span:first-child { height: 160px; width: 100% }
+    .dune-dock .hand button[aria-pressed=true] { transform: translateY(-6px) }
+    .dune-dock .shelf-button { min-height: 54px; min-width: 112px; padding: 8px 20px; font-size: 18px }
+    .dune-dock [role=status] { font-size: 18px; line-height: 1.55; max-width: 330px }
+    .dispatch-hint { gap: 12px; max-width: 480px }
+    .hover-card { width: 310px; bottom: 236px }
+    .round-notice { font-size: 24px }
+    .dune-play + dialog[aria-labelledby] { width: 620px; max-width: none; height: 760px; max-height: 87dvh; zoom: var(--table-scale,1) }
+    .inspection .text-sm, .decision .text-sm { font-size: 16px }
+    .inspection .text-xs, .decision .text-xs { font-size: 15px }
+    .inspection, .decision { width: 720px; zoom: var(--table-scale,1); font-size: 17px }
+    .inspection > header, .decision > header { padding: 10px 24px }
+    .inspection > header h2, .decision > header h2 { font-size: 22px }
+    .inspection > div, .decision > div { padding: 24px }
+  }
+}

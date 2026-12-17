@@ -7,15 +7,53 @@
 | 阶段 | 参照与核验情况 | 本站操作与差异 |
 | --- | --- | --- |
 | 建房、扩展 | [官方契约模组说明](https://news.direwolfdigital.com/plans-within-plans-uprising-digital/)确认契约可选。未逐屏核验建房菜单 | 房主设置 3–4 席、逐席电脑模式与模组。关闭契约后对应收益改为 2 索拉里 |
-| 选领袖 | 本站已测，未逐屏对比 | 大图和能力预览后确认。亚孔的导航候选只向本人显示 |
+| 选领袖 | 已参照下表的公开截图，未验证全部领袖动画 | 大图和能力预览后确认。亚孔的导航候选只向本人显示 |
 | 首轮和派遣 | [演示约 12 分 30 秒](https://www.youtube.com/watch?v=SlLxl6LAmQ4&t=750s)可见左侧玩家与影响力、中央地图、右侧牌列 | 选牌、拖放或先选地点均可预览。本站保留地点名，公共契约放在冲突左边，手机可放大地图 |
 | 间谍 | [演示约 49 分 50 秒](https://www.youtube.com/watch?v=SlLxl6LAmQ4&t=2990s)显示召回并摸牌的确认提示 | 选择渗透或情报后显示独立确认，可返回重选。本站对话框居中 |
-| 契约、招募、部署 | 本站实测，未逐一比对视频弹窗 | 契约显示条件与奖励，部署预览兵力、指挥官和预计战力。可暂时查看地图再继续 |
+| 契约、招募、部署 | 契约有公开画面，招募与部署仅在本站实测 | 契约显示条件与奖励，部署预览兵力、指挥官和预计战力。可暂时查看地图再继续 |
 | 盾墙与沙虫 | [官方盾墙说明](https://news.direwolfdigital.com/arrakis-reborn-uprising-digital/)与三处受保护冲突的回归测试 | 盾墙沿三个地点下方显示，冲突与地点详情注明禁召原因。凯恩斯的替代效果单独处理 |
 | 揭示与购牌 | [演示约 1 小时 14 分 45 秒](https://www.youtube.com/watch?v=SlLxl6LAmQ4&t=4485s)可见行动或揭示提示及合法地点高亮 | 本站先显示剩余手牌及牌面效果，再确认揭示。条件收益按引擎结算。购买前显示本次花费和剩余说服力 |
 | 冲突、后期行动 | [约 1 小时 39 分 40 秒](https://www.youtube.com/watch?v=SlLxl6LAmQ4&t=5980s)及[约 1 小时 52 分 5 秒](https://www.youtube.com/watch?v=SlLxl6LAmQ4&t=6725s)可见右下冲突区、玩家战力与奖励 | 本站按战力排序，冲突详情保留上轮奖励及主要资源净变化。没有逐帧匹配人物动画与战场摆件 |
 | 撤销 | [官方更新记录](https://news.direwolfdigital.com/dune-imperium-digital-june-2026-patch-notes/)提及多种撤销情形 | 本站仅保留最近一步。已公开手牌、摸牌、查看新信息、随机结果、移交行动权、切换阶段后均不回退，不保证与 Steam 的全部撤销边界相同 |
 | 终局与再开 | 本站四席实测，未核验视频终局流程 | 展示历轮累计、终局总分与同分比较项。再开保留席位与选项 |
+
+## 画面基准和验收范围
+
+发行商的 20 张公开画面均为 1920×1080。下表按画面内容分组。截图能说明同一时刻有哪些信息，按键响应、时长和撤销边界仍需结合实机或本站测试判断。本站沿用项目提供的牌面、版图和图标，独立设计操作区，未复制 Steam 客户端界面。
+
+| 公开画面 | 本站处理 |
+| --- | --- |
+| [棋桌](https://news.direwolfdigital.com/wp-content/uploads/2026/05/20260528130009_1.jpg)、[全图](https://news.direwolfdigital.com/wp-content/uploads/2026/05/Dune_Imperium_UPRISING_STEAM_1_EN.png) | 左侧显示玩家和影响力，中间为地图与观察站，右侧陈列牌面，下方保留手牌和操作区 |
+| [冲突结果](https://news.direwolfdigital.com/wp-content/uploads/2026/05/20260528115625_1.jpg)、[冲突详情](https://news.direwolfdigital.com/wp-content/uploads/2026/06/20260601125847_1.jpg) | 地图显示当前战力及并列名次。第二轮起可切换本轮和上轮结算 |
+| [盾墙](https://news.direwolfdigital.com/wp-content/uploads/2026/05/20260528120002_1.jpg)、[间谍召回](https://news.direwolfdigital.com/wp-content/uploads/2026/06/20260601122449_1.jpg) | 地点、冲突与派遣弹窗显示相关限制。回收间谍前确认用途。破墙动画时长为本站设定 |
+| [契约选择](https://news.direwolfdigital.com/wp-content/uploads/2026/06/20260601130500_1.jpg)、[契约牌面](https://news.direwolfdigital.com/wp-content/uploads/2026/05/20260522144950_1.jpg) | 本站增加接取确认。返回仍能查看原选项，确认后才触发补充契约 |
+| [领袖 1](https://news.direwolfdigital.com/wp-content/uploads/2026/05/20260522144043_1.jpg)、[领袖 2](https://news.direwolfdigital.com/wp-content/uploads/2026/06/20260602172811_1.jpg)、[领袖 3](https://news.direwolfdigital.com/wp-content/uploads/2026/06/20260602172815_1.jpg)、[领袖 4](https://news.direwolfdigital.com/wp-content/uploads/2026/06/20260602172822_1.jpg)、[领袖 5](https://news.direwolfdigital.com/wp-content/uploads/2026/06/20260602172834_1.jpg)、[领袖 6](https://news.direwolfdigital.com/wp-content/uploads/2026/06/20260602172835_1.jpg)、[领袖 7](https://news.direwolfdigital.com/wp-content/uploads/2026/06/20260602172736_1.jpg)、[领袖 8](https://news.direwolfdigital.com/wp-content/uploads/2026/06/20260602172546_1.jpg) | 鼠标移入或键盘聚焦预览大图。查看杰西卡背面不改变初始领袖。手机在确认框展开背面 |
+| [帝国牌详情一](https://news.direwolfdigital.com/wp-content/uploads/2026/06/20260602173145_1.jpg)、[帝国牌详情二](https://news.direwolfdigital.com/wp-content/uploads/2026/06/20260602173156_1.jpg) | 牌列支持悬停和键盘预览。购买前核对效果与剩余说服力 |
+| [挑战](https://news.direwolfdigital.com/wp-content/uploads/2026/05/20260522145835_1.jpg)、[其他扩展](https://news.direwolfdigital.com/wp-content/uploads/2026/05/20260522150436_1.jpg) | 超出本站本次 3–4 席对局范围 |
+
+### 本站布局参数
+
+展开棋桌在宽度至少 1051、高度至少 631 个 CSS 像素时采用 1920×1080 坐标。缩放倍数取可用宽度除以 1920 和可用高度除以 1080 的较小值。建房页、收起后的棋桌和小屏幕保留流式布局。手机可横向滑动手牌，放大后地图为 960×600，可双向平移。
+
+| 视口 | 倍数 | 棋桌占用与留白 |
+| --- | --- | --- |
+| 1920×1080 | 1 | 满屏 |
+| 1366×768 | 0.7111 | 约 1365.33×768，左右各约 0.33 |
+| 1440×900 | 0.75 | 1440×810，上下各 45 |
+| 2560×1440 | 1.3333 | 满屏 |
+| 2560×1080 | 1 | 1920×1080，左右各 320 |
+
+- 顶栏高 64，操作区高 226，玩家栏宽 268，地图 1512×790，牌列宽 140。选牌后只更新操作区内容，地图不动。领袖预览宽 552，普通决定窗口宽 720，超长内容可滚动。
+- [棋桌样式](../../src/game-engine/plugins/dune-imperium/ui/table.css)使用底色 `#10171D`、面板 `#1C2931`、主文字 `#FFF2DC`、强调色 `#EFC585`、可用提示 `#89EDD9`、边线 `#806747`。玩家栏圆角 4，弹窗圆角 8，浮层阴影 `0 8px 24px #0006`。标题沿用 Fredoka，正文沿用 Nunito，中文回退到 Noto Sans SC 和系统字体。地点名 18、收益 17、手牌名 15、弹窗标题 22。
+- 设置可切换逐项结算和跳过动画。键盘支持 Tab、Enter、Escape，冲突页签支持左右方向键和 Home、End。长按手牌 550 毫秒打开详情。鼠标拖入合法地点只进入派遣预览。设置、牌列、战报等窗口关闭后返回棋桌。
+
+### 浏览器核验
+
+运行 `npm run build`，用 `node scripts/preview-static.mjs` 启动本地预览，再运行 `node scripts/verify-dune-table.mjs`。可在命令末指定输出目录。默认将截图、逐项测量数据和误差图写入 `test-results/dune-table`。
+
+[测量脚本](../../scripts/verify-dune-table.mjs)对每个桌面尺寸检查首轮的 60 个区域。6 个外围区域对照上表的固定设计值，其余 54 项对照本站 1920×1080 的同一局面，逐边测量缩放偏差。误差图用青色表示 0，红色表示 2 个 CSS 像素。另查领袖预览位置、各类对话框的宽度和居中。这个测量范围不包括字体栅格、原画颜色和 Steam 客户端像素差。
+
+2026-12-17 本地 Chrome 验证了同名手牌的独立选中、拖拽派遣、契约取消、购买、部署、冲突与终局。四人局开启三个模组，房主选择杰西卡，三席使用本地算法。第 8 轮进入终局并成功再开。手机使用浏览器视口模拟，未在实体手机或 Steam 客户端逐帧复测。
 
 ## 地点图片
 

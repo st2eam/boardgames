@@ -47,6 +47,7 @@ interface Props {
   }) => void;
   maxSeats?: number;
   onRemoveSeat?: (id: string) => void;
+  banner?: { title: string; image: string };
   lobbyNotice?: string;
 }
 
@@ -257,6 +258,7 @@ export function LobbyView({
   onStakesChange,
   maxSeats,
   onRemoveSeat,
+  banner,
   lobbyNotice,
 }: Props) {
   const zh = locale === "zh";
@@ -313,6 +315,11 @@ export function LobbyView({
 
       <div className="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto overscroll-contain p-3 sm:p-4 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,34%)] lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden short-table:grid-cols-[minmax(0,1fr)_minmax(16rem,40%)] short-table:grid-rows-[minmax(0,1fr)] short-table:gap-3 short-table:overflow-hidden short-table:p-2">
         <section aria-label={zh ? "对局设置" : "Match settings"} className="min-w-0 space-y-4 rounded-xl border border-border bg-surface p-3 lg:overflow-y-auto lg:overscroll-contain short-table:overflow-y-auto short-table:overscroll-contain">
+          {banner && (
+            <div className="lobby-banner" style={{ backgroundImage: 'url("' + banner.image + '")' }}>
+              <strong>{banner.title}</strong>
+            </div>
+          )}
           {lobbyNotice && (
             <p className="rounded-lg bg-accent-light px-3 py-2 text-xs font-medium text-primary-dark">
               {lobbyNotice}
@@ -596,6 +603,7 @@ export function LobbyView({
             onClick={() => {
               if (!startBlockedReason && !starting) onStart();
             }}
+            aria-busy={starting}
             aria-disabled={Boolean(startBlockedReason) || starting}
             aria-describedby={startMessageId}
             className="min-h-11 cursor-pointer rounded-lg bg-accent px-1.5 text-xs font-bold text-primary-dark hover:bg-accent/85 aria-disabled:cursor-not-allowed aria-disabled:bg-primary-light sm:ml-auto sm:px-5 sm:text-sm"

@@ -1,5 +1,6 @@
 "use client";
 
+import { gameImageUrl } from "./gameImageUrl";
 import { PlayModal } from "./PlayModal";
 import { Component, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Action, Event } from "@/game-engine/core";
@@ -1410,7 +1411,7 @@ export function PlayShell({
       )}
 
       {phase === "lobby" && isHost && (
-        <div className="relative min-h-0 flex-1 overflow-hidden">
+        <div data-game-lobby={pluginId} className="relative min-h-0 flex-1 overflow-hidden">
           <LobbyView
             locale={locale}
             lobby={lobby}
@@ -1448,6 +1449,10 @@ export function PlayShell({
             onStakesChange={stakes ? onStakesChange : undefined}
             maxSeats={maxSeats}
             onRemoveSeat={isHost ? onRemoveSeat : undefined}
+            banner={mod.lobby?.banner && {
+              title: mod.lobby.banner.title[language],
+              image: gameImageUrl(pluginId, mod.lobby.banner.image),
+            }}
             lobbyNotice={lobbyNotice}
           />
         </div>

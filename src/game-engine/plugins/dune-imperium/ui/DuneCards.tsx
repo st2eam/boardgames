@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { PlayHorizontalRail } from "@/game-engine/ui";
 import { isTwistedIntrigue } from "../twistedIntrigues";
+import { contracts } from "../expansions";
+import { EffectIcons } from "./Resources";
 import { board } from "../board";
 import type { Card, Text } from "../catalog";
 import { cardById, describeCard, imageForCard } from "../library";
@@ -150,17 +152,34 @@ export function CardRow({ controls, cards, title, wide = false, compact = false 
   );
 }
 
+export function ContractTerms({card,language}: {card:Card; language:keyof Text}) {
+  const zh = language==="zh";
+  const trigger = card.location;
+  const condition = trigger && board[trigger] ? (zh?"派遣到":"Send an agent to ") + board[trigger].name[language]
+    : trigger==="harvestThree" ? (zh?"一次收获至少 3 香料":"Harvest at least 3 spice at once")
+    : trigger==="harvestFour" ? (zh?"一次收获至少 4 香料":"Harvest at least 4 spice at once")
+    : trigger==="spiceMustFlow" ? (zh?"购入「香料永流传」":"Acquire The Spice Must Flow")
+    : trigger==="alliance" ? (zh?"缔结任意盟约":"Earn an alliance")
+    : card.id==="520" ? (zh?"立即销毁 1 张阴谋":"Immediately trash an intrigue")
+    : (zh?"接取后立即完成":"Complete immediately");
+  return <div className="space-y-1">
+    <p>{condition}</p>
+    {card.acquire && <p>{zh?"完成奖励":"Reward"}　<EffectIcons effect={card.acquire} language={language}/></p>}
+  </div>;
+}
+
 export function CardDetails({ controls, id }: { controls: TableControls; id: string }) {
   const { view, language } = controls;
   const card = cardById(id);
   const choices = view.legal.filter(choice => choice.card === id);
+  const contract = contracts.some(item=>item.id===id);
   const source = imageForCard(card);
   const chinese = language === "zh";
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start short-table:flex-row short-table:items-start">
       {(source || isTwistedIntrigue(id)) && (
         <div className="w-[min(40%,12rem)] shrink-0 short-table:w-28">
-          <CardArt card={card} language={language} className="aspect-[5/7] w-full" />
+          <CardArt card={card} language={language} className={contract ? "aspect-[8/5] w-full" : "aspect-[5/7] w-full"} />
           {source && /^\d+$/.test(id) && (
             <p className="mt-1 text-center text-xs text-muted-foreground">
               {chinese ? "英文牌图，效果以本局说明为准" : "Reference art. Use the effects shown here."}
@@ -172,7 +191,8 @@ export function CardDetails({ controls, id }: { controls: TableControls; id: str
         {card.cost !== undefined && (
           <p className="font-semibold text-primary">{chinese ? "基础费用 " : "Base cost "}{card.cost}</p>
         )}
-        <p className="whitespace-pre-line text-sm leading-relaxed">{describeCard(card, language)}</p>
+        {contract ? <ContractTerms card={card} language={language}/> :
+          <p className="whitespace-pre-line text-sm leading-relaxed">{describeCard(card, language)}</p>}
         <ChoiceList controls={controls} choices={choices} preview />
       </div>
     </div>
@@ -182,29 +202,46 @@ export function CardDetails({ controls, id }: { controls: TableControls; id: str
 export function LeaderDraft({ controls }: { controls: TableControls }) {
   const { language, view } = controls;
   const choices = view.legal.filter(choice => choice.type === "chooseLeader");
-  if (!choices.length) return null;
+  const [leader, setLeader] = useState<string>();
+  const [reverse, setReverse] = useState(false);
+  const active = choices.find(choice => choice.card === leader) ?? choices[0];
+  if (!active?.card) return null;
+  const jessica = active.card === "200";
+  const card = cardById(jessica && reverse ? "201" : active.card);
+  const zh = language === "zh";
+  function preview(id: string) {
+    if (id !== leader) {
+      setLeader(id);
+      setReverse(false);
+    }
+  }
   return (
-    <div data-testid="dune-leaders" className="grid gap-3 p-3 sm:grid-cols-2 xl:grid-cols-3">
-      {choices.map((choice, index) => {
-        const card = choice.card && cardById(choice.card);
-        return (
-          <div key={index} className="flex flex-col gap-2 rounded-xl bg-surface p-3 text-primary-dark">
-            {card && (
-              <>
-                <button
-                  type="button" aria-haspopup="dialog" aria-label={card.name[language]}
-                  onClick={() => controls.inspect({ kind: "card", id: card.id })}
-                  className="cursor-zoom-in rounded-md"
-                >
-                  <CardArt card={card} language={language} className="mx-auto aspect-[3/2] w-full max-w-64" />
-                </button>
-                <p className="flex-1 whitespace-pre-line text-sm leading-relaxed">{describeCard(card, language)}</p>
-              </>
-            )}
-            <ChoiceButton controls={controls} choice={choice} primary />
-          </div>
-        );
-      })}
+    <div data-testid="dune-leaders" className="leader-draft">
+      <section className="leader-preview">
+        <button type="button" className="w-full cursor-zoom-in" aria-haspopup="dialog" aria-label={card.name[language]}
+          onClick={() => controls.inspect({kind:"card",id:card.id})}>
+          <CardArt card={card} language={language} className="aspect-[3/2] w-full"/>
+        </button>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2>{card.name[language]}</h2>
+          {jessica && <button type="button" className="shelf-button" aria-pressed={reverse}
+            onClick={() => setReverse(!reverse)}>{reverse ? (zh?"查看正面":"Front") : (zh?"查看背面":"Reverse")}</button>}
+        </div>
+        <p className="whitespace-pre-line">{describeCard(card, language)}</p>
+      </section>
+      <div className="leader-roster">
+        {choices.map(choice => {
+          if (!choice.card) return null;
+          const face = cardById(choice.card);
+          return <button key={face.id} type="button" data-testid="dune-choice" data-action="chooseLeader"
+            aria-haspopup="dialog" disabled={controls.disabled} data-preview={choice===active}
+            onPointerEnter={event=>{if(event.pointerType==="mouse") preview(face.id);}}
+            onFocus={()=>preview(face.id)} onClick={()=>controls.submit(choice)}>
+            <CardArt card={face} language={language} className="aspect-[3/2] w-full"/>
+            <span>{face.name[language]}</span>
+          </button>;
+        })}
+      </div>
     </div>
   );
 }

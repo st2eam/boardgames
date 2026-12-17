@@ -1,3 +1,4 @@
+import { loseTroops } from "./troops";
 import { navigationCards } from "./navigationCards";
 import { isTwistedIntrigue, twistedIntrigues } from "./twistedIntrigues";
 import { resolveTwisted } from "./twistedEffects";
@@ -5,7 +6,7 @@ import { discardCard, resolveAbility } from "./abilities";
 import { board, makerSpaces, optionsAt } from "./board";
 import { accessNames, factions, text, type Effect, type Faction } from "./catalog";
 import { advanceTurn, reveal, startRound } from "./combat";
-import { commanderCost, retreatTroops, suspensorSuits, awardAlliance, gainSpice, onTrash, recruit, advanceInfluence, applyEffect, combineDeployment, completeContracts, drawCards, queue, randomSource, removeOne } from "./effects";
+import { settleHarvest, commanderCost, retreatTroops, suspensorSuits, awardAlliance, gainSpice, onTrash, recruit, advanceInfluence, applyEffect, allowDeployment, completeContracts, drawCards, queue, randomSource, removeOne } from "./effects";
 import { cardById, describeEffect } from "./library";
 import type { Choice, DuneState, Player } from "./state";
 
@@ -22,6 +23,13 @@ function sendAgent(state: DuneState, player: Player, choice: Choice, manual: boo
   player.agents--;
   state.turn = "agent";
   state.lastLocation = place.id;
+  // Only promises held on entry can qualify, even when a later choice
+  // acquires another physical copy with the same face.
+  const onEntry = player.contracts.filter(id => cardById(id).location === place.id);
+  if (makerSpaces(state).includes(place.id)) {
+    state.harvestContracts = player.contracts.filter(id => cardById(id).location?.startsWith("harvest"));
+    settleHarvest(state, player);
+  }
   removeOne(player.hand, card.id);
   player.played.push(card.id);
   if (choice.target) {
@@ -59,7 +67,7 @@ function sendAgent(state: DuneState, player: Player, choice: Choice, manual: boo
       delete benefits[key];
     }
   }
-  const influence = faction && (double ? 2 : benefits[faction]);
+  const influence = faction && card.id !== "66" && (double ? 2 : benefits[faction]);
   if (faction) delete benefits[faction];
   const agent = card.agent && (card.id !== "62" || faction);
   // Even in quick play Esmar can add the spice before collecting it or leave
@@ -76,21 +84,20 @@ function sendAgent(state: DuneState, player: Player, choice: Choice, manual: boo
     }
     if (agent && manual) state.tasks.push({ type: "resolve", count: 1, variant: "agent", source: card.id, effect: card.agent,
       label: text(card.name.zh + " · " + describeEffect(card.agent!, "zh"), card.name.en + " · " + describeEffect(card.agent!, "en")) });
-    if (player.contracts.some(id => cardById(id).location === place.id))
-      state.tasks.push({ type: "resolve", count: 1, variant: "contracts", label: text("完成地点契约", "Fulfill space contracts") });
+    for (const id of onEntry) {
+      const face = cardById(id);
+      state.tasks.push({ type: "resolve", count: 1, variant: "contracts", source: id,
+        label: text("完成契约 · " + face.name.zh, "Fulfill · " + face.name.en) });
+    }
   } else {
     takeSpaceBenefit(state, player, place.id, benefits, choice.variant);
     if (faction && influence) advanceInfluence(state, player, faction, influence);
+    completeContracts(state, player, place.id, onEntry);
     if (agent) takeAgentBenefit(state, player, card.id);
-    completeContracts(state, player, place.id);
   }
   if (state.commanders.includes(place.id)) queue(state, "commander", 1, place.id);
   if (player.reservedTechnology || state.technologyStacks.some(stack => stack.length)) queue(state, "technology", 1);
-  combineDeployment(state, player.recruited, place.combat ? place.id : undefined);
-  if (!place.combat && card.id === "51") {
-    const task = state.tasks.find(task => task.type === "deploy");
-    if (task) task.count = player.recruited + player.newCommanders;
-  }
+  if (place.combat) allowDeployment(state, player);
 }
 
 function takeSpaceBenefit(state: DuneState, player: Player, location: string, effect: Effect, variant?: string) {
@@ -140,6 +147,7 @@ function resolveTask(state: DuneState, player: Player, choice: Choice) {
   if (choice.type === "skip") return;
   const id = choice.card!;
   switch (task.type) {
+    case "loseTroop": loseTroops(state, player, choice.losses!); break;
     case "plotCourse": {
       const plan = player.navigation!;
       if (choice.type === "confirmCourse") {
@@ -173,18 +181,17 @@ function resolveTask(state: DuneState, player: Player, choice: Choice) {
     case "resolve":
       if (task.location) takeSpaceBenefit(state, player, task.location, task.effect!, task.variant);
       else if (task.variant === "agent") takeAgentBenefit(state, player, task.source!);
-      else if (task.variant === "contracts") completeContracts(state, player, state.lastLocation!);
+      else if (task.variant === "contracts") completeContracts(state, player, state.lastLocation!, [task.source!]);
       else applyEffect(state, player, task.effect, task.source);
-      if (task.effect?.deploy) {
-        const existing = state.tasks.find(entry => entry.type === "deploy" && entry.location);
-        if (existing) state.tasks = state.tasks.filter(entry => entry.type !== "deploy" || entry === existing);
-        else if (task.source === "51") {
-          const task = state.tasks.find(entry => entry.type === "deploy");
-          if (task) task.count = player.recruited + player.newCommanders;
-        } else if (task.variant === "reveal") combineDeployment(state, player.recruited);
+      break;
+    case "ability":
+      resolveAbility(state, player, task.source!, choice);
+      if (task.source === "price" && choice.card) buy(state, player, choice.card, choice.slot, true, true);
+      if (task.source === "maneuver") {
+        const faction = board[state.lastLocation!].access as Faction;
+        advanceInfluence(state, player, faction, choice.card ? 2 : 1);
       }
       break;
-    case "ability": resolveAbility(state, player, task.source!, choice); break;
     case "discard": discardCard(state, player, id); break;
     case "alliance": awardAlliance(state, state.players.find(seat => seat.id === choice.target)!, task.source as Faction); break;
     case "defend": player.deployed++; break;
@@ -194,8 +201,13 @@ function resolveTask(state: DuneState, player: Player, choice: Choice) {
       applyEffect(state, player, { intrigue: 1 });
       break;
     case "mobilize": case "retreat": {
-      if (choice.type === "retreat") retreatTroops(state, player, 1);
-      else {
+      if (choice.type === "retreat") retreatTroops(state, player, 1, choice.retreatCommanders);
+      else if (choice.target === "commander") {
+        player.commanders--;
+        player.deployedCommanders++;
+        player.newCommanders = Math.max(0, player.newCommanders - 1);
+      } else {
+        player.recruited = Math.max(0, player.recruited - 1);
         player.deployed++;
         player.garrison--;
       }
@@ -214,6 +226,10 @@ function resolveTask(state: DuneState, player: Player, choice: Choice) {
       }
       break;
     case "contract": {
+      if (choice.variant === "empty") {
+        player.solari += 2;
+        break;
+      }
       if (choice.target) removeOne(player.intrigues, choice.target);
       if (task.source === "bank") state.contractDeck.splice(-3);
       else if (!removeOne(player.personalContracts, id)) replenish(state.contracts, state.contractDeck, id);
@@ -228,6 +244,12 @@ function resolveTask(state: DuneState, player: Player, choice: Choice) {
     case "deploy": {
       const troops = choice.value!;
       const commanders = Number(choice.target);
+      if (task.source === "combat") {
+        const veterans = Math.max(0, troops - player.recruited) + Math.max(0, commanders - player.newCommanders);
+        state.garrisonAllowance! -= veterans;
+      }
+      player.recruited = Math.max(0, player.recruited - troops);
+      player.newCommanders = Math.max(0, player.newCommanders - commanders);
       player.garrison -= troops;
       player.deployed += troops;
       player.commanders -= commanders;
@@ -324,7 +346,15 @@ export function playChoice(state: DuneState, player: Player, choice: Choice, man
         player.navigation = { candidates: randomSource(state).shuffle(navigationCards.map(card => card.id)).slice(0, 5), course: [] };
         state.tasks.push({ type: "plotCourse", count: 1 });
       }
-      if (player.leader === "202") player.personalContracts = ["502", "503"];
+      if (player.leader === "202") {
+        for (const id of ["502", "503"]) {
+          if (!removeOne(state.contractDeck, id)) {
+            if (!state.contracts.includes(id)) throw new Error("Missing Sardaukar contract during draft");
+            replenish(state.contracts, state.contractDeck, id);
+          }
+          player.personalContracts.push(id);
+        }
+      }
       applyEffect(state, player, cardById(player.leader).acquire);
       break;
     }
@@ -351,7 +381,7 @@ export function playChoice(state: DuneState, player: Player, choice: Choice, man
       if (card.id === "137" || choice.variant === "breach") state.shieldWall = false;
       if (choice.effect) {
         switch (choice.variant) {
-          case "withdraw": retreatTroops(state, player, choice.value!); break;
+          case "withdraw": retreatTroops(state, player, choice.value!, choice.retreatCommanders); break;
           case "discard": discardCard(state, player, choice.target!); break;
           case "invitation": player.invitation = true; break;
           case "ignoreThreshold": player.ignoreThreshold = true; break;
@@ -387,7 +417,7 @@ export function playChoice(state: DuneState, player: Player, choice: Choice, man
         if (choice.variant === "transfer") state.tasks.at(-1)!.excluded = choice.target;
       } else if (choice.variant === "discount") {
         if (card.id === "118") discardCard(state, player, player.hand[choice.slot!]);
-        else retreatTroops(state, player, choice.value!);
+        else retreatTroops(state, player, choice.value!, choice.retreatCommanders);
         state.tasks.push({ type: "technology", count: 1, source: "discount" });
       } else if (card.id === "143") {
         const id = state.market[choice.slot!];
@@ -395,7 +425,7 @@ export function playChoice(state: DuneState, player: Player, choice: Choice, man
         replenish(state.market, state.imperiumDeck, id, choice.slot);
       } else if (choice.variant === "cunning") applyEffect(state, player, { spice: -1, draw: 1, trash: 1 });
       else if (card.id === "138") player.callToArms = true;
-      else if (choice.variant !== "breach") applyEffect(state, player, card[timing]);
+      else if (choice.variant !== "breach") applyEffect(state, player, card[timing], card.id);
       if (card.id === "139" || (card.id === "118" && !choice.variant)) state.tasks.at(-1)!.source = "distinct";
       state.intrigueDiscard.push(card.id);
       if (state.phase === "combat") state.passes = 0;

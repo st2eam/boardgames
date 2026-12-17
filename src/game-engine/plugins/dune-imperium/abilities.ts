@@ -1,6 +1,7 @@
+import { imperiumChoices, payImperiumCost } from "./imperiumChoices";
 import { board, makerSpaces } from "./board";
 import { accessNames, factions, text, type Effect } from "./catalog";
-import { applyEffect, onTrash, removeOne, retreatTroops } from "./effects";
+import { allowDeployment, completeContracts, applyEffect, onTrash, removeOne, retreatOptions, retreatTroops } from "./effects";
 import { cardById } from "./library";
 import type { Choice, DuneState, Player } from "./state";
 
@@ -9,6 +10,8 @@ export function spyPairs(player: Player) {
 }
 
 export function abilityChoices(state: DuneState, player: Player, source: string) {
+  const printed = imperiumChoices(state, player, source);
+  if (printed) return printed;
   const choices: Choice[] = [];
   const add = (zh: string, en: string, effect?: Effect, target?: string, card?: string, slot?: number) =>
     choices.push({ type: "ability", label: text(zh, en), effect, target, card, slot });
@@ -64,10 +67,36 @@ export function abilityChoices(state: DuneState, player: Player, source: string)
       add("获得说服力", "Gain persuasion", { persuasion: 1 });
       add("拿取契约", "Take a contract", { contract: 1 });
       break;
-    case "delivery":
-      add("获得香料", "Gain spice", { spice: 1 });
-      if (player.completedContracts >= 4 && player.played.includes("182")) add("销毁本牌换1分", "Trash for a point", { points: 1 }, "trash");
+    case "forceRetreat":
+      for (const rival of state.players) {
+        if (rival === player) continue;
+        for (const option of retreatOptions(rival, 1, 1)) choices.push({
+          ...option, type: "ability", target: rival.id,
+          label: text(rival.name + " · " + option.label.zh, rival.name + " · " + option.label.en),
+        });
+      }
       break;
+    case "disruption":
+      if (player.played.includes("95")) add("销毁本牌并部署", "Trash and deploy", { deploy: 2 }, "trash", "95");
+      break;
+    case "completeContract":
+      for (const id of new Set(player.contracts)) {
+        const face = cardById(id);
+        add("完成 · " + face.name.zh, "Complete · " + face.name.en, undefined, id);
+      }
+      break;
+    case "demands":
+      if (player.played.includes("90")) add("销毁本牌，四阵营影响力各+1", "Trash to advance with all four factions",
+        { emperor: 1, guild: 1, sisterhood: 1, fremen: 1 }, "trash", "90");
+      break;
+    case "delivery": case "priority": {
+      const id = source === "delivery" ? "182" : "183";
+      const spice = id === "182" ? 1 : 2;
+      add("获得" + spice + "香料", "Gain " + spice + " spice", { spice });
+      if (player.completedContracts >= 4 && player.played.includes(id))
+        add("销毁本牌换1分", "Trash for a point", { points: 1 }, "trash", id);
+      break;
+    }
     case "miracle":
       if (player.played.includes("98")) select(state.market, "销毁本牌并获得", "Trash this to acquire ");
       break;
@@ -96,10 +125,11 @@ export function abilityChoices(state: DuneState, player: Player, source: string)
       break;
     case "research": if (player.water >= 2) add("付2水摸2张牌", "2 water for 2 cards", { water: -2, draw: 2 }); break;
     case "desperate": add("销毁技能获得3剑", "Trash skill for 3 swords", { swords: 3 }); break;
-    case "withdraw": if (player.deployed) add("撤退1兵", "Retreat one troop"); break;
-    case "tactics":
-      if (player.water && player.influence.fremen >= 2) add("付1水摸2张牌", "1 water for 2 cards", { water: -1, draw: 2 });
-      for (let i = 1; i <= player.deployed; i++) add("撤退 " + i, "Retreat " + i, undefined, String(i));
+    case "withdraw": case "tactics":
+      if (source === "tactics" && player.water && player.influence.fremen >= 2)
+        add("付1水摸2张牌", "1 water for 2 cards", { water: -1, draw: 2 });
+      for (const option of retreatOptions(player, 1, source === "withdraw" ? 1 : player.deployed + player.deployedCommanders))
+        choices.push({ type: "ability", ...option, target: String(option.value) });
       break;
     case "train": {
       const step = player.training + 1;
@@ -144,7 +174,7 @@ export function abilityChoices(state: DuneState, player: Player, source: string)
       for (const pair of spyPairs(player)) add("召回间谍 " + pair + " 换1分", "Recall spies " + pair + " for 1 point", { points: 1 }, pair);
       break;
   }
-  if (!choices.length || !["smuggleSpice", "sortThree", "discard38", "delivery", "logistics", "weapons", "vault", "reserveTech", "train", "kynes", "shaddam"].includes(source))
+  if (!choices.length || !["smuggleSpice", "sortThree", "discard38", "completeContract", "forceRetreat", "priority", "delivery", "logistics", "weapons", "vault", "reserveTech", "train", "kynes", "shaddam"].includes(source))
     add("放弃本次机会", "Skip this opportunity", undefined, "skip");
   return choices;
 }
@@ -152,6 +182,11 @@ export function abilityChoices(state: DuneState, player: Player, source: string)
 export function resolveAbility(state: DuneState, player: Player, source: string, choice: Choice) {
   const { target, card, effect } = choice;
   if (target === "skip") return;
+  payImperiumCost(state, player, source, choice);
+  if (source === "corrinth") {
+    discardCard(state, player, card!);
+    discardCard(state, player, target!);
+  }
   const spy = (source: string) => state.tasks.unshift({ type: "spy", count: 1, source });
   if (source === "inspectTop" && target === "discardTop") player.discard.push(player.deck.pop()!);
   if (source === "smuggleSpice") {
@@ -176,7 +211,19 @@ export function resolveAbility(state: DuneState, player: Player, source: string,
     player.discard.push(top[3 - keep - trash]);
     onTrash(state, player, top[trash]);
   }
-  if (source === "delivery" && target === "trash" && removeOne(player.played, "182")) onTrash(state, player, "182");
+  if (source === "forceRetreat") {
+    retreatTroops(state, state.players.find(rival => rival.id === target)!, 1, choice.retreatCommanders);
+  }
+  if (source === "completeContract") {
+    completeContracts(state, player, cardById(target!).location!, [target!]);
+    const due = state.tasks.findIndex(task => task.variant === "contracts" && task.source === target);
+    if (due >= 0) state.tasks.splice(due, 1);
+    if (state.harvestContracts) removeOne(state.harvestContracts, target!);
+  }
+  if (["delivery", "priority", "demands", "disruption"].includes(source) && target === "trash" && card) {
+    if (!removeOne(player.played, card)) return;
+    onTrash(state, player, card);
+  }
   if (source === "miracle" && card && removeOne(player.played, "98")) {
     onTrash(state, player, "98");
     state.market.splice(choice.slot!, 1, ...state.imperiumDeck.splice(-1));
@@ -203,7 +250,7 @@ export function resolveAbility(state: DuneState, player: Player, source: string,
     if (source === "irulan" && cardById(card!).cost) applyEffect(state, player, { spice: 2 });
     if (source === "elite" && cardById(card!).factions?.includes("emperor")) {
       applyEffect(state, player, { intrigue: 1, troops: 1 });
-      if (!state.tasks.some(task => task.type === "deploy")) state.tasks.push({ type: "deploy", count: 2 + player.recruited + player.newCommanders });
+      allowDeployment(state, player);
     }
   } else if (source === "irulan" && card) {
     state.market.splice(choice.slot!, 1, ...state.imperiumDeck.splice(-1));
@@ -221,7 +268,7 @@ export function resolveAbility(state: DuneState, player: Player, source: string,
   }
   if (source === "withdraw" || (source === "tactics" && target)) {
     const amount = Number(target ?? 1);
-    retreatTroops(state, player, amount);
+    retreatTroops(state, player, amount, choice.retreatCommanders);
   }
   if (source === "paySpies") for (const post of target!) removeOne(player.spies, post);
   if (source === "train") player.training = Math.min(4, player.training + 1);

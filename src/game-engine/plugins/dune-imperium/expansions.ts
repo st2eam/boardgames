@@ -1,12 +1,20 @@
 import { text, type Card } from "./catalog";
 
-// Only public contracts are in this pool. The ten Ix starters and the two
-// private Shaddam contracts never enter the public market.
+// The base punchboard has 18 faces and 20 tokens. Shaddam sets two aside
+// from this supply only when drafted. Ix starting tokens are separate.
 export const contracts: Card[] = [
   {
     id: "501", name: text("即刻 · 2 宇宙索", "Immediate · 2 Solari"),
     requires: ["choam"],
     acquire: { solari: 2 },
+  },
+  {
+    id: "502", name: text("萨多卡 · 召回", "Sardaukar · Recall Agent"),
+    requires: ["choam"], location: "sardaukar", acquire: { recall: 1 },
+  },
+  {
+    id: "503", name: text("萨多卡 · 摸两张", "Sardaukar · Draw 2"),
+    requires: ["choam"], location: "sardaukar", acquire: { draw: 2 },
   },
   {
     id: "504", name: text("公会运输舰 · 2 兵", "Heighliner · 2 troops"),
@@ -19,7 +27,7 @@ export const contracts: Card[] = [
     acquire: { water: 2 },
   },
   {
-    id: "506", name: text("谍报 · 3 宇宙索", "Espionage · 3 Solari"),
+    id: "506", copies: 2, name: text("谍报 · 3 宇宙索", "Espionage · 3 Solari"),
     requires: ["choam"], location: "espionage",
     acquire: { solari: 3 },
   },
@@ -29,7 +37,7 @@ export const contracts: Card[] = [
     acquire: { solari: 4 },
   },
   {
-    id: "508", name: text("收获 3+ · 3 宇宙索", "Harvest 3+ · 3 Solari"),
+    id: "508", copies: 2, name: text("收获 3+ · 3 宇宙索", "Harvest 3+ · 3 Solari"),
     requires: ["choam"], location: "harvestThree",
     acquire: { solari: 3 },
   },
@@ -236,11 +244,6 @@ export const technologies: Card[] = [
     cost: 1, requires: ["bloodlines", "technology"],
     passive: { condition: "command", swords: 2 },
   },
-];
-
-export const privateContracts: Card[] = [
-  { id: "502", name: text("萨多卡 · 召回", "Sardaukar · Recall"), location: "sardaukar", acquire: { recall: 1 } },
-  { id: "503", name: text("萨多卡 · 摸两张", "Sardaukar · Draw two"), location: "sardaukar", acquire: { draw: 2 } },
 ];
 
 // Two copies of each skill. The same seat cannot own both copies.

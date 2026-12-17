@@ -46,13 +46,13 @@ describe("Dune card data", () => {
     }
   });
 
-  it("maps 199 distinct public faces to the matching local artwork and edition", () => {
+  it("maps 201 distinct standard and expansion faces to the matching local artwork and edition", () => {
     // Only tests read the editorial gallery. Runtime abilities never depend on ranking copy.
     const gallery: Record<string, GalleryEntry[]> = JSON.parse(
       readFileSync(join("content", "games", "dune-imperium", "rankings.json"), "utf8"),
     );
     const entries = new Map(Object.values(gallery).flat().map(entry => [entry.id, entry]));
-    expect(illustrated).toHaveLength(199);
+    expect(illustrated).toHaveLength(201);
     for (const card of illustrated) {
       const entry = entries.get(card.id)!;
       expect(entry, card.id).toBeDefined();
@@ -68,9 +68,9 @@ describe("Dune card data", () => {
       expect(card.requires ?? [], card.id).toEqual(required);
       entries.delete(card.id);
     }
-    // Exclude the Jessica reverse, Ix starters and private Shaddam contracts.
+    // Exclude the Jessica reverse and Ix starters.
     expect([...entries.keys()].sort()).toEqual([
-      "201", "491", "492", "493", "494", "495", "496", "497", "498", "499", "500", "502", "503",
+      "201", "491", "492", "493", "494", "495", "496", "497", "498", "499", "500",
     ]);
     for (const entry of gallery.cards) {
       const card = cardById(entry.id);

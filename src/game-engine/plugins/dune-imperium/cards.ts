@@ -53,7 +53,7 @@ export const imperiumCards: Card[] = [
   {
     id: "14", name: text("秘术女子", "Weirding Woman"),
     copies: 2, factions: ["sisterhood"], cost: 1, access: ["city", "spiceTrade"],
-    agent: { condition: "sisterhood", draw: 1 },
+    agent: { ability: "weirdingWoman" },
     reveal: { persuasion: 1, swords: 1 },
   },
   {
@@ -70,8 +70,8 @@ export const imperiumCards: Card[] = [
   {
     id: "19", name: text("造物主守护者", "Maker Keeper"),
     copies: 2, factions: ["sisterhood", "fremen"], cost: 2, access: ["city"],
-    agent: { condition: "sisterhood", water: 1 },
-    reveal: { persuasion: 2, bonus: { condition: "fremen", spice: 1 } },
+    agent: { ability: "makerKeeper" },
+    reveal: { persuasion: 2 },
   },
   {
     id: "20", name: text("可靠线人", "Reliable Informant"),
@@ -88,8 +88,8 @@ export const imperiumCards: Card[] = [
   {
     id: "22", name: text("环环相扣", "Wheels Within Wheels"),
     factions: ["emperor", "guild"], cost: 2, access: ["spy"],
-    agent: { condition: "emperor", solari: 2 },
-    reveal: { persuasion: 1, spy: 1, bonus: { condition: "guild", spice: 1 } },
+    agent: { ability: "wheelsWithinWheels" },
+    reveal: { persuasion: 1, spy: 1 },
   },
   {
     id: "23", name: text("费达金蒸馏帐篷", "Fedaykin Stilltent"),
@@ -107,7 +107,7 @@ export const imperiumCards: Card[] = [
     id: "25", name: text("间谍网络", "Spy Network"),
     factions: ["emperor", "guild"], cost: 2,
     acquire: { spy: 1 },
-    reveal: { persuasion: 2, swords: 1, bonus: { condition: "twoSpies", intrigue: 1 } },
+    reveal: { persuasion: 2, swords: 1, ability: "network" },
   },
   {
     id: "27", name: text("沙漠求生", "Desert Survival"),
@@ -118,7 +118,7 @@ export const imperiumCards: Card[] = [
   {
     id: "28", name: text("卧底线人", "Undercover Asset"),
     factions: ["emperor", "guild"], cost: 2, access: ["landsraad", "city", "spiceTrade"],
-    reveal: { swords: 2 },
+    reveal: { ability: "undercover" },
   },
   {
     id: "30", name: text("姐妹会特工", "Bene Gesserit Operative"),
@@ -165,7 +165,7 @@ export const imperiumCards: Card[] = [
     id: "42", name: text("权力算计", "Calculus of Power"),
     copies: 2, factions: ["emperor"], cost: 3, access: ["city", "spy"],
     agent: { trash: 1 },
-    reveal: { persuasion: 2, bonus: { condition: "emperor", swords: 1 } },
+    reveal: { persuasion: 2, ability: "calculus" },
   },
   {
     id: "43", name: text("宇航公会间谍", "Guild Spy"),
@@ -184,7 +184,7 @@ export const imperiumCards: Card[] = [
   {
     id: "45", name: text("岔路", "Branching Path"),
     factions: ["sisterhood"], cost: 3, access: ["sisterhood", "city"],
-    agent: { condition: "alliance", spice: 2 },
+    agent: { ability: "branchingPath" },
     reveal: { persuasion: 2 },
   },
   {
@@ -196,25 +196,26 @@ export const imperiumCards: Card[] = [
   {
     id: "47", name: text("走私者庇护所", "Smuggler’s Haven"),
     factions: ["guild"], cost: 4, access: ["guild", "spiceTrade"],
-    reveal: { persuasion: 1, bonus: { condition: "twoSpies", spice: 2 } },
+    agent: { ability: "smugglersHaven" },
+    reveal: { persuasion: 1, ability: "makerSpy" },
   },
   {
     id: "48", name: text("希沙克利", "Shishakli"),
     factions: ["fremen"], cost: 4, access: ["city", "spiceTrade"],
-    agent: { trash: 1, draw: 1 },
+    agent: { ability: "shishakli" },
     reveal: { swords: 2, bonus: { condition: "bond", fremen: 1 } },
   },
   {
     id: "49", name: text("罗盘", "Paracompass"),
     cost: 4, access: ["city"],
     agent: { solari: 2 },
-    reveal: { condition: "council", persuasion: 2, bonus: { condition: "swordmaster", persuasion: 1 } },
+    reveal: { ability: "paracompass" },
   },
   {
     id: "51", name: text("萨多卡协同", "Sardaukar Coordination"),
     copies: 2, factions: ["emperor"], cost: 4, access: ["emperor", "landsraad"],
-    agent: { deploy: 2 },
-    reveal: { persuasion: 2, swords: 1, bonus: { condition: "emperor", swords: 1 } },
+    agent: { ability: "deployRecruits" },
+    reveal: { persuasion: 2, ability: "emperorSwords" },
   },
   {
     id: "53", name: text("真言出神", "Truthtrance"),
@@ -230,13 +231,13 @@ export const imperiumCards: Card[] = [
   {
     id: "56", name: text("南方长老", "Southern Elders"),
     factions: ["sisterhood", "fremen"], cost: 4, access: ["sisterhood", "fremen"],
-    agent: { condition: "sisterhood", troops: 2 },
+    agent: { ability: "elders" },
     reveal: { water: 1, bonus: { condition: "bond", persuasion: 2 } },
   },
   {
     id: "58", name: text("潜行暗处", "Tread in Darkness"),
     copies: 2, factions: ["sisterhood"], cost: 4, access: ["landsraad", "city", "spiceTrade"],
-    agent: { condition: "sisterhood", trash: 1, draw: 1 },
+    agent: { ability: "darkness" },
     reveal: { persuasion: 2, swords: 1 },
   },
   {
@@ -269,8 +270,8 @@ export const imperiumCards: Card[] = [
     id: "64", name: text("高层人脉", "In High Places"),
     factions: ["emperor", "sisterhood"], cost: 5, access: ["emperor", "sisterhood"],
     acquire: { spy: 1 },
-    agent: { condition: "sisterhood", draw: 1, spy: 1 },
-    reveal: { persuasion: 2, bonus: { condition: "twoSpies", persuasion: 2 } },
+    agent: { ability: "highPlaces" },
+    reveal: { persuasion: 2, ability: "recallPair" },
   },
   {
     id: "65", name: text("突击舰队", "Strike Fleet"),
@@ -282,25 +283,26 @@ export const imperiumCards: Card[] = [
   {
     id: "66", name: text("背叛谋略", "Treacherous Maneuver"),
     factions: ["emperor"], cost: 5, access: ["emperor", "guild", "sisterhood", "fremen"],
-    agent: { condition: "emperor", influence: 1, trashSelf: true },
+    agent: { ability: "maneuver" },
     reveal: { persuasion: 1, intrigue: 1 },
   },
   {
     id: "67", name: text("智谋过人的契妮", "Chani, Clever Tactician"),
     factions: ["fremen"], cost: 5, access: ["fremen", "city", "spiceTrade"],
     agent: { condition: "threeUnits", intrigue: 1 },
-    reveal: { swords: 2, bonus: { condition: "bond", persuasion: 2 } },
+    reveal: { ability: "tactician", bonus: { condition: "bond", persuasion: 2 } },
   },
   {
     id: "68", name: text("航运枢纽总部", "Junction Headquarters"),
     factions: ["guild"], cost: 6, access: ["landsraad", "city", "spiceTrade"],
-    agent: { condition: "alliance", spice: 1 },
+    agent: { ability: "junction" },
     reveal: { persuasion: 1, water: 1, troops: 1 },
   },
   {
     id: "69", name: text("科林斯城", "Corrinth City"),
     factions: ["emperor"], cost: 6, access: ["emperor", "landsraad"],
-    reveal: { solari: 5 },
+    agent: { ability: "corrinth" },
+    reveal: { ability: "councilSeat" },
   },
   {
     id: "70", name: text("虔诚的斯蒂尔格", "Stilgar, the Devoted"),
@@ -312,12 +314,13 @@ export const imperiumCards: Card[] = [
     id: "71", name: text("沙漠之力", "Desert Power"),
     factions: ["fremen"], cost: 6, access: ["spiceTrade"],
     agent: { condition: "maker", spice: 2 },
-    reveal: { persuasion: 2 },
+    reveal: { ability: "desertPower" },
   },
   {
     id: "73", name: text("不计代价", "Price Is No Object"),
     factions: ["emperor", "sisterhood"], cost: 6, access: ["emperor", "sisterhood"],
     acquire: { solari: 2 },
+    agent: { ability: "price" },
     reveal: { persuasion: 2, solari: 2 },
   },
   {
@@ -350,7 +353,7 @@ export const imperiumCards: Card[] = [
     id: "78", name: text("可能的未来", "Possible Futures"),
     factions: ["sisterhood", "fremen"], cost: 8, requires: ["bloodlines"], access: ["landsraad", "city", "spiceTrade"],
     acquire: { water: 1 },
-    agent: { influence: 1, bonus: { condition: "sisterhood", troops: 2 } },
+    agent: { ability: "futures" },
     reveal: { persuasion: 2, water: 1 },
   },
   {
@@ -385,7 +388,7 @@ export const imperiumCards: Card[] = [
   {
     id: "87", name: text("南方信仰", "Southern Faith"),
     factions: ["sisterhood", "fremen"], cost: 5, requires: ["bloodlines"], access: ["fremen", "city"],
-    agent: { draw: 1 },
+    agent: { ability: "southernFaith" },
     reveal: { persuasion: 1, swords: 2, bonus: { condition: "command", spice: 2 } },
   },
   {
@@ -402,14 +405,14 @@ export const imperiumCards: Card[] = [
   {
     id: "90", name: text("宇联商会的要求", "CHOAM Demands"),
     factions: ["guild"], cost: 6, requires: ["bloodlines", "choam"], access: ["landsraad", "city", "spiceTrade"],
-    agent: { contract: 1 },
-    reveal: { condition: "fourContracts", trashSelf: true, emperor: 1, guild: 1, sisterhood: 1, fremen: 1 },
+    agent: { ability: "completeContract" },
+    reveal: { condition: "fourContracts", ability: "demands" },
   },
   {
     id: "91", name: text("指挥中心", "Command Center"),
     factions: ["emperor"], cost: 3, requires: ["bloodlines"], access: ["emperor", "city"],
     agent: { condition: "emperor", troops: 1 },
-    reveal: { persuasion: 1, bonus: { condition: "threeUnits", persuasion: 2 } },
+    reveal: { persuasion: 1, ability: "commandCenter" },
   },
   {
     id: "92", name: text("腐败官员", "Corrupt Bureaucrat"),
@@ -426,7 +429,8 @@ export const imperiumCards: Card[] = [
   {
     id: "95", name: text("扰乱战术", "Disruption Tactics"),
     factions: ["fremen"], cost: 2, requires: ["bloodlines"], access: ["fremen", "spiceTrade"],
-    reveal: { persuasion: 1, trashSelf: true, deploy: 2 },
+    agent: { ability: "forceRetreat" },
+    reveal: { persuasion: 1, ability: "disruption" },
   },
   {
     id: "96", name: text("盟友陨落", "Eliminate Allies"),
@@ -455,6 +459,7 @@ export const imperiumCards: Card[] = [
   {
     id: "100", name: text("圣战", "Holy War"),
     factions: ["fremen"], cost: 5, requires: ["bloodlines"], access: ["emperor", "guild", "sisterhood", "landsraad"],
+    agent: { ability: "holyWar" },
     reveal: { persuasion: 1, troops: 1, bonus: { condition: "bond", deploy: 2 } },
   },
   {
@@ -511,7 +516,7 @@ export const imperiumCards: Card[] = [
     id: "183", name: text("优先合约", "Priority Contracts"),
     factions: ["guild"], cost: 6, requires: ["choam"], access: ["landsraad", "spiceTrade"],
     agent: { contract: 1 },
-    reveal: { spice: 2 },
+    reveal: { ability: "priority" },
   },
   {
     id: "184", name: text("星际贸易", "Interstellar Trade"),

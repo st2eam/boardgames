@@ -1,3 +1,4 @@
+import { retreatOptions } from "./effects";
 import { spyPairs } from "./abilities";
 import { accessNames, factions, text, type Effect } from "./catalog";
 import { cardById } from "./library";
@@ -13,8 +14,8 @@ export function intrigueOptions(state: DuneState, player: Player, id: string): C
     options.push({ type: "playIntrigue", card: id, effect, variant: "alternative",
       label: text(card.name.zh + " · " + zh, card.name.en + " · " + en), ...extra });
   const retreat = (min: number, max: number, effect: Effect) => {
-    for (let n = min; n <= Math.min(player.deployed, max); n++)
-      add("撤退" + n + "兵", "Retreat " + n, effect, { variant: "withdraw", value: n });
+    for (const { label, value, retreatCommanders } of retreatOptions(player, min, max))
+      add(label.zh, label.en, effect, { variant: "withdraw", value, retreatCommanders });
   };
   const acquire = (effect: Effect) => {
     [...state.market, ...state.reserve].forEach((face, slot) => {
@@ -75,7 +76,7 @@ export function intrigueOptions(state: DuneState, player: Player, id: string): C
         break;
       case "155":
         add("2剑", "2 swords", { swords: 2 });
-        retreat(1, player.deployed, {});
+        retreat(0, player.deployed + player.deployedCommanders, {});
         break;
       case "156":
         add("1剑", "1 sword", { swords: 1 });

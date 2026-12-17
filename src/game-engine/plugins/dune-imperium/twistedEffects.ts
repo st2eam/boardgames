@@ -1,38 +1,10 @@
+import { troopPayments, troopZones, loseTroops } from "./troops";
 import { discardCard } from "./abilities";
 import { accessNames, factions, text, type Effect, type Text } from "./catalog";
-import { advanceTactics, applyEffect, onTrash, removeOne } from "./effects";
+import { applyEffect, onTrash, removeOne } from "./effects";
 import { cardById } from "./library";
 import type { Choice, DuneState, Player } from "./state";
 import { isTwistedIntrigue } from "./twistedIntrigues";
-
-type Losses = NonNullable<Choice["losses"]>;
-const sources = {
-  garrison: text("驻军", "garrison troops"),
-  deployed: text("参战士兵", "fighting troops"),
-  commanders: text("驻军指挥官", "garrison commanders"),
-  deployedCommanders: text("参战指挥官", "fighting commanders"),
-};
-
-// Exact payments only. A commander is a troop, a worm or agent is not.
-function payments(player: Player, cost: number, conflictOnly: boolean) {
-  const options: Losses[] = [];
-  const zones = Object.keys(sources) as (keyof Losses)[];
-  function visit(index: number, remaining: number, losses: Losses) {
-    if (!remaining) {
-      options.push(losses);
-      return;
-    }
-    const zone = zones[index];
-    if (!zone) return;
-    visit(index + 1, remaining, losses);
-    if (conflictOnly && (zone === "garrison" || zone === "commanders")) return;
-    for (let count = 1; count <= Math.min(player[zone], remaining); count++) {
-      visit(index + 1, remaining - count, { ...losses, [zone]: count });
-    }
-  }
-  visit(0, cost, {});
-  return options;
-}
 
 export function twistedOptions(state: DuneState, player: Player, id: string): Choice[] {
   const options: Choice[] = [];
@@ -42,9 +14,9 @@ export function twistedOptions(state: DuneState, player: Player, id: string): Ch
       label: text(name.zh + " · " + label.zh, name.en + " · " + label.en) });
   }
   function sacrifice(cost: number, benefit: Text, effect: Effect) {
-    for (const losses of payments(player, cost, id === "twistedShrewd")) {
-      const payment = (language: keyof Text) => (Object.keys(losses) as (keyof Losses)[])
-        .map(zone => losses[zone] + " " + sources[zone][language]).join(" + ");
+    for (const losses of troopPayments(player, cost, id === "twistedShrewd")) {
+      const payment = (language: keyof Text) => (Object.keys(losses) as (keyof typeof troopZones)[])
+        .map(zone => losses[zone] + " " + troopZones[zone][language]).join(" + ");
       add(text("损失 " + payment("zh") + " → " + benefit.zh, "Lose " + payment("en") + " → " + benefit.en), effect, { losses });
     }
   }
@@ -120,24 +92,6 @@ export function twistedOptions(state: DuneState, player: Player, id: string): Ch
       break;
   }
   return options;
-}
-
-function loseTroops(state: DuneState, player: Player, losses: Losses) {
-  const { garrison = 0, deployed = 0, commanders = 0, deployedCommanders = 0 } = losses;
-  player.garrison -= garrison;
-  player.deployed -= deployed;
-  player.commanders -= commanders;
-  player.deployedCommanders -= deployedCommanders;
-  player.reserveCommanders += commanders + deployedCommanders;
-  // Spend non-deployable troops first and preserve new recruits where possible.
-  player.protectedTroops = Math.max(0, player.protectedTroops - garrison);
-  player.recruited = Math.min(player.recruited, player.garrison - player.protectedTroops);
-  player.newCommanders = Math.min(player.newCommanders, player.commanders);
-  if (!player.deployedCommanders && player.commanderSwords) {
-    player.swords -= player.commanderSwords;
-    delete player.commanderSwords;
-  }
-  if (deployed || deployedCommanders) advanceTactics(state, player, deployed + deployedCommanders);
 }
 
 export function resolveTwisted(state: DuneState, player: Player, choice: Choice) {

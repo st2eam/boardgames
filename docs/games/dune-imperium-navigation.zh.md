@@ -21,12 +21,8 @@
 | [09 · 声望](https://dune-imperium.ru/wp-content/uploads/2025/12/Навигационная-карта-9-44х67.jpg) | 摸1张牌，或付5香料获得1胜利点。 |
 | [10 · 调动](https://dune-imperium.ru/wp-content/uploads/2025/12/Навигационная-карта-10-44х67.jpg) | 可先失去1点任意阵营影响力，再获得1点任意阵营影响力。 |
 
-第 10 张的两个图标都允许任选阵营。引擎按先付后得处理，允许先降低再提升同一阵营。俄站 [FAQ](https://dune-imperium.ru/faq/) 的「Смена лояльности」对同类影响力费用有示例，未单列本牌的裁定。
+第 10 张的两个图标都允许任选阵营。引擎按先付后得处理，允许先降低再提升同一阵营。[官方 FAQ 第 4 页](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_FAQ_25-1-13.pdf#page=4)的 Shifting Allegiances 和[俄站 FAQ](https://dune-imperium.ru/faq/) 的「Смена лояльности」对同类影响力费用有示例。这里按相同的图标解释，未查到专门针对第 10 张导航牌的裁定。
 
 ## 宇联商会契约
 
-- [俄站契约检索](https://dune-imperium.ru/?s=контракт)和 [FAQ](https://dune-imperium.ru/faq/)说明了契约的触发及顺序。同一地点满足多份契约时应全部完成。这条规则无法推断同一牌面的印数。
-- [沙达姆领袖页](https://dune-imperium.ru/shaddam-korino-iv/)确认两份私人契约单独留置。[《起义》规则书第 16 页](https://www.direwolfdigital.com/assets/dune/DUNE_IMPERIUM_UPRISING_Main_Rulebook_23-10-12.pdf#page=16)说明公共池为 20 枚，开局翻开 2 枚，另有 10 枚不同背面的伊克斯起始契约。
-- [《血脉永续》组件清单](https://dune-imperium.ru/dune-imperium-bloodlines/)中的 8 枚扩展契约也应单独计算。
-
-[项目现有定义](../../src/game-engine/plugins/dune-imperium/expansions.ts)收录了 16 种基础公共契约，编号为 501 和 504 至 518。俄站未查到这 16 种各自的份数。仍需核对基础版 20 枚公共契约的完整正面合照或逐款数量清单。缺口共 4 枚，不能据此认定恰好有 4 种各重复一次。
+[20 枚正面、印数和开局核对记录](dune-imperium-contracts.zh.md)已按实物补齐。两枚萨多卡计入基础版 20 枚，选中沙达姆时才留置。谍报得 3 索拉里、收获 3+ 得 3 索拉里各有两枚。

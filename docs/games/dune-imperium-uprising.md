@@ -118,16 +118,23 @@ the leader draft. Open the player panel to review the remaining course.
 [Bloodlines, page 12](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_BLOODLINES_Rulebook.pdf#page=12)
 allows repeated triggers after losing and recovering influence.
 
-### Open checks before replacing the published build
+### CHOAM and card verification
 
-- The public pool currently contains 16 distinct base contracts plus eight
-  from Bloodlines. Verify the four additional base tokens against the physical
-  distribution. Shaddam's two personal contracts and ten Ix starting contracts
-  stay out of the public supply.
-- Review individual Imperium effects and their combinations with commander
-  retreats, deployment windows and simultaneous rewards against reference
-  positions. Simulated games check progression and state invariants. They
-  cannot certify tabletop equivalence.
+The [physical reference with all 20 contract fronts](dune-imperium-contracts.zh.md)
+shows two copies each of Espionage for 3 Solari and Harvest 3+ for 3 Solari.
+The remaining 16 designs have one copy each. Drafting Shaddam moves both
+Sardaukar tokens from the supply to his exclusive options, including any
+already face up. Bloodlines adds eight tokens. Ix starters remain separate.
+
+[Contract tests](../../src/game-engine/plugins/dune-imperium/tests/contracts.test.ts)
+check timing, copies and the physical supply. [Commander tests](../../src/game-engine/plugins/dune-imperium/tests/commanderTiming.test.ts)
+cover retreat, loss, delayed recruits and the shared two-unit limit from
+[Bloodlines pp. 4–5](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_BLOODLINES_Rulebook.pdf#page=4).
+[Imperium tests](../../src/game-engine/plugins/dune-imperium/tests/imperiumEffects.test.ts)
+exercise each of the 80 faces in both resolution modes, including cards
+without Agent icons. Individual positions check costs, conditions and timing.
+A legal path through each card does not establish equivalence for every
+possible combination.
 
 ## Verification
 

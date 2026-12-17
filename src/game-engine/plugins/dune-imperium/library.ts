@@ -2,11 +2,11 @@ import { startingDeck, reserveCards, imperiumCards, intrigueCards } from "./card
 import { navigationCards } from "./navigationCards";
 import { twistedIntrigues } from "./twistedIntrigues";
 import { leaders, reverendMother } from "./leaders";
-import { privateContracts, commanderSkills, contracts, technologies } from "./expansions";
+import { commanderSkills, contracts, technologies } from "./expansions";
 import { accessNames, text, type Card, type Condition, type Effect, type Text } from "./catalog";
 
 const catalog = new Map([...startingDeck, ...reserveCards, ...imperiumCards, ...intrigueCards,
-  ...navigationCards, ...twistedIntrigues, reverendMother, ...privateContracts, ...leaders, ...commanderSkills, ...contracts, ...technologies].map(card => [card.id, card]));
+  ...navigationCards, ...twistedIntrigues, reverendMother, ...leaders, ...commanderSkills, ...contracts, ...technologies].map(card => [card.id, card]));
 
 export function cardById(id: string): Card {
   const entry = catalog.get(id);
@@ -59,6 +59,39 @@ const abilityNames: Record<string, Text> = {
   spiceInfluence: text("可付3香料提升影响力", "Pay 3 spice for influence"),
   transfer: text("转移1影响力", "Transfer 1 influence"),
   logistics: text("获得1说服力或1契约", "1 persuasion or a contract"),
+  weirdingWoman: text("另有姐妹会牌在场时，本牌回到手中", "With another Bene Gesserit card in play, return this to hand"),
+  makerKeeper: text("姐妹会2得1水，弗雷曼2得1香料", "2 Bene Gesserit: 1 water. 2 Fremen: 1 spice"),
+  wheelsWithinWheels: text("皇帝2得2索拉里，公会2得1香料", "2 Emperor: 2 Solari. 2 Guild: 1 spice"),
+  network: text("有至少2间谍时可召回1名拿1阴谋", "With 2+ spies, recall one for 1 intrigue"),
+  undercover: text("放置间谍或获得2剑", "Place a spy or gain 2 swords"),
+  calculus: text("销毁另一张在场皇帝牌获得3剑", "Trash another Emperor card in play for 3 swords"),
+  branchingPath: text("持姐妹会同盟可销毁1阴谋换1阴谋和2香料", "Bene Gesserit alliance: trash an intrigue for 1 intrigue and 2 spice"),
+  smugglersHaven: text("付4香料换1分", "Pay 4 spice for 1 point"),
+  makerSpy: text("监视造物主地点时得2香料", "2 spice if spying on a Maker space"),
+  shishakli: text("销毁1牌摸1牌", "Trash a card to draw a card"),
+  paracompass: text("最高委员会席位得2说服力，剑术大师另得1说服力", "2 persuasion for Council, 1 for Swordmaster"),
+  elders: text("另有姐妹会牌在场时征召2兵", "Another Bene Gesserit in play: recruit 2"),
+  darkness: text("另有姐妹会牌在场时可销毁1牌并摸1牌", "Another Bene Gesserit in play: trash and draw"),
+  highPlaces: text("另有姐妹会牌在场时摸1牌并放置间谍", "Another Bene Gesserit in play: draw and place a spy"),
+  recallPair: text("召回2名间谍得3说服力", "Recall 2 spies for 3 persuasion"),
+  maneuver: text("可销毁本牌和1张皇帝手牌，将本次阵营影响力改为+2", "Trash this and an Emperor card in hand for 2 faction influence instead of 1"),
+  tactician: text("撤退2兵得4剑", "Retreat 2 troops for 4 swords"),
+  junction: text("持公会同盟可销毁1阴谋并付2香料换1分", "Guild alliance: trash an intrigue and pay 2 spice for 1 point"),
+  corrinth: text("弃2牌并付5索拉里换1分", "Discard two and pay 5 Solari for 1 point"),
+  councilSeat: text("拿5索拉里或付5索拉里入席最高委员会", "Gain 5 Solari or pay 5 to join the Council"),
+  desertPower: text("获得2说服力，或有钩时付1水召唤沙虫", "2 persuasion or, with hooks, pay 1 water for a worm"),
+  price: text("用索拉里替代说服力购买1牌加入手中", "Acquire to hand with Solari instead of persuasion"),
+  futures: text("影响力+1或征召2兵，另有姐妹会牌在场时两者兼得", "Advance or recruit two, both with another Bene Gesserit in play"),
+  southernFaith: text("摸1牌，或另有姐妹会牌在场时提高姐妹会影响力", "Draw or, with another Bene Gesserit in play, advance with them"),
+  commandCenter: text("撤退2兵得2说服力", "Retreat 2 troops for 2 persuasion"),
+  holyWar: text("每位对手损失1兵，并移走监视该地点的间谍", "Each rival loses a troop and moves any spies watching this space"),
+  forceRetreat: text("令1名敌方部队撤退", "Force one enemy troop to retreat"),
+  disruption: text("可销毁本牌以部署部队", "May trash this card to deploy troops"),
+  deployRecruits: text("可部署本回合新征召的部队", "May deploy troops recruited this turn"),
+  emperorSwords: text("每揭示1张皇帝牌得1剑", "1 sword per Emperor card revealed"),
+  completeContract: text("完成一份已有契约", "Complete one of your contracts"),
+  demands: text("可销毁本牌，四阵营影响力各+1", "May trash this card to advance with each faction"),
+  priority: text("拿2香料，完成4份契约可改为销毁本牌得1分", "2 spice or trash for a point after 4 contracts"),
   delivery: text("拿1香料，完成4契约可改为销毁本牌得1分", "1 spice or trash for a point after 4 contracts"),
   miracle: text("可销毁本牌获得1张帝国牌列中的牌", "Trash this to acquire from the row"),
   wormDraw: text("每条参战沙虫摸1牌", "Draw 1 per worm"),

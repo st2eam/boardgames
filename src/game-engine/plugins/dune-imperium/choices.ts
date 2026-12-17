@@ -1,3 +1,4 @@
+import { troopPayments, troopZones } from "./troops";
 import { navigationChoices, plotChoices } from "./navigation";
 import { isTwistedIntrigue } from "./twistedIntrigues";
 import { twistedOptions } from "./twistedEffects";
@@ -5,7 +6,7 @@ import { intrigueOptions } from "./intrigueOptions";
 import { abilityChoices } from "./abilities";
 import { activeLocations, board, locations, optionsAt, posts } from "./board";
 import { accessNames, factions, text, type Text } from "./catalog";
-import { applicable, commanderCost, current } from "./effects";
+import { applicable, commanderCost, current, retreatOptions } from "./effects";
 import { cardById } from "./library";
 import type { Choice, DuneState, Player, Task } from "./state";
 
@@ -39,7 +40,7 @@ function agentChoices(state: DuneState, player: Player): Choice[] {
       const empowered = player.empowered && card.factions?.includes("sisterhood");
       const contractAccess = card.id === "94" && player.contracts.some(id => {
         const trigger = cardById(id).location;
-        return trigger && board[trigger]?.access === place.access;
+        return trigger?.startsWith("harvest") ? place.access === "spiceTrade" : trigger && board[trigger]?.access === place.access;
       });
       const extraAccess = player.extraAccess && ["spiceTrade", "city", "landsraad"].includes(place.access);
       if (!(extraAccess || empowered || contractAccess || (player.invitation && place.access === "emperor") || card.access?.includes(place.access) || (card.id === "signetRing" && player.technologies.includes("176") && factions.some(f => f === place.access)) || (spies.length && (card.access?.includes("spy") || player.leader === "185")))) continue;
@@ -72,6 +73,12 @@ function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
   const choices: Choice[] = [];
   const fee = commanderCost(player);
   switch (task.type) {
+    case "loseTroop":
+      for (const losses of troopPayments(player, 1, false)) {
+        const zone = troopZones[Object.keys(losses)[0] as keyof typeof troopZones];
+        choices.push({ type: "loseTroop", losses, label: text("损失1名" + zone.zh, "Lose 1 · " + zone.en) });
+      }
+      break;
     case "plotCourse": return plotChoices(player);
     case "navigate": return navigationChoices(state, player, task);
     case "resolve": return [{ type: "resolve", label: task.label!, effect: task.effect, card: task.source }];
@@ -87,8 +94,11 @@ function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
       choices.push({ type: "defend", label: text("增援1兵", "Deploy defender") }, skip);
       break;
     case "retreat": case "mobilize":
-      if (player.deployed) choices.push({ type: "retreat", label: text("撤回1兵", "Retreat one troop") });
-      if (task.type === "mobilize" && player.garrison > player.protectedTroops) choices.push({ type: "mobilize", label: text("部署1兵", "Deploy one troop") });
+      for (const option of retreatOptions(player, 1, 1)) choices.push({ type: "retreat", ...option });
+      if (task.type === "mobilize" && !player.noDeployment) {
+        if (player.garrison > player.protectedTroops) choices.push({ type: "mobilize", label: text("部署1兵", "Deploy one troop") });
+        if (player.commanders) choices.push({ type: "mobilize", target: "commander", label: text("部署1指挥官", "Deploy one commander") });
+      }
       choices.push(skip);
       break;
     case "alliance": {
@@ -125,7 +135,9 @@ function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
       if (task.source !== "move") choices.push(skip);
       break;
     case "contract":
-      for (const id of task.source === "bank" ? state.contractDeck.slice(-3) : [...state.contracts, ...player.personalContracts]) {
+      if (!task.source && !state.contracts.length && !player.personalContracts.length)
+        choices.push({ type: "contract", variant: "empty", label: text("契约已用尽，取2索拉里", "No contracts left · Gain 2 Solari") });
+      for (const id of new Set(task.source === "bank" ? state.contractDeck.slice(-3) : [...state.contracts, ...player.personalContracts])) {
         if (id !== "520") choices.push(cardChoice("contract", id, text("接受", "Accept")));
         else for (const target of new Set(player.intrigues)) {
           const name = cardById(target).name;
@@ -139,7 +151,8 @@ function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
       for (let commanders = 0; commanders <= Math.min(player.commanders, task.count); commanders++) {
         for (let troops = 0; troops <= Math.min(player.garrison - player.protectedTroops, task.count - commanders); troops++) {
           if (!commanders && !troops) continue;
-          if (task.location && Math.max(0, commanders - player.newCommanders) + Math.max(0, troops - player.recruited) > 2) continue;
+          if (task.source === "combat" && Math.max(0, commanders - player.newCommanders) +
+            Math.max(0, troops - player.recruited) > state.garrisonAllowance!) continue;
           choices.push({ type: "deploy", value: troops, target: String(commanders),
             label: text("部署 " + troops + " 兵" + (commanders ? "、" + commanders + " 指挥官" : ""),
               "Deploy " + troops + " troops" + (commanders ? " + " + commanders + " commanders" : "")) });
@@ -204,8 +217,8 @@ function optionalActions(state: DuneState, player: Player) {
       continue;
     }
     if (id === "110" && timing === "combat") {
-      for (let n = 1; n <= Math.min(2,player.deployed); n++)
-        choices.push({ ...cardChoice("playIntrigue", id, text("撤退"+n+"兵购买技术", "Retreat "+n+" for tech")), value:n, variant:"discount" });
+      for (const { label, value, retreatCommanders } of retreatOptions(player, 1, 2))
+        choices.push({ ...cardChoice("playIntrigue", id, text(label.zh + "购买技术", label.en + " for tech")), value, retreatCommanders, variant:"discount" });
     }
     if (id === "118" && timing === "agent") {
       player.hand.forEach((_,slot) => choices.push({ ...cardChoice("playIntrigue", id, text("弃第"+(slot+1)+"张手牌购买技术", "Discard card "+(slot+1)+" for tech")), slot, variant:"discount" }));
@@ -275,6 +288,7 @@ export function legalChoices(state: DuneState): Choice[] {
 }
 
 const taskPrompts: Record<Task["type"], Text> = {
+  loseTroop: text("选择损失的部队", "Choose a troop to lose"),
   plotCourse: text("选4张导航牌并排序", "Order 4 Navigation cards"),
   navigate: text("结算导航牌", "Resolve Navigation"),
   resolve: text("选择下一项结算", "Choose the next effect"),

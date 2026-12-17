@@ -1,6 +1,6 @@
 import { factions, text, type Effect } from "./catalog";
 import { makerSpaces } from "./board";
-import { advanceTactics, advanceInfluence, applyEffect, combineDeployment, drawCards, strength, units } from "./effects";
+import { advanceTactics, advanceInfluence, applyEffect, drawCards, strength, units } from "./effects";
 import { cardById, describeEffect } from "./library";
 import type { DuneState, Player } from "./state";
 
@@ -175,6 +175,10 @@ export function advanceTurn(state: DuneState, player: Player) {
   state.turn = "choose";
   delete state.turnStarted;
   delete state.lastLocation;
+  delete state.harvestContracts;
+  delete state.garrisonAllowance;
+  delete state.combatIconUsed;
+  delete state.pendingCommand;
   player.recruitedCommander = false;
   const next = nextSeat(state, position, other => !other.revealed);
   if (next) {
@@ -229,5 +233,4 @@ export function reveal(state: DuneState, player: Player, manual = false) {
   for (const condition of ["sixStrength", "command"]) {
     for (const { effect, source } of deferred) if (effect.condition === condition) applyEffect(state, player, effect, source);
   }
-  combineDeployment(state, player.recruited);
 }

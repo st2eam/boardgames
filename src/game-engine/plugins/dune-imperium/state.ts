@@ -68,6 +68,7 @@ export interface Choice {
   variant?: string;
   target?: string;
   intelligence?: string;
+  retreatCommanders?: number;
   slot?: number;
   taskIndex?: number;
   losses?: Partial<Record<"garrison" | "deployed" | "commanders" | "deployedCommanders", number>>;
@@ -142,7 +143,7 @@ export type Task = {
   effect?: Effect;
   label?: Text;
   variant?: string;
-  type: "plotCourse" | "navigate" | "resolve" | "ability" | "alliance" | "defend" | "discard" | "retreat" | "mobilize" | "exchange" | "influence" | "spy" | "contract" | "deploy" | "trash" | "commander" | "technology" | "recall" | "skill";
+  type: "loseTroop" | "plotCourse" | "navigate" | "resolve" | "ability" | "alliance" | "defend" | "discard" | "retreat" | "mobilize" | "exchange" | "influence" | "spy" | "contract" | "deploy" | "trash" | "commander" | "technology" | "recall" | "skill";
   count: number;
   location?: string;
 };
@@ -170,4 +171,9 @@ export interface DuneState extends Omit<DuneView, "legal" | "prompt" | "navigati
   turn: "choose" | "agent" | "reveal";
   passes: number;
   lastLocation?: string;
+  harvestContracts?: string[];
+  // Shared across all Combat icons during this turn, excluding new recruits.
+  garrisonAllowance?: number;
+  combatIconUsed?: boolean;
+  pendingCommand?: { effect: Effect; source?: string }[];
 }

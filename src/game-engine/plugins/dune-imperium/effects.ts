@@ -1,6 +1,6 @@
 import { createRng } from "@/game-engine/core";
 import { board, canPay, canSummon, makerSpaces } from "./board";
-import { factions, type Condition, type Effect, type Faction } from "./catalog";
+import { text, factions, type Condition, type Effect, type Faction } from "./catalog";
 import { cardById } from "./library";
 import type { DuneState, Player, Task } from "./state";
 
@@ -101,20 +101,53 @@ export function gainSpice(state: DuneState, player: Player, amount: number) {
   if (amount <= 0 || state.phase !== "actions" || player.id !== (state.resumePlayer ?? state.currentPlayerId)) return;
   const old = player.spiceGained;
   player.spiceGained += amount;
-  if (old < 3 && player.spiceGained >= 3) {
-    if (player.leader === "186") drawCards(state, player, 1);
-    completeContracts(state, player, "harvestThree");
+  if (player.leader === "186" && old < 3 && player.spiceGained >= 3) drawCards(state, player, 1);
+  settleHarvest(state, player);
+}
+
+export function settleHarvest(state: DuneState, player: Player) {
+  if (!state.harvestContracts?.length) return;
+  for (const threshold of [3, 4]) {
+    if (player.spiceGained < threshold) continue;
+    const trigger = threshold === 3 ? "harvestThree" : "harvestFour";
+    const due: string[] = state.harvestContracts.filter(id => cardById(id).location === trigger);
+    state.harvestContracts = state.harvestContracts.filter(id => !due.includes(id));
+    completeContracts(state, player, trigger, due);
   }
-  if (old < 4 && player.spiceGained >= 4) completeContracts(state, player, "harvestFour");
+}
+
+// Retreating returns troops to their garrison. Losses return them to supply.
+// Neither a sandworm nor a fighting Agent can pay a troop cost.
+export function retreatOptions(player: Player, minimum: number, maximum: number) {
+  const options = [];
+  for (let total = minimum; total <= Math.min(maximum, player.deployed + player.deployedCommanders); total++) {
+    for (let commanders = Math.max(0, total - player.deployed); commanders <= Math.min(total, player.deployedCommanders); commanders++) {
+      const troops = total - commanders;
+      const label = text("撤退" + [troops && troops + "兵", commanders && commanders + "指挥官"].filter(Boolean).join("、"),
+        "Retreat " + [troops && troops + " troops", commanders && commanders + " commanders"].filter(Boolean).join(" + "));
+      options.push({ label, value: total, retreatCommanders: commanders });
+    }
+  }
+  return options;
+}
+
+export function leaveConflict(state: DuneState, player: Player, troops: number, commanders: number) {
+  player.deployed -= troops;
+  player.deployedCommanders -= commanders;
+  if (!player.deployedCommanders && player.commanderSwords) {
+    player.swords -= player.commanderSwords;
+    delete player.commanderSwords;
+  }
+  if (troops || commanders) advanceTactics(state, player, troops + commanders);
+}
+
+export function retreatTroops(state: DuneState, player: Player, total: number, commanders = 0) {
+  leaveConflict(state, player, total - commanders, commanders);
+  player.garrison += total - commanders;
+  player.commanders += commanders;
 }
 
 /** Chani starts on the 1–4 player mark. Ignore excess movement on a reset. */
-export function retreatTroops(state: DuneState, player: Player, amount: number) {
-  player.deployed -= amount;
-  player.garrison += amount;
-  advanceTactics(state, player, amount);
-}
-
 export function advanceTactics(state: DuneState, player: Player, amount: number) {
   if (player.leader !== "190") return;
   const position = player.training + amount;
@@ -184,18 +217,27 @@ export function queue(state: DuneState, type: Task["type"], count: number, locat
 }
 
 /** Battle icons and a combat space share the same two existing garrison slots. */
-export function combineDeployment(state: DuneState, reinforcements: number, location?: string) {
-  const granted = state.tasks.some(task => task.type === "deploy");
-  if (!granted && !location) return;
-  const player = current(state);
-  state.tasks = state.tasks.filter(task => task.type !== "deploy");
-  if (!player.noDeployment) queue(state, "deploy", 2 + reinforcements + player.newCommanders, location);
+// A combat icon opens one common window. Independent "deploy up to N"
+// effects (such as Detonation) retain their own printed limit.
+export function allowDeployment(state: DuneState, player: Player, recruitsOnly = false) {
+  if (player.noDeployment) return;
+  if (state.garrisonAllowance === undefined) state.garrisonAllowance = recruitsOnly ? 0 : 2;
+  else if (!recruitsOnly && !state.combatIconUsed) state.garrisonAllowance = 2;
+  if (!recruitsOnly) state.combatIconUsed = true;
+  refreshDeployment(state, player);
 }
 
-export function completeContracts(state: DuneState, player: Player, trigger: string) {
-  for (const id of [...player.contracts]) {
-    if (cardById(id).location !== trigger) continue;
-    removeOne(player.contracts, id);
+export function refreshDeployment(state: DuneState, player: Player) {
+  if (state.garrisonAllowance === undefined || player.noDeployment) return;
+  const count = state.garrisonAllowance + player.recruited + player.newCommanders;
+  const pending = state.tasks.find(task => task.type === "deploy" && task.source === "combat");
+  if (pending) pending.count = count;
+  else if (count) state.tasks.push({ type: "deploy", count, source: "combat" });
+}
+
+export function completeContracts(state: DuneState, player: Player, trigger: string, eligible = [...player.contracts]) {
+  for (const id of eligible) {
+    if (cardById(id).location !== trigger || !removeOne(player.contracts, id)) continue;
     player.completedContracts++;
     player.completedThisTurn++;
     if (player.technologies.includes("163")) drawCards(state, player, 1);
@@ -203,7 +245,60 @@ export function completeContracts(state: DuneState, player: Player, trigger: str
   }
 }
 
+export function hasOtherSister(player: Player) {
+  return player.played.filter(id => cardById(id).factions?.includes("sisterhood")).length >= 2;
+}
+
+function applyPrintedAbility(state: DuneState, player: Player, ability: string) {
+  switch (ability) {
+    case "makerKeeper":
+      if (player.influence.sisterhood >= 2) player.water++;
+      if (player.influence.fremen >= 2) gainSpice(state, player, 1);
+      return;
+    case "wheelsWithinWheels":
+      if (player.influence.emperor >= 2) player.solari += 2;
+      if (player.influence.guild >= 2) gainSpice(state, player, 1);
+      return;
+    case "paracompass":
+      player.persuasion += Number(player.council) * 2 + Number(player.swordmaster);
+      return;
+    case "makerSpy":
+      if (makerSpaces(state).some(id => board[id].posts.some(post => player.spies.includes(post)))) gainSpice(state, player, 2);
+      return;
+    case "weirdingWoman":
+      if (hasOtherSister(player) && removeOne(player.played, "14")) player.hand.push("14");
+      return;
+    case "elders": case "darkness": case "highPlaces":
+      if (hasOtherSister(player)) {
+        const benefits = { elders: { troops: 2 }, darkness: { draw: 1, trash: 1 }, highPlaces: { draw: 1, spy: 1 } };
+        applyEffect(state, player, benefits[ability]);
+      }
+      return;
+    case "futures":
+      if (hasOtherSister(player)) {
+        applyEffect(state, player, { troops: 2, influence: 1 });
+        return;
+      }
+      break;
+  }
+  state.tasks.push({ type: "ability", count: 1, source: ability });
+}
+
+// Later choices can raise total persuasion after a Command card was resolved.
+// Remove the queue first so nested draws and effects cannot pay it twice.
+export function resolvePendingCommand(state: DuneState, player: Player) {
+  if (!state.pendingCommand || player.id !== state.currentPlayerId || !matches(state, player, "command")) return;
+  const pending = state.pendingCommand;
+  delete state.pendingCommand;
+  for (const { effect, source } of pending) applyEffect(state, player, effect, source);
+}
+
 export function applyEffect(state: DuneState, player: Player, effect?: Effect, source?: string) {
+  if (effect?.condition === "command" && state.phase === "actions" && state.turn === "reveal" &&
+      player.id === state.currentPlayerId && !matches(state, player, "command")) {
+    (state.pendingCommand ??= []).push({ effect, source });
+    return;
+  }
   if (!applicable(state, player, effect)) return;
   if (effect.spice) gainSpice(state, player, effect.spice);
   for (const key of ["water", "solari", "swords", "persuasion", "points"] as const) {
@@ -215,7 +310,20 @@ export function applyEffect(state: DuneState, player: Player, effect?: Effect, s
       for (let i = 0; i < effect.sandworm; i++) applyEffect(state, player, { trash: 1, spice: 1, intrigue: 1 });
     } else player.sandworms += effect.sandworm;
   }
-  if (effect.ability === "wormDraw") drawCards(state, player, player.sandworms);
+  if (effect.ability === "deployRecruits") allowDeployment(state, player, true);
+  else if (effect.ability === "emperorSwords")
+    player.swords += player.revealedCards.filter(id => cardById(id).factions?.includes("emperor")).length;
+  else if (effect.ability === "holyWar") {
+    const start = state.players.indexOf(player);
+    const posts = board[state.lastLocation!].posts;
+    for (let offset = 1; offset < state.players.length; offset++) {
+      const rival = state.players[(start + offset) % state.players.length];
+      if (rival.garrison || rival.deployed || rival.commanders || rival.deployedCommanders)
+        state.tasks.push({ type: "loseTroop", count: 1, owner: rival.id });
+      for (const post of rival.spies) if (posts.includes(post))
+        state.tasks.push({ type: "spy", count: 1, source: "move", owner: rival.id, excluded: post });
+    }
+  } else if (effect.ability === "wormDraw") drawCards(state, player, player.sandworms);
   else if (effect.ability === "contractIncome") player.persuasion += player.completedContracts;
   else if (effect.ability === "fremenIncome")
     player.persuasion += 2 * player.played.filter(id => id !== "70" && cardById(id).factions?.includes("fremen")).length;
@@ -230,16 +338,20 @@ export function applyEffect(state: DuneState, player: Player, effect?: Effect, s
       if (other.hand.length) state.tasks.push({ type: "discard", count: 1, owner: other.id });
     }
   } else if (effect.ability === "cover" || effect.ability === "deep") state.tasks.push({ type: "spy", count: 1, source: effect.ability });
-  else if (effect.ability) state.tasks.push({ type: "ability", count: 1, source: effect.ability });
+  else if (effect.ability) applyPrintedAbility(state, player, effect.ability);
   if (effect.mobilize) queue(state, "mobilize", 1);
   if (effect.draw) drawCards(state, player, effect.draw);
   for (let i = 0; i < (effect.intrigue ?? 0); i++) intrigue(state, player);
   for (const key of factions) if (effect[key]) advanceInfluence(state, player, key, effect[key]);
   if (effect.contract) {
-    if (state.contracts.length) queue(state, "contract", effect.contract);
+    if (state.contracts.length || player.personalContracts.length) queue(state, "contract", effect.contract);
     else player.solari += 2 * effect.contract;
   }
-  for (const type of ["influence", "spy", "trash", "recall", "deploy"] as const) {
+  if (effect.deploy && !player.noDeployment) {
+    if (source === "131") queue(state, "deploy", effect.deploy);
+    else allowDeployment(state, player);
+  }
+  for (const type of ["influence", "spy", "trash", "recall"] as const) {
     if (effect[type]) {
       queue(state, type, effect[type]);
       if (type === "spy" && source === "20") state.tasks.at(-1)!.source = "factions";

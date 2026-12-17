@@ -103,11 +103,17 @@ export function Arrakis({controls, selected, choose}: {controls: TableControls; 
           className="destination" style={{
             ...position(centerOf(id)),
             width: sietchPair ? "13.2%" : undefined,
-            ...locationArtwork(id),
           }} data-protected={protectedSpace} data-open={highlight} data-muted={!highlight && !!(selected || eye)}
           title={place.description[language]} onClick={() => {setEye("");choose(id);}}
           onDragOver={event => event.preventDefault()} onDrop={event => {event.preventDefault();choose(id,event.dataTransfer.getData("text/plain"));}}>
-          <b>{place.combat && <ResourceIcon kind="strength" language={language}/>}{place.name[language]}{view.commanders.includes(id) && <ResourceIcon kind="commanders" language={language}/>}</b>
+          <span className="location-window" aria-hidden="true" data-scene={place.combat}>
+            <span style={locationArtwork(id).windowStyle}/>
+          </span>
+          <b>
+            {place.combat && <ResourceIcon kind="strength" language={language}/>}
+            {!zh && id === "swordmaster" ? <>Sword<wbr/>master</> : place.name[language]}
+            {view.commanders.includes(id) && <ResourceIcon kind="commanders" language={language}/>}
+          </b>
           <Benefits place={place} controls={controls}/>
           {!!view.spiceBonus[id] && <strong className="bonus-spice" aria-label={(zh ? "额外香料 " : "Bonus spice ") + view.spiceBonus[id]}>+{view.spiceBonus[id]}</strong>}
           <span className="board-pieces" key={agents.join("/")}>{view.control[id] && <>⚑{markers([view.control[id]])}</>}{markers(agents)}</span>

@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { locations } from "../board";
 import { imperiumCards, intrigueCards, reserveCards, startingDeck } from "../cards";
@@ -8,6 +9,7 @@ import { commanderSkills, contracts, technologies } from "../expansions";
 import { navigationCards } from "../navigationCards";
 import { leaders } from "../leaders";
 import { cardById, describeCard, imageForCard } from "../library";
+import { locationArtwork } from "../ui/locationArtwork";
 
 const illustrated = [...imperiumCards, ...reserveCards, ...intrigueCards, ...leaders, ...contracts, ...technologies];
 const allCards = [...illustrated, ...startingDeck, ...commanderSkills, ...navigationCards];
@@ -21,6 +23,18 @@ interface GalleryEntry {
   details?: { access?: string[]; persuasion?: number; swords?: number };
   en: { name: string };
 }
+
+it("maps every base space to its own full-size local tile and keeps Tuek separate", async () => {
+  expect(locations).toHaveLength(22);
+  for (const place of locations) {
+    const { src, width, height, windowStyle } = locationArtwork(place.id);
+    const filename = place.name.en.toLowerCase().replaceAll(" ", "-");
+    expect(src).toBe(`/images/game-engine/dune-imperium/locations/${filename}.webp`);
+    expect(windowStyle.backgroundImage).toContain(src);
+    expect(await sharp(join("public", src)).metadata()).toMatchObject({ width, height, format: "webp" });
+  }
+  expect(locationArtwork("tueksSietch").src).toMatch(/\/tueks-sietch\.png$/);
+});
 
 describe("Dune card data", () => {
   it("uses seven distinct starter faces and makes a ten-card starting deck", () => {

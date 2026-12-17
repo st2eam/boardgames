@@ -14,16 +14,22 @@
 .arrakis-map button:hover,.arrakis-map button:focus-visible {background-color:var(--color-primary);color:white;z-index:5}
 .arrakis-map .destination {position:absolute;transform:translate(-50%,-50%);width:15.4%;height:10%;display:grid;align-content:center;gap:2px;
   background:linear-gradient(115deg,color-mix(in srgb,var(--district) 29%,black),rgba(24,19,16,.93));
-  border:1px solid var(--district);border-left-width:5px;border-radius:3px 14px 3px 3px;box-shadow:0 3px 8px #0007;font-size:clamp(11px,1.36cqw,16px);color:white;--district:var(--color-accent)}
+  border:2px solid var(--district);border-radius:3px 14px 3px 3px;box-shadow:0 3px 8px #0007;font-size:clamp(11px,1.36cqw,16px);color:white;--district:var(--color-accent)}
 .destination[data-access=emperor]{--district:var(--color-stone-300)}
 .destination[data-access=guild]{--district:var(--color-red-400)}
 .destination[data-access=sisterhood]{--district:var(--color-purple-400)}
 .destination[data-access=fremen]{--district:var(--color-sky-400)}
-.destination[data-testid="dune-location-tueksSietch"] {background-size:cover,360% auto;background-position:center,38% 55%;text-shadow:0 1px 2px black}
+.destination .location-window {
+  position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;border-radius:inherit;
+  mask-image:linear-gradient(to right,black 22%,transparent 50%);
+}
+.location-window > span {display:block;position:absolute;top:50%;translate:0 -50%;width:50%;background-repeat:no-repeat;filter:brightness(1.15)}
+.location-window[data-scene=false] > span {filter:blur(.55px) brightness(2.25) contrast(1.2)}
+.destination > b,.destination > .benefit {justify-self:end;margin-right:5%;max-width:95%;text-align:right}
+.destination > .benefit {color:var(--color-table-cream);text-shadow:0 1px 2px black,0 0 3px black}
 .bonus-spice {position:absolute;left:-5px;top:-6px;background:var(--color-orange-300);color:var(--color-primary-dark);padding:1px 3px;border-radius:5px;font-size:clamp(10px,1.1cqw,14px);text-shadow:none}
 .destination[data-access=city]{--district:var(--color-blue-400)}
 .destination[data-access=landsraad]{--district:var(--color-green-400)}
-.destination > span:nth-child(2){font-size:.87em;color:var(--color-table-cream)}
 .destination[data-open=true] {outline:2px solid var(--color-amber-200);outline-offset:2px}
 .destination[data-muted=true]{opacity:.55}
 .destination:hover {outline:2px solid white}
@@ -86,14 +92,18 @@
 }
 @media (max-width:680px) and (orientation:portrait) {
   .arrakis-map:not([data-zoom=true]) {height:100%;min-height:300px}
-  .arrakis-map:not([data-zoom=true]) .destination {font-size:10px;padding:0 1px;line-height:1.1;border-left-width:2px}
-  .arrakis-map:not([data-zoom=true]) :is(.destination>span:nth-child(2),.influence,.prizes,.public-contracts){display:none}
+  .arrakis-map:not([data-zoom=true]) .destination {font-size:10px;padding:0 1px;line-height:1.1;border-width:1px}
+  .arrakis-map:not([data-zoom=true]) :is(.destination>.benefit,.influence,.prizes,.public-contracts){display:none}
+  .arrakis-map:not([data-zoom=true]) .location-window {mask-image:linear-gradient(black,transparent 92%)}
+  .arrakis-map:not([data-zoom=true]) .location-window > span {width:100%}
+  .arrakis-map:not([data-zoom=true]) .destination {align-content:end;padding-bottom:2px}
+  .arrakis-map:not([data-zoom=true]) .destination > b {justify-self:center;margin:0;text-align:center;max-width:100%;overflow-wrap:anywhere}
   .arrakis-map:not([data-zoom=true]) .conflict-arena {grid-template-columns:1fr}
   .arrakis-map:not([data-zoom=true]) .watch-post {font-size:11px}
 }
 @media (max-height:500px) and (orientation:landscape) {
   .dune-dock .hand{flex:1;order:0}
-  .arrakis-map:not([data-zoom=true]) :is(.influence,.public-contracts,.destination>span:nth-child(2)){display:none}
+  .arrakis-map:not([data-zoom=true]) :is(.influence,.public-contracts,.destination>.benefit){display:none}
   .arrakis-map:not([data-zoom=true]) .destination{font-size:11px}
 }
 

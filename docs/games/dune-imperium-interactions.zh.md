@@ -1,4 +1,4 @@
-# 《沙丘：帝国：起义》交互核验与缺图清单
+# 《沙丘：帝国：起义》交互核验与地点图清单
 
 本次核验针对 0.3.0 版的 3–4 席对局。视频时间为抽查位置，允许数秒偏差。本站保留本地算法、DeepSeek、血脉永续和技术模组。以下分别记录视频里看到的行为和本站测试结果。
 
@@ -21,13 +21,13 @@
 
 2026-12-17 逐项比对[引擎地点表](../../src/game-engine/plugins/dune-imperium/board.ts)、[官方地点指南第 1–2 页](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_UPRISING_Rules_Supplements_23-10-12.pdf)、[发行商的电子版截图](https://news.direwolfdigital.com/wp-content/uploads/2026/05/20260528130009_1.jpg)和 [Dune Cards Hub 的《起义》图库](https://dunecardshub.com/uprising/locations)。22 个基础地点都有对应的版图局部图。其中 10 格有场景插画，另外 12 格在电子版中采用深色底和功能图标。
 
-点击英文名查看图库条目，点击尺寸查看大图。尺寸取自实际 WebP 文件，包含边框、图标及周围版图。图库是非官方资料站，图中能看到印刷纹理，未找到去除图标的独立高清原画。本次只补齐来源，游戏没有加载这些外部图片。
+点击英文名查看图库条目，点击尺寸查看大图。尺寸取自实际 WebP 文件，包含边框、图标及周围版图。图库是非官方资料站，图中能看到印刷纹理，未找到去除图标的独立高清原画。游戏使用用户提供的 [22 张本地版图图片](../../public/images/game-engine/dune-imperium/locations/)，无需访问图库。地图按地点取景，费用和奖励由引擎显示。派遣时点「查看版图」可查看整张地点图，关闭后回到派遣选择。无法派遣时点击地点可直接查看。
 
 ### 10 个有插画的战斗格
 
-前四处在项目中仍使用契约小图。下表的大图都没有契约上的白色特工轮廓，但有派遣标记和交叉剑，部分还标有费用。
+前四处已替换契约小图，其余六处已补齐。下表的大图都没有契约上的白色特工轮廓，但有派遣标记和交叉剑，部分还标有费用。
 
-| 地点 | 图库条目 | 大图尺寸（像素） | 画面特征 | 项目现状 |
+| 地点 | 图库条目 | 大图尺寸（像素） | 画面特征 | 接入前的素材 |
 | --- | --- | --- | --- | --- |
 | 公会运输舰 | [Heighliner](https://dunecardshub.com/cards/574/uprising-heighliner) | [1332×1086](https://dunecardshub.com/images/uprising-location-heighliner.webp) | 地平线上方的环形运输舰 | 契约 504 |
 | 研究站 | [Research Station](https://dunecardshub.com/cards/578/uprising-research-station) | [1746×1310](https://dunecardshub.com/images/uprising-location-research-station.webp) | 岩层下的低矮建筑 | 契约 509 |
@@ -44,7 +44,7 @@
 
 ### 12 个使用图标的非战斗格
 
-这些地点在实体版上各有深色图案。项目沿用名称、阵营色和功能图标，无需另找 12 幅风景画。
+这些地点在实体版上各有深色图案。地图显示各自的底纹，叠加地点名、阵营色与当前可用的功能图标。
 
 | 地点 | 图库条目 | 大图尺寸（像素） | 实体版底纹 |
 | --- | --- | --- | --- |

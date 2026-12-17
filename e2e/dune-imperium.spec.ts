@@ -286,6 +286,12 @@ test("contract selection can be reopened and an exposed replacement prevents und
   await page.getByTestId("dune-location-dutifulService").click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("checkbox").check();
+  await dialog.getByRole("button", { name: "查看版图" }).press("Enter");
+  const tile = dialog.getByRole("img", { name: "恪尽职守" });
+  await expect(tile).toHaveAttribute("src", /locations\/dutiful-service\.webp$/);
+  await expect.poll(() => tile.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBe(1332);
+  await page.keyboard.press("Escape");
+  await expect(dialog.getByRole("checkbox")).toBeChecked();
   await dialog.locator('[data-action="sendAgent"]').first().click();
   const benefit = dialog.locator('[data-action="resolve"]').filter({hasText:"地点"});
   await benefit.click();

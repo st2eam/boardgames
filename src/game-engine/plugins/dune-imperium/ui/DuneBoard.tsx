@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { gameImageUrl } from "@/game-engine/ui/gameImageUrl";
+import { locationArtwork } from "./locationArtwork";
 import { useScrollActiveSeatIntoView } from "@/game-engine/ui";
 import { board, optionsAt, swordmasterPrice } from "../board";
 import { accessNames, factions, text, type Text } from "../catalog";
@@ -190,6 +190,7 @@ export function LocationDetails({ id, controls }: { id: string; controls: TableC
   const { language, view, name } = controls;
   const chinese = language === "zh";
   const place = board[id];
+  const { src, width, height } = locationArtwork(id);
   const occupants = view.occupants[id] ?? [];
   const choices = view.legal.filter(choice => choice.location === id);
   const self = view.players.find(seat => seat.id === controls.myId);
@@ -215,14 +216,17 @@ export function LocationDetails({ id, controls }: { id: string; controls: TableC
         {place.combat && (chinese ? " · 可参战" : " · Combat space")}
         {view.commanders.includes(id) && (chinese ? " · 指挥官" : " · Commander")}
       </p>
-      {id === "tueksSietch" && <>
+      {id === "tueksSietch" ? <>
         <div className="relative aspect-video overflow-hidden rounded-xl bg-black">
-          <Image fill unoptimized src={gameImageUrl("dune-imperium", "tueks-sietch.png")} alt={place.name[language]}
+          <Image fill unoptimized src={src} alt={place.name[language]}
             className="scale-[1.85] rotate-[4.6deg] object-contain" />
         </div>
         <p>{chinese ? "埃斯马·图克亲自前往时获得1索拉里。其他玩家前往时，图克获得1张阴谋。" :
           "Esmar Tuek gains 1 Solari for visiting or 1 intrigue when another player visits."}</p>
-      </>}
+      </> : (
+        <Image unoptimized src={src} alt={place.name[language]} width={width} height={height}
+          className="mx-auto max-h-[36dvh] w-auto max-w-full rounded-lg object-contain"/>
+      )}
       <p>{place.description[language]}</p>
       {place.worms && <WormNotice controls={controls}/>}
       {id === "swordmaster" && self && !self.swordmaster && (

@@ -55,7 +55,7 @@ transfers and turn or round transitions. Restoring a checkpoint advances the
 step counter and appends a public undo event. No previous state is projected
 or offered to the computer seats.
 
-See the [interaction checks and missing artwork](dune-imperium-interactions.zh.md).
+See the [interaction checks and location artwork](dune-imperium-interactions.zh.md).
 
 ## Rules and information boundaries
 
@@ -92,8 +92,12 @@ Solari for visiting or one intrigue when a rival visits. His Signet may add
 spice before collecting the pile or afterwards, as explained on page 12 of the
 [Bloodlines rulebook](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_BLOODLINES_Rulebook.pdf#page=12).
 
-The Sietch uses the supplied reference image. The other illustrations and
-controls come from this project. The base decks have 65
+The board shows the illustration or emblem from each of the [22 supplied tiles](../../public/images/game-engine/dune-imperium/locations/).
+The table calculates costs and rewards for the current game. Select **View tile**
+during dispatch to inspect the full printed space. Closing it returns to the
+dispatch choices. Spaces you cannot visit open their details directly.
+
+The base decks have 65
 Imperium and 40 Intrigue cards. With all three options enabled they have
 101 and 62 respectively. Physical copies share a card definition. Purchases
 address an exact slot, including the discounted cards set aside by Manipulate.

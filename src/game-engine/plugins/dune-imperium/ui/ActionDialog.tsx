@@ -83,10 +83,13 @@ export function Orders({controls,location,choices,close}:{
   const seat = view.players.find(player=>player.id===myId)!;
   const variants = new Map(optionsAt(view,seat,place));
   return <Window title={place.name[language]} close={close} closeLabel={zh?"取消":"Cancel"}>
-    <p>{place.description[language]}</p>
+    <div className="flex items-center justify-between gap-2">
+      <p>{place.description[language]}</p>
+      <button type="button" className="shelf-button min-h-11 shrink-0" onClick={()=>controls.inspect({kind:"location",id:location})}>
+        {zh?"查看版图":"View tile"}
+      </button>
+    </div>
     {place.worms && <WormNotice controls={controls}/>}
-    {location==="tueksSietch" && <button className="shelf-button" onClick={()=>controls.inspect({kind:"location",id:location})}>
-      {zh?"查看版图":"View tile"}</button>}
     {view.spiceBonus[location]>0 && <p>{zh?"额外香料":"Bonus spice"} <ResourceIcon kind="spice" language={language} value={view.spiceBonus[location]}/></p>}
     <ResolutionOrder controls={controls}/>
     {choices.map((choice,index)=>{

@@ -2,7 +2,6 @@ import { text, type Card } from "./catalog";
 
 // Alternative timings on a single face spend the same card. Adapted effects
 // keep the engine's listed costs and conditions, without parsing ranking text.
-// Battle-icon exchanges use the resource option in this ruleset.
 export const intrigueCards: Card[] = [
   {
     id: "109", name: text("灵活战术", "Adaptive Tactics"),
@@ -10,6 +9,7 @@ export const intrigueCards: Card[] = [
     agent: { spice: -1, troops: 1, deploy: 1 },
   },
   {
+    rules: text("战斗时可撤退1至2兵，购买一项技术时少付1香料。", "In combat, retreat 1–2 troops to buy a technology at a 1 spice discount."),
     id: "110", name: text("战场研究", "Battlefield Research"),
     requires: ["bloodlines", "technology"],
     endgame: { condition: "threeTechnology", points: 1 },
@@ -17,7 +17,8 @@ export const intrigueCards: Card[] = [
   {
     id: "111", name: text("强硬谈判", "Coercive Negotiation"),
     requires: ["bloodlines", "choam"],
-    agent: { condition: "threeUnits", contract: 1 },
+    agent: {},
+    rules: text("本回合部署至少3个单位时，从供应堆翻开3份契约选1份，弃掉其余契约。", "Deploy 3+ units this turn to take one of three contracts from the supply."),
   },
   {
     id: "112", name: text("沙漠支援", "Desert Support"),
@@ -28,28 +29,34 @@ export const intrigueCards: Card[] = [
     id: "113", name: text("皇帝的邀请", "Emperor’s Invitation"),
     requires: ["bloodlines"],
     agent: { draw: 1 },
+    rules: text("或让本回合的派遣牌获得皇帝图标。", "Or grant Emperor access this turn."),
   },
   {
     id: "114", name: text("虚假命令", "False Orders"),
     requires: ["bloodlines"],
-    agent: { spy: 1 },
+    agent: {},
+    rules: text("派遣后，对手先移走监视此处的间谍，再在此处放置自己的间谍。", "After placement, move opposing spies watching this space and place yours."),
   },
   {
     id: "115", name: text("掌控厄拉科斯", "Grasp Arrakis"),
     requires: ["bloodlines"],
     combat: { swords: 3 },
+    rules: text("终局可改为翻面两张冲突牌得1分。", "Alternatively, flip two conflicts for a point at endgame."),
   },
   {
     id: "116", name: text("仪仗队", "Honor Guard"),
     requires: ["bloodlines"],
-    agent: { troops: 1, bonus: { condition: "commander", solari: 1 } },
+    agent: { troops: 1 },
+    rules: text("本回合征召指挥官少付1索拉里。", "Pay 1 less Solari for commanders this turn."),
   },
   {
     id: "117", name: text("内部消息", "Insider Information"),
     requires: ["bloodlines"],
-    agent: { condition: "spy", trash: 1, draw: 1 },
+    agent: {},
+    rules: text("召回间谍，销毁1牌并摸1牌，或本回合派遣时无视影响力门槛。", "Recall a spy to trash and draw, or ignore influence requirements this turn."),
   },
   {
+    rules: text("可改为弃1张手牌，购买一项技术时少付1香料。", "Alternatively, discard a card for a 1 spice discount on a technology."),
     id: "118", name: text("快速工程", "Rapid Engineering"),
     requires: ["bloodlines", "technology"],
     agent: { condition: "threeTechnology", influence: 2 },
@@ -57,7 +64,8 @@ export const intrigueCards: Card[] = [
   {
     id: "119", name: text("投桃报李", "Return the Favor"),
     requires: ["bloodlines"],
-    combat: { swords: 1, bonus: { condition: "alliance", swords: 3 } },
+    combat: { swords: 1 },
+    rules: text("每有一个影响力达到2的阵营，再加1剑。", "Add 1 sword per faction with 2+ influence."),
   },
   {
     id: "120", name: text("沙中涟漪", "Ripples in the Sand"),
@@ -69,35 +77,42 @@ export const intrigueCards: Card[] = [
     requires: ["bloodlines"],
     agent: { water: 1 },
     endgame: { condition: "threeWater", points: 1 },
+    rules: text("行动时需弃1张手牌。", "Discard a card for the plot effect."),
   },
   {
     id: "122", name: text("夺取生产权", "Seize Production"),
     requires: ["bloodlines"],
-    agent: { solari: 2, bonus: { condition: "commander", spice: 1 } },
+    agent: { solari: 2 },
+    rules: text("有指挥官参战时可以改为拿2香料。", "With a commander in battle you may take 2 spice instead."),
   },
   {
     id: "123", name: text("潜伏特工", "Sleeper Unit"),
     requires: ["bloodlines"],
     agent: { solari: -1, spy: 1 },
+    rules: text("或召回间谍征召2兵。", "Or recall a spy to recruit 2 troops."),
   },
   {
     id: "124", name: text("脆弱的纽带", "Tenuous Bond"),
     requires: ["bloodlines"],
-    combat: { swords: 3, trash: 1 },
+    combat: {},
+    rules: text("行动时转移1影响力，或战斗时销毁弃牌堆中费用至少1的牌得4剑。", "Transfer 1 influence as a plot or trash a discarded card costing 1+ for 4 swords in combat."),
   },
   {
     id: "125", name: text("强者生存", "The Strong Survive"),
     requires: ["bloodlines"],
     combat: { swords: 3 },
+    rules: text("也可撤退1兵销毁1张牌。", "Or retreat a troop to trash a card."),
   },
   {
     id: "126", name: text("撤军协议", "Withdrawal Agreement"),
     requires: ["bloodlines"],
     combat: { condition: "threeUnits", influence: 1 },
+    rules: text("先撤退3兵。", "Retreat 3 troops first."),
   },
   {
     id: "127", name: text("穴地仪式", "Sietch Ritual"),
-    agent: { sisterhood: 1 },
+    agent: {},
+    rules: text("弃1张手牌，提升姐妹会或弗雷曼影响力。", "Discard a card to advance with the Sisterhood or Fremen."),
   },
   {
     id: "128", name: text("雇佣兵", "Mercenaries"),
@@ -110,14 +125,15 @@ export const intrigueCards: Card[] = [
   {
     id: "130", name: text("战略储备", "Strategic Stockpiling"),
     agent: { spice: -5, points: 1 },
+    rules: text("弗雷曼影响力达到3时，还可付3水换1分。", "At 3 Fremen influence you may also pay 3 water for 1 point."),
   },
   {
-    id: "131", name: text("爆破", "Detonation"),
+    id: "131", copies: 2, name: text("爆破", "Detonation"),
     agent: { deploy: 4 },
   },
   {
     id: "132", name: text("启程前往厄拉科斯", "Depart for Arrakis"),
-    agent: { spice: -2, troops: 3, bonus: { condition: "guild", draw: 1 } },
+    agent: { spice: -2, troops: 3, bonus: { condition: "guildThree", draw: 1 } },
   },
   {
     id: "133", name: text("巧计", "Cunning"),
@@ -125,15 +141,18 @@ export const intrigueCards: Card[] = [
   },
   {
     id: "134", name: text("机会主义", "Opportunism"),
-    agent: { condition: "alliance", solari: -4, points: 1 },
+    agent: {},
+    rules: text("失去两点影响力并支付2索拉里，获得1分。", "Lose 2 influence and 2 Solari to gain a point."),
   },
   {
     id: "135", name: text("改换门庭", "Change Allegiances"),
     agent: { spice: -3, influence: 1 },
+    rules: text("也可降低一项影响力并提高另一项。", "Alternatively, move one influence to another faction."),
   },
   {
-    id: "136", name: text("特殊任务", "Special Mission"),
-    agent: { spy: 1 },
+    id: "136", copies: 2, name: text("特殊任务", "Special Mission"),
+    agent: {},
+    rules: text("在兰兹拉德放置间谍，或召回间谍拆墙并获得2香料。", "Place a Landsraad spy or recall a spy to breach the wall and gain 2 spice."),
   },
   {
     id: "137", name: text("意外的盟友", "Unexpected Allies"),
@@ -141,7 +160,8 @@ export const intrigueCards: Card[] = [
   },
   {
     id: "138", name: text("征召令", "Call to Arms"),
-    agent: { troops: 1 },
+    rules: text("本轮揭示时，每购入一张牌征召一支部队。", "Recruit a troop for each card acquired on this round’s reveal turn."),
+    agent: {},
   },
   {
     id: "139", name: text("买通门路", "Buy Access"),
@@ -150,10 +170,11 @@ export const intrigueCards: Card[] = [
   {
     id: "140", name: text("帝国政治", "Imperium Politics"),
     agent: { solari: -1, emperor: 1 },
+    rules: text("也可以选择宇航公会。", "You may choose the Guild instead."),
   },
   {
     id: "141", name: text("沙达姆的青睐", "Shaddam’s Favor"),
-    agent: { troops: 1, bonus: { condition: "emperor", solari: 3 } },
+    agent: { troops: 1, bonus: { condition: "emperorThree", solari: 3 } },
   },
   {
     id: "142", name: text("情报报告", "Intelligence Report"),
@@ -161,36 +182,42 @@ export const intrigueCards: Card[] = [
   },
   {
     id: "143", name: text("操纵", "Manipulate"),
-    agent: { persuasion: 1 },
+    rules: text("替换牌列中的一张牌，本轮揭示时可少付1说服力购入该牌。", "Replace a market card. Pay 1 less persuasion to buy it during this round’s reveal."),
+    agent: {},
   },
   {
-    id: "144", name: text("声东击西", "Distraction"),
-    agent: { condition: "threeUnits", spy: 1 },
+    id: "144", copies: 2, name: text("声东击西", "Distraction"),
+    agent: { condition: "deployedThree", ability: "deep" },
   },
   {
     id: "145", name: text("市场机遇", "Market Opportunity"),
     agent: { spice: -2, solari: 5 },
+    rules: text("也可付5索拉里换5香料。", "Alternatively, trade 5 Solari for 5 spice."),
   },
   {
     id: "146", name: text("转入地下", "Go to Ground"),
-    combat: { condition: "unit", spy: 1 },
+    combat: { spy: 1 },
+    rules: text("先撤退1至2兵。", "Retreat 1–2 troops first."),
   },
   {
-    id: "147", name: text("应变计划", "Contingency Plan"),
+    id: "147", copies: 3, name: text("应变计划", "Contingency Plan"),
     agent: { solari: 2 },
     combat: { swords: 3 },
   },
   {
     id: "148", name: text("激起敬畏", "Inspire Awe"),
-    agent: { persuasion: 2, bonus: { condition: "sandworm", persuasion: 1 } },
+    agent: {},
+    rules: text("获取费用不超过3的牌。有沙虫参战时收入手中。", "Acquire a card costing up to 3. With a worm in combat, take it into hand."),
   },
   {
     id: "149", name: text("寻找弱点", "Find Weakness"),
-    combat: { swords: 2, bonus: { condition: "spy", swords: 3 } },
+    combat: { swords: 2 },
+    rules: text("可召回间谍追加3剑。", "Recall a spy for 3 more swords."),
   },
   {
     id: "150", name: text("香料即力量", "Spice Is Power"),
     combat: { spice: -3, swords: 6 },
+    rules: text("也可撤退3兵换3香料。", "Alternatively, retreat 3 troops for 3 spice."),
   },
   {
     id: "151", name: text("吞噬", "Devour"),
@@ -199,38 +226,45 @@ export const intrigueCards: Card[] = [
   {
     id: "152", name: text("留下印象", "Impress"),
     combat: { swords: 2 },
+    rules: text("获取费用不超过3的牌。", "Acquire a card costing up to 3."),
   },
   {
     id: "153", name: text("收网", "Spring the Trap"),
-    combat: { condition: "twoSpies", swords: 5 },
+    combat: { condition: "twoSpies", swords: 7 },
+    rules: text("召回两名间谍。", "Recall two spies."),
   },
   {
     id: "154", name: text("秘术战斗", "Weirding Combat"),
-    combat: { swords: 3, bonus: { condition: "sisterhood", swords: 2 } },
+    combat: { swords: 3, bonus: { condition: "sisterhoodThree", swords: 2 } },
   },
   {
     id: "155", name: text("战术选择", "Tactical Option"),
     combat: { swords: 2 },
+    rules: text("也可撤退任意数量的兵。", "Alternatively, retreat any number of troops."),
   },
   {
     id: "156", name: text("非常手段", "Questionable Methods"),
-    combat: { swords: 1, bonus: { condition: "alliance", swords: 2 } },
+    combat: { swords: 1 },
+    rules: text("可降低1点影响力追加4剑。", "Lose 1 influence for 4 more swords."),
   },
   {
     id: "157", name: text("沙漠鼠", "Desert Mouse"),
     agent: { spice: 1 },
+    rules: text("终局可翻面一张●或★牌换1分。", "At endgame, flip a ● or ★ card for 1 point."),
   },
   {
     id: "158", name: text("扑翼机", "Ornithopter"),
     agent: { spice: 1 },
+    rules: text("终局可翻面一张◆或★牌换1分。", "At endgame, flip a ◆ or ★ card for 1 point."),
   },
   {
     id: "159", name: text("晶牙匕首", "Crysknife"),
     agent: { spice: 1 },
+    rules: text("终局可翻面一张▲或★牌换1分。", "At endgame, flip a ▲ or ★ card for 1 point."),
   },
   {
     id: "160", name: text("暗中结盟", "Shadow Alliance"),
-    endgame: { condition: "alliance", points: 1 },
+    endgame: { condition: "rivalAlliance", points: 1 },
   },
   {
     id: "161", name: text("确保香料贸易", "Secure Spice Trade"),
@@ -239,17 +273,19 @@ export const intrigueCards: Card[] = [
   {
     id: "447", name: text("借势", "Leverage"),
     requires: ["choam"],
-    agent: { condition: "maker", contract: 1, solari: 1 },
+    agent: { condition: "gainedSpice", contract: 1, solari: 1 },
   },
   {
     id: "448", name: text("宇联商会撑腰", "Backed by CHOAM"),
     requires: ["choam"],
     combat: { condition: "twoContracts", swords: 4 },
+    rules: text("行动时可降低1点影响力，获得4索拉里。", "As a plot, lose 1 influence for 4 Solari."),
   },
   {
     id: "449", name: text("达成协议", "Reach Agreement"),
     requires: ["choam"],
     combat: { condition: "unit", contract: 1 },
+    rules: text("先撤退1至2兵。", "Retreat 1–2 troops first."),
   },
   {
     id: "450", name: text("宇联商会分红", "CHOAM Profits"),

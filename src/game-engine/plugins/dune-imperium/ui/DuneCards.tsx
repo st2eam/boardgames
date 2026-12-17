@@ -17,6 +17,8 @@ export interface TableControls {
   view: DuneView;
   myId: string;
   disabled: boolean;
+  manual: boolean;
+  setManual: (enabled: boolean) => void;
   name: (id: string) => string;
   inspect: (inspection: Inspection) => void;
   submit: (choice: Choice) => void;

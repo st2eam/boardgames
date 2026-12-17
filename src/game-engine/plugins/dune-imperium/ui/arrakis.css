@@ -1,0 +1,138 @@
+[data-testid="dune-table"] {
+/* One coordinate system for the action targets, observation posts and lines. */
+.dune-play { background:var(--color-primary-dark); color:var(--color-accent-light); color-scheme:light; }
+.dune-play > div:first-child {background:var(--color-primary-dark)}
+.dune-play > div:nth-child(2) {padding:0;gap:0}
+.dune-play button {cursor:pointer}
+.dune-play button:disabled {cursor:default;opacity:.65}
+.dune-play button:focus-visible {outline:3px solid var(--color-accent)!important;outline-offset:-2px}
+.dune-play .field {display:flex;flex:1;min-height:0;min-width:0;background-position:center;background-size:cover;position:relative;isolation:isolate}
+.field:before {content:"";position:absolute;inset:0;background:linear-gradient(115deg,black 4%,transparent 74%,black 110%);opacity:.72;z-index:-1}
+.arrakis-window {flex:1;min-width:0;position:relative;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.arrakis-map {width:100%;height:100%;min-height:460px;min-width:800px;position:relative;container-type:size;font-size:clamp(11px,1.37cqw,16px)}
+.arrakis-map button {transition:opacity .16s,background-color .16s;line-height:1.24}
+.arrakis-map button:hover,.arrakis-map button:focus-visible {background-color:var(--color-primary);color:white;z-index:5}
+.arrakis-map .destination {position:absolute;transform:translate(-50%,-50%);width:15.4%;height:10%;display:grid;align-content:center;gap:2px;
+  background:linear-gradient(115deg,color-mix(in srgb,var(--district) 29%,black),rgba(24,19,16,.93));
+  border:1px solid var(--district);border-left-width:5px;border-radius:3px 14px 3px 3px;box-shadow:0 3px 8px #0007;font-size:clamp(11px,1.36cqw,16px);color:white;--district:var(--color-accent)}
+.destination[data-access=emperor]{--district:var(--color-stone-300)}
+.destination[data-access=guild]{--district:var(--color-red-400)}
+.destination[data-access=sisterhood]{--district:var(--color-purple-400)}
+.destination[data-access=fremen]{--district:var(--color-sky-400)}
+.destination[data-access=city]{--district:var(--color-blue-400)}
+.destination[data-access=landsraad]{--district:var(--color-green-400)}
+.destination > span:nth-child(2){font-size:.87em;color:var(--color-table-cream)}
+.destination[data-open=true] {outline:2px solid var(--color-amber-200);outline-offset:2px}
+.destination[data-muted=true]{opacity:.55}
+.destination:hover {outline:2px solid white}
+.board-pieces {position:absolute;right:0;top:-12%;display:flex}
+.house {display:inline-grid;place-items:center;width:1.35em;height:1.35em;background:var(--house);border-radius:50%;font-size:12px;line-height:1;font-weight:800;font-style:normal;color:black;box-shadow:0 1px 4px #0007}
+[data-house="0"] {--house:var(--color-amber-300)}
+[data-house="1"] {--house:var(--color-red-400)}
+[data-house="2"] {--house:var(--color-sky-300)}
+[data-house="3"] {--house:var(--color-green-300)}
+.influence {position:absolute;left:.45%;height:23.5%;width:5.9%;display:grid;grid-template-rows:repeat(8,1fr);font-size:clamp(9px,1.05cqw,13px);background:rgba(19,16,15,.88);text-align:center;line-height:1.05;border:1px solid #fff4}
+.influence div {display:flex;align-items:center;border-top:1px solid #fff2;gap:1px}
+.influence div[data-award=true]{background:var(--color-accent-dark)}
+.influence .house {font-size:clamp(8px,.95cqw,12px);width:1.1em;height:1.1em}
+.watch-post {position:absolute;transform:translate(-50%,-50%);display:grid;grid-auto-flow:column;place-content:center;min-width:2.5cqw;min-height:2.5cqw;padding:2px;border-radius:50%;border:1px solid var(--color-border);background:var(--color-primary-dark);color:white;font-size:1.5cqw}
+.watch-post:is([data-lit=true],[aria-pressed=true]) {background:var(--color-accent);outline:2px solid white}
+.shield,.public-contracts {position:absolute;left:28%;width:22%;font-size:clamp(10px,1.15cqw,14px);text-align:center}
+.shield{top:82%;font-weight:700;text-shadow:0 1px 3px black}
+.public-contracts{top:87%;display:grid;gap:3px}
+.public-contracts button {background:var(--color-table-rail);border:1px solid var(--color-accent);border-radius:3px;padding:3px}
+.conflict-arena {position:absolute;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-items:center;gap:5px;bottom:1.5%;right:1.6%;width:46%;height:28%;background:rgba(20,16,15,.86);border:1px solid var(--color-accent);border-radius:4px;padding:1.2%;font-size:clamp(10px,1.15cqw,15px);text-align:left}
+.conflict-arena strong {grid-column:1/-1;color:var(--color-amber-200);font-size:1.15em}
+.prizes{display:grid;gap:4px;font-size:.94em}
+.imperium-market{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));background:#0009;padding:6px;gap:4px;width:clamp(64px,7vw,126px);overflow:auto}
+.imperium-market button{position:relative;min-height:0}
+.imperium-market button:nth-child(2){margin-bottom:4px}
+.imperium-market button b {position:absolute;right:0;top:0;border-radius:50%;background:var(--color-sky-800);padding:1px 5px;color:white;font-size:12px}
+.imperium-market button[data-buy=true],.imperium-market button:hover {outline:2px solid var(--color-amber-300)}
+.dune-seats{display:flex;flex-direction:column;gap:6px;width:clamp(156px,14vw,246px);padding:7px;overflow:auto}
+.dune-seats button {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px;background:#120e0dde;border:1px solid #fff3;border-left:4px solid var(--house);padding:6px;font-size:clamp(11px,.93vw,15px);text-align:left;color:var(--color-table-cream)}
+.dune-seats button[aria-current=step]{outline:2px solid var(--house);outline-offset:-1px}
+.dune-seats button[data-self=true]{margin-top:auto;order:1}
+.dune-seats button b{color:var(--house);font-size:1.12em}
+.dune-seats .inventory{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.dune-seats .inventory span{background:#ffffff12;padding:3px 0;text-align:center}
+.dune-seats .inventory strong{display:block;font-size:1.15em}
+.dune-play .dune-dock{display:flex;align-items:center;gap:10px;background:var(--color-primary-dark);border-color:var(--color-accent-dark);color:var(--color-table-cream);padding-top:5px}
+.dune-dock .shelf-button,.deployment button,.deployment select{color:var(--color-primary-dark);background:var(--color-table-cream);min-width:44px;min-height:44px;padding:5px;border-radius:6px}
+.dune-dock .shelf-button-primary {background:var(--color-amber-200)}
+.dune-dock .shelf-button:hover,.deployment button:hover{background:white}
+.dune-dock .hand {flex:1;justify-content:safe center;padding:5px}
+.dune-dock .hand button{color:var(--color-primary-dark)}
+.dune-dock .hand button[aria-pressed=true]{outline:3px solid var(--color-amber-200);transform:translateY(-4px)}
+.dune-choices,.deployment {display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:auto;flex-shrink:0;padding:5px;background:var(--color-table-rail);font-size:13px}
+.dune-choices > *,.deployment > * {width:auto!important;flex-shrink:0;max-width:min(325px,80vw)}
+.zoom-board {display:none}
+@media (prefers-reduced-motion:no-preference){
+  &:not([data-fast]) .dune-play :is(.board-pieces,.conflict-arena b,.inventory strong,.hand button,.influence .house,.imperium-market button > span){animation:dune-arrive .26s var(--ease-shelf)}
+  @keyframes dune-arrive{from{opacity:.4;translate:0 -8px}to{opacity:1;translate:0 0}}
+}
+@media (max-width:1050px),(max-height:630px) {
+  .dune-play .field {flex-direction:column}
+  .dune-seats {width:100%;flex-direction:row;padding:3px;flex-shrink:0}
+  .dune-seats button {display:flex;padding:4px;flex:1 0 auto;min-height:44px}
+  .dune-seats .inventory,.dune-seats button>span:first-child,.imperium-market {display:none}
+  .zoom-board {display:block;position:sticky;left:0;top:0;float:left;z-index:7;width:44px;height:44px;border-radius:8px;background:var(--color-table-rail);font-size:12px}
+  .arrakis-map:not([data-zoom=true]) {min-width:0;min-height:0}
+  .arrakis-map[data-zoom=true] {width:960px;height:600px}
+  .dune-play .dune-dock{flex-wrap:wrap;gap:3px}
+  .dune-dock .hand{justify-content:flex-start;flex:1 0 100%;order:-1}
+}
+@media (max-width:680px) and (orientation:portrait) {
+  .arrakis-map:not([data-zoom=true]) {height:100%;min-height:300px}
+  .arrakis-map:not([data-zoom=true]) .destination {font-size:10px;padding:0 1px;line-height:1.1;border-left-width:2px}
+  .arrakis-map:not([data-zoom=true]) :is(.destination>span:nth-child(2),.influence,.prizes,.public-contracts){display:none}
+  .arrakis-map:not([data-zoom=true]) .conflict-arena {grid-template-columns:1fr}
+  .arrakis-map:not([data-zoom=true]) .watch-post {font-size:11px}
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .dune-dock .hand{flex:1;order:0}
+  .arrakis-map:not([data-zoom=true]) :is(.influence,.public-contracts,.shield,.destination>span:nth-child(2)){display:none}
+  .arrakis-map:not([data-zoom=true]) .destination{font-size:11px}
+}
+
+.dune-seats {container-type:size}
+@media (min-width:1051px) and (min-height:631px){
+  .dune-seats {padding:4px 6px}
+  .dune-seats button{min-height:0;flex:0 1 24%;gap:2px;padding:3px 5px;font-size:clamp(10px,2.1cqh,15px)}
+  .dune-seats .inventory{gap:2px}
+  .dune-seats .inventory span {padding:1px 0}
+  .dune-seats .inventory strong {font-size:1.1em}
+  .dune-seats button > span:first-child {max-height:6cqh}
+  .dune-seats .inventory span:first-child {color:var(--color-orange-300)}
+  .dune-seats .inventory span:nth-child(2) {color:var(--color-amber-200)}
+  .dune-seats .inventory span:nth-child(3) {color:var(--color-sky-200)}
+  .dune-dock .hand button {width:clamp(84px,7vw,122px)}
+  .dune-dock .hand button:hover {transform:translateY(-5px)}
+  .dune-dock .hand button:hover>span:first-child {filter:brightness(1.14)}
+  .dune-play .field:before {background:linear-gradient(110deg,black 1%,#170f0b44 60%,#24110877 100%)}
+  .dune-play .field,.dune-play>.dune-dock {min-width:0}
+}
+@media (max-width:1050px),(max-height:630px){
+  .dune-seats{container-type:normal}
+  .zoom-board {height:36px;width:36px;font-size:10px;margin-right:-36px;margin-bottom:-36px}
+  .arrakis-map:not([data-zoom=true]) .watch-post{min-width:14px;min-height:14px;padding:1px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .dune-seats{position:relative;width:100%;padding:0}
+  .dune-seats button{min-height:28px;padding:2px 4px;justify-content:center}
+  .dune-seats button b {display:inline;margin-left:8px}
+  .dune-play .dune-dock {padding-block:2px}
+  .arrakis-map:not([data-zoom=true]) .prizes{display:none}
+  .arrakis-map:not([data-zoom=true]) .conflict-arena{grid-template-columns:1fr;font-size:10px;padding:3px}
+  .arrakis-map:not([data-zoom=true]) .destination {height:11%}
+}
+@media (max-width:680px) and (orientation:portrait){
+  .zoom-board {width:24px;margin-right:-24px}
+  .arrakis-map:not([data-zoom=true]) .watch-post {min-width:12px;min-height:12px;font-size:9px; padding:0}
+  .arrakis-map:not([data-zoom=true]) .conflict-arena {padding:1px;font-size:10px}
+  .arrakis-map:not([data-zoom=true]) .house {font-size:9px}
+  .dune-play>div:first-child {gap:2px;padding-inline:4px}
+  .dune-play>div:first-child>p {font-size:12px}
+  .dune-play .dune-dock [role=status] {font-size:11px}
+}
+}

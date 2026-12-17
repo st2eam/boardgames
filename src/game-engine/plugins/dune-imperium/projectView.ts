@@ -7,13 +7,13 @@ function publicSeat(player: Player): PublicPlayer {
     id, name, leader, spice, water, solari, points, influence, agents, swordmaster, council,
     hooks, spies, garrison, deployed, sandworms, swords, persuasion, revealed, commanders,
     deployedCommanders, reserveCommanders, skills, technologies, contracts, completedContracts,
-    played, symbols, discard,
+    played, symbols, discard, revealedCards, victories, objective, removedSpies, memories, training, battleAgent, spentPersuasion,
   } = player;
   return {
     id, name, leader, spice, water, solari, points, influence, agents, swordmaster, council,
     hooks, spies, garrison, deployed, sandworms, swords, persuasion, revealed, commanders,
     deployedCommanders, reserveCommanders, skills, technologies, contracts, completedContracts,
-    played, symbols, discard, strength: strength(player), handCount: player.hand.length,
+    played, symbols, discard, revealedCards, victories, objective, removedSpies, memories, training, battleAgent, spentPersuasion, strength: strength(player), handCount: player.hand.length,
     deckCount: player.deck.length, intrigueCount: player.intrigues.length,
   };
 }
@@ -26,8 +26,13 @@ export function projectDuneView(state: DuneState, viewer: string | null): DuneVi
   } = state;
   return {
     phase, round, step, currentPlayerId, enabledExpansions, market, reserve, contracts, skills,
-    conflict, shieldWall, occupants, control, spiceBonus, commanders, alliances, ranking,
-    firstPlayerId: state.players[state.first].id, players: state.players.map(publicSeat),
+    conflict: phase === "leaders" ? { name: { zh: "尚未揭开", en: "Hidden" }, level: 1, symbol: "", rewards: [] } : conflict,
+    shieldWall, occupants, control, spiceBonus, commanders, alliances, ranking,
+    heldMarket: self?.heldMarket,
+    topCard: self?.technologies.includes("167") ? self.deck.at(-1) : undefined,
+    reservedTechnology: self?.reservedTechnology,
+    technologySlots: state.technologyStacks.map(stack => stack[0] ?? null),
+    firstPlayerId: phase === "leaders" ? "" : state.players[state.first].id, players: state.players.map(publicSeat),
     hand: self?.hand ?? [], intrigues: self?.intrigues ?? [],
     technologies: state.technologyStacks.flatMap(stack => stack.slice(0, 1)),
     prompt: promptFor(state), legal: self && self.id === currentPlayerId ? legalChoices(state) : [],

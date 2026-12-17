@@ -7,6 +7,7 @@ import { formatDuneEvents } from "./ui/formatEvents";
 
 export const dunePlayModule: PluginPlayModule = {
   id: dunePlugin.id,
+  requireMatchingVersion: true,
   plugin: dunePlugin as PluginPlayModule["plugin"],
   Table: DuneTable,
   computerPacing: { decisionMilliseconds: 460, betweenMilliseconds: 100 },
@@ -14,8 +15,8 @@ export const dunePlayModule: PluginPlayModule = {
     allowHotseat: false,
     chooseComputerMode: true,
     notice: text(
-      "3–4 人适配版 · 牌数、部分牌效、哨站和冲突奖励有调整，以桌面说明为准。",
-      "3–4 seats · Adapted deck counts, abilities, spy posts and conflict rewards. Use the table descriptions.",
+      "3–4 人适配版 · 部分领袖专属牌、契约份数与牌效仍有差异，详见桌面说明。",
+      "3–4 seats · Some leader decks, contract counts and abilities differ. Use the table descriptions.",
     ),
     expansions: [
       { id: "choam", label: text("宇联商会契约", "CHOAM contracts") },

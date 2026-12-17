@@ -1,8 +1,6 @@
 import { text, type Card } from "./catalog";
 
-// One entry per selectable leader. Face 201 is the reverse of 200, not a second leader.
-// Signet powers are agent effects. The adaptation replaces private side decks,
-// personal boards and progress tracks with setup or reveal effects.
+// Jessica changes faces in play. Only her starting face enters the draft.
 export const leaders: Card[] = [
   {
     id: "180", name: text("穆阿迪布", "Muad’Dib, standard-game leader"),
@@ -11,28 +9,23 @@ export const leaders: Card[] = [
   },
   {
     id: "194", name: text("安珀·梅图莉夫人", "Lady Amber Metulli"),
-    agent: { solari: 1, bonus: { condition: "alliance", spice: 1 } },
-    passive: { condition: "unit", troops: 1 },
+    agent: { solari: 1, bonus: { condition: "alliance", spice: 1 } }, passive: { ability: "withdraw" },
   },
   {
     id: "195", name: text("菲德-罗萨·哈克南", "Feyd-Rautha Harkonnen"),
-    agent: { spy: 1 },
-    passive: { condition: "spy", swords: 2 },
+    agent: { ability: "train" }, passive: { ability: "recallSpy" },
   },
   {
     id: "196", name: text("伊勒琅公主", "Princess Irulan"),
-    acquire: { intrigue: 1 },
-    agent: { trash: 1, bonus: { condition: "emperor", spice: 1 } },
+    agent: { ability: "irulan" },
   },
   {
     id: "197", name: text("斯塔班·图克", "Staban Tuek"),
-    agent: { spy: 1 },
-    passive: { condition: "twoSpies", spice: 1 },
+    agent: { ability: "staban" },
   },
   {
     id: "198", name: text("玛戈·芬伦夫人", "Lady Margot Fenring"),
-    acquire: { spice: 2 },
-    agent: { spy: 1 },
+    agent: { ability: "citySpy" },
   },
   {
     id: "199", name: text("格尼·哈莱克", "Gurney Halleck"),
@@ -41,35 +34,33 @@ export const leaders: Card[] = [
   },
   {
     id: "200", name: text("杰西卡夫人", "Lady Jessica"),
-    agent: { intrigue: 1 },
-    passive: { condition: "sisterhood", persuasion: 1 },
+    agent: { ability: "remember" },
   },
   {
     id: "202", name: text("沙达姆·科瑞诺四世", "Shaddam Corrino IV"),
     requires: ["choam"],
-    acquire: { contract: 1 },
-    agent: { solari: 1, troops: 1 },
+    agent: { ability: "shaddam" },
   },
   {
     id: "185", name: text("圣母海伦·莫希阿姆", "Gaius Helen Mohiam"),
     requires: ["bloodlines"],
-    agent: { spy: 1 },
-    passive: { condition: "spy", persuasion: 1 },
+    agent: { ability: "mohiam" },
   },
   {
     id: "186", name: text("领航员亚孔", "Steersman Y’rkoon"),
+    rules: text("开局无水，移除印戒。导航专属牌组尚未接入。", "Start without water or the Signet Ring. Navigation cards unavailable."),
     requires: ["bloodlines"],
-    agent: { draw: 1 },
-    passive: { condition: "guild", spice: 1 },
+    agent: { ability: "navigation" },
   },
   {
     id: "187", name: text("彼得·德伏莱", "Piter De Vries"),
     requires: ["bloodlines"],
+    rules: text("印戒征召的士兵本回合无法部署。专属阴谋牌组尚未接入。", "Signet recruit cannot deploy this turn. Twisted Intrigues unavailable."),
     agent: { troops: 1 },
-    passive: { condition: "unit", intrigue: 1 },
   },
   {
     id: "188", name: text("埃斯马·图克", "Esmar Tuek"),
+    rules: text("图克的穴地尚未接入，暂用简化收益。", "Tuek’s Sietch unavailable. Uses simplified rewards."),
     requires: ["bloodlines"],
     acquire: { solari: 2 },
     agent: { spice: 1 },
@@ -77,31 +68,33 @@ export const leaders: Card[] = [
   {
     id: "189", name: text("哈西米尔·芬伦伯爵", "Count Hasimir Fenring"),
     requires: ["bloodlines"],
-    agent: { trash: 1 },
-    passive: { condition: "emperor", solari: 1 },
+    agent: { ability: "fenring" },
   },
   {
     id: "190", name: text("契妮", "Chani"),
+    rules: text("撤退或损失部队时推进轨道，第3格得香料，第8格得水并重置。", "Advance per retreat or loss. Gain spice at 3 and water at 8, then reset."),
     requires: ["bloodlines"],
-    agent: { draw: 1, bonus: { condition: "fremen", draw: 1 } },
-    passive: { condition: "threeUnits", spice: 1 },
+    agent: { ability: "tactics" },
   },
   {
     id: "191", name: text("伊克斯人科塔·奥达克斯", "Kota Odax of Ix"),
     requires: ["bloodlines", "technology"],
-    acquire: { spice: 1 },
-    agent: { spice: 1 },
+    acquire: { ability: "reserveTech" }, agent: { ability: "kota" },
   },
   {
     id: "192", name: text("邓肯·艾达荷", "Duncan Idaho"),
+    rules: text("剑术大师费用减少2索拉里。", "Pay 2 less Solari at Swordmaster."),
     requires: ["bloodlines"],
-    acquire: { solari: 2 },
-    agent: { swords: 2 },
+    agent: { ability: "battleAgent" },
   },
   {
     id: "193", name: text("列特·凯恩斯", "Liet Kynes"),
+    rules: text("忽略泰布穴地门槛。每次召虫改为销毁1牌、拿1香料和1阴谋。", "Ignore the Sietch Tabr threshold. Replace each worm with a trash, spice and intrigue."),
     requires: ["bloodlines"],
-    agent: { water: 1 },
-    passive: { condition: "sandworm", spice: 1 },
+    agent: { ability: "kynes" },
   },
 ];
+
+export const reverendMother: Card = {
+  id: "201", name: text("圣母杰西卡", "Reverend Mother Jessica"), agent: { ability: "convert" },
+};

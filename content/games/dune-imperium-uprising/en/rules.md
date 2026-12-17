@@ -24,37 +24,37 @@ Command a Great House through the war for Arrakis. Earn **Victory Points** throu
 ## Setup
 
 1. Use the 1–4 player side of the board. Prepare faction tracks, Alliance tokens, the Imperium Row, Conflict deck, and reserve cards.
-2. Shuffle Intrigue, Contract, Objective, Imperium and Conflict decks. Reveal five Imperium cards and the first Conflict.
-3. Each player picks a Leader, takes their pieces and starting deck, and sets score and combat strength to 0.
-4. Set out Contracts and their rewards as directed by the board; draw five cards each. Randomly choose First Player.
+2. Prepare the Imperium and Intrigue decks and reveal five Imperium cards. Build the Conflict deck with one random level I, five random level II and all four level III cards, in that order. If using CHOAM, include its components and reveal two contracts.
+3. Choose Leaders and apply their setup instructions. Normally each player starts with one water, two available Agents, three garrisoned troops and ten starting cards. Start with 0 points at three players or 1 point at four.
+4. Filter Objectives by player count and deal one face up to each player. The First Player icon determines who starts. Reveal the Conflict and draw five cards each at the start of each round.
 
 <!-- rule-ui: tabs -->
 <!-- rule-section: how-to-play -->
 ## How to Play
 
-Every round is **Start → Agent turns → Reveal turns → Combat → Makers → Recall**.
+Each round has five phases. **Round Start → Player Turns → Combat → Makers → Recall**. On your turn, send an Agent or Reveal. After you Reveal, skip your remaining player turns this round.
 
 <!-- rule-section: agent-turns -->
 ### Agent Turns
 
-**Play 1 card → place 1 Agent → resolve the location.** A card's Agent icons determine where its Agent can go. The location gives its printed benefit and may permit troop deployment to the Conflict. Once all players have placed their available Agents, they take Reveal turns.
+**Play a card and send an Agent.** Meet the icon and Influence requirements and pay entry costs first. Resolve space benefits, card effects and Faction Influence in any order. A Combat space lets you deploy units recruited this turn plus up to two additional units from your garrison.
 
 <!-- rule-section: spies -->
 ### Spies
 
 ![Recall a Spy from a connected observation post to send an Agent to an occupied space](/images/rules/dune-imperium-uprising/spy-access.svg)
 
-Some effects place one of your **Spies** on a board space. Later, when you send an Agent to a space holding your Spy, you may use that Spy: remove it and place your Agent there even if the space is occupied. If you do not use the Spy, it stays for a later turn. A Spy never itself grants the location's reward.
+Place a **Spy** at an empty observation post. If your supply is empty, you may first recall one without benefit. When sending an Agent, recall a connected Spy to Infiltrate a space occupied by a rival or Gather Intelligence to draw a card. Two Spies may perform one action each, but cannot both gather intelligence.
 
 <!-- rule-section: reveal-turns-and-deck-building -->
 ### Reveal Turns and Deck-building
 
-Reveal all cards left in hand, resolve their **Reveal** effects, and add their swords to your combat strength. You may then acquire one Imperium Row or Reserve card if you can pay its cost; put it in your discard pile. Refill a taken Imperium card immediately as instructed.
+Reveal the remaining hand. Resolve **Reveal** effects in any order. Spend available Persuasion before, between or after them to acquire any number of cards, one at a time. Normally discard acquisitions and refill the Imperium Row immediately. Reveal new draws during this turn immediately. Keep later draws for next round.
 
 <!-- rule-section: influence-alliances-contracts-and-intrigue -->
 ### Influence, Alliances, Contracts and Intrigue
 
-Faction Influence earns printed rewards; at 2 Influence you draw Intrigue, and at 4 you may hold that faction's Alliance for 1 point. A player who passes the current ally at 4+ takes the Alliance.
+Gain 1 point at 2 Influence and lose it if you fall below 2. Claim the Faction reward at 4. The first to reach 4 takes the Alliance and its point. A challenger must strictly exceed the holder to take it.
 
 Contracts give an ongoing or immediate objective. When you complete a Contract's requirement, claim its reward as its text states. Keep Intrigue cards hidden until their stated Agent, Reveal, Combat, or Endgame timing.
 
@@ -63,21 +63,21 @@ Contracts give an ongoing or immediate objective. When you complete a Contract's
 
 ![A Sandworm is committed with troops and doubles the reward earned by its controller.](/images/rules/dune-imperium-uprising/sandworm-conflict.svg)
 
-Combat strength is deployed troops plus revealed swords and legal effects. Rank players from highest to lowest and give Conflict rewards in that order. A player who committed at least one **Sandworm** doubles the Conflict reward they earn; follow the reward's own text for what can be doubled. Return committed troops and Sandworms as directed after Combat.
+Each deployed troop contributes 2 strength, each Sandworm 3 and each sword 1. Without units in the Conflict your strength is zero. Ties receive the next lower prize. At three players only tied runners-up receive third prize. One or more Sandworms double your prize once.
 
 <!-- rule-section: makers-recall-and-game-end -->
 ## Makers, Recall and Game End
 
-Advance the Maker hooks. When a hook reaches a Sandworm icon, harvest spice from its associated Desert spaces according to the board; then reset that hook. Recall Agents, discard played and revealed cards, draw five cards, and pass First Player.
+Add one bonus spice to each Maker space without an Agent. Check for game end during Recall. If play continues, recall Agents and pass the First Player marker clockwise.
 
-When someone has **10 or more Victory Points**, complete the round. Add points from the score track, Alliances, Objectives, and endgame effects. Break ties by spice, then Solari, then player order.
+If anyone has **10 points** or the Conflict deck is empty, resolve endgame effects at round end. Break ties by spice, Solari, water, then garrisoned troops. If still tied, the most recent player to Reveal wins.
 
 <!-- rule-section: important-rules -->
 ## Important Rules
 
 - *Uprising* is a full standalone game: it does **not** require the original *Dune: Imperium*.
-- Spies do not let you ignore the card icons or costs required by a space; they only bypass normal occupancy.
-- A Sandworm has no combat strength by itself unless an effect says so; it modifies that player's Conflict reward.
+- Infiltration bypasses rival occupancy. Pay all costs. A Spy Agent icon requires a connection to your Spy.
+- Sandworms are unlimited. Summoning from a desert space requires Maker hooks. An intact Shield Wall blocks summoning into protected Conflicts.
 - Card text overrides the general rules. The official six-player and solo rules have extra setup and timing rules.
 
 <!-- rule-ui: decision start=flow-setup -->
@@ -89,7 +89,7 @@ Jump directly to the rule topic you need.
 <!-- rule-section: flow-setup -->
 ### Set Up the Uprising
 
-Use the 1–4 player board, reveal the **Imperium Row** and a Conflict, then prepare Contracts and each Leader's starting deck.
+Reveal the Imperium Row, choose Leaders and deal eligible Objectives to determine First Player. Reveal the first Conflict at Round Start.
 
 <!-- rule-choices -->
 - [Agent turn](#flow-agent)
@@ -107,7 +107,7 @@ Use the 1–4 player board, reveal the **Imperium Row** and a Conflict, then pre
 <!-- rule-section: flow-spies -->
 ### Spies and Contracts
 
-A Spy stays on a space. On a later turn, remove it to send an Agent there despite normal occupancy. Complete Contract requirements to claim their rewards.
+Recall a connected Spy to Infiltrate or Gather Intelligence. Claim a contract reward when its condition is met.
 
 <!-- rule-choices -->
 - [Reveal remaining cards](#flow-reveal)
@@ -115,7 +115,7 @@ A Spy stays on a space. On a later turn, remove it to send an Agent there despit
 <!-- rule-section: flow-reveal -->
 ### Reveal and Acquire
 
-Reveal the rest of your hand, resolve **Reveal** effects, and add swords to strength. Buy up to one eligible Imperium or Reserve card.
+Resolve **Reveal** effects in your chosen order. Acquire as many cards as you can afford, refilling the row after each purchase.
 
 <!-- rule-choices -->
 - [Resolve the Conflict](#flow-combat)
@@ -124,7 +124,7 @@ Reveal the rest of your hand, resolve **Reveal** effects, and add swords to stre
 <!-- rule-section: flow-combat -->
 ### Conflict and Sandworms
 
-Rank strength from troops, swords, and effects. Award rewards in order. A player with a committed Sandworm doubles the reward they earn when its text permits.
+Count 2 per troop, 3 per Sandworm and 1 per sword. No units means zero strength. Sandworms double prizes once.
 
 <!-- rule-choices -->
 - [End the round](#flow-round-end)
@@ -132,7 +132,7 @@ Rank strength from troops, swords, and effects. Award rewards in order. A player
 <!-- rule-section: flow-influence -->
 ### Influence and Intrigue
 
-2 Influence draws Intrigue; 4 can secure an Alliance and 1 VP. Intrigue stays hidden until its listed timing.
+Gain 1 point at 2 Influence. At 4, claim the reward and check for an Alliance. Play Intrigue cards at the indicated times.
 
 <!-- rule-choices -->
 - [Resolve the Conflict](#flow-combat)
@@ -140,4 +140,4 @@ Rank strength from troops, swords, and effects. Award rewards in order. A player
 <!-- rule-section: flow-round-end -->
 ### Recall and Endgame
 
-Advance Maker hooks, harvest when they reach Sandworms, then recall Agents and draw five. At **10 VP**, finish the round and score Alliances, Objectives and endgame effects.
+Add one spice per empty Maker space. End at 10 points or when the Conflict deck runs out. Otherwise recall Agents and pass First Player.

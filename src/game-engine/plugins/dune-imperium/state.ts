@@ -36,6 +36,14 @@ export interface PublicPlayer {
   contracts: string[];
   completedContracts: number;
   played: string[];
+  revealedCards: string[];
+  removedSpies: number;
+  memories: number;
+  training: number;
+  battleAgent: number;
+  objective?: string;
+  victories: string[];
+  spentPersuasion: number;
   symbols: string[];
   strength: number;
   handCount: number;
@@ -58,8 +66,12 @@ export interface Choice {
   value?: number;
   variant?: string;
   target?: string;
+  intelligence?: string;
+  slot?: number;
+  taskIndex?: number;
+  effect?: Effect;
 }
-export type DuneAction = Action<string, { index: number; step: number }>;
+export type DuneAction = Action<string, { index: number; step: number; manual?: boolean }>;
 export interface DuneView {
   phase: Phase;
   round: number;
@@ -83,6 +95,10 @@ export interface DuneView {
   commanders: string[];
   alliances: Partial<Record<Faction, string>>;
   legal: Choice[];
+  heldMarket?: string[];
+  topCard?: string;
+  reservedTechnology?: string;
+  technologySlots?: (string | null)[];
   prompt: Text;
   ranking: string[];
 }
@@ -94,9 +110,30 @@ export interface Player extends Omit<PublicPlayer, "strength" | "handCount" | "d
   recalledSpy: boolean;
   recruitedCommander: boolean;
   lastReveal: number;
+  recruited: number;
+  newCommanders: number;
+  heldMarket: string[];
+  personalContracts: string[];
+  spiceGained: number;
+  callToArms: boolean;
+  reservedTechnology?: string;
+  noDeployment: boolean;
+  completedThisTurn: number;
+  deployedThisTurn: number;
+  protectedTroops: number;
+  empowered?: boolean;
+  invitation?: boolean;
+  ignoreThreshold?: boolean;
+  honorGuard?: boolean;
 }
 export type Task = {
-  type: "influence" | "spy" | "contract" | "deploy" | "trash" | "commander" | "technology" | "recall" | "skill";
+  owner?: string;
+  source?: string;
+  excluded?: string;
+  effect?: Effect;
+  label?: Text;
+  variant?: string;
+  type: "resolve" | "ability" | "alliance" | "defend" | "discard" | "retreat" | "mobilize" | "exchange" | "influence" | "spy" | "contract" | "deploy" | "trash" | "commander" | "technology" | "recall" | "skill";
   count: number;
   location?: string;
 };
@@ -115,6 +152,9 @@ export interface DuneState extends Omit<DuneView, "legal" | "prompt" | "hand" | 
   contractDeck: string[];
   skillDeck: string[];
   tasks: Task[];
+  resumePlayer?: string;
+  bankCommander: boolean;
+  resolvingRewards?: boolean;
   turn: "choose" | "agent" | "reveal";
   passes: number;
   lastLocation?: string;

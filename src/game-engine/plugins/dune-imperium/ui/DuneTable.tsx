@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   MatchResultBar, PlayActionDock, PlayHorizontalRail, PlayLogChatPanel,
-  PlayModal, PlayScrollableRegion, PlaySideSheet, PlayTableShell, useMediaQuery, type PluginTableProps,
+  PlayModal, PlayScrollableRegion, PlaySideSheet, PlayTableShell, type PluginTableProps,
 } from "@/game-engine/ui";
 import { gameImageUrl } from "@/game-engine/ui/gameImageUrl";
+import { Arrakis, MarketRail, Deployment } from "./Arrakis";
 import { board } from "../board";
 import { text, type Text } from "../catalog";
 import { cardById } from "../library";
@@ -13,7 +14,7 @@ import type { DuneView, Phase } from "../state";
 import {
   CardArt, CardDetails, CardRow, ChoiceButton, ChoiceList, LeaderDraft, type Inspection, type TableControls,
 } from "./DuneCards";
-import { ConflictDetails, LocationDetails, LocationMap, Market, PlayerDetails, Seats, Supplies } from "./DuneBoard";
+import { ConflictDetails, LocationDetails, Market, PlayerDetails, Seats } from "./DuneBoard";
 
 const phases: Record<Phase, Text> = {
   leaders: text("选择领袖", "Leaders"),
@@ -23,23 +24,43 @@ const phases: Record<Phase, Text> = {
   finished: text("结算", "Results"),
 };
 
-function Hand({ controls }: { controls: TableControls }) {
+function Hand({ controls, selected, location, pick }: { controls: TableControls; selected?:string; location?:string; pick:(id:string)=>void }) {
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const held = useRef(false);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const { view, language, inspect } = controls;
   const cards = [...view.hand, ...view.intrigues];
   if (!cards.length) return null;
   return (
-    <PlayHorizontalRail data-testid="dune-hand" className="items-center lg:flex-nowrap! lg:justify-start! lg:overflow-x-auto!">
+    <PlayHorizontalRail data-testid="dune-hand" className="hand items-center lg:flex-nowrap! lg:overflow-x-auto!">
       {cards.map((id, index) => {
         const card = cardById(id);
-        const playable = view.legal.some(choice => choice.card === id);
+        const playable = view.legal.some(choice => choice.card === id && (!location || choice.location === location));
         const intrigue = index >= view.hand.length;
         return (
           <button
             type="button"
             key={`${id}-${index}`}
             data-testid={`dune-card-${id}`}
-            aria-haspopup="dialog"
-            onClick={() => inspect({ kind: "card", id })}
+            draggable={playable && !intrigue && view.legal.some(choice => choice.type === "sendAgent" && choice.card === id)}
+              aria-pressed={selected === id}
+              title={card.name[language]}
+              onDragStart={event => {event.dataTransfer.setData("text/plain",id);pick(id);}}
+              onPointerDown={event => {
+                held.current = false;
+                if (event.pointerType !== "mouse") timer.current = setTimeout(() => {held.current = true; inspect({kind:"card",id});}, 550);
+              }}
+              onPointerUp={() => clearTimeout(timer.current)} onPointerCancel={() => clearTimeout(timer.current)}
+              onContextMenu={event => {
+                event.preventDefault();
+                clearTimeout(timer.current);
+                if (!held.current) inspect({kind:"card",id});
+              }}
+              onClick={() => {
+                if (held.current) { held.current = false; return; }
+                if (!intrigue && playable && view.legal.some(choice => choice.type === "sendAgent" && choice.card === id)) pick(id);
+                else inspect({kind:"card",id});
+              }}
             className={`group relative flex w-16 shrink-0 cursor-pointer flex-col items-center gap-1 rounded-lg border-2 p-0.5 text-xs sm:w-20 short-table:w-32 short-table:flex-row short-table:p-1 motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 ${playable ? "border-accent bg-accent-light" : "border-border bg-surface"}`}
           >
             <CardArt card={card} language={language} className="aspect-[5/7] h-[clamp(3.25rem,9dvh,6.25rem)] short-table:h-9" />
@@ -54,6 +75,13 @@ function Hand({ controls }: { controls: TableControls }) {
   );
 }
 
+function ResolutionOrder({ controls }: { controls: TableControls }) {
+  return <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2">
+    <input type="checkbox" checked={controls.manual} onChange={event => controls.setManual(event.target.checked)} />
+    {controls.language === "zh" ? "逐项结算" : "Choose effect order"}
+  </label>;
+}
+
 function Actions({ controls }: { controls: TableControls }) {
   const { view, language } = controls;
   const chinese = language === "zh";
@@ -64,6 +92,7 @@ function Actions({ controls }: { controls: TableControls }) {
   return (
     <div className="space-y-3">
       <p className="text-sm font-semibold">{view.prompt[language]}</p>
+      {view.legal.some(choice => choice.type === "reveal") && <ResolutionOrder controls={controls}/>}
       <CardRow controls={controls} cards={cards} title={chinese ? "选牌派遣特工" : "Choose an agent card"} />
       <ChoiceList controls={controls} choices={other} inspectCards />
     </div>
@@ -135,9 +164,13 @@ function DuneSession({
   const chinese = locale === "zh";
   const language = chinese ? "zh" : "en";
   const [logOpen, setLogOpen] = useState(false);
-  const shortScreen = useMediaQuery("(orientation: landscape) and (max-height: 500px)");
+  const [draft, setDraft] = useState<{step:number; card?:string; location?:string}>();
+  const [manual, setManual] = useState(false);
+  const [fast, setFast] = useState(false);
+  const selected = draft?.step === view.step ? draft : undefined;
+  const cancel = () => setDraft(undefined);
   const [expandPreference, setExpandPreference] = useState<boolean>();
-  const expanded = expandPreference ?? shortScreen;
+  const expanded = expandPreference ?? true;
   const sizeLabel = expanded
     ? (chinese ? "收起棋桌" : "Restore table")
     : (chinese ? "展开棋桌" : "Expand table");
@@ -150,13 +183,15 @@ function DuneSession({
   const myTurn = view.currentPlayerId === myId && !finished;
   const close = () => setPanels([]);
   const controls: TableControls = {
-    view, language, myId, name, disabled: !!disabled || !myTurn,
+    view, language, myId, name, manual, setManual, disabled: !!disabled || !myTurn,
     inspect: next => setPanels(current => [...current, next]),
     submit(choice) {
       const index = view.legal.indexOf(choice);
       if (index < 0 || disabled || !myTurn) return;
       close();
-      onAction({ playerId: myId, type: choice.type, payload: { index, step: view.step } });
+      cancel();
+      const ordered = manual && ["sendAgent", "reveal"].includes(choice.type);
+      onAction({ playerId: myId, type: choice.type, payload: { index, step: view.step, ...(ordered ? { manual: true } : {}) } });
     },
   };
   const status = thinkingId
@@ -165,19 +200,24 @@ function DuneSession({
       ? (chinese ? `等待 ${name(view.currentPlayerId)}` : `Waiting for ${name(view.currentPlayerId)}`)
       : view.prompt[language];
   const otherChoices = view.legal.filter(choice => choice.type !== "sendAgent" && choice.type !== "chooseLeader");
+  const primary = otherChoices.find(option => ["pass","reveal"].includes(option.type));
+  const orders = view.legal.filter(option => option.type === "sendAgent" && option.location === selected?.location && (!selected?.card || option.card === selected.card));
+  const extra = otherChoices.filter(option => option !== primary && option.type !== "deploy" && (option.type !== "buyCard" || option.slot! >= view.market.length + view.reserve.length) &&
+    !(option.type === "skip" && otherChoices.some(move => move.type === "deploy" && move.taskIndex === option.taskIndex)));
   const openActions = () => controls.inspect({ kind: "actions" });
   const toolbarButton = "min-h-11 min-w-11 shrink-0 cursor-pointer rounded-lg px-1 font-bold text-white hover:bg-white/15";
   return (
-    <div data-testid="dune-table" className={`min-h-0 text-primary-dark [&_button:focus-visible]:outline-2 [&_button:focus-visible]:-outline-offset-2 [&_button:focus-visible]:outline-accent ${expanded
+    <div data-testid="dune-table" data-fast={fast || undefined} onKeyDown={event => {if (event.key === "Escape") cancel();}} className={`min-h-0 text-primary-dark [&_button:focus-visible]:outline-2 [&_button:focus-visible]:-outline-offset-2 [&_button:focus-visible]:outline-accent ${expanded
       ? "fixed inset-0 z-50 bg-surface pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]"
       : "h-full"}`}>
-      <PlayTableShell
+      <PlayTableShell className="dune-play rounded-none!"
         locale={locale}
         title={view.phase === "leaders" ? phases.leaders[language] :
           `${chinese ? `第 ${view.round} 轮` : `Round ${view.round}`} · ${phases[view.phase][language]}`}
         onOpenLog={() => setLogOpen(true)}
         toolbarExtra={
           <>
+            <button type="button" className={toolbarButton} aria-pressed={fast} onClick={() => setFast(!fast)}>{fast ? (chinese ? "快速" : "Fast") : (chinese ? "动画" : "Motion")}</button>
             <button type="button" title={sizeLabel} aria-label={sizeLabel} className={toolbarButton}
               onClick={() => setExpandPreference(!expanded)}>
               <svg aria-hidden="true" viewBox="0 0 24 24" className="mx-auto size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -193,59 +233,44 @@ function DuneSession({
           </>
         }
       >
-        <Seats controls={controls} />
-        <div className="flex min-h-0 min-w-0 flex-1 gap-3">
-          <PlayScrollableRegion
-            key={finished ? "results" : drafting ? "leaders" : "map"}
-            data-testid="dune-board" tabIndex={0} role="region" aria-label={chinese ? "厄拉科斯" : "Arrakis"}
-            className="rounded-xl bg-table-rail bg-cover bg-center"
-            style={{ backgroundImage: `url("${gameImageUrl("dune-imperium", "desert.webp")}")` }}
-          >
-            {finished ? <FinalStandings controls={controls} /> : drafting ? (
-              <LeaderDraft controls={controls} />
-            ) : (
-              <>
-                <div className="flex items-center justify-between gap-2 p-2 sm:p-3">
-                  <button type="button" aria-haspopup="dialog" onClick={() => controls.inspect({ kind: "conflict" })}
-                    className="min-h-11 cursor-pointer rounded-xl bg-primary-dark/95 px-3 py-2 text-left font-heading text-sm font-bold text-white hover:bg-primary">
-                    {view.conflict.symbol} {view.conflict.name[language]}
-                  </button>
-                  {view.phase === "combat" && <span className="rounded-lg bg-surface px-3 py-2 text-sm font-bold">{chinese ? "战力 " : "Power "}{player?.strength}</span>}
-                </div>
-                <LocationMap controls={controls} />
-              </>
-            )}
-          </PlayScrollableRegion>
-          <aside className="hidden w-[19rem] min-w-0 shrink-0 flex-col rounded-xl border border-border bg-surface p-3 lg:flex">
-            <PlayScrollableRegion>
-              {otherChoices.length > 0 && view.legal.length > 1 && (
-                <section className="mb-4 space-y-2">
-                  <h2 className="font-heading text-sm font-bold">{chinese ? "可用行动" : "Available actions"}</h2>
-                  <ChoiceList controls={controls} choices={otherChoices} inspectCards />
-                </section>
-              )}
-              <CardRow compact controls={controls} cards={view.market} title={chinese ? "帝国牌列" : "Imperium row"} />
-              <ConflictDetails controls={controls} />
-            </PlayScrollableRegion>
-          </aside>
+        <div className="field" style={{ backgroundImage: 'url("' + gameImageUrl("dune-imperium","desert.webp") + '")' }} data-testid="dune-board">
+          <Seats controls={controls} />
+          {finished || drafting ? <PlayScrollableRegion>
+            {finished ? <FinalStandings controls={controls}/> : <LeaderDraft controls={controls}/>}
+          </PlayScrollableRegion> : <>
+            <Arrakis controls={controls} selected={selected?.card} choose={(location, card = selected?.card) => {
+              if (view.legal.some(choice => choice.type === "sendAgent" && choice.location === location && (!card || choice.card === card)))
+                setDraft({step:view.step,card,location});
+              else controls.inspect({kind:"location",id:location});
+            }}/>
+            <MarketRail controls={controls}/>
+          </>}
         </div>
-        <PlayActionDock data-testid="dune-action-dock" className="flex flex-col gap-1 rounded-xl short-table:flex-row short-table:items-center short-table:gap-3 short-table:py-1">
-          {player && !finished && view.phase !== "leaders" && (
-            <div className="flex min-w-0 flex-col gap-1 lg:flex-row lg:items-center lg:gap-4 short-table:flex-1 short-table:flex-row short-table:items-center">
-              <div className="shrink-0 lg:w-60 short-table:w-[min(27vw,15rem)]"><Supplies language={language} player={player} /></div>
-              <Hand controls={controls} />
-            </div>
-          )}
-          <div className="flex min-h-11 min-w-0 items-center gap-2 short-table:max-w-[44%] short-table:grow">
-            <p role="status" className="line-clamp-2 min-w-0 flex-1 wrap-anywhere font-heading text-sm font-bold">{status}</p>
-            {finished ? <MatchResultBar locale={locale} onRematch={onRematch} /> : myTurn && (
-              view.legal.length === 1 && !drafting
-                ? <div className="max-w-[56%]"><ChoiceButton controls={controls} choice={view.legal[0]} primary /></div>
-                : <button type="button" disabled={controls.disabled} aria-haspopup="dialog" className="shelf-button shelf-button-primary shrink-0" onClick={openActions}>
-                    {chinese ? "行动" : "Actions"} · {view.legal.length}
-                  </button>
-            )}
-          </div>
+        {selected && <div className="dune-choices" data-testid="dune-inspection">
+          <button className="shelf-button" onClick={cancel}>{chinese ? "取消" : "Cancel"}</button>
+          <ResolutionOrder controls={controls}/>
+          {selected.card && <button className="shelf-button" onClick={() => controls.inspect({kind:"card",id:selected.card!})}>{cardById(selected.card).name[language]}</button>}
+          {!selected.location && (chinese ? "选择高亮地点" : "Choose a highlighted space")}
+          {selected.location && <span>{board[selected.location].description[language]}</span>}
+          {orders.map((choice,index) => <ChoiceButton key={index} choice={choice} controls={controls} primary/>)}
+        </div>}
+        {!selected && otherChoices.some(option => option.type === "deploy") && <Deployment key={view.step} controls={controls}/>}
+        {!selected && extra.length > 0 && <div className="dune-choices">
+          {extra.map((choice,index) => <ChoiceButton key={index} choice={choice} controls={controls}/>)}
+        </div>}
+        <PlayActionDock data-testid="dune-action-dock" className="dune-dock">
+          {player && !finished && view.phase !== "leaders" && <>
+            <span className="shrink-0 text-xs font-bold">{chinese ? "说服力 " : "Persuasion "}{player.persuasion}　⚔ {player.strength}</span>
+            <Hand controls={controls} selected={selected?.card} location={selected?.location} pick={card => {
+              if (selected?.card === card) cancel();
+              else setDraft({step:view.step,card,location:selected?.location});
+            }}/>
+          </>}
+          <p role="status" className="line-clamp-2 min-w-0 max-w-48 flex-1 wrap-anywhere text-xs font-bold">{status}</p>
+          {finished ? <MatchResultBar locale={locale} onRematch={onRematch} /> : myTurn && !drafting && <>
+            <button type="button" disabled={controls.disabled} className="shelf-button" onClick={openActions}>{chinese ? "行动" : "Actions"}</button>
+            {primary && !selected && <div><ChoiceButton controls={controls} choice={primary} primary /></div>}
+          </>}
         </PlayActionDock>
       </PlayTableShell>
       <PlaySideSheet locale={locale} open={logOpen} onClose={() => setLogOpen(false)} title={chinese ? "战报 / 聊天" : "Log / Chat"}>

@@ -155,9 +155,24 @@ test("Uprising syncs host options, restores a private hand and broadcasts an age
     await expect.poll(async () => await destination(host).isVisible() || await destination(guest).isVisible(),
       { timeout: 40_000 }).toBe(true);
     const actor = await destination(host).isVisible() ? host : guest;
+    // A keyboard preview is local until the player commits an order.
+    const firstPlayable = actor.getByTestId("dune-hand").locator('[draggable="true"]').first();
+    const originalHand = await handCards(actor).allTextContents();
+    await firstPlayable.focus();
+    await actor.keyboard.press("Enter");
+    await expect(firstPlayable).toHaveAttribute("aria-pressed", "true");
+    const lit = actor.getByTestId("dune-map").locator('.destination[data-open="true"]').first();
+    await lit.click();
+    await expect(actor.getByTestId("dune-inspection").locator('[data-action="sendAgent"]').first()).toBeVisible();
+    await actor.keyboard.press("Escape");
+    await expect(actor.getByTestId("dune-inspection")).toHaveCount(0);
+    expect(await handCards(actor).allTextContents()).toEqual(originalHand);
     const location = await destination(actor).getAttribute("data-testid");
     await destination(actor).click();
+    await actor.getByRole("checkbox", { name: "Choose effect order" }).check();
     await actor.getByTestId("dune-inspection").locator('[data-action="sendAgent"]').first().click();
+    await expect(actor.locator('[data-action="resolve"]').first()).toBeVisible();
+    await expect((actor === host ? guest : host).locator('[data-action="resolve"]')).toHaveCount(0);
     for (const page of [host, guest]) {
       await expect(page.getByTestId(location!)).toContainText(actor === host ? "Agents Host" : "Agents Player");
     }

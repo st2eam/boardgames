@@ -108,14 +108,16 @@ describe("Dune influence and action tasks", () => {
     const red = current(state);
     red.garrison = 5;
     red.influence.emperor = 2;
-    red.hand = ["97"];
+    red.hand = ["97", "15"];
     red.spice = 5;
     state.technologyStacks = [];
     const choices = legalChoices(state);
     const index = choices.findIndex(choice => choice.location === "heighliner");
     expect(index).toBeGreaterThanOrEqual(0);
     const next = applyDuneAction(state, duneAction(state.step, red.id, choices, index)).state;
-    expect(next.tasks.filter(task => task.type === "deploy")).toMatchObject([{ count: 8 }]);
+    expect(next.tasks.filter(task => task.type === "deploy")).toMatchObject([{ count: 7 }]);
+    const extra = chooseCard(next, "15");
+    expect(extra.tasks.filter(task => task.type === "deploy")).toMatchObject([{ count: 8 }]);
   });
 
   it("resolves a pending task before ordinary actions and skips capped or occupied choices", () => {
@@ -124,13 +126,13 @@ describe("Dune influence and action tasks", () => {
     player.influence.guild = 6;
     state.players[1].spies = ["A"];
     applyEffect(state, player, { influence: 1, spy: 1 });
-    expect(legalChoices(state).map(choice => choice.target).sort()).toEqual(["emperor", "fremen", "sisterhood"]);
+    expect(legalChoices(state).filter(choice => choice.type === "influence").map(choice => choice.target).sort()).toEqual(["emperor", "fremen", "sisterhood"]);
     state.tasks.shift();
     const choices = legalChoices(state);
-    expect(choices.every(choice => choice.type === "spy")).toBe(true);
+    expect(choices.some(choice => choice.type === "skip")).toBe(true);
     expect(choices.map(choice => choice.target)).not.toContain("A");
     player.spies = ["B", "C", "D"];
-    expect(legalChoices(state).map(choice => choice.type)).toEqual(["skip"]);
+    expect(legalChoices(state).filter(choice => choice.type === "spy").every(option => player.spies.includes(option.variant!))).toBe(true);
   });
 
   it("lets an adjacent spy bypass an opposing agent but not a missing access icon or payment", () => {
@@ -162,7 +164,7 @@ describe("Dune influence and action tasks", () => {
     expect(available()).toMatchObject([{ card: "179", value: 0 }]);
   });
 
-  it("charges the quoted technology price and allows one activation in the round", () => {
+  it("charges the quoted technology price and requires a reveal choice", () => {
     const state = readyTable();
     const player = current(state);
     state.technologyStacks = [["165", "179"], [], []];
@@ -172,9 +174,13 @@ describe("Dune influence and action tasks", () => {
     const bought = chooseCard(state, "165");
     expect(current(bought)).toMatchObject({ spice: 2, garrison: 4, technologies: ["165"] });
     expect(bought.technologyStacks[0]).toEqual(["179"]);
-    const activated = chooseCard(bought, "165");
-    expect(current(activated)).toMatchObject({ spice: 1, swords: 3, exhausted: ["165"] });
-    expect(legalChoices(activated).some(choice => choice.type === "useTechnology")).toBe(false);
+    expect(bought.shieldWall).toBe(false);
+    current(bought).influence.guild = 1;
+    reveal(bought, current(bought));
+    const choices = legalChoices(bought);
+    const index = choices.findIndex(option => option.effect?.guild === -1);
+    const activated = applyDuneAction(bought, duneAction(bought.step, "red", choices, index)).state;
+    expect(current(activated)).toMatchObject({ spice: 2, swords: 3, influence: { guild: 0 } });
   });
 });
 
@@ -197,7 +203,7 @@ describe("Dune conflict and final scoring", () => {
     expect(spaces()).toEqual([]);
   });
 
-  it("hides desert and intrigue summons when all four worms are in play", () => {
+  it("permits summons beyond the four physical worms", () => {
     const state = readyTable();
     const [red, blue, green] = state.players;
     state.shieldWall = false;
@@ -210,9 +216,9 @@ describe("Dune conflict and final scoring", () => {
     const summons = () => legalChoices(state).filter(choice => choice.variant === "worms" || choice.card === "137");
     expect(summons().map(choice => choice.type)).toContain("playIntrigue");
     expect(summons().map(choice => choice.location)).toContain("haggaBasin");
-    expect(summons().map(choice => choice.location)).not.toContain("deepDesert");
+    expect(summons().map(choice => choice.location)).toContain("deepDesert");
     green.sandworms++;
-    expect(summons()).toEqual([]);
+    expect(summons().map(choice => choice.location)).toContain("deepDesert");
     expect(legalChoices(state).some(choice => choice.location === "haggaBasin" && choice.variant === "normal")).toBe(true);
   });
 
@@ -322,6 +328,7 @@ describe("Dune deck and reveal", () => {
     const state = readyTable();
     const player = current(state);
     player.council = true;
+    player.swordmaster = true;
     player.hand = [first, second];
     reveal(state, player);
     expect(player.persuasion).toBe(6);

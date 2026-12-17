@@ -218,6 +218,7 @@ export function PlayShell({
   modelSettings,
 }: PlayShellProps) {
   const pluginId = mod.id;
+  const pluginVersion = mod.requireMatchingVersion ? mod.plugin.version : undefined;
   const isHost = !roomIdFromUrl;
   const language = locale === "zh" ? "zh" : "en";
   const lobbyNotice = mod.lobby?.notice?.[language];
@@ -489,6 +490,7 @@ export function PlayShell({
         }
         hostTransportRef.current = host;
         hostRoomRef.current = new HostRoomController({
+          pluginVersion,
           session,
           transport: host,
           maxSeats: () => maxSeatsRef.current,
@@ -533,7 +535,7 @@ export function PlayShell({
       llmSeats.clear();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isHost, pluginId]);
+  }, [isHost, pluginId, pluginVersion]);
 
   // Keep session gameConfig in sync when lobby options change (do not remount room).
   useEffect(() => {
@@ -644,7 +646,7 @@ export function PlayShell({
           return;
         }
         guestTransportRef.current = guest;
-        const ctl = guestRoomRef.current ?? new GuestRoomController(pluginId, roomIdFromUrl);
+        const ctl = guestRoomRef.current ?? new GuestRoomController(pluginId, roomIdFromUrl, undefined, pluginVersion);
         guestRoomRef.current = ctl;
         guest.onMessage((message) => handleUpdate(ctl.handle(message)));
         guest.onStatus((status, reason) => {
@@ -673,7 +675,7 @@ export function PlayShell({
       window.clearTimeout(pendingActionTimer.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isHost, roomIdFromUrl, pluginId, lanInvite, guestRetryNonce, clearPendingAction]);
+  }, [isHost, roomIdFromUrl, pluginId, pluginVersion, lanInvite, guestRetryNonce, clearPendingAction]);
 
   const reconnectGuest = () => {
     reconnectAttempts.current = 0;

@@ -130,14 +130,16 @@ export const contracts: Card[] = [
 export const technologies: Card[] = [
   {
     id: "162", name: text("进阶数据分析", "Advanced Data Analysis"),
+    rules: text("购入时须销毁版图上的1名己方间谍。", "Trash a spy on the board to buy this tile."),
     cost: 3, requires: ["bloodlines", "technology"],
-    round: { condition: "spy", intrigue: 1 },
+    round: { intrigue: 1 },
   },
   {
     id: "163", name: text("宇联商会运输", "CHOAM Transports"),
+    rules: text("每完成一份契约摸1张牌。", "Draw a card whenever you fulfill a contract."),
     cost: 6, requires: ["bloodlines", "technology", "choam"],
     acquire: { contract: 1 },
-    round: { condition: "contract", draw: 1 },
+    endgame: { condition: "fourContracts", points: 1 },
   },
   {
     id: "164", name: text("运载仓", "Delivery Bay"),
@@ -147,60 +149,64 @@ export const technologies: Card[] = [
   },
   {
     id: "165", name: text("非法武器", "Forbidden Weapons"),
+    rules: text("购入时拆除护盾墙。", "Breach the Shield Wall on acquisition."),
     cost: 2, requires: ["bloodlines", "technology"],
     acquire: { troops: 1 },
-    round: { spice: -1, swords: 3 },
+    passive: { ability: "weapons" },
   },
   {
     id: "166", name: text("基因锁保险库", "Gene-Locked Vault"),
     cost: 2, requires: ["bloodlines", "technology"],
-    acquire: { intrigue: 1 },
+    acquire: { ability: "vault" },
   },
   {
     id: "167", name: text("球形灯", "Glowglobes"),
+    rules: text("可私下查看自己的牌库顶。", "Privately inspect the top of your deck."),
     cost: 2, requires: ["bloodlines", "technology"],
     acquire: { influence: 1 },
   },
   {
     id: "168", name: text("导航室", "Navigation Chamber"),
+    rules: text("地点费用减少1香料或1索拉里。", "Pay 1 less spice or Solari for a board space."),
     cost: 5, requires: ["bloodlines", "technology"],
     acquire: { influence: 1 },
-    round: { solari: 1 },
   },
   {
     id: "169", name: text("扑翼机舰队", "Ornithopter Fleet"),
+    rules: text("所有作战图标视为扑翼机。", "Treat every battle icon as an ornithopter."),
     cost: 4, requires: ["bloodlines", "technology"],
     acquire: { troops: 2 },
-    passive: { condition: "unit", swords: 1 },
   },
   {
     id: "170", name: text("监视室", "Panopticon"),
+    rules: text("终局时，每个影响力不足2的阵营各提升1。", "At endgame advance with each faction below 2 influence."),
     cost: 5, requires: ["bloodlines", "technology"],
     passive: { spy: 1, troops: 1 },
   },
   {
     id: "171", name: text("行星阵列", "Planetary Array"),
+    rules: text("每赢得一场冲突摸1牌。", "Draw a card when you win a conflict."),
     cost: 2, requires: ["bloodlines", "technology"],
     acquire: { trash: 1 },
-    round: { condition: "sixStrength", draw: 1 },
   },
   {
     id: "172", name: text("塑钢刀", "Plasteel Blades"),
+    rules: text("征召指挥官时可销毁本技术，额外学习1项技能。", "Trash when recruiting a commander to learn an extra skill."),
     cost: 3, requires: ["bloodlines", "technology"],
     acquire: { solari: 4 },
-    passive: { condition: "commander", swords: 1 },
   },
   {
     id: "173", name: text("快速空投舰", "Rapid Dropships"),
+    rules: text("仅限特工回合。", "Agent turns only."),
     cost: 4, requires: ["bloodlines", "technology"],
     acquire: { troops: 2 },
     round: { deploy: 2 },
   },
   {
     id: "174", name: text("萨多卡指挥部", "Sardaukar High Command"),
+    rules: text("征召指挥官少付1索拉里。", "Pay 1 less Solari to recruit commanders."),
     cost: 7, requires: ["bloodlines", "technology"],
     acquire: { points: 1 },
-    passive: { condition: "commander", solari: 1 },
   },
   {
     id: "175", name: text("自毁信息", "Self-Destroying Messages"),
@@ -210,19 +216,20 @@ export const technologies: Card[] = [
   },
   {
     id: "176", name: text("伺服接收器", "Servo-Receivers"),
+    rules: text("印戒可派往四个阵营。", "Signet Ring grants access to all four factions."),
     cost: 2, requires: ["bloodlines", "technology"],
     acquire: { signet: true },
   },
   {
     id: "177", name: text("间谍无人机", "Spy Drones"),
     cost: 5, requires: ["bloodlines", "technology"],
-    acquire: { spy: 2 },
+    acquire: { ability: "doubleCover" },
     round: { solari: 1, bonus: { condition: "spy", trash: 1 } },
   },
   {
     id: "178", name: text("悬浮服", "Suspensor Suits"),
     cost: 3, requires: ["bloodlines", "technology"],
-    round: { condition: "unit", troops: 1, deploy: 1 },
+    rules: text("自己的回合每获得1张阴谋，征召并部署1兵", "Recruit and deploy a troop for each intrigue drawn or stolen on your turn"),
   },
   {
     id: "179", name: text("训练站", "Training Depot"),
@@ -231,63 +238,18 @@ export const technologies: Card[] = [
   },
 ];
 
-// This variant has fourteen distinct skills. The two named by the tutorial
-// retain their reveal rewards. The remaining abilities are original to this set.
-export const commanderSkills: Card[] = [
-  {
-    id: "commanderDriven", name: text("目标明确", "Driven"),
-    requires: ["bloodlines"], reveal: { spice: 1 },
-  },
-  {
-    id: "commanderCharismatic", name: text("感召力", "Charismatic"),
-    requires: ["bloodlines"], reveal: { persuasion: 1 },
-  },
-  {
-    id: "commanderResupply", name: text("补给线", "Supply Line"),
-    requires: ["bloodlines"], reveal: { water: 1 },
-  },
-  {
-    id: "commanderStipend", name: text("军饷", "Field Pay"),
-    requires: ["bloodlines"], reveal: { solari: 2 },
-  },
-  {
-    id: "commanderReinforcement", name: text("后备军", "Reserves"),
-    requires: ["bloodlines"], reveal: { troops: 1 },
-  },
-  {
-    id: "commanderWatch", name: text("前沿哨兵", "Forward Watch"),
-    requires: ["bloodlines"], reveal: { spy: 1 },
-  },
-  {
-    id: "commanderDispatch", name: text("密令", "Secret Orders"),
-    requires: ["bloodlines"], reveal: { condition: "command", intrigue: 1 },
-  },
-  {
-    id: "commanderPatron", name: text("皇室赞助", "Royal Patronage"),
-    requires: ["bloodlines"], reveal: { condition: "emperor", persuasion: 2 },
-  },
-  {
-    id: "commanderVanguard", name: text("先锋", "Vanguard"),
-    requires: ["bloodlines"], combat: { swords: 1 },
-  },
-  {
-    id: "commanderFormation", name: text("合围", "Encirclement"),
-    requires: ["bloodlines"], combat: { condition: "threeUnits", swords: 2 },
-  },
-  {
-    id: "commanderDesert", name: text("沙海协同", "Desert Maneuvers"),
-    requires: ["bloodlines"], combat: { condition: "sandworm", swords: 3 },
-  },
-  {
-    id: "commanderCounterintelligence", name: text("谍报优势", "Intelligence Advantage"),
-    requires: ["bloodlines"], combat: { condition: "twoSpies", swords: 3 },
-  },
-  {
-    id: "commanderAllies", name: text("联军", "Coalition"),
-    requires: ["bloodlines"], combat: { condition: "alliance", swords: 2 },
-  },
-  {
-    id: "commanderCouncil", name: text("议席卫队", "Council Guard"),
-    requires: ["bloodlines"], combat: { condition: "council", swords: 2 },
-  },
+export const privateContracts: Card[] = [
+  { id: "502", name: text("萨多卡 · 召回", "Sardaukar · Recall"), location: "sardaukar", acquire: { recall: 1 } },
+  { id: "503", name: text("萨多卡 · 摸两张", "Sardaukar · Draw two"), location: "sardaukar", acquire: { draw: 2 } },
 ];
+
+// Two copies of each skill. The same seat cannot own both copies.
+export const commanderSkills: Card[] = ([
+  { id: "commanderDriven", name: text("目标明确", "Driven"), reveal: { spice: 1 } },
+  { id: "commanderCharismatic", name: text("感召力", "Charismatic"), reveal: { persuasion: 1 } },
+  { id: "commanderHardy", name: text("强健", "Hardy"), reveal: { troops: 1 } },
+  { id: "commanderDesperate", name: text("孤注一掷", "Desperate"), reveal: { ability: "desperate" } },
+  { id: "commanderFierce", name: text("凶猛", "Fierce"), combat: { swords: 1, bonus: { condition: "enemyWorm", swords: 1 } } },
+  { id: "commanderCanny", name: text("精明", "Canny"), combat: { condition: "landsraadAgent", swords: 2 } },
+  { id: "commanderLoyal", name: text("忠诚", "Loyal"), combat: { condition: "emperorThree", swords: 2 } },
+] satisfies Card[]).map((skill: Card) => ({ ...skill, copies: 2, requires: ["bloodlines"] }));

@@ -1,10 +1,10 @@
 import { startingDeck, reserveCards, imperiumCards, intrigueCards } from "./cards";
-import { leaders } from "./leaders";
-import { commanderSkills, contracts, technologies } from "./expansions";
+import { leaders, reverendMother } from "./leaders";
+import { privateContracts, commanderSkills, contracts, technologies } from "./expansions";
 import { accessNames, text, type Card, type Condition, type Effect, type Text } from "./catalog";
 
 const catalog = new Map([...startingDeck, ...reserveCards, ...imperiumCards, ...intrigueCards,
-  ...leaders, ...commanderSkills, ...contracts, ...technologies].map(card => [card.id, card]));
+  reverendMother, ...privateContracts, ...leaders, ...commanderSkills, ...contracts, ...technologies].map(card => [card.id, card]));
 
 export function cardById(id: string): Card {
   const entry = catalog.get(id);
@@ -26,6 +26,14 @@ export function imageForCard(card: Card) {
 }
 
 const conditions: Record<Condition, Text> = {
+  emperorThree: text("皇帝≥3", "Emperor ≥3"), enemyWorm: text("对手有沙虫", "Opponent has a worm"),
+  landsraadAgent: text("特工在兰兹拉德", "Agent on Landsraad"),
+  fourGarrison: text("军营≥4单位", "4+ units in garrison"), completedThisTurn: text("本回合完成契约", "Fulfilled a contract this turn"),
+  guildThree: text("公会≥3", "Guild ≥3"), sisterhoodThree: text("姐妹会≥3", "Sisterhood ≥3"),
+  rivalAlliance: text("他人持有同盟且自己影响力≥4", "4+ influence where a rival holds the alliance"),
+  deployedThree: text("本回合部署≥3", "Deployed 3+ this turn"), gainedSpice: text("本回合获得过香料", "Gained spice this turn"),
+  bond: text("弗雷曼羁绊", "Fremen Bond"), swordmaster: text("有剑术大师", "Swordmaster"),
+  twoSpice: text("本回合获得香料≥2", "Gained 2+ spice this turn"), twoTechnology: text("技术≥2", "2+ techs"),
   emperor: text("皇帝≥2", "Emperor ≥2"), guild: text("公会≥2", "Guild ≥2"),
   sisterhood: text("姐妹会≥2", "Bene Gesserit ≥2"), fremen: text("弗雷曼≥2", "Fremen ≥2"),
   unit: text("有参战单位", "In combat"), alliance: text("拥有同盟", "With alliance"),
@@ -39,8 +47,48 @@ const conditions: Record<Condition, Text> = {
   twoSpies: text("版图间谍≥2", "2 spies placed"), threeUnits: text("参战单位≥3", "3 units in combat"),
   sixStrength: text("战力≥6", "Strength ≥6"),
 };
+const abilityNames: Record<string, Text> = {
+  discard12: text("弃1摸1，弃公会牌再摸1", "Discard to draw 1, plus 1 for Guild"),
+  discard38: text("弃1牌，若为公会牌则摸2", "Discard a card. Draw 2 if Guild"),
+  discard43: text("弃1摸1，弃公会牌再拿阴谋", "Discard to draw 1, plus intrigue for Guild"),
+  discard61: text("弃1摸1并拿阴谋", "Discard for a draw and intrigue"),
+  discard98: text("弃牌换水", "Discard for water"), discard101: text("弃1摸1", "Discard to draw 1"),
+  discard182: text("弃牌拿契约", "Discard for a contract"),
+  spiceInfluence: text("可付3香料提升影响力", "Pay 3 spice for influence"),
+  transfer: text("转移1影响力", "Transfer 1 influence"),
+  logistics: text("获得1说服力或1契约", "1 persuasion or a contract"),
+  delivery: text("拿1香料，完成4契约可改为销毁本牌得1分", "1 spice or trash for a point after 4 contracts"),
+  miracle: text("可销毁本牌获得1张帝国牌列中的牌", "Trash this to acquire from the row"),
+  wormDraw: text("每条参战沙虫摸1牌", "Draw 1 per worm"),
+  swordBonus: text("其他带剑揭示牌每张再加1剑", "Add 1 sword per other revealed card with swords"),
+  fremenIncome: text("其他场上弗雷曼牌每张再加2说服力", "2 more persuasion per other Fremen in play"),
+  contractIncome: text("每份已完成契约得1说服力", "1 persuasion per fulfilled contract"),
+  shigawire: text("本轮下一张姐妹会牌可派往任意地点并额外摸1牌", "Next Sisterhood card this round gains all access icons and draws 1"),
+  sortThree: text("牌库够3张时，顶3张各摸、弃、销毁1张", "With 3+ cards left, draw, discard and trash one each from the top three"),
+  weapons: text("失去1影响力得3剑，或失去全部香料并销毁本技术","Lose 1 influence for 3 swords or all spice and this tech"),
+  vault: text("取阴谋或摸牌，5张阴谋才可被偷", "Intrigue or draw. Protect up to 4 intrigues"),
+  doubleCover: text("放置2名潜伏间谍","Place 2 deep cover spies"),
+  blades: text("销毁获得1项技能","Trash for a skill"),
+  research: text("可付2水摸2张牌","Pay 2 water for 2 cards"), elite: text("销毁手中皇帝牌可征兵、拿阴谋并部署","Trash an Emperor card from hand to recruit, gain intrigue and deploy"),
+  discardOthers: text("对手各弃1张牌","Each opponent discards"), observer: text("弃牌潜伏，弃公会牌再获2香料","Discard for deep cover, +2 spice for Guild"),
+  cover: text("本地点潜伏","Deep cover here"), desperate: text("销毁技能换3剑","Trash for 3 swords"),
+  withdraw: text("可撤退1兵","Retreat a troop"), train: text("推进训练轨","Advance training"), recallSpy: text("召回间谍换2剑","Recall spy for 2 swords"),
+  recallForSwords: text("召回间谍换3剑","Recall spy for 3 swords"), irulan: text("拿1费牌入手，或销毁手牌","Take a 1-cost card or trash from hand"),
+  staban: text("放置间谍并按位置交易","Place spy and trade"), citySpy: text("放置城市间谍","Place a city spy"),
+  remember: text("1香料换记忆与阴谋","Pay spice for memory and intrigue"), convert: text("1香料换1水","Trade spice for water"),
+  shaddam: text("征兵拿钱或付费提升影响力，本回合禁止部署","Recruit and gain Solari or pay for influence. No deployment"),
+  mohiam: text("放置兰兹拉德间谍或付1香料放置间谍","Landsraad spy or pay spice for any post"),
+  navigation: text("获得3香料时摸1牌","Draw when gaining 3 spice this turn"),
+  fenring: text("销毁场上牌或皇帝哨站潜伏","Trash in play or deep cover at Emperor"),
+  tactics: text("撤军或付水摸牌","Retreat or pay water to draw"), reserveTech: text("预留科技","Reserve technology"),
+  kota: text("获得香料或回收科技","Gain spice or recycle tech"), battleAgent: text("派遣特工参战","Deploy an agent"),
+  kynes: text("按本回合地点获得资源","Gain resources by location"),
+  paySpice: text("可付4香料换1分","4 spice for 1 point"), paySolari: text("可付6索拉里换1分","6 Solari for 1 point"),
+  freighters: text("可付3香料换1分","3 spice for 1 point"),
+  paySpies: text("可召回2名间谍换1分","Recall 2 spies for 1 point"), deep: text("潜伏间谍","Deep cover"),
+};
 const items = {
-  ...accessNames, spice: text("香料", "spice"), solari: text("索拉里", "Solari"),
+  mobilize: text("部署或撤退", "Deploy or retreat"), ...accessNames, spice: text("香料", "spice"), solari: text("索拉里", "Solari"),
   water: text("水", "water"), troops: text("兵", "troops"), draw: text("摸牌", "draw"),
   intrigue: text("阴谋", "intrigue"), persuasion: text("说服力", "persuasion"), swords: text("剑", "swords"),
   points: text("分", "points"), spy: text("间谍", "spy"), contract: text("契约", "contract"),
@@ -57,6 +105,7 @@ export function describeEffect(effect: Effect, locale: string): string {
     if (!value) continue;
     output.push(items[key][lang] + (typeof value === "number" ? (value > 0 ? " +" : " ") + value : ""));
   }
+  if (effect.ability) output.push(abilityNames[effect.ability][lang]);
   const prefix = effect.condition ? "[" + conditions[effect.condition][lang] + "] " : "";
   if (effect.bonus) output.push(describeEffect(effect.bonus, locale));
   return prefix + output.join(" · ");
@@ -70,9 +119,10 @@ const timings = {
 export function describeCard(card: Card, locale: string) {
   const lang = locale === "zh" ? "zh" : "en";
   const output = card.access?.length ? [card.access.map(key => accessNames[key][lang]).join(" / ")] : [];
+  if (card.rules) output.push(card.rules[lang]);
   for (const key of Object.keys(timings) as (keyof typeof timings)[]) {
     const effect = card[key];
-    if (!effect) continue;
+    if (!effect || !Object.keys(effect).length) continue;
     const title = key === "agent" && leaders.some(item => item.id === card.id) ? text("印戒", "Signet") : timings[key];
     output.push(title[lang] + " · " + describeEffect(effect, locale));
   }

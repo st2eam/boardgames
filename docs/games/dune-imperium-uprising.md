@@ -28,12 +28,16 @@ match. A rematch keeps the seats and options and deals again with a new seed.
 ## Play
 
 1. Choose a leader. Select a card image to inspect the effect used at this table.
-2. On an agent turn, open a hand card to see legal destinations, or select a
-   location to see playable cards, occupied posts and costs. Choose the exact
-   action to commit, including any spy recall or alternative payment.
-3. Use **Actions** for pending choices such as influence, deployments, purchases
-   and optional abilities. Finish the turn when the offered choices are resolved.
-   Reveal the remaining hand to spend persuasion, then finish the reveal.
+2. Select a hand card to highlight destinations or start from a location to
+   highlight eligible cards. Dragging a card onto a location also previews
+   orders. Press Escape to cancel before submitting. Choosing the order commits
+   the payment and any spy recalls. Committed draws cannot be undone.
+3. Check **Choose effect order** in the preview or **Actions** before sending
+   an agent or revealing. The host charges entry costs and queues the space,
+   faction, card and qualifying contract effects. Pick the next effect in the
+   strip. A reveal allows purchases between cards. The default resolves simple
+   effects automatically. Deploy troops and commanders using the strength
+   preview, or keep them in the garrison.
 4. Open **Market** for the row, reserve and available expansion items. Select
    a seat for its resources, influence, possessions and discarded cards.
    **Combat** shows strength and this round's prizes. **Log** opens the shared
@@ -48,7 +52,8 @@ match. A rematch keeps the seats and options and deals again with a new seed.
 The host validates the seat, action type, choice index and step against the
 current legal list. The interface and both computer modes use that same list.
 An action advances the state through queued choices. The host retains the full
-state, deck order and shuffle seed. Each player sees public information, their
+state, deck order and shuffle seed. The host checks the game version on join
+and reconnect before handing over a seat. Each player sees public information, their
 own hand and intrigues, and their available choices. Shared events must contain
 only public information. The same boundary applies to reconnects.
 
@@ -70,17 +75,31 @@ action labels specify the effects used here. The [desert backdrop, districts and
 starter illustrations](../../public/images/game-engine/dune-imperium/) are original
 artwork for the adaptation.
 
-Locations are grouped by access type. Lettered posts connect spaces in a
-schematic map. The plugin defines its own deck counts, conflict names and
-prizes. Leaders with personal boards, tracks or private decks use simplified effects.
-The public contract pool excludes private contracts and Ix starters. Card
-effects, timings and conditions are encoded in the plugin catalog. Ranking
-commentary and printed image text do not drive resolution.
+The board uses 22 locations, 13 observation posts and 24 connections. Its
+illustrations and controls come from this project. The base decks have 65
+Imperium and 40 Intrigue cards. With all three options enabled they have
+101 and 62 respectively. Physical copies share a card definition. Purchases
+address an exact slot, including the discounted cards set aside by Manipulate.
+
+### Open checks before replacing the published build
+
+- The public pool currently contains 16 distinct base contracts plus eight
+  from Bloodlines. Verify the four additional base tokens against the physical
+  distribution. Shaddam's two personal contracts and ten Ix starting contracts
+  stay out of the public supply.
+- Y’rkoon lacks the ten Navigation cards and the four-card sequence. Piter
+  lacks the twelve Twisted Intrigues. Esmar's personal space and its visitor
+  rewards are pending. The draft explains the limits for these seats.
+- Review individual Imperium effects and their combinations with commander
+  retreats, deployment windows and simultaneous rewards against reference
+  positions. Simulated games check progression and state invariants. They
+  cannot certify tabletop equivalence.
 
 ## Verification
 
-To run 100 deterministic games for each of the six valid module combinations
-at both player counts, use the full simulation suite.
+The full simulation suite runs 100 deterministic games per module combination
+at each player count. Half exercise automatic resolution and half request
+individual effects. Six configurations and two seat counts give 1,200 games.
 
 ```sh
 DUNE_SWEEP=full npm run test:game-engine -- src/game-engine/plugins/dune-imperium/tests/match.test.ts

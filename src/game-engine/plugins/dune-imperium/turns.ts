@@ -1,17 +1,17 @@
+import { discardCard, resolveAbility } from "./abilities";
 import { board, makerSpaces, optionsAt } from "./board";
-import type { Faction } from "./catalog";
+import { accessNames, factions, text, type Effect, type Faction } from "./catalog";
 import { advanceTurn, reveal, startRound } from "./combat";
-import { advanceInfluence, applyEffect, combineDeployment, completeContracts, drawCards, queue, randomSource, removeOne } from "./effects";
-import { cardById } from "./library";
+import { commanderCost, retreatTroops, suspensorSuits, awardAlliance, gainSpice, onTrash, recruit, advanceInfluence, applyEffect, combineDeployment, completeContracts, drawCards, queue, randomSource, removeOne } from "./effects";
+import { cardById, describeEffect } from "./library";
 import type { Choice, DuneState, Player } from "./state";
 
-function replenish(row: string[], deck: string[], id: string) {
-  const index = row.indexOf(id);
+function replenish(row: string[], deck: string[], id: string, index = row.indexOf(id)) {
   if (deck.length) row.splice(index, 1, deck.pop()!);
   else row.splice(index, 1);
 }
 
-function sendAgent(state: DuneState, player: Player, choice: Choice) {
+function sendAgent(state: DuneState, player: Player, choice: Choice, manual: boolean) {
   const place = board[choice.location!];
   const effect = optionsAt(state, player, place).find(([key]) => key === choice.variant)![1];
   const card = cardById(choice.card!);
@@ -26,54 +26,160 @@ function sendAgent(state: DuneState, player: Player, choice: Choice) {
     player.recalledSpy = true;
     if (!occupants.length) drawCards(state, player, 1);
   }
+  if (choice.intelligence) {
+    removeOne(player.spies, choice.intelligence);
+    drawCards(state, player, 1);
+  }
   occupants.push(player.id);
   const controller = state.players.find(other => other.id === state.control[place.id]);
-  if (controller) controller[place.id === "imperialBasin" ? "spice" : "solari"]++;
-  const previous = player.garrison;
-  const oldSpice = player.spice;
+  if (controller) {
+    if (place.id === "imperialBasin") gainSpice(state, controller, 1);
+    else controller.solari++;
+  }
+  const faction = factions.find(key => key === place.access);
+  const double = faction && (card.id === "62" || card.id === "75");
+  if (card.agent?.signet && player.leader === "202") player.noDeployment = true;
+  if (player.empowered && card.factions?.includes("sisterhood")) {
+    player.empowered = false;
+    drawCards(state, player, 1);
+  }
+  const benefits = { ...effect };
+  // Entry is paid exactly once, even when the seat sequences the benefits.
+  for (const key of ["solari","water","spice"] as const) {
+    const cost = benefits[key];
+    if (cost && cost < 0) {
+      player[key] += cost;
+      delete benefits[key];
+    }
+  }
+  const influence = faction && (double ? 2 : benefits[faction]);
+  if (faction) delete benefits[faction];
+  const agent = card.agent && (card.id !== "62" || faction);
+  if (manual) {
+    state.tasks.push({ type: "resolve", count: 1, location: place.id, variant: choice.variant, effect: benefits,
+      label: text("地点 · " + place.name.zh, "Space · " + place.name.en) });
+    if (faction && influence) {
+      const name = accessNames[faction];
+      state.tasks.push({ type: "resolve", count: 1, effect: { [faction]: influence },
+        label: text(name.zh + " +" + influence, name.en + " +" + influence) });
+    }
+    if (agent) state.tasks.push({ type: "resolve", count: 1, variant: "agent", source: card.id, effect: card.agent,
+      label: text(card.name.zh + " · " + describeEffect(card.agent!, "zh"), card.name.en + " · " + describeEffect(card.agent!, "en")) });
+    if (player.contracts.some(id => cardById(id).location === place.id))
+      state.tasks.push({ type: "resolve", count: 1, variant: "contracts", label: text("完成地点契约", "Fulfill space contracts") });
+  } else {
+    takeSpaceBenefit(state, player, place.id, benefits, choice.variant);
+    if (faction && influence) advanceInfluence(state, player, faction, influence);
+    if (agent) takeAgentBenefit(state, player, card.id);
+    completeContracts(state, player, place.id);
+  }
+  if (state.commanders.includes(place.id)) queue(state, "commander", 1, place.id);
+  if (player.reservedTechnology || state.technologyStacks.some(stack => stack.length)) queue(state, "technology", 1);
+  combineDeployment(state, player.recruited, place.combat ? place.id : undefined);
+  if (!place.combat && card.id === "51") {
+    const task = state.tasks.find(task => task.type === "deploy");
+    if (task) task.count = player.recruited + player.newCommanders;
+  }
+}
+
+function takeSpaceBenefit(state: DuneState, player: Player, location: string, effect: Effect, variant?: string) {
+  const place = board[location];
   applyEffect(state, player, effect);
+  if (place.id === "imperialPrivilege") queue(state, "exchange", 1);
+  if (place.access === "sisterhood" && player.leader === "200") applyEffect(state, player, { ability: "awaken" });
+  if (["sisterhood", "fremen"].includes(place.access) && player.leader === "201") applyEffect(state, player, { ability: "repeat" });
   if (place.id === "swordmaster") {
     player.swordmaster = true;
     player.agents++;
   }
   if (place.id === "highCouncil") player.council = true;
   if (place.id === "sietchTabr") {
-    if (choice.variant === "breach") state.shieldWall = false;
-    else player.hooks = true;
+    if (variant === "breach") state.shieldWall = false;
+    else if (variant === "normal") player.hooks = true;
   }
   if (place.id === "secrets") {
     for (const other of state.players) {
-      if (other === player || other.intrigues.length < 4) continue;
+      if (other === player || other.intrigues.length < (other.technologies.includes("166") ? 5 : 4)) continue;
       const index = randomSource(state).int(0, other.intrigues.length - 1);
       player.intrigues.push(...other.intrigues.splice(index, 1));
+      suspensorSuits(state, player);
     }
   }
   if (makerSpaces.includes(place.id)) {
-    player.spice += state.spiceBonus[place.id];
+    gainSpice(state, player, state.spiceBonus[place.id]);
+    for (const other of state.players) {
+      if (other !== player && other.leader === "197" && other.spies.some(post => place.posts.includes(post))) other.spice++;
+    }
     state.spiceBonus[place.id] = 0;
-    const amount = player.spice - oldSpice;
-    if (amount >= 3) completeContracts(state, player, "harvestThree");
-    if (amount >= 4) completeContracts(state, player, "harvestFour");
   }
+}
+
+function takeAgentBenefit(state: DuneState, player: Player, id: string) {
+  const card = cardById(id);
+  const recruited = player.recruited;
   applyEffect(state, player, card.agent, card.id);
-  completeContracts(state, player, place.id);
-  if (state.commanders.includes(place.id)) queue(state, "commander", 1, place.id);
-  if (state.technologyStacks.some(stack => stack.length)) queue(state, "technology", 1);
-  combineDeployment(state, player.garrison - previous, place.combat ? place.id : undefined);
+  if (card.agent?.signet && player.leader === "187" && player.recruited > recruited) {
+    player.protectedTroops++;
+    player.recruited--;
+  }
 }
 
 function resolveTask(state: DuneState, player: Player, choice: Choice) {
-  const task = state.tasks.shift()!;
+  const [task] = state.tasks.splice(choice.taskIndex ?? 0, 1);
   if (choice.type === "skip") return;
   const id = choice.card!;
   switch (task.type) {
-    case "influence": advanceInfluence(state, player, choice.target as Faction); break;
-    case "spy": player.spies.push(choice.target!); break;
+    case "resolve":
+      if (task.location) takeSpaceBenefit(state, player, task.location, task.effect!, task.variant);
+      else if (task.variant === "agent") takeAgentBenefit(state, player, task.source!);
+      else if (task.variant === "contracts") completeContracts(state, player, state.lastLocation!);
+      else applyEffect(state, player, task.effect, task.source);
+      if (task.effect?.deploy) {
+        const existing = state.tasks.find(entry => entry.type === "deploy" && entry.location);
+        if (existing) state.tasks = state.tasks.filter(entry => entry.type !== "deploy" || entry === existing);
+        else if (task.source === "51") {
+          const task = state.tasks.find(entry => entry.type === "deploy");
+          if (task) task.count = player.recruited + player.newCommanders;
+        } else if (task.variant === "reveal") combineDeployment(state, player.recruited);
+      }
+      break;
+    case "ability": resolveAbility(state, player, task.source!, choice); break;
+    case "discard": discardCard(state, player, id); break;
+    case "alliance": awardAlliance(state, state.players.find(seat => seat.id === choice.target)!, task.source as Faction); break;
+    case "defend": player.deployed++; break;
+    case "exchange":
+      removeOne(player.intrigues, id);
+      state.intrigueDiscard.push(id);
+      applyEffect(state, player, { intrigue: 1 });
+      break;
+    case "mobilize": case "retreat": {
+      if (choice.type === "retreat") retreatTroops(state, player, 1);
+      else {
+        player.deployed++;
+        player.garrison--;
+      }
+      break;
+    }
+    case "influence":
+      advanceInfluence(state, player, choice.target as Faction);
+      if (task.source === "distinct") task.excluded = choice.target;
+      break;
+    case "spy":
+      if (choice.variant) removeOne(player.spies, choice.variant);
+      player.spies.push(choice.target!);
+      if (task.source === "staban") {
+        if (["E","G"].includes(choice.target!)) applyEffect(state, player, { ability: "tradeSpice" });
+        if (["A","B","C","D"].includes(choice.target!)) applyEffect(state, player, { ability: "tradeSolari" });
+      }
+      break;
     case "contract": {
       if (choice.target) removeOne(player.intrigues, choice.target);
-      replenish(state.contracts, state.contractDeck, id);
+      if (task.source === "bank") state.contractDeck.splice(-3);
+      else if (!removeOne(player.personalContracts, id)) replenish(state.contracts, state.contractDeck, id);
       if (!cardById(id).location) {
         player.completedContracts++;
+        player.completedThisTurn++;
+        if (player.technologies.includes("163")) drawCards(state, player, 1);
         applyEffect(state, player, cardById(id).acquire);
       } else player.contracts.push(id);
       break;
@@ -93,13 +199,14 @@ function resolveTask(state: DuneState, player: Player, choice: Choice) {
       break;
     case "trash":
       removeOne(player[choice.target as "hand" | "discard" | "played"], id);
+      onTrash(state, player, id);
       break;
     case "commander": {
-      player.solari -= 2;
+      player.solari -= commanderCost(player);
+      if (player.technologies.includes("172")) applyEffect(state, player, { ability: "blades" });
       player.commanders++;
+      player.newCommanders++;
       removeOne(state.commanders, choice.location!);
-      const deployment = state.tasks.find(entry => entry.type === "deploy" && entry.location === choice.location);
-      if (deployment) deployment.count++;
       state.tasks.unshift({ type: "skill", count: 1 });
       break;
     }
@@ -108,9 +215,18 @@ function resolveTask(state: DuneState, player: Player, choice: Choice) {
       player.skills.push(id);
       break;
     case "technology": {
-      const stack = state.technologyStacks.find(pile => pile[0] === id)!;
-      stack.shift();
+      if (player.reservedTechnology === id) delete player.reservedTechnology;
+      else state.technologyStacks.find(pile => pile[0] === id)!.shift();
       player.spice -= choice.value!;
+      if (id === "162") {
+        removeOne(player.spies, choice.target!);
+        player.removedSpies++;
+      }
+      if (id === "165") state.shieldWall = false;
+      if (id === "169") {
+        player.points += Math.floor(player.symbols.length / 2);
+        player.symbols = player.symbols.length % 2 ? ["◆"] : [];
+      }
       player.technologies.push(id);
       applyEffect(state, player, cardById(id).acquire);
       break;
@@ -119,21 +235,36 @@ function resolveTask(state: DuneState, player: Player, choice: Choice) {
   if (--task.count > 0) state.tasks.unshift(task);
 }
 
-function buy(state: DuneState, player: Player, id: string) {
+function buy(state: DuneState, player: Player, id: string, slot?: number, free = false, intoHand = false) {
   const card = cardById(id);
-  player.persuasion -= card.cost!;
-  if (state.reserve.includes(id)) {
+  const held = slot !== undefined && slot >= state.market.length + state.reserve.length;
+  const cost = free ? 0 : Math.max(0, card.cost! - Number(held));
+  player.persuasion -= cost;
+  player.spentPersuasion += cost;
+  if (state.phase === "actions" && state.turn === "reveal" && player.callToArms) recruit(player, 1);
+  if (held) removeOne(player.heldMarket, id);
+  else if (state.reserve.includes(id)) {
     removeOne(state.reserveDeck, id);
     if (!state.reserveDeck.includes(id)) removeOne(state.reserve, id);
-  } else replenish(state.market, state.imperiumDeck, id);
-  player.discard.push(id);
+  } else replenish(state.market, state.imperiumDeck, id, slot);
+  if (intoHand && state.turn === "reveal") {
+    player.played.push(id);
+    player.revealedCards.push(id);
+    applyEffect(state, player, card.reveal, id);
+  } else if (intoHand) player.hand.push(id);
+  else player.discard.push(id);
   applyEffect(state, player, card.acquire);
-  if (id === "538") completeContracts(state, player, "spiceMustFlow");
+  if (id === "538") {
+    completeContracts(state, player, "spiceMustFlow");
+    if (player.revealedCards.includes("43")) factions.forEach((faction, index) => {
+      if (player.spies.includes("ABCD"[index])) advanceInfluence(state, player, faction);
+    });
+  }
 }
 
 /** Only called with a freshly enumerated action on the host's new state. */
-export function playChoice(state: DuneState, player: Player, choice: Choice) {
-  if (state.tasks.length) {
+export function playChoice(state: DuneState, player: Player, choice: Choice, manual = false) {
+  if (state.tasks.length && !["playIntrigue","reenlist","buyCard","useTechnology"].includes(choice.type)) {
     resolveTask(state, player, choice);
     return;
   }
@@ -141,17 +272,74 @@ export function playChoice(state: DuneState, player: Player, choice: Choice) {
     case "chooseLeader": {
       player.leader = choice.card!;
       removeOne(state.leaders, player.leader);
+      if (player.leader === "197") removeOne(player.deck, "diplomacy");
+      if (player.leader === "186") { removeOne(player.deck, "signetRing"); player.water = 0; }
+      if (player.leader === "202") player.personalContracts = ["502", "503"];
       applyEffect(state, player, cardById(player.leader).acquire);
       break;
     }
-    case "sendAgent": sendAgent(state, player, choice); break;
-    case "reveal": reveal(state, player); break;
+    case "sendAgent": sendAgent(state, player, choice, manual); break;
+    case "reveal": reveal(state, player, manual); break;
+    case "skipTurn":
+      removeOne(player.hand, "107");
+      player.played.push("107");
+      drawCards(state, player, 1);
+      advanceTurn(state, player);
+      break;
     case "pass": advanceTurn(state, player); break;
     case "playIntrigue": {
       const card = cardById(choice.card!);
       const timing = state.phase === "endgame" ? "endgame" : state.phase === "combat" ? "combat" : "agent";
       removeOne(player.intrigues, card.id);
-      applyEffect(state, player, card[timing]);
+      if (card.id === "137" || choice.variant === "breach") state.shieldWall = false;
+      if (choice.effect) {
+        switch (choice.variant) {
+          case "withdraw": retreatTroops(state, player, choice.value!); break;
+          case "discard": discardCard(state, player, choice.target!); break;
+          case "invitation": player.invitation = true; break;
+          case "ignoreThreshold": player.ignoreThreshold = true; break;
+          case "honorGuard": player.honorGuard = true; break;
+          case "trashDiscard":
+            player.discard.splice(choice.slot!, 1);
+            onTrash(state, player, choice.target!);
+            break;
+          case "bank": state.tasks.unshift({ type: "contract", count: 1, source: "bank" }); break;
+          case "orders": {
+            const posts = board[state.lastLocation!].posts;
+            const index = state.players.indexOf(player);
+            for (let offset = 1; offset < state.players.length; offset++) {
+              const rival = state.players[(index + offset) % state.players.length];
+              for (const post of rival.spies) if (posts.includes(post))
+                state.tasks.push({ type: "spy", count: 1, source: "move", owner: rival.id, excluded: post });
+            }
+            state.tasks.push({ type: "spy", count: 1, source: "cover" });
+            break;
+          }
+          case "flip":
+            for (const symbol of choice.target!) removeOne(player.symbols, symbol);
+            break;
+          case "acquire": buy(state, player, choice.target!, choice.slot, true, card.id === "148" && player.sandworms > 0); break;
+          case "recall":
+            for (const post of choice.target!) removeOne(player.spies, post);
+            player.recalledSpy = true;
+            if (card.id === "136") state.shieldWall = false;
+            break;
+        }
+        applyEffect(state, player, choice.effect);
+        if (choice.variant === "landsraad") state.tasks.at(-1)!.source = "landsraad";
+        if (choice.variant === "transfer") state.tasks.at(-1)!.excluded = choice.target;
+      } else if (choice.variant === "discount") {
+        if (card.id === "118") discardCard(state, player, player.hand[choice.slot!]);
+        else retreatTroops(state, player, choice.value!);
+        state.tasks.push({ type: "technology", count: 1, source: "discount" });
+      } else if (card.id === "143") {
+        const id = state.market[choice.slot!];
+        player.heldMarket.push(id);
+        replenish(state.market, state.imperiumDeck, id, choice.slot);
+      } else if (choice.variant === "cunning") applyEffect(state, player, { spice: -1, draw: 1, trash: 1 });
+      else if (card.id === "138") player.callToArms = true;
+      else if (choice.variant !== "breach") applyEffect(state, player, card[timing]);
+      if (card.id === "139" || (card.id === "118" && !choice.variant)) state.tasks.at(-1)!.source = "distinct";
       state.intrigueDiscard.push(card.id);
       if (state.phase === "combat") state.passes = 0;
       break;
@@ -162,11 +350,13 @@ export function playChoice(state: DuneState, player: Player, choice: Choice) {
       break;
     case "reenlist":
       player.reserveCommanders--;
+      player.newCommanders++;
       player.commanders++;
       player.recruitedCommander = true;
-      player.solari -= 2;
+      player.solari -= commanderCost(player);
+      if (player.technologies.includes("172")) applyEffect(state, player, { ability: "blades" });
       break;
-    case "buyCard": buy(state, player, choice.card!); break;
+    case "buyCard": buy(state, player, choice.card!, choice.slot); break;
   }
 }
 
@@ -174,6 +364,14 @@ export function playChoice(state: DuneState, player: Player, choice: Choice) {
 export function finishDraftStep(state: DuneState, player: Player) {
   if (state.phase !== "leaders" || state.tasks.length) return;
   const position = state.players.indexOf(player);
-  if (position === state.first) startRound(state);
+  if (position === state.first) {
+    const objectives = state.players.length === 3 ? ["●", "▲", "◆"] : ["●", "●", "▲", "▲"];
+    const others = randomSource(state).shuffle(objectives.slice(1));
+    state.players.forEach((seat, index) => {
+      seat.objective = index === state.first ? objectives[0] : others.pop()!;
+      seat.symbols = [seat.objective];
+    });
+    startRound(state);
+  }
   else state.currentPlayerId = state.players[(position + state.players.length - 1) % state.players.length].id;
 }

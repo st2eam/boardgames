@@ -36,6 +36,24 @@ function fakeHost() {
 }
 
 describe("v2 room controller", () => {
+  it("checks the selected game version before taking a seat or storing a resume token", () => {
+    const session = new HostSession(plugin, { seed: "version", hostPlayerId: "host" });
+    session.addHumanSeat("host", "Host");
+    const fake = fakeHost();
+    new HostRoomController({ session, transport: fake.transport, maxSeats: 2, pluginVersion: "2" });
+    const legacy = new GuestRoomController("test", "room");
+    const current = new GuestRoomController("test", "room", undefined, "2");
+    fake.receive(legacy.joinRequest("Guest"));
+    expect(fake.sent[0].message).toMatchObject({ type: "joinRejected", payload: { code: "protocol-mismatch" } });
+    expect(session.getLobby().seats).toHaveLength(1);
+    fake.receive(current.joinRequest("Guest"));
+    const reply = fake.sent[1].message;
+    if (reply.type !== "joinAccepted") throw new Error("Expected matching versions");
+    expect(current.handle({ ...reply, payload: { ...reply.payload, pluginVersion: undefined } })?.type).toBe("joinRejected");
+    expect(current.joinRequest("Guest").payload.resumeToken).toBeUndefined();
+    expect(current.handle(reply)?.type).toBe("joined");
+  });
+
   it("sends only public lobby options on join and on subsequent changes", () => {
     const session = new HostSession(plugin, {
       seed: "private-shuffle", hostPlayerId: "host",
@@ -131,6 +149,11 @@ describe("v2 room controller", () => {
     });
     const rejected = fake.sent.find((item) => item.message.type === "actionRejected")?.message;
     expect(rejected?.type).toBe("actionRejected");
+    fake.receive({
+      type: "actionRequest", protocolVersion: ROOM_PROTOCOL_VERSION,
+      payload: { clientActionId: "x", action: { type: "play", payload: { playerId: "host" } } },
+    });
+    expect(fake.sent.at(-1)?.message.type).toBe("actionRejected");
     // Host's first turn makes remote action illegal, proving the connection—not payload—sets identity.
     expect(session.getView("host")).toMatchObject({ turn: "host", privateFor: "host" });
     expect(remoteId).not.toBe("host");

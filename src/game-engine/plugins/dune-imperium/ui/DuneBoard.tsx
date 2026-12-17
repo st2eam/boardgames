@@ -1,15 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { PlayHorizontalRail, useScrollActiveSeatIntoView } from "@/game-engine/ui";
-import { gameImageUrl } from "@/game-engine/ui/gameImageUrl";
-import { board, locations } from "../board";
-import { accessNames, factions, type Access, type Text } from "../catalog";
+import { useScrollActiveSeatIntoView } from "@/game-engine/ui";
+import { board, optionsAt, swordmasterPrice } from "../board";
+import { accessNames, factions, text, type Text } from "../catalog";
 import { cardById, describeEffect } from "../library";
 import type { PublicPlayer } from "../state";
 import { CardArt, CardRow, ChoiceList, type TableControls } from "./DuneCards";
 
-const districts: Access[] = [...factions, "landsraad", "city", "spiceTrade"];
 const resourceLabels = {
   spice: ["香料", "Spice"],
   water: ["水", "Water"],
@@ -39,35 +37,24 @@ export function Seats({ controls }: { controls: TableControls }) {
   const rail = useRef<HTMLDivElement>(null);
   useScrollActiveSeatIntoView({ activeSeatId: view.currentPlayerId, roots: [rail], smooth: false });
   return (
-    <PlayHorizontalRail ref={rail} className="shrink-0 lg:flex-nowrap!">
-      {view.players.map(player => {
-        const active = view.currentPlayerId === player.id;
-        return (
-          <button
-            key={player.id}
-            data-seat-id={player.id}
-            aria-current={active ? "step" : undefined}
-            type="button"
-            aria-haspopup="dialog"
-            onClick={() => inspect({ kind: "player", id: player.id })}
-            className={`flex min-h-11 min-w-36 shrink-0 grow cursor-pointer items-center gap-2 rounded-lg border px-2 py-1 text-left tabular-nums hover:border-primary lg:min-w-0 lg:flex-1 ${active ? "border-primary bg-primary text-white" : "border-border bg-surface text-primary-dark"}`}
-          >
-            {player.leader && <CardArt card={cardById(player.leader)} language={language} className="aspect-[3/2] h-8 short-table:hidden" />}
-            <span className="min-w-0 flex-1">
-              <span className="block max-w-32 truncate text-sm font-bold lg:max-w-full">
-                {player.id === myId && (chinese ? "你 · " : "You · ")}{name(player.id)}
-              </span>
-              <span className="block text-xs">
-                {chinese ? "战力 " : "Power "}{player.strength}
-                {view.firstPlayerId === player.id && (chinese ? " · 首家" : " · First")}
-                {player.revealed && (chinese ? " · 已揭示" : " · Revealed")}
-              </span>
-            </span>
-            <span className="font-heading font-bold">{player.points} <span className="text-xs">{chinese ? "分" : "VP"}</span></span>
-          </button>
-        );
-      })}
-    </PlayHorizontalRail>
+    <div ref={rail} className="dune-seats">
+      {view.players.map((player,index) => (
+        <button type="button" key={player.id} data-seat-id={player.id} data-self={myId === player.id} data-house={index}
+          aria-current={view.currentPlayerId === player.id ? "step" : undefined}
+          onClick={() => inspect({ kind: "player", id: player.id })}>
+          {player.leader && <CardArt card={cardById(player.leader)} language={language} className="aspect-[3/2] w-12"/>}
+          <span className="truncate">
+            {myId === player.id && (chinese ? "你 · " : "You · ")}{name(player.id)}
+            <b className="block">{player.points} {chinese ? "分" : "VP"}　⚔ {player.strength} {player.id === view.firstPlayerId && "⚑"}</b>
+          </span>
+          <span className="inventory">
+            {([["香料","Spice",player.spice],["金","Solari",player.solari],["水","Water",player.water],
+              ["特工","Agents",player.agents],["驻军","Army",player.garrison+player.commanders],["阴谋","Plots",player.intrigueCount]] as const)
+              .map(([zh,en,n]) => <span key={en}>{chinese ? zh : en}<strong key={n}>{n}</strong></span>)}
+          </span>
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -88,6 +75,10 @@ export function PlayerDetails({ id, controls }: { id: string; controls: TableCon
           {cardById(player.leader).name[language]}
         </button>
       )}
+      {player.memories > 0 && <p>{chinese ? "记忆 " : "Memories "}{player.memories}</p>}
+      {player.training > 0 && <p>{chinese ? "个人轨道 " : "Personal track "}{player.training}</p>}
+      {id === myId && view.topCard && <CardRow controls={controls} title={chinese ? "牌库顶" : "Deck top"} cards={[view.topCard]} />}
+      {id === myId && view.reservedTechnology && <CardRow controls={controls} title={chinese ? "预留科技" : "Reserved tech"} cards={[view.reservedTechnology]} />}
       <Supplies player={player} language={language} />
       <p>{chinese
         ? `胜利点 ${player.points} · 战力 ${player.strength} · 战场部队 ${player.deployed} · 沙虫 ${player.sandworms} · 剑 ${player.swords}`
@@ -171,6 +162,7 @@ export function Market({ controls }: { controls: TableControls }) {
   return (
     <div className="space-y-3">
       <CardRow controls={controls} title={chinese ? "帝国牌列" : "Imperium row"} cards={view.market} />
+      {!!view.heldMarket?.length && <CardRow controls={controls} title={chinese ? "预留牌 · 少付1说服力" : "Reserved · 1 less persuasion"} cards={view.heldMarket} />}
       <CardRow controls={controls} title={chinese ? "常备牌" : "Reserve"} cards={view.reserve} />
       <CardRow controls={controls} title={chinese ? "契约" : "Contracts"} cards={view.contracts} wide />
       <CardRow controls={controls} title={chinese ? "技术" : "Technology"} cards={view.technologies} wide />
@@ -185,6 +177,22 @@ export function LocationDetails({ id, controls }: { id: string; controls: TableC
   const place = board[id];
   const occupants = view.occupants[id] ?? [];
   const choices = view.legal.filter(choice => choice.location === id);
+  const self = view.players.find(seat => seat.id === controls.myId);
+  function unavailable() {
+    if (!self || !view.legal.some(move => move.type === "reveal")) return view.prompt;
+    if (!self.agents) return text("本轮已无可用特工。", "No agents remaining this round.");
+    if (occupants.includes(self.id)) return text("你的特工已在此处。", "You already have an agent here.");
+    if (occupants.length && !place.posts.some(post => self.spies.includes(post)))
+      return text("此处已有特工，需召回相邻哨站的间谍才能渗透。", "Occupied. Recall a spy from a linked post to infiltrate.");
+    if (id === "swordmaster" && self.swordmaster) return text("你已拥有剑术大师。", "You already have a Swordmaster.");
+    if (place.threshold && self.influence[place.threshold] < 2 && !view.hand.includes("28") &&
+        !(id === "sietchTabr" && self.leader === "193")) {
+      const faction = accessNames[place.threshold];
+      return text(faction.zh + "影响力需达到2。", "Requires 2 influence with " + faction.en + ".");
+    }
+    if (!optionsAt(view, self, place).length) return text("资源不足，无法支付地点费用。", "Insufficient resources for the space cost.");
+    return text("没有可派往此处的手牌。", "No card in hand grants access to this space.");
+  }
   return (
     <div className="space-y-3 text-sm">
       <p className="font-semibold">
@@ -193,6 +201,9 @@ export function LocationDetails({ id, controls }: { id: string; controls: TableC
         {view.commanders.includes(id) && (chinese ? " · 指挥官" : " · Commander")}
       </p>
       <p>{place.description[language]}</p>
+      {id === "swordmaster" && self && !self.swordmaster && (
+        <p>{chinese ? "当前费用 " : "Your cost "}{swordmasterPrice(view.players, self)} {chinese ? "索拉里" : "Solari"}</p>
+      )}
       {view.spiceBonus[id] > 0 && <p>{chinese ? "额外香料 " : "Bonus spice "}{view.spiceBonus[id]}</p>}
       {occupants.length > 0 && <p>{chinese ? "特工 " : "Agents "}{occupants.map(name).join(" · ")}</p>}
       {view.control[id] && <p>{chinese ? "控制者 " : "Controlled by "}{name(view.control[id])}</p>}
@@ -202,56 +213,8 @@ export function LocationDetails({ id, controls }: { id: string; controls: TableC
         </p>
       ))}
       {choices.length ? <ChoiceList controls={controls} choices={choices} /> : (
-        <p className="text-muted-foreground">{chinese ? "当前没有可用行动" : "No actions here right now."}</p>
+        <p className="text-muted-foreground">{unavailable()[language]}</p>
       )}
-    </div>
-  );
-}
-
-export function LocationMap({ controls }: { controls: TableControls }) {
-  const { language, view, inspect, name } = controls;
-  const chinese = language === "zh";
-  const available = new Set(view.legal.map(choice => choice.location));
-  return (
-    <div data-testid="dune-map" className="grid grid-cols-2 items-start gap-2 p-2 sm:grid-cols-4 sm:gap-3 sm:p-3">
-      {districts.map((district, index) => (
-        <section key={district} className="rounded-xl bg-table-cream/95 text-primary-dark">
-          <h3 className="relative isolate flex min-h-12 items-end gap-1 overflow-hidden rounded-t-xl bg-table-rail px-2 py-1.5 font-heading text-sm font-bold text-white">
-            <span aria-hidden="true" className="absolute inset-x-0 top-1/2 -z-10 aspect-square -translate-y-1/2"
-              style={{
-                backgroundImage: `linear-gradient(90deg, rgb(0 0 0 / 80%), rgb(0 0 0 / 20%)), url("${gameImageUrl("dune-imperium", "districts.webp")}")`,
-                backgroundSize: "100% 100%, 300% 300%",
-                backgroundPosition: `center, ${index % 3 * 50}% ${Math.floor(index / 3) * 50}%`,
-              }} />
-            {accessNames[district][language]}
-            {index < factions.length && <span className="shrink-0 text-xs">+1</span>}
-          </h3>
-          <div className="divide-y divide-primary/20">
-            {locations.filter(place => place.access === district).map(place => {
-              const id = place.id;
-              const occupants = view.occupants[id] ?? [];
-              return (
-                <button key={id} type="button"
-                  data-testid={`dune-location-${id}`}
-                  onClick={() => inspect({ kind: "location", id })} aria-haspopup="dialog"
-                  className={`block min-h-11 w-full cursor-pointer px-2 py-2 text-left text-xs leading-snug last:rounded-b-xl hover:bg-white ${available.has(id) ? "bg-accent-light" : ""}`}
-                >
-                  <span className="flex items-center justify-between gap-1 font-bold">
-                    {place.name[language]}
-                    {available.has(id) && <span className="shrink-0 rounded bg-primary px-1 py-0.5 text-white">{chinese ? "可选" : "Open"}</span>}
-                  </span>
-                  <span className="mt-1 block text-primary">{place.description[language]}</span>
-                  {place.combat && <span className="mr-1 font-bold">{chinese ? "参战" : "Combat"}</span>}
-                  {view.spiceBonus[id] > 0 && <span className="mr-1">{chinese ? "香料" : "Spice"} +{view.spiceBonus[id]}</span>}
-                  {view.commanders.includes(id) && <span className="mr-1">{chinese ? "指挥官" : "Commander"}</span>}
-                  {occupants.length > 0 && <span className="mt-1 block truncate font-bold">{chinese ? "驻留 " : "Agents "}{occupants.map(name).join(" · ")}</span>}
-                  {view.control[id] && <span className="block truncate">{chinese ? "控制 " : "Control "}{name(view.control[id])}</span>}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      ))}
     </div>
   );
 }

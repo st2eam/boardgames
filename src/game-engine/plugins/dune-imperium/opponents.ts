@@ -46,6 +46,7 @@ function score(choice: Choice, player: PublicPlayer, view: DuneView) {
       if (choice.variant === "worms") score += 10;
       if (choice.variant === "breach" && player.hooks) score += 2;
       if (choice.variant === "refine" && !player.swordmaster) score += 2;
+      if (choice.intelligence) score += 1.5;
       if (choice.target && !view.occupants[space.id]?.length) score += 1.5;
       return score + 1.4 * (view.spiceBonus[space.id] ?? 0);
     }
@@ -62,10 +63,13 @@ function score(choice: Choice, player: PublicPlayer, view: DuneView) {
       const desired = pressure ? target + 3 : target + 1;
       return Math.min(desired, amount) * 2 - Math.max(0, amount - desired) + Number(choice.target) * 1.6;
     }
-    case "playIntrigue":
+    case "playIntrigue": {
       if (view.phase === "endgame") return 40;
-      if (view.phase === "combat") return player.strength > opposition + 2 ? -1 : 10;
-      return 4 + evaluate(card?.agent, player);
+      const effect = choice.effect ?? card?.[view.phase === "combat" ? "combat" : "agent"];
+      if (view.phase === "combat") return player.strength > opposition + 2 ? -1 : 10 + evaluate(effect, player) -
+        (choice.variant === "withdraw" ? 2 * choice.value! : 0);
+      return 4 + evaluate(effect, player);
+    }
     case "influence": return influenceValue(player, choice.target as Faction, view);
     case "technology": return 3 + evaluate(card?.acquire, player) + evaluate(card?.passive, player) + evaluate(card?.round, player);
     case "contract": return evaluate(card?.acquire, player) + (card?.location ? 0 : 4);
@@ -74,6 +78,14 @@ function score(choice: Choice, player: PublicPlayer, view: DuneView) {
     case "trash": return card?.id === "dagger" || card?.id === "duneTheDesertPlanet" ? 4 : -1;
     case "spy": return Object.values(board).filter(place => place.posts.includes(choice.target!)).length;
     case "recall": return choice.location === "assemblyHall" ? 0 : 2;
+    case "ability":
+      if (choice.target === "skip") return 0;
+      if (choice.target === "destroy") return -5;
+      return choice.effect ? evaluate(choice.effect, player) : 1;
+    case "defend": return 4;
+    case "mobilize": return player.strength <= opposition + 2 ? 3 : 0;
+    case "retreat": return player.strength > opposition + 2 ? 2 : -1;
+    case "discard": return (card?.id === "60" || card?.id === "92" ? 4 : 0) - evaluate(card?.reveal, player);
     case "reveal": return -0.5;
     default: return 0;
   }

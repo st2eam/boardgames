@@ -12,6 +12,7 @@ import {
   type SubmitOk,
 } from "@/game-engine/runtime";
 
+const VERSION_ERROR = "游戏版本不同，请双方刷新页面。 Game versions differ. Both players should refresh.";
 const RECONNECT_GRACE_MS = 30_000;
 
 type RemoteSeat = {
@@ -28,6 +29,7 @@ function token(prefix: string): string {
 
 export type HostRoomControllerOptions = {
   session: HostSession;
+  pluginVersion?: string;
   transport: RoomHostTransport;
   /** Read on every join so a lobby edition change updates the room cap. */
   maxSeats: number | (() => number);
@@ -135,6 +137,11 @@ export class HostRoomController {
   private onJoin(peerId: string, message: Extract<WireMessage, { type: "joinRequest" }>): void {
     // Each transport connection can be bound to only one seat.
     if (this.peers.has(peerId)) return;
+    const { pluginVersion } = this.opts;
+    if (pluginVersion && pluginVersion !== message.payload.pluginVersion) {
+      this.reject(peerId, "protocol-mismatch", VERSION_ERROR);
+      return;
+    }
     const rawName = message.payload.name.trim();
     const name = rawName || "Player";
     const resumeToken = message.payload.resumeToken;
@@ -156,7 +163,7 @@ export class HostRoomController {
       this.opts.transport.send(peerId, {
         type: "joinAccepted",
         protocolVersion: ROOM_PROTOCOL_VERSION,
-        payload: { playerId, resumeToken, state: this.snapshot(playerId) },
+        payload: { ...(pluginVersion ? { pluginVersion } : {}), playerId, resumeToken, state: this.snapshot(playerId) },
       });
       this.publishState();
       this.opts.onLobbyChanged?.();
@@ -183,7 +190,7 @@ export class HostRoomController {
     this.opts.transport.send(peerId, {
       type: "joinAccepted",
       protocolVersion: ROOM_PROTOCOL_VERSION,
-      payload: { playerId, resumeToken: issuedToken, state: this.snapshot(playerId) },
+      payload: { ...(pluginVersion ? { pluginVersion } : {}), playerId, resumeToken: issuedToken, state: this.snapshot(playerId) },
     });
     this.publishState();
     this.opts.onLobbyChanged?.();
@@ -201,8 +208,6 @@ export class HostRoomController {
       });
       return;
     }
-    remote.actionIds.add(clientActionId);
-    if (remote.actionIds.size > 100) remote.actionIds.delete(remote.actionIds.values().next().value as string);
     // Do not accept a remote playerId. The connection binding is authority.
     const result = this.opts.session.submitAction({
       type: message.payload.action.type,
@@ -218,6 +223,8 @@ export class HostRoomController {
       });
       return;
     }
+    remote.actionIds.add(clientActionId);
+    if (remote.actionIds.size > 100) remote.actionIds.delete(remote.actionIds.values().next().value as string);
     const revision = this.publishState(result.events);
     this.opts.transport.send(peerId, {
       type: "actionAccepted",
@@ -287,7 +294,7 @@ export class GuestRoomController {
   private resumeToken?: string;
   private readonly storageKey: string;
 
-  constructor(private readonly pluginId: string, private readonly roomId: string, storage?: TokenStorage) {
+  constructor(private readonly pluginId: string, private readonly roomId: string, storage?: TokenStorage, private readonly pluginVersion?: string) {
     this.storage = storage ?? (typeof window === "undefined" ? undefined : window.sessionStorage);
     this.storageKey = `${ROOM_PROTOCOL_NAMESPACE}:v${ROOM_PROTOCOL_VERSION}:${pluginId}:${roomId}:resume`;
     this.resumeToken = this.storage?.getItem(this.storageKey) ?? undefined;
@@ -299,7 +306,7 @@ export class GuestRoomController {
     return {
       type: "joinRequest",
       protocolVersion: ROOM_PROTOCOL_VERSION,
-      payload: { name: name.trim().slice(0, 80), ...(this.resumeToken ? { resumeToken: this.resumeToken } : {}) },
+      payload: { ...(this.pluginVersion ? { pluginVersion: this.pluginVersion } : {}), name: name.trim().slice(0, 80), ...(this.resumeToken ? { resumeToken: this.resumeToken } : {}) },
     };
   }
 
@@ -318,6 +325,9 @@ export class GuestRoomController {
 
   handle(message: WireMessage): GuestRoomUpdate {
     if (message.type === "joinAccepted") {
+      if (this.pluginVersion && this.pluginVersion !== message.payload.pluginVersion) {
+        return { type: "joinRejected", error: VERSION_ERROR };
+      }
       this.resumeToken = message.payload.resumeToken;
       this.storage?.setItem(this.storageKey, message.payload.resumeToken);
       this.revision = message.payload.state.revision;

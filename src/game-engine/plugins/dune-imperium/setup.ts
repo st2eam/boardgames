@@ -8,14 +8,15 @@ import type { DuneConfig, DuneState, Player } from "./state";
 
 const modules: Expansion[] = ["choam", "bloodlines", "technology"];
 
-function newPlayer(id: string, name: string, deck: string[], points: number, objective: string): Player {
+function newPlayer(id: string, name: string, deck: string[], points: number): Player {
   return {
     id, name, leader: null, water: 1, solari: 0, spice: 0, points, agents: 2,
     influence: { emperor: 0, guild: 0, fremen: 0, sisterhood: 0 },
     council: false, swordmaster: false, hooks: false, spies: [], garrison: 3,
     deployed: 0, sandworms: 0, swords: 0, persuasion: 0, revealed: false,
     commanders: 0, deployedCommanders: 0, reserveCommanders: 0, skills: [],
-    contracts: [], technologies: [], completedContracts: 0, symbols: [objective],
+    contracts: [], technologies: [], completedContracts: 0, symbols: [], victories: [], revealedCards: [], memories: 0, removedSpies: 0, heldMarket: [], training: 0, battleAgent: 0,
+    spentPersuasion: 0, recruited: 0, newCommanders: 0, personalContracts: [], spiceGained: 0, callToArms: false, noDeployment: false, completedThisTurn: 0, deployedThisTurn: 0, protectedTroops: 0,
     played: [], discard: [], deck, hand: [], intrigues: [], exhausted: [],
     recalledSpy: false, recruitedCommander: false, lastReveal: 0,
   };
@@ -33,9 +34,8 @@ export function createDuneState(config: DuneConfig): DuneState {
     card.requires?.every(id => enabledExpansions.includes(id)) ?? true
   ).flatMap(card => Array<string>(card.copies ?? 1).fill(card.id)));
   const first = random.int(0, playerIds.length - 1);
-  const objectives = random.shuffle(["▲", "◆", "●", "▲", "◆"]);
-  const players = playerIds.map((id, index) => newPlayer(id, playerNames[id] ?? id, deck(startingDeck),
-    playerIds.length === 4 ? 1 : 0, objectives[index]));
+  const players = playerIds.map(id => newPlayer(id, playerNames[id] ?? id, deck(startingDeck),
+    playerIds.length === 4 ? 1 : 0));
   const imperiumDeck = deck(imperiumCards);
   const reserveDeck = deck(reserveCards);
   const contractDeck = deck(contracts);
@@ -54,6 +54,6 @@ export function createDuneState(config: DuneConfig): DuneState {
     technologyStacks: [0, 1, 2].map(index => technologyDeck.filter((_, position) => position % 3 === index)),
     conflict: conflicts.shift()!, conflicts, occupants: {}, shieldWall: true,
     spiceBonus: { imperialBasin: 0, haggaBasin: 0, deepDesert: 0 }, control: {}, alliances: {},
-    tasks: [], turn: "choose", passes: 0, ranking: [],
+    bankCommander: bloodlines, tasks: [], turn: "choose", passes: 0, ranking: [],
   };
 }

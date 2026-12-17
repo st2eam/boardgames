@@ -18,23 +18,23 @@ function match(seed: string, count: number, enabledExpansions: Expansion[]) {
   return createDuneState({ seed, playerIds, playerNames: {}, enabledExpansions });
 }
 
-function simulate(initial: DuneState) {
+function simulate(initial: DuneState, manual = false) {
   let state = initial;
   while (!checkDuneVictory(state)) {
     const id = state.currentPlayerId!;
     const view = projectDuneView(state, id);
     const action = chooseDuneAction(view, id);
+    if (manual && ["sendAgent","reveal"].includes(action.type)) action.payload.manual = true;
     if (validateDuneAction(state, action) !== true) throw new Error("Rejected " + state.seed + " step " + state.step);
     state = applyDuneAction(state, action).state;
     if (state.step > 1200 || state.round > 10) throw new Error("Stalled " + state.seed);
     for (const player of state.players) {
       const numbers = [player.spice, player.water, player.solari, player.agents, player.garrison, player.deployed,
         player.points, player.persuasion, player.commanders, player.reserveCommanders, player.deployedCommanders];
-      if (!numbers.every(n => Number.isSafeInteger(n) && n >= 0) || player.garrison + player.deployed > 12 ||
-          player.spies.length > 3 || player.technologies.length !== new Set(player.technologies).size)
+      if (!numbers.every(n => Number.isSafeInteger(n) && n >= 0) || player.garrison + player.deployed + player.memories > 12 ||
+          player.sandworms < 0 || player.spies.length + player.removedSpies > 3 || player.technologies.length !== new Set(player.technologies).size)
         throw new Error("Invariant failed " + state.seed + " step " + state.step);
     }
-    if (state.players.reduce((n, p) => n + p.sandworms, 0) > 4) throw new Error("Worm supply exhausted");
   }
   return state;
 }
@@ -46,7 +46,7 @@ describe("Uprising full matches", () => {
       const name = seats + " seats / " + (expansions.join("+") || "base");
       it(name + " / " + runs + " seeded games", () => {
         for (let n = 0; n < runs; n++) {
-          const end = simulate(match(name + "/" + n, seats, expansions));
+          const end = simulate(match(name + "/" + n, seats, expansions), n % 2 === 1);
           expect(end.ranking).toHaveLength(seats);
           expect(new Set(end.ranking).size).toBe(seats);
           expect(end.round === 10 || end.players.some(player => player.points >= 10)).toBe(true);

@@ -84,10 +84,12 @@ describe("Dune card data", () => {
     expect(imperiumCards).toHaveLength(80);
     expect(reserveCards.map(card => card.id)).toEqual(["537", "538"]);
     expect(reserveCards.map(card => card.copies)).toEqual([8, 10]);
-    expect(leaders.every(card => card.agent && (card.acquire || card.passive))).toBe(true);
+    expect(leaders).toHaveLength(18);
+    expect(leaders.every(card => card.agent)).toBe(true);
     expect(intrigueCards.every(card => card.agent || card.combat || card.endgame)).toBe(true);
-    expect(technologies.every(card => card.cost && (card.acquire || card.round || card.passive))).toBe(true);
-    expect(commanderSkills).toHaveLength(14);
+    expect(technologies.every(card => card.cost && (card.rules || card.acquire || card.round || card.passive))).toBe(true);
+    expect(commanderSkills).toHaveLength(7);
+    expect(commanderSkills.every(skill => skill.copies === 2)).toBe(true);
     for (const skill of commanderSkills) {
       expect(skill.requires).toEqual(["bloodlines"]);
       expect(Boolean(skill.reveal)).not.toBe(Boolean(skill.combat));

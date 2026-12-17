@@ -62,6 +62,7 @@ interface PluginLobby {
 export interface PluginPlayModule {
   id: string;
   plugin: GamePlugin;
+  requireMatchingVersion?: boolean;
   Table: ComponentType<PluginTableProps>;
   lobby?: PluginLobby;
   /** Shorter pauses for games that split one turn into several decisions. */

@@ -20,11 +20,13 @@ function decisionContext(view: DuneView, language: "zh" | "en") {
     deployedCommanders: player.deployedCommanders, reserveCommanders: player.reserveCommanders,
     technologies: player.technologies, skills: player.skills, contracts: player.contracts,
     completedContracts: player.completedContracts, symbols: player.symbols,
+    training: player.training, memories: player.memories, removedSpies: player.removedSpies, battleAgent: player.battleAgent,
     handCount: player.handCount, intrigueCount: player.intrigueCount,
   }));
   const self = view.players.find(player => player.id === view.currentPlayerId)!;
   const faces = new Set([...view.hand, ...view.intrigues, ...view.market, ...view.reserve,
     ...self.contracts, ...self.technologies, ...self.skills]);
+  for (const card of [view.topCard, view.reservedTechnology, ...(view.heldMarket ?? [])]) if (card) faces.add(card);
   if (self.leader) faces.add(self.leader);
   const destinations = new Set<string>();
   const legal = view.legal.map((choice, index) => {
@@ -42,6 +44,7 @@ function decisionContext(view: DuneView, language: "zh" | "en") {
   }));
   return {
     self: self.id, phase: view.phase, round: view.round, expansions: view.enabledExpansions,
+    topCard: view.topCard, reservedTechnology: view.reservedTechnology, heldMarket: view.heldMarket,
     players, hand: view.hand, intrigues: view.intrigues, market: view.market, reserve: view.reserve,
     occupants: view.occupants, control: view.control, shieldWall: view.shieldWall,
     spiceBonus: view.spiceBonus, alliances: view.alliances, commanders: view.commanders,

@@ -19,12 +19,12 @@ export const wireMessageSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("joinRequest"),
     protocolVersion: z.literal(ROOM_PROTOCOL_VERSION),
-    payload: z.object({ name: z.string().max(80), resumeToken: z.string().min(12).max(256).optional() }),
+    payload: z.object({ pluginVersion: z.string().max(64).optional(), name: z.string().max(80), resumeToken: z.string().min(12).max(256).optional() }),
   }),
   z.object({
     type: z.literal("joinAccepted"),
     protocolVersion: z.literal(ROOM_PROTOCOL_VERSION),
-    payload: z.object({ playerId: z.string(), resumeToken: z.string().min(12), state: stateSyncSchema }),
+    payload: z.object({ pluginVersion: z.string().max(64).optional(), playerId: z.string(), resumeToken: z.string().min(12), state: stateSyncSchema }),
   }),
   z.object({
     type: z.literal("joinRejected"),

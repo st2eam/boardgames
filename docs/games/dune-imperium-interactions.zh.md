@@ -19,17 +19,53 @@
 
 ## 地点图片
 
-按地点名称、画面内容和契约触发地点核对仓库 212 项图文资料及用户附件。以下合计 22 个基础地点和图克专属地点。未确认的地点使用名称、阵营色与功能图标。
+2026-12-17 逐项比对[引擎地点表](../../src/game-engine/plugins/dune-imperium/board.ts)、[官方地点指南第 1–2 页](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_UPRISING_Rules_Supplements_23-10-12.pdf)、[发行商的电子版截图](https://news.direwolfdigital.com/wp-content/uploads/2026/05/20260528130009_1.jpg)和 [Dune Cards Hub 的《起义》图库](https://dunecardshub.com/uprising/locations)。22 个基础地点都有对应的版图局部图。其中 10 格有场景插画，另外 12 格在电子版中采用深色底和功能图标。
 
-| 素材状态 | 地点 |
-| --- | --- |
-| 已有完整正面 1 处 | 图克的穴地，使用提供的版图 |
-| 仅有契约小图 4 处，仍缺高清场景 | 公会运输舰 504、研究站 509、厄拉奇恩 511、香料精炼厂 514。小图中保留了契约上的特工轮廓 |
-| 缺图 7 处，阵营区 | 萨多卡、恪尽职守、运送资源、谍报、秘密、沙漠战术、弗雷曼装备 |
-| 缺图 5 处，兰兹拉德 | 最高委员会、帝国特权、剑术大师、议事堂、集结力量 |
-| 缺图 6 处，城市与香料贸易 | 泰布穴地、帝国盆地、哈加盆地、深沙漠、航运、接受契约 |
+点击英文名查看图库条目，点击尺寸查看大图。尺寸取自实际 WebP 文件，包含边框、图标及周围版图。图库是非官方资料站，图中能看到印刷纹理，未找到去除图标的独立高清原画。本次只补齐来源，游戏没有加载这些外部图片。
 
-通用收获图标无法区分采香料地点。带阵营符号和特工轮廓的纯色契约也无法作为地区场景。起始牌已使用提供的 7 张英文正面，匕首、有说服力的论点和沙丘各两张，其余各一张。中文效果保留在牌面详情中。
+### 10 个有插画的战斗格
+
+前四处在项目中仍使用契约小图。下表的大图都没有契约上的白色特工轮廓，但有派遣标记和交叉剑，部分还标有费用。
+
+| 地点 | 图库条目 | 大图尺寸（像素） | 画面特征 | 项目现状 |
+| --- | --- | --- | --- | --- |
+| 公会运输舰 | [Heighliner](https://dunecardshub.com/cards/574/uprising-heighliner) | [1332×1086](https://dunecardshub.com/images/uprising-location-heighliner.webp) | 地平线上方的环形运输舰 | 契约 504 |
+| 研究站 | [Research Station](https://dunecardshub.com/cards/578/uprising-research-station) | [1746×1310](https://dunecardshub.com/images/uprising-location-research-station.webp) | 岩层下的低矮建筑 | 契约 509 |
+| 厄拉奇恩 | [Arrakeen](https://dunecardshub.com/cards/564/uprising-arrakeen) | [1524×1230](https://dunecardshub.com/images/uprising-location-arakeen.webp) | 棱角分明的建筑与前方广场 | 契约 511 |
+| 香料精炼厂 | [Spice Refinery](https://dunecardshub.com/cards/583/uprising-spice-refinery) | [2134×1494](https://dunecardshub.com/images/uprising-location-spice-refinery.webp) | 排列成行的圆筒与厂房 | 契约 514 |
+| 沙漠战术 | [Desert Tactics](https://dunecardshub.com/cards/568/uprising-desert-tactics) | [1332×1088](https://dunecardshub.com/images/uprising-location-desert-tactics.webp) | 伏在沙丘间的士兵 | 缺图 |
+| 弗雷曼装备 | [Fremkit](https://dunecardshub.com/cards/571/uprising-fremkit) | [1332×1008](https://dunecardshub.com/images/uprising-location-fremkit.webp) | 摊在沙地上的装备包 | 缺图 |
+| 泰布穴地 | [Sietch Tabr](https://dunecardshub.com/cards/582/uprising-sietch-tabr) | [1604×1080](https://dunecardshub.com/images/uprising-location-sietch-tabr.webp) | 岩壁间的圆顶入口 | 缺图 |
+| 帝国盆地 | [Imperial Basin](https://dunecardshub.com/cards/576/uprising-imperial-basin) | [1566×1222](https://dunecardshub.com/images/uprising-location-imperial-basin.webp) | 两侧峭壁间的谷地 | 缺图 |
+| 哈加盆地 | [Hagga Basin](https://dunecardshub.com/cards/573/uprising-hagga-basin) | [1642×920](https://dunecardshub.com/images/uprising-location-hagga-basin.webp) | 沙尘中的沙虫 | 缺图 |
+| 深沙漠 | [Deep Desert](https://dunecardshub.com/cards/566/uprising-deep-desert) | [1642×932](https://dunecardshub.com/images/uprising-location-deet-desert.webp) | 开阔的沙地与远方地平线 | 缺图 |
+
+[官方泰布穴地特写](https://d19y2ttatozxjp.cloudfront.net/wp-content/uploads/2023/08/24151134/SietchTabr_1200x675.jpg)和[帝国盆地特写](https://d19y2ttatozxjp.cloudfront.net/wp-content/uploads/2023/08/24191553/ImperialBasin_1200x675-1.jpg)可用来核对场景。[盾墙区域截图](https://news.direwolfdigital.com/wp-content/uploads/2026/05/shield-wall-spaces.png)从左到右依次是香料精炼厂、厄拉奇恩和帝国盆地。[GeekDad 的实体版照片](https://geekdad.com/wp-content/uploads/2024/01/uprising-tabr.jpg)同时拍到了深沙漠与哈加盆地，两个地点的画面不同。
+
+### 12 个使用图标的非战斗格
+
+这些地点在实体版上各有深色图案。项目沿用名称、阵营色和功能图标，无需另找 12 幅风景画。
+
+| 地点 | 图库条目 | 大图尺寸（像素） | 实体版底纹 |
+| --- | --- | --- | --- |
+| 萨多卡 | [Sardaukar](https://dunecardshub.com/cards/579/uprising-sardaukar) | [1334×1090](https://dunecardshub.com/images/uprising-location-sardaukar.webp) | 三道竖痕 |
+| 恪尽职守 | [Dutiful Service](https://dunecardshub.com/cards/569/uprising-dutiful-service) | [1332×1004](https://dunecardshub.com/images/uprising-location-dutiful-service.webp) | 单人剪影 |
+| 运送资源 | [Deliver Supplies](https://dunecardshub.com/cards/567/uprising-deliver-supplies) | [1332×1008](https://dunecardshub.com/images/uprising-location-deliver-supplies.webp) | 运输船剪影 |
+| 谍报 | [Espionage](https://dunecardshub.com/cards/570/uprising-espionage) | [1332×1088](https://dunecardshub.com/images/uprising-location-espionage.webp) | 眼罩 |
+| 秘密 | [Secrets](https://dunecardshub.com/cards/580/uprising-secrets) | [1332×1008](https://dunecardshub.com/images/uprising-location-secrets.webp) | 兜帽与问号 |
+| 最高委员会 | [High Council](https://dunecardshub.com/cards/575/uprising-high-council) | [2312×790](https://dunecardshub.com/images/uprising-location-hight-council.webp) | 议席与右侧四个席位 |
+| 帝国特权 | [Imperial Privilege](https://dunecardshub.com/cards/577/uprising-imperial-privilege) | [2204×1208](https://dunecardshub.com/images/uprising-location-imperial-privilege.webp) | 信封 |
+| 剑术大师 | [Swordmaster](https://dunecardshub.com/cards/584/uprising-swordmaster) | [2120×1184](https://dunecardshub.com/images/uprising-location-swordmaster.webp) | 持剑人影 |
+| 议事堂 | [Assembly Hall](https://dunecardshub.com/cards/565/uprising-assembly-hall) | [1678×1244](https://dunecardshub.com/images/uprising-location-assembly-hall.webp) | 环形议席 |
+| 集结力量 | [Gather Support](https://dunecardshub.com/cards/572/uprising-gather-support) | [1906×1174](https://dunecardshub.com/images/uprising-location-gather-support.webp) | 两名士兵 |
+| 航运 | [Shipping](https://dunecardshub.com/cards/581/uprising-shipping) | [1584×1296](https://dunecardshub.com/images/uprising-location-shipping.webp) | 货箱 |
+| 接受契约 | [Accept Contract](https://dunecardshub.com/cards/563/uprising-accept-contract) | [1570×1064](https://dunecardshub.com/images/uprising-location-accept-contract.webp) | 握手 |
+
+可对照发行商发布的[谍报特写](https://d19y2ttatozxjp.cloudfront.net/wp-content/uploads/2023/09/08163103/DIU_DesignDiary3_Espionage-PO.jpg)、[恪尽职守与接受契约](https://d19y2ttatozxjp.cloudfront.net/wp-content/uploads/2023/09/28221103/DIU_DesignDiary3_AcceptContract_DutifulService.png)、[实体版兰兹拉德区域](https://d19y2ttatozxjp.cloudfront.net/wp-content/uploads/2023/09/06170903/DIU_DesignDiary3_LandstradBoardArea.png)及[电子版同一区域](https://news.direwolfdigital.com/wp-content/uploads/2026/05/20260528110230_1-copy.jpg)。
+
+### 其他已有素材
+
+图克的穴地使用用户提供的完整正面，单独计入领袖专属地点。起始牌使用用户提供的 7 张英文正面，匕首、有说服力的论点和沙丘各两张，其余各一张。中文效果保留在牌面详情中。
 
 ## 复验方法
 

@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import Image from "next/image";
-import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RankingEntry, RankingLocale, Rankings, RankingTier } from "@/types/rankings";
 import { guide, label } from "./guides";
 import { RankingsPreview, type PreviewMode } from "./RankingsPreview";
@@ -105,22 +105,20 @@ export function RankingsTable({ rankings, locale, imageBase, slug }: {
     }
   }
 
-  useEffect(() => {
-    function resetPreview() {
-      clearTimeout(closeTimer.current);
-      clearTimeout(previewTimer.current);
-      setDetail(null);
-      setQuery("");
-      setFilters({});
-    }
+  // Navigation can publish the new category before hashchange. Reset with
+  // the category so that a late event cannot erase the first search input.
+  const [previousCategory, setPreviousCategory] = useState(category);
+  if (previousCategory !== category) {
+    setPreviousCategory(category);
+    setDetail(null);
+    setQuery("");
+    setFilters({});
+  }
 
-    window.addEventListener("hashchange", resetPreview);
-    return () => {
-      clearTimeout(closeTimer.current);
-      clearTimeout(previewTimer.current);
-      window.removeEventListener("hashchange", resetPreview);
-    };
-  }, []);
+  useLayoutEffect(() => () => {
+    clearTimeout(closeTimer.current);
+    clearTimeout(previewTimer.current);
+  }, [category]);
 
   useLayoutEffect(() => {
     if (panel.current) panel.current.scrollTop = 0;

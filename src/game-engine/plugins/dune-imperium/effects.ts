@@ -4,8 +4,9 @@ import { text, factions, type Condition, type Effect, type Faction } from "./cat
 import { cardById } from "./library";
 import type { DuneState, Player, Task } from "./state";
 
-export const units = (player: Player) => player.deployed + player.deployedCommanders + player.sandworms + Number(!!player.battleAgent);
-export const strength = (player: Player) =>
+export type Forces = Pick<Player, "deployed" | "deployedCommanders" | "sandworms" | "battleAgent" | "swords">;
+export const units = (player: Forces) => player.deployed + player.deployedCommanders + player.sandworms + Number(!!player.battleAgent);
+export const strength = (player: Forces) =>
   units(player) ? (player.deployed + player.deployedCommanders) * 2 + player.sandworms * 3 + player.swords + player.battleAgent : 0;
 export const current = (state: DuneState) => state.players.find(player => player.id === state.currentPlayerId)!;
 export const randomSource = (state: DuneState) => createRng(state.seed + "/draw/" + state.shuffleCount++);

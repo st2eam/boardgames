@@ -1,0 +1,208 @@
+/* Only the expanded desktop match uses the 1920 × 1080 logical canvas.
+   Menus, the draft, and short touch screens keep their intrinsic sizing. */
+[data-testid="dune-table"] {
+  .dune-play .field { background-image:var(--planet) }
+  .table-tool {
+    display:grid; place-items:center; min-width:44px; min-height:44px;
+    padding:0; color:#f6d9aa; cursor:pointer; border:1px solid transparent;
+  }
+  .table-tool:focus-visible { background:#193148 }
+  .table-tool:hover { color:#fff; background:#243848; border-color:#557389 }
+  .spent-hand { display:none }
+  #dune-deploy-dock { display:flex; align-items:center; gap:10px; margin-left:auto }
+  #dune-deploy-dock:empty { display:none }
+  .map-active :is(.dock-actions,.dispatch-hint,#dune-deploy-dock) button,
+  .contract-picker .contract-confirm {
+    color:#fff1ce; background:linear-gradient(120deg,#192937,#304258);
+    border:1px solid #9e8254; min-height:44px; padding:6px 12px; font-weight:600;
+    border-radius:2px; box-shadow:inset 0 0 0 3px #08121c8a;
+  }
+  .map-active .dock-actions .shelf-button-primary, #dune-deploy-dock .deploy-confirm,
+  .contract-picker button.contract-confirm:enabled {
+    color:#ffde93; background:linear-gradient(125deg,#204765,#14527a 70%,#326985); border-color:#dbb577;
+  }
+  .map-active :is(.dock-actions,.dispatch-hint,#dune-deploy-dock) button:enabled:hover,
+  .contract-picker button.contract-confirm:enabled:hover {
+    color:white; background:#215878; border-color:var(--ready);
+  }
+
+  .event-bar {
+    background:linear-gradient(120deg,#151a2afc,#253644fa 80%,#132031fa);
+    border:1px solid #83919f; border-radius:2px 14px 2px 2px;
+    box-shadow:0 5px 12px #0008,inset 0 0 0 3px #12151f;
+    color:#f7f4eb; max-width:72%;
+  }
+  .event-bar .event-options { gap:12px; padding:8px; scrollbar-color:#ab9670 #162638 }
+  .event-bar .event-options button, .event-bar select {
+    background-color:#131d28; border:1px solid #ad9665; padding:5px 10px; color:#fff3d9;
+  }
+  .event-bar select { cursor:pointer; min-height:44px; max-width:14em; text-overflow:ellipsis }
+  .event-bar :is(.order-context,.power-change) {
+    display:flex; gap:6px; align-items:center; white-space:nowrap;
+  }
+  .event-bar .order-context button { display:flex; flex-direction:column; gap:1px; background:none; border-color:transparent }
+  .event-bar .order-context .event-card { color:var(--sand); font-size:.92em; max-width:11em; white-space:normal }
+  .event-bar .order-context > button:first-child { border-right:1px solid #748290 }
+  .event-bar .power-change { display:block; font-size:1.12em; text-align:center; font-weight:650 }
+  .event-bar .power-change small { font-size:.72em; margin-bottom:2px }
+  .event-bar .event-group button { min-width:90px; min-height:62px; flex-direction:column; gap:1px }
+  .event-bar .event-group button:enabled { background:linear-gradient(150deg,#25506a,#12253e); border:2px solid #e5bf72 }
+  .event-bar .event-options .blocked-worm { opacity:1; background:#10141b; color:#a7a7a7; border-color:#495866 }
+  .event-bar .blocked-worm .dune-resource { filter:grayscale(1); opacity:.64 }
+  .event-bar .blocked-worm small { color:#b7c0cc }
+  .event-bar .event-options .agent-benefit { flex-direction:column; font-size:.88em; max-width:22em; max-height:90px; overflow:auto; justify-content:safe center }
+  .event-bar .event-options .battle-trigger { background:linear-gradient(130deg,#801c13,#390606); border:2px solid #e8bf77; min-height:64px; font-size:1.1em }
+  .event-bar .event-options .battle-trigger svg { color:white }
+  .event-bar .event-options button:enabled:hover { background:#304e63; border-color:var(--ready) }
+  .event-bar .event-options label { color:#d8d7cb; font-size:.8em; padding:4px }
+  .event-bar .event-options input { width:18px; height:18px }
+  .event-bar .event-close { color:var(--ivory); padding-inline:8px; align-self:stretch; min-width:44px }
+  .event-bar .event-close:hover { background:#633d36 }
+
+  dialog[data-testid="dune-contracts"] { border-radius:0; box-shadow:none; overflow:visible }
+  dialog[data-testid="dune-contracts"]::backdrop { background:#03091338 }
+  .contract-picker {
+    width:clamp(560px,45vw,990px); max-width:96vw; color:#ffe6b6;
+    max-height:94dvh; overflow:auto; padding:10px 24px 20px;
+    background:linear-gradient(130deg,#263340f9,#344352fa 58%,#233040fa);
+    border:1px solid #9cb2c1; border-top:none; position:relative;
+    box-shadow:inset 0 0 0 4px #18232d;
+    clip-path:polygon(0 0,100% 0,100% 87%,94% 100%,6% 100%,0 87%);
+  }
+  .contract-picker header { position:relative }
+  .contract-picker header button { position:absolute; right:0; padding:6px 11px; background:#1e3c53; font-size:.86em }
+  .contract-picker h2 { font-weight:500; letter-spacing:.1em; font-size:clamp(20px,1.7vw,34px) }
+  .contract-picker .contract-offers { gap:clamp(12px,6vw,110px); padding:6px; margin-bottom:4px }
+  .contract-picker .contract-offers button { padding:1px; flex:0 0 clamp(148px,25%,210px); background:transparent; border:2px solid transparent }
+  .contract-picker .contract-offers button:is(:hover,[aria-pressed=true]) { border-color:#fff1ac; box-shadow:0 3px 6px #080b14 }
+  .contract-picker .contract-offers button[aria-pressed=true] { background:#fad582; outline:2px solid #da9e36 }
+  .contract-info > div { display:flex; gap:12px; justify-content:center; align-items:center; flex-wrap:wrap }
+  .contract-info p { margin:0; font-size:.92em; color:#fff }
+  .contract-picker .contract-confirm { min-width:152px }
+  .contract-picker .contract-confirm:disabled { opacity:.55; cursor:not-allowed }
+  .contract-picker .event-options { margin-inline:5% }
+
+  @media (min-width:1051px) and (min-height:631px) {
+    .contract-picker { padding-block:6px 12px }
+    .contract-picker header { min-height:44px; padding-bottom:0 }
+    .contract-picker .contract-confirm { margin-top:6px }
+    &[data-expanded=true] .map-active {
+      isolation:isolate; background:#050915;
+      & > div:first-child {
+        position:absolute; inset:0 0 auto 15%; z-index:10; height:50px;
+        padding:0 10px 0 28px; background:transparent; border:none; pointer-events:none;
+      }
+      & > div:first-child > p { color:#d8c6ac; font-weight:500; font-size:18px }
+      & > div:first-child .table-emblem { display:none }
+      & > div:first-child .turn-prompt { left:41.2%; color:#fff6e6; font-size:24px; font-weight:500; max-width:59%; text-shadow:0 2px 4px #000 }
+      & > div:first-child .table-tool { padding:2px 9px; pointer-events:auto; border-radius:0 }
+      .table-tool svg { width:29px; height:29px }
+      & > div:nth-child(2) { height:100%; position:relative }
+      .field[data-map=true] {
+        position:absolute; inset:0; overflow:hidden; background-color:#040915;
+        background:
+          radial-gradient(1.5px circle at 7% 38%,#ebf1ff,transparent) 0 0 / 191px 139px,
+          radial-gradient(1px circle at 77% 15%,#d8e7ff,transparent) 0 0 / 67px 93px,
+          radial-gradient(1.6px circle at 45% 70%,#c2d5ff,transparent) 0 0 / 291px 251px,
+          radial-gradient(1px circle at 22% 74%,#fff6,transparent) 0 0 / 47px 71px,
+          radial-gradient(1px circle at 19% 12%,#fffa,transparent) 0 0 / 99px 67px,
+          radial-gradient(1px circle at 44% 33%,#c2ebff66,transparent) 0 0 / 33px 31px,
+          radial-gradient(1.3px circle at 67% 62%,#fff7d6b6,transparent) 0 0 / 149px 183px,
+          #040815;
+      }
+      .field[data-map=true]::before {
+        inset:0; pointer-events:none; opacity:1; background:
+          radial-gradient(ellipse 35% 39% at 55% 28%,#01685250,transparent 92%),
+          radial-gradient(ellipse 28% 38% at 80% 38%,#c4752f42,transparent 90%),
+          radial-gradient(ellipse 49% 41% at 32% -10%,#24476254,transparent);
+      }
+      .field[data-map=true]::after {
+        content:"";z-index:-1;pointer-events:none;position:absolute;
+        left:25%;width:73.5%;top:28%;aspect-ratio:1;border-radius:50%;
+        background:
+          radial-gradient(circle at 100% 22%,transparent 4%,#43210020 37%,#110d0be5 78%,#09090c 98%),
+          linear-gradient(115deg,#120e0b91,#a66d2736), var(--planet) center top / 137% auto;
+        box-shadow:inset -6px 3px 12px #fee4b3,inset -18px 0 42px #fd9f49,0 -3px 20px #f3a95896,0 -22px 80px #ea9d4933;
+        filter:saturate(.69);
+      }
+      .dune-dock {
+        pointer-events:none; z-index:5; position:absolute; inset:auto 0 0;
+        display:block; height:178px; min-height:0; padding:0; background:none; border:none;
+      }
+      .dune-dock > :not(.dock-status,.dock-values,.hover-card) { pointer-events:auto }
+      .dock-values { position:absolute; left:16%; bottom:16px; color:#fff; font-size:23px; min-width:0; gap:10px }
+      .dock-values small { color:#ffe5b4 }
+      .dune-dock .hand {
+        position:absolute; left:50%; translate:-50% 0; bottom:0; margin:0;
+        width:930px; overflow-y:hidden; align-items:flex-start; padding:12px 8px 0; gap:0;
+      }
+      .dune-dock .hand button {
+        display:block; position:relative; width:178px; height:238px; flex-shrink:0; padding:0;
+        background:#07090c; border:3px solid #0a0b10; border-radius:6px;
+        margin-left:-37px; box-shadow:-5px 2px 9px #0006;
+      }
+      .dune-dock .hand button:first-child { margin-left:0 }
+      .dune-dock .hand button:focus-visible { outline:3px solid var(--ready); outline-offset:-3px }
+      .dune-dock .hand button > span:first-child { width:100%; height:auto }
+      .dune-dock .hand button > span:last-child { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+      .dune-dock .hand button[data-playable=true] { border-color:#7bb4bc }
+      .dune-dock .hand button:is(:hover,:focus-visible,[aria-pressed=true]) { z-index:1; transform:translateY(-8px); border-color:#ffe49c }
+      .dune-dock .hand button[data-chosen=true] { filter:brightness(.72); outline-color:var(--sand) }
+      .dune-dock .hand button[data-chosen=true] + button { margin-left:4px }
+      .hover-card { top:175px; bottom:auto; width:342px; left:1%; transform:none; border:2px solid #aededc; background:#0d1016; filter:drop-shadow(0 12px 18px #0009) }
+      .spent-hand { position:absolute; display:flex; bottom:0; left:21%; width:158px; height:155px; overflow-x:auto; scrollbar-width:thin; align-items:flex-start }
+      .spent-hand button { width:143px; flex:none; filter:brightness(.72); position:relative }
+      .spent-hand button + button { margin-left:-100px }
+      .spent-hand button:is(:focus-visible,:hover) { z-index:2; filter:none }
+      .dune-dock[data-event=true] { height:94px }
+      .dune-dock[data-event=true] .spent-hand { height:94px }
+      .dune-dock :is(.dispatch-hint,.dock-actions,#dune-deploy-dock) {
+        position:absolute; right:16px; bottom:18px; gap:14px; max-width:456px;
+      }
+      .dune-dock :is(.dispatch-hint,.dock-actions,#dune-deploy-dock) button {
+        min-height:56px; min-width:94px; font-size:20px; padding-inline:18px;
+      }
+      .dune-dock .dock-actions .shelf-button-primary, #dune-deploy-dock .deploy-confirm { min-width:190px; font-size:24px }
+      .event-bar,.round-notice { bottom:96px; font-size:19px; max-width:66%; z-index:8 }
+      .round-notice { bottom:185px; font-size:17px; max-width:39%; min-width:240px; background:#121d2efa }
+      .event-bar .event-options { font-size:18px }
+      .event-bar .event-options button { font-size:inherit }
+      .event-bar .event-group .dune-resource { font-size:1.27em }
+    }
+  }
+  @media (max-width:1050px),(max-height:630px) {
+    .table-tool svg { width:21px; height:21px }
+    .dune-play>div:first-child >div>div {gap:0}
+    .contract-picker { width:min(96vw,610px); padding:8px 10px 16px }
+    .contract-picker .contract-offers button { flex-basis:min(42%,155px) }
+    .contract-picker h2 { font-size:18px; padding:10px 0 }
+    .event-bar { max-width:99%; bottom:0; border-radius:0 }
+    .event-bar .event-options { padding:4px; gap:6px }
+    .event-bar .event-options button,.event-bar select { padding:3px 5px; min-height:44px }
+    .event-bar .event-options .event-group button { min-width:64px; min-height:48px }
+    .event-bar .order-context { flex-direction:column; gap:0 }
+    .event-bar .order-context button { min-height:30px; padding:0 4px; flex-direction:row; font-size:11px }
+    .event-bar .order-context button:first-child small { display:none }
+    .event-bar .order-context :is(.event-card,select) { min-height:28px; height:28px; max-width:90px }
+    .event-bar .power-change { font-size:12px }
+    .event-bar .power-change small { font-size:11px }
+    .event-bar .event-group { gap:4px }
+    .event-bar:has(.order-context) {
+      width:min(100%,810px);
+      .event-options {
+        flex-wrap:wrap; justify-content:center; max-height:min(36dvh,196px); gap:4px 8px; flex:1;
+      }
+      .event-options label { font-size:11px }
+      .event-options :is(.order-context, .power-change) { font-size:12px }
+      .order-context { max-width:100px }
+      .event-options > .power-change { display:flex; gap:3px; font-size:13px }
+      .power-change small { margin:0 }
+      .event-options .agent-benefit { width:auto; max-width:74vw; max-height:60px }
+      .event-close { border-left:1px solid #8295a65c }
+    }
+    .dune-dock .dock-values { flex-direction:row; flex-shrink:0; font-size:13px }
+    .map-active .dock-actions button { padding-inline:7px; font-size:12px }
+    #dune-deploy-dock { order:2; gap:4px }
+    #dune-deploy-dock button { padding-inline:12px; font-size:14px }
+  }
+}

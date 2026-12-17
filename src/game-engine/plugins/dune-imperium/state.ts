@@ -88,6 +88,13 @@ export interface RoundResult {
 }
 
 export interface DuneView {
+  /** Private estimate before revealing. Never used to validate purchases. */
+  persuasionOnReveal?: number;
+  /** Estimates for this viewer's current legal dispatch indices. */
+  dispatchPersuasion?: Record<number, number>;
+  /** Ordered receipt for the active viewer, including duplicate cards. */
+  acquiredThisReveal?: string[];
+  lastLocation?: string;
   previousRound?: RoundResult;
   scoreHistory?: Record<string, number[]>;
   canUndo?: boolean;
@@ -124,6 +131,7 @@ export interface DuneView {
   ranking: string[];
 }
 export interface Player extends Omit<PublicPlayer, "strength" | "handCount" | "deckCount" | "intrigueCount"> {
+  acquiredThisReveal?: string[];
   deck: string[];
   navigation?: NavigationPlan;
   hand: string[];
@@ -163,7 +171,7 @@ export type Task = {
   count: number;
   location?: string;
 };
-export interface DuneState extends Omit<DuneView, "canUndo" | "pendingChoice" | "personalContractAvailable" | "legal" | "prompt" | "navigation" | "hand" | "intrigues" | "players" | "technologies" | "firstPlayerId"> {
+export interface DuneState extends Omit<DuneView, "persuasionOnReveal" | "dispatchPersuasion" | "acquiredThisReveal" | "canUndo" | "pendingChoice" | "personalContractAvailable" | "legal" | "prompt" | "navigation" | "hand" | "intrigues" | "players" | "technologies" | "firstPlayerId"> {
   players: Player[];
   undoSnapshot?: Omit<DuneState, "undoSnapshot">;
   settlementStart?: RoundResult;
@@ -188,7 +196,6 @@ export interface DuneState extends Omit<DuneView, "canUndo" | "pendingChoice" | 
   resolvingRewards?: boolean;
   turn: "choose" | "agent" | "reveal";
   passes: number;
-  lastLocation?: string;
   harvestContracts?: string[];
   // Shared across all Combat icons during this turn, excluding new recruits.
   garrisonAllowance?: number;

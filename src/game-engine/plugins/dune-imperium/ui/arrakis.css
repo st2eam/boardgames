@@ -15,10 +15,10 @@
 .arrakis-map .destination {position:absolute;transform:translate(-50%,-50%);width:15.4%;height:10%;display:grid;align-content:center;gap:2px;
   background:linear-gradient(115deg,color-mix(in srgb,var(--district) 29%,black),rgba(24,19,16,.93));
   border:2px solid var(--district);border-radius:3px 14px 3px 3px;box-shadow:0 3px 8px #0007;font-size:clamp(11px,1.36cqw,16px);color:white;--district:var(--color-accent)}
-.destination[data-access=emperor]{--district:var(--color-stone-300)}
-.destination[data-access=guild]{--district:var(--color-red-400)}
-.destination[data-access=sisterhood]{--district:var(--color-purple-400)}
-.destination[data-access=fremen]{--district:var(--color-sky-400)}
+[data-access=emperor]{--district:var(--color-stone-300)}
+[data-access=guild]{--district:var(--color-red-400)}
+[data-access=sisterhood]{--district:var(--color-purple-400)}
+[data-access=fremen]{--district:var(--color-sky-400)}
 .destination .location-window {
   position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;border-radius:inherit;
   mask-image:linear-gradient(to right,black 22%,transparent 50%);
@@ -33,27 +33,20 @@
 .destination[data-open=true] {outline:2px solid var(--color-amber-200);outline-offset:2px}
 .destination[data-muted=true]{opacity:.55}
 .destination:hover {outline:2px solid white}
-.board-pieces {position:absolute;right:0;top:-12%;display:flex}
 .house {display:inline-grid;place-items:center;width:1.35em;height:1.35em;background:var(--house);border-radius:50%;font-size:12px;line-height:1;font-weight:800;font-style:normal;color:black;box-shadow:0 1px 4px #0007}
 [data-house="0"] {--house:var(--color-amber-300)}
 [data-house="1"] {--house:var(--color-red-400)}
 [data-house="2"] {--house:var(--color-sky-300)}
 [data-house="3"] {--house:var(--color-green-300)}
-.influence {position:absolute;left:.45%;height:23.5%;width:5.9%;display:grid;grid-template-rows:repeat(8,1fr);font-size:clamp(9px,1.05cqw,13px);background:rgba(19,16,15,.88);text-align:center;line-height:1.05;border:1px solid #fff4}
-.influence div {display:flex;align-items:center;border-top:1px solid #fff2;gap:1px}
-.influence div[data-award=true]{background:var(--color-accent-dark)}
+.influence {position:absolute;left:.45%;height:22.6%;width:5.6%;display:grid;grid-template-rows:repeat(8,1fr);font-size:clamp(9px,1.05cqw,13px);background:rgba(19,16,15,.88);text-align:center;line-height:1.05;border:1px solid var(--district)}
+.influence div {display:flex;align-items:center;border-top:1px solid #fff2;gap:.18em;padding-inline:3%;min-height:0}
+.influence div[data-award=true]{background:color-mix(in srgb,var(--district) 23%,var(--night))}
 .influence .house {font-size:clamp(8px,.95cqw,12px);width:1.1em;height:1.1em}
 .watch-post {position:absolute;transform:translate(-50%,-50%);display:grid;grid-auto-flow:column;place-content:center;min-width:2.5cqw;min-height:2.5cqw;padding:2px;border-radius:50%;border:1px solid var(--color-border);background:var(--color-primary-dark);color:white;font-size:1.5cqw}
 .watch-post:is([data-lit=true],[aria-pressed=true]) {background:var(--color-accent);outline:2px solid white}
-.public-contracts {position:absolute;left:28%;width:22%;font-size:clamp(10px,1.15cqw,14px);text-align:center}
-.public-contracts{top:87%;display:grid;gap:3px}
-.public-contracts button {background:var(--color-table-rail);border:1px solid var(--color-accent);border-radius:3px;padding:3px}
-.conflict-arena {position:absolute;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-items:center;gap:5px;bottom:1.5%;right:1.6%;width:46%;height:28%;background:rgba(20,16,15,.86);border:1px solid var(--color-accent);border-radius:4px;padding:1.2%;font-size:clamp(10px,1.15cqw,15px);text-align:left}
-.conflict-arena strong {grid-column:1/-1;color:var(--color-amber-200);font-size:1.15em}
-.prizes{display:grid;gap:4px;font-size:.94em}
-.imperium-market{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));background:#0009;padding:6px;gap:4px;width:clamp(64px,7vw,126px);overflow:auto}
+.imperium-market{display:grid;grid-template-rows:auto repeat(7,minmax(0,1fr));background:#0009;padding:6px;gap:4px;width:clamp(64px,7vw,126px);overflow:auto}
 .imperium-market button{position:relative;min-height:0}
-.imperium-market button:nth-child(2){margin-bottom:4px}
+.imperium-market button:nth-of-type(2){margin-bottom:4px}
 .imperium-market button b {position:absolute;right:0;top:0;border-radius:50%;background:var(--color-sky-800);padding:1px 5px;color:white;font-size:12px}
 .imperium-market button[data-buy=true],.imperium-market button:hover {outline:2px solid var(--color-amber-300)}
 .dune-seats{display:flex;flex-direction:column;gap:6px;width:clamp(156px,14vw,246px);padding:7px;overflow:auto}
@@ -71,11 +64,11 @@
 .dune-dock .hand {flex:1;justify-content:safe center;padding:5px}
 .dune-dock .hand button{color:var(--color-primary-dark)}
 .dune-dock .hand button[aria-pressed=true]{outline:3px solid var(--color-amber-200);transform:translateY(-4px)}
-.dune-choices,.deployment {display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:auto;flex-shrink:0;padding:5px;background:var(--color-table-rail);font-size:13px}
-.dune-choices > *,.deployment > * {width:auto!important;flex-shrink:0;max-width:min(325px,80vw)}
+.dune-choices {display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:auto;flex-shrink:0;padding:5px;background:var(--color-table-rail);font-size:13px}
+.dune-choices > * {width:auto!important;flex-shrink:0;max-width:min(325px,80vw)}
 .zoom-board {display:none}
 @media (prefers-reduced-motion:no-preference){
-  &:not([data-fast]) .dune-play :is(.board-pieces,.conflict-arena b,.inventory strong,.hand button,.influence .house,.imperium-market button > span){animation:dune-arrive .26s var(--ease-shelf)}
+  &:not([data-fast]) .dune-play :is(.agent-token,.conflict-arena b,.inventory strong,.hand button,.influence .house,.imperium-market button > span){animation:dune-arrive .26s var(--ease-shelf)}
   @keyframes dune-arrive{from{opacity:.4;translate:0 -8px}to{opacity:1;translate:0 0}}
 }
 @media (max-width:1050px),(max-height:630px) {
@@ -92,7 +85,7 @@
 @media (max-width:680px) and (orientation:portrait) {
   .arrakis-map:not([data-zoom=true]) {height:100%;min-height:300px}
   .arrakis-map:not([data-zoom=true]) .destination {font-size:10px;padding:0 1px;line-height:1.1;border-width:1px}
-  .arrakis-map:not([data-zoom=true]) :is(.destination>.benefit,.influence,.prizes,.public-contracts){display:none}
+  .arrakis-map:not([data-zoom=true]) :is(.destination>.benefit,.influence,.prizes){display:none}
   .arrakis-map:not([data-zoom=true]) .location-window {mask-image:linear-gradient(black,transparent 92%)}
   .arrakis-map:not([data-zoom=true]) .location-window > span {width:100%}
   .arrakis-map:not([data-zoom=true]) .destination {align-content:end;padding-bottom:2px}
@@ -102,7 +95,7 @@
 }
 @media (max-height:500px) and (orientation:landscape) {
   .dune-dock .hand{flex:1;order:0}
-  .arrakis-map:not([data-zoom=true]) :is(.influence,.public-contracts,.destination>.benefit){display:none}
+  .arrakis-map:not([data-zoom=true]) :is(.influence,.destination>.benefit){display:none}
   .arrakis-map:not([data-zoom=true]) .destination{font-size:11px}
 }
 

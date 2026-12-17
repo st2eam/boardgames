@@ -1,0 +1,405 @@
+[data-testid="dune-table"] {
+  /* Preserve the printed painting and access symbols. Replace the English text
+     strips with live labels and effects, sized against each individual card. */
+  :is(.dune-face, .dune-contract-face, .dune-intrigue-face) {
+    position: relative;
+    display: block;
+    flex: none;
+    container: cardface / inline-size;
+    overflow: clip;
+    background: var(--night);
+    color: var(--ivory);
+    border-radius: 4%;
+    text-align: center;
+    pointer-events: none;
+    text-shadow: none;
+    line-height: 1.15;
+    font-weight: 500;
+  }
+  .dune-face > img { clip-path: inset(0 0 33% 0) }
+  .dune-face > span { position: absolute }
+  .face-title {
+    inset: 0 0 auto;
+    height: 10%;
+    padding: 2.3% 4%;
+    text-align: start;
+    font-size: 9cqi;
+    font-weight: 600;
+    background: linear-gradient(105deg, black, var(--night));
+    text-overflow: ellipsis;
+    overflow: clip;
+    white-space: nowrap;
+  }
+  .dune-face:has(.face-cost) .face-title { padding-right: 21% }
+  .dune-face[data-lang=en] .face-title { font-size: 7cqi }
+  .face-faction {
+    top: 9.4%;
+    left: 0;
+    min-width: 53%;
+    padding: 1.5% 11% 1.5% 4%;
+    text-align: left;
+    font-size: 6.7cqi;
+    line-height: 1;
+    background: var(--color-stone-700);
+    clip-path: polygon(0 0,100% 0,90% 100%,0 100%);
+  }
+  .face-faction[data-faction=guild] { background: var(--color-red-900) }
+  .face-faction[data-faction=sisterhood] { background: var(--color-purple-900) }
+  .face-faction[data-faction=fremen] { background: var(--color-sky-900) }
+  .dune-face[data-lang=en] .face-faction { font-size: 5.5cqi }
+  .face-cost {
+    right: 0;
+    top: 0;
+    width: 21%;
+    min-height: 18%;
+    background: linear-gradient(var(--night),var(--color-sky-950));
+    clip-path: polygon(0 0,100% 0,100% 85%,50% 100%,0 85%);
+    padding: 3% 0 4%;
+  }
+  .face-cost > span:first-child {
+    display: grid;
+    place-content: center;
+    color: white;
+    font-size: 12cqi;
+    font-weight: 800;
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--color-sky-300),var(--color-sky-900) 60%);
+    clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%);
+    text-shadow: 0 1px 2px var(--night);
+  }
+  .face-cost[data-discount=true] > span:first-child { background: var(--color-teal-700) }
+  .face-acquire {
+    display: grid;
+    place-items: center;
+    padding: 4% 0 20%;
+    font-size: 6cqi;
+  }
+  .dune-face .face-acquire .dune-resource { flex-direction: column; gap: 0 }
+  .face-action, .face-reveal {
+    inset-inline: 3%;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    font-size: 6.25cqi;
+    line-height: 1.1;
+    padding-inline: 2%;
+    overflow: clip;
+    text-wrap: pretty;
+  }
+  .face-action {
+    top: 66.5%;
+    bottom: 17%;
+    color: var(--night);
+    background: linear-gradient(122deg, var(--color-stone-300), var(--color-orange-100));
+  }
+  .face-reveal {
+    top: 83%;
+    bottom: 2.5%;
+    background: linear-gradient(155deg, var(--color-slate-800), var(--color-indigo-950));
+  }
+  .dune-face .dune-effect { gap: .1em .4em }
+  .dune-face .dune-resource { font-size: 1.35em }
+  .dune-face .dune-resource strong { color: inherit }
+  .dune-face[data-lang=en] :is(.face-action, .face-reveal) { font-size: 5.25cqi }
+  .dune-contract-face { clip-path: polygon(0 0,86% 0,100% 20%,100% 100%,12% 100%,0 84%) }
+  .dune-contract-face > span {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 21%;
+    padding-left: 4%;
+    display: flex;
+    align-items: center;
+    background: var(--night);
+    font-weight: 600;
+    font-size: 9.8cqi;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .dune-contract-face[data-long=true] > span { height: 32%; font-size: 9cqi }
+  .dune-intrigue-face { background: linear-gradient(155deg,var(--color-amber-700),var(--color-amber-950)) }
+  .dune-intrigue-face[data-combat=true] { background: linear-gradient(155deg,var(--color-red-800),var(--color-red-950)) }
+  .dune-intrigue-face > span { position: absolute; inset-inline: 0; font-size: 10cqi; background: var(--night); padding: 4% }
+  .dune-intrigue-face > span:first-child { top: 0 }
+  .dune-intrigue-face > span:nth-child(2) { inset-block: 18%; display: grid; align-items: center; font-size: 7cqi; background: none; line-height: 1.4 }
+  .dune-intrigue-face > span:last-child { bottom: 0; font-size: 8cqi }
+  .imperium-market .dune-face { aspect-ratio: 1; width: 100%; height: 100% }
+  .imperium-market .dune-face > img {
+    object-fit: cover;
+    object-position: center 37%;
+    scale: 1.5;
+    clip-path: none;
+  }
+  .imperium-market .dune-face > span { display: none }
+
+  dialog[data-testid="dune-market"] {
+    width: min(100%,177.778dvh);
+    height: min(100dvh,56.25vw);
+    max-width: 100%;
+    max-height: 100dvh;
+    margin: auto;
+    overflow: clip;
+    border-radius: 0;
+    color: var(--ivory);
+  }
+  dialog[data-testid="dune-market"]::backdrop { background: color-mix(in srgb,var(--night) 18%,transparent) }
+  .market-surface {
+    --frame: color-mix(in srgb,var(--color-sky-200) 58%,var(--slate));
+    --plate: color-mix(in srgb,var(--color-slate-900) 90%,transparent);
+    height: 100%;
+    width: 100%;
+    container: market / size;
+    pointer-events: none;
+    font-size: clamp(13px,1vw,24px);
+    scrollbar-color: var(--rim) transparent;
+  }
+  .market-surface > :not(.reveal-preview) { pointer-events: auto }
+  .market-sheet {
+    position: relative;
+    margin-inline: 13.5% 12%;
+    padding: .4cqh .8cqw .7cqh;
+    border: 2px solid var(--frame);
+    border-top: none;
+    background: radial-gradient(ellipse at 65% 0%,color-mix(in srgb,var(--color-sky-700) 50%,transparent),transparent 73%),
+      linear-gradient(150deg,color-mix(in srgb,var(--color-slate-800) 88%,transparent),var(--plate));
+    box-shadow: var(--lift);
+  }
+  .market-sheet header, .offer-details > div {
+    display: flex;
+    align-items: center;
+    gap: .8em;
+    justify-content: space-between;
+  }
+  .market-sheet header {
+    height: 4.7cqh;
+    padding-left: .4em;
+    background: linear-gradient(to right,transparent,var(--color-sky-950) 35% 65%,transparent);
+  }
+  .market-sheet header strong { color: var(--sand); font-size: 1.08em }
+  .market-sheet header strong .dune-resource { color: white }
+  .market-sheet header > span { color: var(--color-sky-100); font-size: .9em }
+  .market-surface button:not(.reveal-tile) {
+    background: var(--color-sky-950);
+    padding: .36em .96em;
+    color: var(--ivory);
+    border: 1px solid var(--rim);
+    min-height: max(34px, 2.2em);
+    cursor: pointer;
+  }
+  .market-surface button:not(.reveal-tile):enabled:hover { border-color: var(--ready); background: var(--color-sky-900) }
+  .market-surface .reveal-tile {
+    flex: 0 0 clamp(86px,8.65cqw,16cqh);
+    position: relative;
+    display: block;
+    min-width: 0;
+    border-radius: 4%;
+    outline: 2px solid transparent;
+    cursor: zoom-in;
+    touch-action: manipulation;
+    scroll-snap-align: start;
+  }
+  .market-surface .reveal-tile[data-action] {
+    outline-color: var(--ready);
+    box-shadow: 0 0 10px var(--ready);
+    cursor: pointer;
+  }
+  .market-surface .reveal-tile:is([aria-pressed=true],:focus-visible,:hover) {
+    outline: 3px solid var(--sand);
+    outline-offset: 1px;
+  }
+  .market-surface .reveal-tile[aria-pressed=true] { box-shadow: 0 0 10px var(--sand) }
+  .market-surface .reveal-tile[data-reserve=true] { margin-left: auto }
+  .market-surface .price-short, .market-surface .market-held {
+    position: absolute;
+    top: 52%;
+    right: 0;
+    background: var(--night);
+    color: var(--sand);
+    font-weight: 600;
+    font-size: .86em;
+    padding: .1em .4em;
+  }
+  .market-surface .market-held { left: 0; right: auto; top: 22%; color: var(--ready) }
+  .market-surface .reveal-row {
+    display: flex;
+    align-items: flex-start;
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    gap: .68cqw;
+    padding: .75cqh .45cqw;
+    scroll-padding: .45cqw;
+    scroll-snap-type: x proximity;
+  }
+  .market-piles { display: flex; align-items: center; gap: 1cqw }
+  .market-piles section { min-width: 0 }
+  .market-piles section:first-child:not(:only-of-type) { max-width: 22% }
+  .market-surface h3 {
+    font-weight: 600;
+    font-size: .95em;
+    color: var(--sand);
+    line-height: 1.2;
+    margin-left: .45cqw;
+  }
+  .market-piles .reveal-tile { flex-basis: 7.7cqw }
+  .market-balance {
+    display: grid;
+    place-items: center;
+    flex: 0 0 20%;
+    margin-inline-start: auto;
+    font-size: 2.2em;
+    color: white;
+    filter: drop-shadow(0 5px 15px var(--color-sky-700));
+  }
+  .market-balance .dune-resource { position: relative; display: grid; place-items: center }
+  .market-balance .dune-resource svg { opacity: .7; width: 3.2em; height: 3.2em }
+  .market-balance .dune-resource strong { position: absolute; color: white }
+  .market-action-tray {
+    position: relative;
+    margin-left: 13.5%;
+    width: 42%;
+    padding: .7em 1.5em 1em;
+    border: 2px solid var(--frame);
+    border-top: none;
+    background: var(--plate);
+    box-shadow: var(--lift);
+    clip-path: polygon(0 0,100% 0,100% calc(100% - 1em),calc(100% - 1em) 100%,1em 100%,0 calc(100% - 1em));
+  }
+  .market-action-tray > strong { color: var(--ready) }
+  .market-action-tray .event-options:not(:has(button)) { display: none }
+  .offer-details { display: grid; gap: .5em }
+  .offer-details strong { color: var(--sand); margin-right: auto }
+  .offer-details > div:last-child { justify-content: end }
+  .offer-details p { color: var(--color-sky-100) }
+  .market-receipt {
+    position: absolute;
+    inset: 14.5% 0 13% auto;
+    width: 6.5%;
+    display: flex;
+    flex-direction: column;
+    padding-block: .6em;
+    background: linear-gradient(155deg,var(--color-stone-900),var(--color-amber-950));
+    border: 1px solid var(--rim);
+    text-align: center;
+  }
+  .market-receipt h3 { margin: 0; padding-bottom: .5em }
+  .market-receipt > div { overflow: auto; padding: .4em; scrollbar-width: thin }
+  .market-receipt button { width: 100% }
+  .market-receipt button + button { margin-top: .4em }
+  .market-finish { position: absolute; bottom: 1.5%; right: 1.5%; display: grid; justify-items: end; gap: .3em }
+  .market-finish small { background: var(--plate); padding: .15em .7em; color: var(--sand) }
+  .market-surface :is(.market-finish button, button[data-testid=confirm-choice]) {
+    min-width: 9em;
+    min-height: 44px;
+    font-weight: 600;
+    background: linear-gradient(105deg,var(--color-sky-900),var(--color-sky-800));
+    color: var(--sand);
+    border-color: var(--sand);
+  }
+  .market-surface .reveal-preview {
+    position: fixed;
+    inset: 50% 9% auto auto;
+    translate: 0 -50%;
+    width: min(40vw,54dvh);
+    pointer-events: none;
+    filter: drop-shadow(0 .8em 1.6em black);
+    z-index: 4;
+  }
+  .market-surface .reveal-preview[data-left=true] { left: 9%; right: auto }
+  @media (max-width: 1050px), (max-height: 630px) {
+    dialog[data-testid="dune-market"] { width: 100%; height: 100dvh }
+    .market-surface {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto 64px;
+      gap: 0;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background: var(--plate);
+      font-size: 14px;
+    }
+    .market-sheet {
+      margin: 0;
+      padding: 0 6px 4px;
+      overflow: auto;
+      scrollbar-width: thin;
+      border: 0;
+      border-bottom: 1px solid var(--frame);
+      box-shadow: none;
+    }
+    .market-sheet header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      height: 48px;
+      background: var(--night);
+    }
+    .market-sheet header > span, .market-balance { display: none }
+    .market-surface .reveal-row { padding: 6px; gap: 10px }
+    .market-surface .reveal-tile { flex-basis: clamp(96px, min(27cqw,24cqh), 155px) }
+    .market-sheet .face-title { font-size: max(10px,9cqi); padding-block: .5%; align-content: center }
+    .market-piles { gap: 6px }
+    .market-piles section:last-of-type { flex: 1 1 0 }
+    .market-piles section:first-child:not(:only-of-type) { max-width: 34% }
+    .market-piles .reveal-tile { flex-basis: clamp(78px, min(24cqw,22cqh),135px) }
+    .market-action-tray {
+      margin: 0;
+      width: 100%;
+      padding: 6px 10px;
+      border: 0;
+      box-shadow: none;
+      max-height: 32dvh;
+      overflow: auto;
+      clip-path: none;
+    }
+    .market-action-tray .event-options { padding-inline: 0 }
+    .market-surface button:not(.reveal-tile) { min-height: 44px }
+    .market-receipt {
+      position: static;
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 0 41% 0 8px;
+      height: 100%;
+      min-width: 0;
+      text-align: start;
+    }
+    .market-receipt h3 { padding: 0; flex: none; font-size: .9em }
+    .market-receipt > div { display: flex; gap: 4px; padding: 2px }
+    .market-receipt .reveal-tile { flex-basis: 41px }
+    .market-receipt button + button { margin: 0 }
+    .market-finish { right: max(env(safe-area-inset-right),6px); bottom: calc(env(safe-area-inset-bottom) + 2px); gap: 0 }
+    .market-finish small { padding: 0 4px; font-size: 11px; background: none }
+    .market-surface .market-finish button { min-width: min(34vw, 125px); padding: 4px 8px }
+    .market-surface .reveal-preview { right: 1% }
+    .market-surface .reveal-preview[data-left=true] { left: 1% }
+  }
+  @media (max-width: 680px) and (orientation: portrait) {
+    .market-sheet .market-offers {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 10px 6px;
+      padding: 6px 2px;
+    }
+    .market-sheet .market-offers .reveal-tile { width: 100% }
+    .market-sheet .market-offers .price-short { font-size: 11px; padding-block: 0 }
+    .market-piles section:first-child:not(:only-of-type) { flex: 0 0 22% }
+    .market-piles .reveal-row { gap: 5px; padding-inline: 3px }
+    .market-piles .reveal-tile { flex-basis: max(64px, (100% - 20px) / 5) }
+    .market-action-tray { min-height: 19dvh }
+    .offer-details > div:first-child { flex-wrap: wrap; gap: 5px }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .market-surface { grid-template-rows: minmax(0,1fr) auto; grid-template-columns: 62% 38% }
+    .market-sheet { grid-row: 1 / -1 }
+    .market-action-tray { max-height: none }
+    .market-receipt { height: 66px; padding-right: min(18vw,134px) }
+    .market-surface .market-finish button { min-width: min(16vw,116px) }
+    .market-surface .reveal-tile { flex-basis: 80px }
+    .market-receipt .reveal-tile { flex-basis: 41px }
+    .market-surface .offer-details > div { gap: 6px; flex-wrap: wrap }
+    .market-sheet .market-offers { gap: 6px }
+    .market-sheet .market-offers .reveal-tile { flex-basis: max(62px, calc((100% - 36px) / 7)) }
+    .market-sheet .market-offers .price-short { font-size: 10px; padding-block: 0 }
+  }
+}

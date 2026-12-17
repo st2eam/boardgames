@@ -304,6 +304,9 @@ function buy(state: DuneState, player: Player, id: string, slot?: number, free =
   const cost = free ? 0 : Math.max(0, card.cost! - Number(held));
   player.persuasion -= cost;
   player.spentPersuasion += cost;
+  if (state.phase === "actions" && state.turn === "reveal" && player.revealed) {
+    (player.acquiredThisReveal ??= []).push(id);
+  }
   if (state.phase === "actions" && state.turn === "reveal" && player.callToArms) recruit(player, 1);
   if (held) removeOne(player.heldMarket, id);
   else if (state.reserve.includes(id)) {

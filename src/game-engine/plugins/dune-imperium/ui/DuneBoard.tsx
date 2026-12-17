@@ -8,9 +8,10 @@ import { board, optionsAt, swordmasterPrice } from "../board";
 import { accessNames, factions, text, type Text } from "../catalog";
 import { cardById } from "../library";
 import type { PublicPlayer } from "../state";
-import { EffectIcons, ResourceIcon } from "./Resources";
+import { Portrait } from "./Portrait";
+import { AgentToken, EffectIcons, ResourceIcon } from "./Resources";
 import { NavigationHistory } from "./Navigation";
-import { CardArt, CardRow, ChoiceList, type TableControls } from "./DuneCards";
+import { CardRow, ChoiceList, type TableControls } from "./DuneCards";
 
 const resourceLabels = ["spice","solari","water","agents","garrison","persuasion","points","strength","swords","commanders"] as const;
 export function Supplies({player,language}:{player:PublicPlayer;language:keyof Text}) {
@@ -32,24 +33,40 @@ export function Seats({ controls }: { controls: TableControls }) {
         <button type="button" key={player.id} data-seat-id={player.id} data-self={myId === player.id} data-house={index}
           aria-current={view.currentPlayerId === player.id ? "step" : undefined}
           onClick={() => inspect({ kind: "player", id: player.id })}>
-          {player.leader && <CardArt card={cardById(player.leader)} language={language} className="aspect-[3/2] w-12"/>}
-          <span className="truncate">
-            {myId === player.id && (chinese ? "你 · " : "You · ")}{name(player.id)}
+          {player.leader && <Portrait id={player.leader} className="seat-portrait"/>}
+          <span className="seat-id truncate">
+            <span className="truncate">{myId === player.id && (chinese ? "你 · " : "You · ")}{name(player.id)}</span>
             {player.leader && <span className="seat-leader truncate">{cardById(player.leader).name[language]}</span>}
             <span className="seat-score">
               <ResourceIcon kind="points" value={player.points} language={language}/>
               <ResourceIcon kind="strength" value={player.strength} language={language}/>
-              {player.id === view.firstPlayerId && <span title={chinese ? "首玩家":"First player"}>⚑</span>}
+              {player.id === view.firstPlayerId && <span className="first-player" title={chinese ? "首玩家":"First player"}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M3 2H5V4L12 2 21 4V15L12 13 5 15V22H3Z"/>
+                </svg>
+                <span className="sr-only">{chinese?"首玩家":"First player"}</span>
+              </span>}
             </span>
           </span>
+          <span className="seat-agents" title={(chinese?"剩余特使 ":"Available agents ") + player.agents}>
+            <span className="sr-only">{chinese?"剩余特使 ":"Available agents "}{player.agents}</span>
+            {Array.from({length:player.swordmaster ? 3 : 2}, (_,i) =>
+              <AgentToken key={i} seat={index} state={i < player.agents ? "available" : "spent"}/>)}
+          </span>
           <span className="inventory">
-            {(["spice","solari","water","agents","garrison"] as const).map(kind =>
+            {(["spice","solari","water","agents","garrison","handCount"] as const).map(kind =>
               <ResourceIcon key={kind} kind={kind} language={language} value={player[kind]}/>)}
-            <ResourceIcon kind="intrigue" language={language} value={player.intrigueCount}/>
+            <ResourceIcon kind="intrigue" value={player.intrigueCount} language={language}/>
           </span>
-          <span className="seat-influence">
-            {factions.map(kind => <ResourceIcon key={kind} kind={kind} language={language} value={player.influence[kind]}/>)}
-          </span>
+          {player.id === myId && <span className="seat-deck">
+            <ResourceIcon kind="deckCount" language={language} value={player.deckCount}/>
+            <ResourceIcon kind="discardCount" language={language} value={player.discard.length}/>
+            {view.enabledExpansions.includes("choam") && <span title={chinese?"持有契约 / 已完成契约":"Active / fulfilled contracts"}>
+              <ResourceIcon kind="contract" language={language} value={player.contracts.length}/> / {player.completedContracts}
+            </span>}
+            {player.hooks && <ResourceIcon kind="hooks" language={language}/>}
+            {player.council && <ResourceIcon kind="council" language={language}/>}
+          </span>}
         </button>
       ))}
     </div>
@@ -189,6 +206,31 @@ export function WormNotice({controls}:{controls:TableControls}) {
   </p>;
 }
 
+export function unavailableLocation(id: string, controls: TableControls) {
+  const { view } = controls;
+  const place = board[id];
+  const occupants = view.occupants[id] ?? [];
+  const self = view.players.find(seat => seat.id === controls.myId);
+  const alternative = view.legal.find(move => move.type === "sendAgent" && move.location === id);
+  if (alternative?.card) {
+    const name = cardById(alternative.card).name;
+    return text(`此牌不能前往，可改用「${name.zh}」。`, `This card cannot go here. Try ${name.en}.`);
+  }
+  if (!self || !view.legal.some(move => move.type === "reveal")) return view.prompt;
+  if (!self.agents) return text("本轮已无可用特工。", "No agents remaining this round.");
+  if (occupants.includes(self.id)) return text("你的特工已在此处。", "You already have an agent here.");
+  if (occupants.length && !place.posts.some(post => self.spies.includes(post)))
+    return text("此处已有特工，需召回相邻哨站的间谍才能渗透。", "Occupied. Recall a spy from a linked post to infiltrate.");
+  if (id === "swordmaster" && self.swordmaster) return text("你已拥有剑术大师。", "You already have a Swordmaster.");
+  if (place.threshold && self.influence[place.threshold] < 2 && !view.hand.includes("28") &&
+      !(id === "sietchTabr" && self.leader === "193")) {
+    const faction = accessNames[place.threshold];
+    return text(faction.zh + "影响力需达到2。", "Requires 2 influence with " + faction.en + ".");
+  }
+  if (!optionsAt(view, self, place).length) return text("资源不足，无法支付地点费用。", "Insufficient resources for the space cost.");
+  return text("没有可派往此处的手牌。", "No card in hand grants access to this space.");
+}
+
 export function LocationDetails({ id, controls }: { id: string; controls: TableControls }) {
   const { language, view, name } = controls;
   const chinese = language === "zh";
@@ -197,21 +239,6 @@ export function LocationDetails({ id, controls }: { id: string; controls: TableC
   const occupants = view.occupants[id] ?? [];
   const choices = view.legal.filter(choice => choice.location === id);
   const self = view.players.find(seat => seat.id === controls.myId);
-  function unavailable() {
-    if (!self || !view.legal.some(move => move.type === "reveal")) return view.prompt;
-    if (!self.agents) return text("本轮已无可用特工。", "No agents remaining this round.");
-    if (occupants.includes(self.id)) return text("你的特工已在此处。", "You already have an agent here.");
-    if (occupants.length && !place.posts.some(post => self.spies.includes(post)))
-      return text("此处已有特工，需召回相邻哨站的间谍才能渗透。", "Occupied. Recall a spy from a linked post to infiltrate.");
-    if (id === "swordmaster" && self.swordmaster) return text("你已拥有剑术大师。", "You already have a Swordmaster.");
-    if (place.threshold && self.influence[place.threshold] < 2 && !view.hand.includes("28") &&
-        !(id === "sietchTabr" && self.leader === "193")) {
-      const faction = accessNames[place.threshold];
-      return text(faction.zh + "影响力需达到2。", "Requires 2 influence with " + faction.en + ".");
-    }
-    if (!optionsAt(view, self, place).length) return text("资源不足，无法支付地点费用。", "Insufficient resources for the space cost.");
-    return text("没有可派往此处的手牌。", "No card in hand grants access to this space.");
-  }
   return (
     <div className="space-y-3 text-sm">
       <p className="font-semibold">
@@ -244,7 +271,7 @@ export function LocationDetails({ id, controls }: { id: string; controls: TableC
         </p>
       ))}
       {choices.length ? <ChoiceList controls={controls} choices={choices} /> : (
-        <p className="text-muted-foreground">{unavailable()[language]}</p>
+        <p className="text-muted-foreground">{unavailableLocation(id,controls)[language]}</p>
       )}
     </div>
   );

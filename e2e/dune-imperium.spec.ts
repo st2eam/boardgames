@@ -65,12 +65,15 @@ test("Uprising gates expansions and external opponents before a local match", as
   await expect(table.getByTestId("dune-action-dock")).toBeInViewport();
   const viewport = page.viewportSize()!;
   if (viewport.width > viewport.height && viewport.height <= 500) {
+    const settingsButton = table.getByRole("button", { name: "设置", exact: true });
+    await settingsButton.click();
     const restore = table.getByRole("button", { name: "收起棋桌" });
     await expect(restore).toBeVisible();
     expect((await table.getByTestId("dune-board").boundingBox())!.height).toBeGreaterThan(150);
     await restore.click();
+    await settingsButton.click();
     await table.getByRole("button", { name: "展开棋桌" }).click();
-    await expect(restore).toBeVisible();
+    await expect(table.getByRole("button", { name: "全屏", exact:true })).toBeVisible();
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   expect(modelRequests).toBe(0);
@@ -132,12 +135,14 @@ test("Piter can inspect Devious with the keyboard and choose deployment over tra
   const hand = page.getByTestId("dune-hand");
   const intrigue = hand.getByRole("button", { name: "扭曲阴谋 · 诡计" });
   await expect(page.locator('[data-action="reveal"]')).toBeVisible({ timeout: 18_000 });
+  await expect(page.getByTestId("dune-conflict-intro")).toBeHidden();
   await intrigue.press("Enter");
   const dialog = page.getByRole("dialog", { name: "诡计" });
   await expect(dialog).toContainText("扭曲阴谋 · 谋略");
   await expect(dialog.getByRole("button", { name: /销毁匕首/ })).toBeEnabled();
   await dialog.getByRole("button", { name: /从军营部署/ }).click();
   await expect(intrigue).toHaveCount(0);
+  await page.getByTestId("dune-battle").click();
   await page.getByRole("button", { name: "全派" }).click();
   await page.locator('[data-action="deploy"]').click();
   await expect(hand.getByRole("button")).toHaveCount(5);
@@ -160,6 +165,7 @@ test("Esmar adds a usable Sietch beside the conflict on a four-seat board", asyn
   const space = (await sietch.boundingBox())!;
   const conflict = (await page.locator(".conflict-arena").boundingBox())!;
   expect(space.x + space.width).toBeLessThanOrEqual(conflict.x);
+  await expect(page.getByTestId("dune-conflict-intro")).toBeHidden();
   await sietch.press("Enter");
   await page.getByRole("button", { name: "查看版图" }).click();
   const dialog = page.getByRole("dialog", { name: "图克的穴地" });
@@ -167,6 +173,7 @@ test("Esmar adds a usable Sietch beside the conflict on a four-seat board", asyn
   await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expect(dialog.getByRole("button", { name: /拿1香料/ })).toBeEnabled();
   await dialog.getByRole("button", { name: /摸1牌/ }).click();
+  await page.getByTestId("dune-battle").click();
   await expect(page.locator(".deployment")).toBeVisible();
 });
 
@@ -247,6 +254,7 @@ test("Uprising keeps the hand private until confirmation and resumes pending pur
   await expect(reveal).toBeVisible({timeout:18_000});
   const wall = page.getByTestId("shield-wall");
   await expect(wall).toHaveAccessibleName("盾墙完好");
+  await expect(page.getByTestId("dune-conflict-intro")).toBeHidden();
   await wall.click();
   await expect(page.getByRole("dialog")).toContainText("香料精炼厂、厄拉奇恩和帝国盆地");
   await page.keyboard.press("Escape");
@@ -310,10 +318,94 @@ test("contract selection can be reopened and an exposed replacement prevents und
   await benefit.click();
   await offers.first().click();
   await expect(dialog).toHaveAccessibleName("确认接受契约");
+  await dialog.getByRole("button",{name:"查看棋桌"}).click();
+  await page.getByRole("button",{name:"继续结算"}).click();
+  await expect(offers.first()).toHaveAttribute("aria-pressed","true");
   await page.keyboard.press("Escape");
   await expect(offers.first()).toBeVisible();
   await offers.first().click();
   await page.getByTestId("confirm-choice").click();
   await expect(offers).toHaveCount(0);
   await expect(page.getByRole("button",{name:"撤销上一步"})).toHaveCount(0);
+});
+
+async function startContractGame(page: Page) {
+  await fixMatchSeed(page);
+  await page.goto("/boardgames/zh/games/dune-imperium-uprising/play/");
+  await page.locator('input[value="choam"]').check();
+  const add = page.getByRole("button",{name:"加 AI",exact:true});
+  await add.click();
+  await add.click();
+  await page.getByRole("button",{name:"开始游戏",exact:true}).click();
+  await page.locator('[data-action="chooseLeader"]').filter({hasText:"杰西卡"}).first().click();
+  await page.getByTestId("confirm-choice").click();
+  await expect(page.locator('[data-action="reveal"]')).toBeEnabled({timeout:18_000});
+}
+
+test("A double-click buys once before the conflict result and next reveal", async ({page})=>{
+  test.setTimeout(45000);
+  await startContractGame(page);
+  await page.locator('[data-action="reveal"]').click();
+  await page.getByTestId("confirm-choice").click();
+  const market = page.getByTestId("dune-market");
+  const revealed = market.locator(".market-piles section:last-of-type .reveal-row");
+  await expect(revealed.locator("button")).toHaveCount(5);
+  await expect(revealed.locator("button").first()).toBeInViewport({ratio:0.98});
+  await expect(revealed.locator("button").last()).toBeInViewport({ratio:0.98});
+  const offer = market.locator('[data-action="buyCard"]').first();
+  await offer.hover();
+  await expect(market.locator(".reveal-preview")).toBeVisible();
+  await offer.dblclick({delay:200});
+  await expect(market.getByTestId("dune-acquired").locator("button")).toHaveCount(1);
+  await expect(market.locator("header [data-resource=persuasion] strong")).toHaveText("1");
+  await expect(page.getByTestId("confirm-choice")).toHaveCount(0);
+  await market.locator('[data-action="pass"]').click();
+  const result = page.getByTestId("dune-result");
+  await expect(result).toBeVisible({timeout:22000});
+  await expect(result.locator("li")).toHaveCount(2);
+  await result.getByRole("button",{name:"继续游戏"}).click();
+  const intro = page.getByTestId("dune-conflict-intro");
+  await expect(intro.locator(".conflict-card > span")).toHaveCount(3);
+  await intro.getByRole("button").press("Enter");
+  await expect(intro).toHaveCount(0);
+});
+
+test("Hagga Basin keeps the board still and previews troops before committing", async ({page})=>{
+  await startContractGame(page);
+  const space = page.getByTestId("dune-location-haggaBasin");
+  const power = page.getByTestId("dune-persuasion").locator("strong");
+  await expect(power).toHaveText("3");
+  await expect(page.getByTestId("dune-conflict-intro")).toHaveCount(0);
+  const card = page.getByTestId("dune-card-duneTheDesertPlanet").first();
+  await card.hover();
+  await expect(page.locator(".hover-card")).toBeInViewport({ratio:0.98});
+  await card.click();
+  const bounds = await space.boundingBox();
+  await space.click();
+  const bar = page.getByTestId("dune-event-bar");
+  await expect(bar).toBeVisible();
+  expect(await space.boundingBox()).toEqual(bounds);
+  await expect(space.locator('[data-token="preview"]')).toHaveCount(1);
+  await expect(bar.locator(".power-change")).toContainText("3 → 2");
+  await expect(bar.locator(".blocked-worm")).toContainText("缺少制造者钩");
+  await page.keyboard.press("Escape");
+  await expect(space.locator('[data-token="preview"]')).toHaveCount(0);
+  await expect(power).toHaveText("3");
+  await expect(page.getByTestId("dune-hand").locator('[aria-pressed=true]')).toHaveCount(1);
+  await space.click();
+  await bar.locator('[data-action="sendAgent"]').first().click();
+  await expect(power).toHaveText("2");
+  await expect(space.locator(".agent-token")).toHaveCount(1);
+  await page.getByTestId("dune-battle").press("Enter");
+  const troops = page.locator(".deploy-controls [data-resource=troops] strong");
+  const addTroop = page.getByRole("button",{name:"增加部队"});
+  await addTroop.click();
+  await expect(troops).toHaveText("1");
+  await page.getByRole("button",{name:"减少部队"}).click();
+  await expect(troops).toHaveText("0");
+  await addTroop.click();
+  await addTroop.click();
+  await expect(addTroop).toBeDisabled();
+  await page.locator('[data-action="deploy"]').click();
+  await expect(page.locator(".deployment")).toHaveCount(0);
 });

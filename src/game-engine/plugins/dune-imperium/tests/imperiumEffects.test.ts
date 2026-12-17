@@ -4,6 +4,7 @@ import { legalChoices } from "../choices";
 import { applyEffect, current } from "../effects";
 import { cardById } from "../library";
 import { createDuneState } from "../setup";
+import { projectDuneView } from "../projectView";
 import { act } from "./act";
 
 function table(...hand: string[]) {
@@ -18,6 +19,26 @@ function table(...hand: string[]) {
 }
 
 describe("Imperium action and reveal windows", () => {
+  it("previews only the viewer's reveal including conditional icons and passive income", () => {
+    const state = table("30", "49", "184", "dagger");
+    const seat = current(state);
+    Object.assign(seat, { persuasion: 1, council: true, swordmaster: true, spies: ["A", "B"],
+      completedContracts: 2, deployedCommanders: 1, skills: ["commanderCharismatic"] });
+    state.occupants.assemblyHall = ["a"];
+    const before = structuredClone(state);
+    const view = projectDuneView(state, "a");
+    expect(view.persuasionOnReveal).toBe(13);
+    expect(view.players[0].persuasion).toBe(1);
+    expect(projectDuneView(state, null).persuasionOnReveal).toBeUndefined();
+    expect(projectDuneView(state, "b").players[0].persuasion).toBe(1);
+    expect(state).toEqual(before);
+    seat.spies.pop();
+    expect(projectDuneView(state, "a").persuasionOnReveal).toBe(11);
+    act(state, { type: "reveal" });
+    expect(projectDuneView(state, "a").persuasionOnReveal).toBeUndefined();
+    expect(current(state).persuasion).toBe(11);
+  });
+
   it.each(imperiumCards.map(card => [card.id, card.name.en] as const))("%s %s resolves in either mode", id => {
     for (const manual of [false,true]) for (const reveal of [false,true]) {
       const state = table(id, "15", "19", "23", "dagger");

@@ -20,8 +20,14 @@ import {
 } from "./DuneCards";
 import { LocationDetails, Market, PlayerDetails, Seats } from "./DuneBoard";
 import { TableViewport } from "./TableViewport";
-import { ConflictReport } from "./ConflictReport";
+import { ConflictReport, ConflictResult, ConflictIntro } from "./ConflictReport";
+import { TableTools } from "./TableTools";
 import "./table.css";
+import "./round.css";
+import "./board-polish.css";
+import "./battle-polish.css";
+import "./market-polish.css";
+import "./flight.css";
 
 const phases: Record<Phase, Text> = {
   leaders: text("选择领袖", "Leaders"),
@@ -31,68 +37,85 @@ const phases: Record<Phase, Text> = {
   finished: text("结算", "Results"),
 };
 
-function Hand({ controls, selected, location, pick }: { controls: TableControls; selected?:number; location?:string; pick:(id:string,index:number,dragging?:boolean)=>void }) {
+function Hand({ controls, selected, location, pick, highlight }: {
+  controls: TableControls; selected?: number; location?: string;
+  pick: (id:string,index:number,dragging?:boolean)=>void;
+  highlight: (id?:string)=>void;
+}) {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const held = useRef(false);
   const [hovered,setHovered] = useState<string>();
   useEffect(() => () => clearTimeout(timer.current), []);
   const { view, language, inspect } = controls;
   const cards = [...view.hand, ...view.intrigues];
+  const preview = (id?: string) => {
+    setHovered(id);
+    highlight(id && view.legal.some(c => c.type === "sendAgent" && c.card === id) ? id : undefined);
+  };
   if (!cards.length) return null;
   return (
-    <PlayHorizontalRail data-testid="dune-hand" className="hand items-center lg:flex-nowrap! lg:overflow-x-auto!">
-      {cards.map((id, index) => {
-        const card = cardById(id);
-        const playable = view.legal.some(choice => choice.card === id && (!location || choice.location === location));
-        const intrigue = index >= view.hand.length;
-        return (
-          <button
-            type="button"
-            key={`${id}-${index}`}
-            data-testid={`dune-card-${id}`}
-            draggable={playable && !intrigue && view.legal.some(choice => choice.type === "sendAgent" && choice.card === id)}
-              aria-pressed={selected === index}
-              data-playable={playable}
-              onFocus={event=>{if (event.currentTarget.matches(":focus-visible")) setHovered(id);}}
-              onBlur={()=>setHovered(undefined)}
-              aria-label={isTwistedIntrigue(id) ? (language === "zh" ? "扭曲阴谋 · " : "Twisted Intrigue · ") + card.name[language] : undefined}
+    <>
+      <PlayHorizontalRail data-testid="dune-hand" className="hand items-center lg:flex-nowrap! lg:overflow-x-auto!"
+        onKeyDown={event=>{
+          if (event.key==="Escape" && hovered) {
+            event.stopPropagation();
+            preview();
+          }
+        }}>
+        {cards.map((id, index) => {
+          const card = cardById(id);
+          const playable = view.legal.some(choice => choice.card === id && (!location || choice.location === location));
+          const intrigue = index >= view.hand.length;
+          return (
+            <button
+              type="button"
+              key={`${id}-${index}`}
+              data-testid={`dune-card-${id}`}
+              draggable={playable && !intrigue && view.legal.some(choice => choice.type === "sendAgent" && choice.card === id)}
+                aria-pressed={selected === index}
+                data-playable={playable}
+                data-chosen={!!location && selected===index}
+                onFocus={event=>{if (event.currentTarget.matches(":focus-visible")) preview(id);}}
+                onBlur={()=>preview()}
+                aria-label={isTwistedIntrigue(id) ? (language === "zh" ? "扭曲阴谋 · " : "Twisted Intrigue · ") + card.name[language] : undefined}
 
-              onPointerEnter={event=>{if(event.pointerType==="mouse") setHovered(id);}}
-              onPointerLeave={()=>{clearTimeout(timer.current);setHovered(undefined);}}
-              onDragStart={event => {setHovered(undefined);event.dataTransfer.setData("text/plain",id);pick(id,index,true);}}
-              onPointerDown={event => {
-                setHovered(undefined);
-                held.current = false;
-                if (event.pointerType !== "mouse") timer.current = setTimeout(() => {held.current = true; inspect({kind:"card",id});}, 550);
-              }}
-              onPointerUp={() => clearTimeout(timer.current)} onPointerCancel={() => clearTimeout(timer.current)}
-              onContextMenu={event => {
-                event.preventDefault();
-                clearTimeout(timer.current);
-                if (!held.current) inspect({kind:"card",id});
-              }}
-              onClick={() => {
-                setHovered(undefined);
-                if (held.current) { held.current = false; return; }
-                if (!intrigue && playable && view.legal.some(choice => choice.type === "sendAgent" && choice.card === id)) pick(id,index);
-                else inspect({kind:"card",id});
-              }}
-            className={`group relative flex w-16 shrink-0 cursor-pointer flex-col items-center gap-1 rounded-lg border-2 p-0.5 text-xs sm:w-20 short-table:w-32 short-table:flex-row short-table:p-1 motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 ${playable ? "border-accent bg-accent-light" : "border-border bg-surface"}`}
-          >
-            <CardArt card={card} language={language} className="aspect-[5/7] h-[clamp(3.25rem,9dvh,6.25rem)] short-table:h-9" />
-            <span className="block w-full truncate font-semibold short-table:w-auto">
-              {isTwistedIntrigue(id) ? (language === "zh" ? "扭曲阴谋" : "Twisted") : <>
-                {intrigue && <span className="mr-1 text-primary">{language === "zh" ? "阴谋" : "Intrigue"}</span>}
-                {card.name[language]}
-              </>}
-            </span>
-          </button>
-        );
-      })}
-      {hovered && cards.includes(hovered) && <span className="hover-card" aria-hidden="true">
-        <CardArt card={cardById(hovered)} language={language} className="aspect-[5/7] w-full"/>
-      </span>}
-    </PlayHorizontalRail>
+                onPointerEnter={event=>{if(event.pointerType==="mouse") preview(id);}}
+                onPointerLeave={()=>{clearTimeout(timer.current);preview();}}
+                onDragStart={event => {preview();event.dataTransfer.setData("text/plain",id);pick(id,index,true);}}
+                onPointerDown={event => {
+                  preview();
+                  held.current = false;
+                  if (event.pointerType !== "mouse") timer.current = setTimeout(() => {held.current = true; inspect({kind:"card",id});}, 550);
+                }}
+                onPointerUp={() => clearTimeout(timer.current)} onPointerCancel={() => clearTimeout(timer.current)}
+                onContextMenu={event => {
+                  event.preventDefault();
+                  clearTimeout(timer.current);
+                  if (!held.current) inspect({kind:"card",id});
+                }}
+                onClick={() => {
+                  preview();
+                  if (held.current) { held.current = false; return; }
+                  if (!intrigue && playable && view.legal.some(choice => choice.type === "sendAgent" && choice.card === id)) pick(id,index);
+                  else inspect({kind:"card",id});
+                }}
+              className={`group relative flex w-16 shrink-0 cursor-pointer flex-col items-center gap-1 rounded-lg border-2 p-0.5 text-xs sm:w-20 short-table:w-32 short-table:flex-row short-table:p-1 motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 ${playable ? "border-accent bg-accent-light" : "border-border bg-surface"}`}
+            >
+              <CardArt mode="compact" card={card} language={language} className="aspect-[5/7] h-[clamp(3.25rem,9dvh,6.25rem)] short-table:h-9" />
+              <span className="block w-full truncate font-semibold short-table:w-auto">
+                {isTwistedIntrigue(id) ? (language === "zh" ? "扭曲阴谋" : "Twisted") : <>
+                  {intrigue && <span className="mr-1 text-primary">{language === "zh" ? "阴谋" : "Intrigue"}</span>}
+                  {card.name[language]}
+                </>}
+              </span>
+            </button>
+          );
+        })}
+      </PlayHorizontalRail>
+        {hovered && cards.includes(hovered) && <span className="hover-card" aria-hidden="true">
+          <CardArt mode="large" card={cardById(hovered)} language={language} className="aspect-[5/7] w-full"/>
+        </span>}
+    </>
   );
 }
 
@@ -194,6 +217,17 @@ function DuneSession({
   const [logOpen, setLogOpen] = useState(false);
   const [draft, setDraft] = useState<{step:number; card?:string; index?:number; location?:string}>();
   const [preview,setPreview] = useState<{step:number;index:number}>();
+  const [seenRound, setSeenRound] = useState(0);
+  const result = view.previousRound && view.previousRound.round > seenRound ? view.previousRound : undefined;
+  const [deployDock,setDeployDock] = useState<HTMLDivElement|null>(null);
+  const [hoverCard, setHoverCard] = useState<string>();
+  const [contractPick, setContractPick] = useState<{step:number;index:number}>();
+  const [battle, setBattle] = useState<{step:number; taskIndex?:number}>();
+  const deployment = battle?.step === view.step ? {
+    dock: deployDock,
+    choices: view.legal.filter(move=>move.taskIndex===battle.taskIndex && (move.type==="deploy" || move.type==="skip")),
+    close: ()=>setBattle(undefined),
+  } : undefined;
   const [minimized,setMinimized] = useState<number>();
   const confirmation = preview?.step===view.step ? view.legal[preview.index] : undefined;
   const [manual, setManual] = useState(false);
@@ -201,8 +235,13 @@ function DuneSession({
   const [fast, setFast] = useState(false);
   const selected = draft?.step === view.step ? draft : undefined;
   const cancel = () => setDraft(undefined);
-  const [expandPreference, setExpandPreference] = useState<boolean>();
-  const expanded = expandPreference ?? true;
+  const back = () => {
+    if (selected?.card && selected.location) setDraft({...selected,location:undefined});
+    else cancel();
+  };
+  const [expandPreference, setExpandPreference] = useState(true);
+  const [native, setNative] = useState(false);
+  const expanded = native || expandPreference;
   const sizeLabel = expanded
     ? (chinese ? "收起棋桌" : "Restore table")
     : (chinese ? "展开棋桌" : "Expand table");
@@ -216,7 +255,7 @@ function DuneSession({
   const myTurn = view.currentPlayerId === myId && !finished;
   const close = () => setPanels([]);
   const decide = myTurn && !drafting && (view.pendingChoice || view.phase==="combat" || view.phase==="endgame" || player?.revealed);
-  const clear = () => { close(); cancel(); setPreview(undefined); };
+  const clear = () => { close(); cancel(); setPreview(undefined); setHoverCard(undefined); };
   const commit = (choice:Choice) => {
     const index = view.legal.indexOf(choice);
     if (index < 0 || disabled || !myTurn) return;
@@ -232,6 +271,12 @@ function DuneSession({
     view, language, myId, name, manual, setManual, disabled: !!disabled || !myTurn,
     inspect: next => setPanels(current => [...current, next]),
     submit(choice) {
+      if (panel && choice.type === "sendAgent" && choice.location &&
+          (selected?.card !== choice.card || selected?.location !== choice.location)) {
+        close();
+        choosePlace(choice.location, choice.card);
+        return;
+      }
       if (["chooseLeader","reveal","buyCard"].includes(choice.type) || (choice.type==="contract" && choice.card) || (choice.type==="sendAgent" && choice.target)) {
         close();
         setPreview({step:view.step,index:view.legal.indexOf(choice)});
@@ -247,74 +292,102 @@ function DuneSession({
   const primary = otherChoices.find(option => ["pass","reveal"].includes(option.type));
   const orders = view.legal.filter(option => option.type === "sendAgent" && option.location === selected?.location && (!selected?.card || option.card === selected.card));
   const openActions = () => decide ? setMinimized(undefined) : controls.inspect({ kind: "actions" });
-  const overlay = !panel && !logOpen && !settings;
-  const toolbarButton = "min-h-11 min-w-11 shrink-0 cursor-pointer rounded-lg px-1 font-bold text-white hover:bg-white/15";
+  const [introduced, setIntroduced] = useState(0);
+  const intro = !fast && !result && view.phase==="actions" && introduced < view.round;
+  const overlay = !intro && !result && !panel && !logOpen && !settings;
+  const showDecision = decide && minimized!==view.step && !deployment;
+  const event = playLog.findLast(entry=>entry.id.startsWith("dune-"));
+  const limit = deployment && Math.max(...deployment.choices.map(move=>(move.value ?? 0)+Number(move.target ?? 0)));
+  const prompt = limit ? (chinese ? "最多部署 " + limit + " 个单位" : "Deploy up to " + limit + " units")
+    : selected?.location ? (chinese?"选择一项能力来使用":"Choose an ability")
+    : selected?.card ? (chinese?"选择高亮地点":"Choose a highlighted space") : status;
+  const escape = () => {
+    if (deployment) deployment.close();
+    else if (selected) back();
+    else if (showDecision) setMinimized(view.step);
+  };
+  const onMap = !finished && !drafting && view.phase !== "leaders";
+  const played = player?.played ?? [];
+  const highlightedCard = selected?.card ?? (!selected && hoverCard && view.hand.includes(hoverCard) ? hoverCard : undefined);
+  function choosePlace(location:string, card = selected?.card) {
+    const options = view.legal.filter(c => c.type==="sendAgent" && c.location===location);
+    if (options.length && (!card || options.some(c=>c.card===card))) {
+      const face = card ?? options[0].card!;
+      setHoverCard(undefined);
+      setDraft({step:view.step,card:face,location,index:selected?.card === face ? selected.index : view.hand.indexOf(face)});
+    } else controls.inspect({kind:"location",id:location});
+  }
   return (
-    <TableViewport expanded={expanded} fast={fast} cancel={cancel}>
-      <PlayTableShell className="dune-play rounded-none!"
+    <TableViewport expanded={expanded} fast={fast} cancel={escape}>
+      <PlayTableShell className={`dune-play rounded-none! ${onMap?"map-active":""}`}
         locale={locale}
         title={<><span className="table-emblem">{chinese?"厄拉科斯":"ARRAKIS"}</span>{plotting ? view.prompt[language] : view.phase === "leaders" ? phases.leaders[language] :
-          `${chinese ? `第 ${view.round} 轮` : `Round ${view.round}`} · ${phases[view.phase][language]}`}</>}
-        onOpenLog={() => setLogOpen(true)}
-        toolbarExtra={
-          <>
-            <button type="button" aria-haspopup="dialog" className={toolbarButton} onClick={()=>setSettings(true)}>{chinese?"设置":"Settings"}</button>
-            <button type="button" title={sizeLabel} aria-label={sizeLabel} className={toolbarButton}
-              onClick={() => setExpandPreference(!expanded)}>
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="mx-auto size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d={expanded ? "M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3" : "M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"} />
-              </svg>
-            </button>
-            <button type="button" aria-haspopup="dialog" className={toolbarButton} onClick={() => controls.inspect({ kind: "market" })}>
-              {chinese ? "牌列" : "Market"}
-            </button>
-            <button type="button" aria-haspopup="dialog" className={toolbarButton} onClick={() => controls.inspect({ kind: "conflict" })}>
-              {chinese ? "冲突" : "Combat"}
-            </button>
-          </>
-        }
-      >
-        <div className="field" style={{ backgroundImage: 'url("' + gameImageUrl("dune-imperium","desert.webp") + '")' }} data-testid="dune-board" data-phase={view.phase} aria-busy={!!thinkingId}>
+          `${chinese ? `第 ${view.round} 轮` : `Round ${view.round}`} · ${phases[view.phase][language]}`}<span className="turn-prompt" role="status">{prompt}</span></>}
+        toolbarExtra={<TableTools language={language} native={native} expanded={expanded} setNative={setNative} setExpanded={setExpandPreference}
+          open={tool=>{
+            if(tool==="settings") setSettings(true);
+            else if(tool==="log") setLogOpen(true);
+            else controls.inspect({kind:tool});
+          }}/>}>
+
+        <div className="field" data-map={onMap} style={{ "--planet": 'url("' + gameImageUrl("dune-imperium","desert.webp") + '")' } as React.CSSProperties} data-testid="dune-board" data-phase={view.phase} aria-busy={!!thinkingId}>
           <Seats controls={controls} />
-          {view.phase==="actions" && <div role="status" className="round-notice" key={view.round}>
-            {chinese?"第 "+view.round+" 轮":"Round "+view.round} · {view.conflict.name[language]}<br/>
-            {chinese?"首玩家":"First player"} · {name(view.firstPlayerId)}
-            {view.previousRound && <span className="block">{chinese?"上轮结算可在「冲突」查看":"Open Combat for last round’s prizes"}</span>}
-          </div>}
+          {!finished && !drafting && !selected?.location && !decide && !result && event &&
+            <div role="status" className="round-notice" key={event.id}>
+              {event.text}
+            </div>}
           {finished || drafting ? <PlayScrollableRegion>
             {finished ? <FinalStandings controls={controls}/> : plotting ? <PlotCourse controls={controls}/> : <LeaderDraft controls={controls}/>}
           </PlayScrollableRegion> : <>
-            <Arrakis controls={controls} selected={selected?.card} choose={(location, card = selected?.card) => {
-              if (view.legal.some(choice => choice.type === "sendAgent" && choice.location === location && (!card || choice.card === card)))
-                setDraft({step:view.step,card,location,index:selected?.index});
-              else controls.inspect({kind:"location",id:location});
-            }}/>
+            <Arrakis controls={controls} selected={highlightedCard} destination={selected?.location}
+              deployment={deployment} choose={choosePlace}/>
             <MarketRail controls={controls}/>
+            {overlay && !confirmation && (selected?.location ?
+              <Orders key={selected.location + selected.card} controls={controls} location={selected.location} choices={orders} close={back}
+                changeCard={id=>choosePlace(selected.location!,id)}/> :
+              showDecision ? <Decision controls={controls}
+                contractIndex={contractPick?.step===view.step ? contractPick.index : undefined}
+                pickContract={index=>setContractPick(index === undefined ? undefined : {step:view.step,index})} close={()=>setMinimized(view.step)} undo={undo}
+                commit={commit} deploy={taskIndex=>setBattle({step:view.step,taskIndex})}/> : null)}
           </>}
         </div>
-        <PlayActionDock data-testid="dune-action-dock" className="dune-dock">
+        <PlayActionDock data-testid="dune-action-dock" className="dune-dock" data-event={!!(selected?.location || showDecision) && !deployment}>
+          {deployment && <div id="dune-deploy-dock" ref={setDeployDock}/>}
+          {onMap && player && !player.revealed && !!played.length &&
+            <div className="spent-hand">{played.map((id,i)=>
+              <button type="button" key={i} aria-label={(chinese?"已打出 · ":"Played · ")+cardById(id).name[language]}
+                onClick={()=>controls.inspect({kind:"card",id})}>
+                <CardArt card={cardById(id)} mode="compact" language={language} className="w-full aspect-[5/7]"/>
+              </button>)}</div>}
           {player && !finished && view.phase !== "leaders" && <>
             <span className="dock-values">
-              <ResourceIcon kind="persuasion" value={player.persuasion} language={language}/>
+              <span className="live-power" data-testid="dune-persuasion" aria-live="polite">
+                <small>{view.persuasionOnReveal !== undefined ? (chinese?"预计说服力":"Projected") : (chinese?"剩余说服力":"Available")}</small>
+                <ResourceIcon kind="persuasion" value={view.persuasionOnReveal ?? player.persuasion} language={language}/>
+              </span>
               <ResourceIcon kind="strength" value={player.strength} language={language}/>
             </span>
-            <Hand controls={controls} selected={selected?.index} location={selected?.location} pick={(card,index,dragging) => {
+            <Hand controls={controls} highlight={setHoverCard} selected={selected?.index} location={selected?.location} pick={(card,index,dragging) => {
               if (!dragging && selected?.index === index) cancel();
-              else setDraft({step:view.step,card,index,location:selected?.location});
+              else {
+                const location = view.legal.some(move=>move.type==="sendAgent" && move.card===card && move.location===selected?.location)
+                  ? selected?.location : undefined;
+                setDraft({step:view.step,card,index,location});
+              }
             }}/>
           </>}
           {selected?.card && !selected.location ? <div className="dispatch-hint">
             <button className="shelf-button" onClick={cancel}>{chinese ? "取消" : "Cancel"}</button>
             <button className="shelf-button" onClick={() => controls.inspect({kind:"card",id:selected.card!})}>{cardById(selected.card).name[language]}</button>
             <span role="status">{chinese ? "选择高亮地点" : "Choose a highlighted space"}</span>
-          </div> : plotting ? <CourseActions controls={controls} /> : <p role="status" data-thinking={!!thinkingId} className="line-clamp-2 min-w-0 max-w-48 flex-1 wrap-anywhere text-xs font-bold">{status}</p>}
-          {finished ? <MatchResultBar locale={locale} onRematch={onRematch} /> : myTurn && !drafting && <>
+          </div> : plotting ? <CourseActions controls={controls} /> : <p role="status" data-thinking={!!thinkingId} className="dock-status line-clamp-2 min-w-0 max-w-48 flex-1 wrap-anywhere text-xs font-bold">{prompt}</p>}
+          {finished ? <MatchResultBar locale={locale} onRematch={onRematch} /> : myTurn && !drafting && !deployment && !selected && !showDecision && <div className="dock-actions">
             {undo}
             <button type="button" disabled={controls.disabled} className="shelf-button" onClick={openActions}>
               {decide ? (chinese?"继续结算":"Resume") : (chinese?"行动":"Actions")}
             </button>
             {primary && !selected && !decide && <div><ChoiceButton controls={controls} choice={primary} primary /></div>}
-          </>}
+          </div>}
         </PlayActionDock>
       </PlayTableShell>
       <PlaySideSheet locale={locale} open={logOpen} onClose={() => setLogOpen(false)} title={chinese ? "战报 / 聊天" : "Log / Chat"}>
@@ -327,17 +400,20 @@ function DuneSession({
           </header>
           <div className="p-4">
             <label className="flex min-h-11 items-center gap-2 px-2">
-              <input type="checkbox" checked={fast} onChange={e=>setFast(e.target.checked)}/>
+              <input type="checkbox" checked={fast} onChange={e=>{setIntroduced(view.round);setFast(e.target.checked);}}/>
               {chinese?"跳过棋桌动画":"Skip table animations"}
             </label>
             <ResolutionOrder controls={controls}/>
+            {!native && <button type="button" className="shelf-button" onClick={()=>{
+              setExpandPreference(!expanded); setSettings(false);
+            }}>{sizeLabel}</button>}
           </div>
         </section>
       </PlayModal>}
-      {overlay && (confirmation ?
-        <Confirmation controls={controls} choice={confirmation} confirm={()=>commit(confirmation)} close={()=>setPreview(undefined)}/> :
-        selected?.location ? <Orders controls={controls} location={selected.location} choices={orders} close={cancel}/> :
-        decide && minimized!==view.step ? <Decision key={view.step} controls={controls} close={()=>setMinimized(view.step)} undo={undo}/> : null)}
+      {intro && <ConflictIntro controls={controls} dismiss={setIntroduced}/>}
+      {result && <ConflictResult controls={controls} close={()=>setSeenRound(result.round)}/>}
+      {overlay && confirmation &&
+        <Confirmation controls={controls} choice={confirmation} confirm={()=>commit(confirmation)} close={()=>setPreview(undefined)}/>}
       {panel && (
         <InspectPanel
           key={panels.length} controls={controls} panel={panel} close={close}

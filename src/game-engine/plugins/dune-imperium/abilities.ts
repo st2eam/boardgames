@@ -228,6 +228,7 @@ export function resolveAbility(state: DuneState, player: Player, source: string,
     onTrash(state, player, "98");
     state.market.splice(choice.slot!, 1, ...state.imperiumDeck.splice(-1));
     player.discard.push(card);
+    (player.acquiredThisReveal ??= []).push(card);
     if (player.callToArms) applyEffect(state, player, { troops: 1 });
     applyEffect(state, player, cardById(card).acquire);
   }

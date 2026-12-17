@@ -1,6 +1,6 @@
 import { factions, text, type Effect } from "./catalog";
 import { makerSpaces } from "./board";
-import { advanceTactics, advanceInfluence, applyEffect, drawCards, strength, units } from "./effects";
+import { advanceTactics, advanceInfluence, applyEffect, drawCards, strength, units, type Forces } from "./effects";
 import { cardById, describeEffect } from "./library";
 import type { DuneState, Player } from "./state";
 
@@ -51,7 +51,8 @@ function scoreWildcards(player: Player) {
   }
 }
 
-export function conflictStandings(state: DuneState) {
+/** The battlefield preview and settlement use the same public combat information. */
+export function conflictStandings<T extends Forces>(state: { players: T[]; conflict: DuneState["conflict"] }) {
   const participants = state.players.filter(units).sort((a, b) => strength(b) - strength(a));
   return participants.map(player => {
     const power = strength(player);
@@ -60,7 +61,8 @@ export function conflictStandings(state: DuneState) {
     const rank = position + Number(tied);
     // Ties drop one tier. In a three-seat match third prize is only for tied runners-up.
     const eligible = rank < 2 || (rank === 2 && (tied || state.players.length === 4));
-    return { player, power, rank, reward: eligible ? state.conflict.rewards[rank] : undefined };
+    return { player, power, position, tied, rank, multiplier: player.sandworms ? 2 : 1,
+      reward: eligible ? state.conflict.rewards[rank] : undefined };
   });
 }
 
@@ -69,16 +71,15 @@ function resolveConflict(state: DuneState) {
   const results = conflictStandings(state);
   state.settlementStart = {
     round: state.round, conflict: state.conflict,
-    standings: results.map(({ player, power, rank, reward }) => ({
-      id: player.id, power, rank, reward, multiplier: player.sandworms ? 2 : 1,
+    standings: results.map(({ player, power, rank, reward, multiplier }) => ({
+      id: player.id, power, rank, reward, multiplier,
       changes: { water: player.water, solari: player.solari, spice: player.spice, points: player.points, garrison: player.garrison },
     })),
   };
-  for (const { player, rank, reward } of results) {
+  for (const { player, rank, reward, multiplier } of results) {
     if (!reward) continue;
     const before = state.tasks.length;
-    applyEffect(state, player, reward);
-    if (player.sandworms) applyEffect(state, player, reward);
+    for (let i = 0; i < multiplier; i++) applyEffect(state, player, reward);
     for (const task of state.tasks.slice(before)) {
       task.owner = player.id;
       if (task.type === "influence" && task.count === 2) task.source = "distinct";
@@ -185,6 +186,7 @@ export function advanceTurn(state: DuneState, player: Player) {
   player.noDeployment = player.recalledSpy = false;
   if (state.turn === "reveal") {
     player.spentPersuasion = 0;
+    delete player.acquiredThisReveal;
     player.revealedCards = [];
     player.heldMarket = [];
     player.callToArms = false;
@@ -221,6 +223,7 @@ export function advanceTurn(state: DuneState, player: Player) {
 
 export function reveal(state: DuneState, player: Player, manual = false) {
   state.turn = "reveal";
+  player.acquiredThisReveal = [];
   player.revealed = true;
   player.lastReveal = state.step;
   player.revealedCards = [...player.hand];

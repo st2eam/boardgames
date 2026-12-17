@@ -4,10 +4,11 @@ import Image from "next/image";
 import { useState } from "react";
 import { PlayHorizontalRail } from "@/game-engine/ui";
 import { isTwistedIntrigue } from "../twistedIntrigues";
+import { imperiumCards, intrigueCards, reserveCards, startingDeck } from "../cards";
 import { contracts } from "../expansions";
-import { EffectIcons } from "./Resources";
+import { EffectIcons, ResourceIcon } from "./Resources";
 import { board } from "../board";
-import type { Card, Text } from "../catalog";
+import { accessNames, type Card, type Text } from "../catalog";
 import { cardById, describeCard, imageForCard } from "../library";
 import type { Choice, DuneView } from "../state";
 
@@ -27,14 +28,23 @@ export interface TableControls {
   submit: (choice: Choice) => void;
 }
 
-/** All card text is also available in the inspector. */
-export function CardArt({ card, language, className }: {
+const contractIds = new Set(contracts.map(card=>card.id));
+const deckFaces = new Set([...startingDeck, ...imperiumCards, ...reserveCards].map(card=>card.id));
+const reserves = new Set(reserveCards.map(card=>card.id));
+const intrigueIds = new Set(intrigueCards.map(card=>card.id));
+
+/** The image carries the illustration and access symbols. Labels, effects and
+ * discounts come from the same card data and legal choices as the inspector. */
+export function CardArt({ card, language, className, mode = "face", price = card.cost }: {
   card: Card;
   language: keyof Text;
   className: string;
+  mode?: "compact" | "face" | "large";
+  price?: number;
 }) {
   const [failedImage, setFailedImage] = useState<string>();
   const source = imageForCard(card);
+  const zh = language === "zh";
   if (isTwistedIntrigue(card.id)) {
     return (
       <span aria-hidden="true" className={`relative block shrink-0 overflow-hidden rounded-md bg-table-rail text-table-cream ${className}`}>
@@ -45,6 +55,44 @@ export function CardArt({ card, language, className }: {
         </span>
       </span>
     );
+  }
+  if (source && failedImage !== source) {
+    const name = card.name[language];
+    const art = <Image fill unoptimized alt="" draggable={false} src={source} onError={()=>setFailedImage(source)} />;
+    if (contractIds.has(card.id)) {
+      const title = card.id === "520" ? (zh ? "销毁阴谋" : "Trash intrigue")
+        : name.split("·")[0].trim();
+      return <span aria-hidden="true" className={`dune-contract-face ${className}`} data-long={card.id === "517" || card.id === "520"}>
+        {art}<span>{title}</span>
+      </span>;
+    }
+    if (intrigueIds.has(card.id) && zh) {
+      const timing = [card.agent && "谋划", card.combat && "战斗", card.endgame && "终局"].filter(Boolean);
+      return <span aria-hidden="true" className={`dune-intrigue-face ${className}`} data-combat={!!card.combat}>
+        <span>{name}</span><span>{describeCard(card, language)}</span><span>{timing.join(" / ") || "阴谋"}</span>
+      </span>;
+    }
+    if (deckFaces.has(card.id)) {
+      return <span aria-hidden="true" className={`dune-face ${className}`} data-mode={mode} data-lang={language}>
+        {art}
+        <span className="face-title">{name}</span>
+        {reserves.has(card.id) && <span className="face-faction">{zh ? "常备牌" : "Reserve"}</span>}
+        {!!card.factions?.length && <span className="face-faction" data-faction={card.factions[0]}>
+          {card.factions.map(faction=>accessNames[faction][language]).join(" / ")}
+        </span>}
+        {price !== undefined && <span className="face-cost" data-discount={price !== card.cost}>
+          <span>{price}</span>
+          {card.acquire && <span className="face-acquire"><EffectIcons effect={card.acquire} language={language}/></span>}
+        </span>}
+        <span className="face-action">
+          {card.agent && <EffectIcons effect={card.agent} language={language}/>}
+          {card.rules?.[language]}
+        </span>
+        <span className="face-reveal">
+          {card.reveal && <EffectIcons effect={card.reveal} language={language}/>}
+        </span>
+      </span>;
+    }
   }
   return (
     <span aria-hidden="true" className={`relative block shrink-0 overflow-hidden rounded-md bg-table-rail text-center text-accent-light ${className}`}>
@@ -77,6 +125,7 @@ export function ChoiceButton({ controls, choice, primary = false, preview = fals
       onClick={() => controls.submit(choice)}
       className={`shelf-button w-full rounded-xl px-3 py-2 leading-snug ${primary ? "shelf-button-primary" : ""} ${place ? "flex-col gap-1" : ""}`}
     >
+      {choice.type==="spy" && <ResourceIcon kind="spy" language={controls.language}/>}
       {inTwistedDetails ? label.replace(cardById(choice.card!).name[controls.language] + " · ", "") : label}
       {place && <span className="text-xs font-normal">
         {place.description[controls.language]}
@@ -172,7 +221,7 @@ export function CardDetails({ controls, id }: { controls: TableControls; id: str
   const { view, language } = controls;
   const card = cardById(id);
   const choices = view.legal.filter(choice => choice.card === id);
-  const contract = contracts.some(item=>item.id===id);
+  const contract = contractIds.has(id);
   const source = imageForCard(card);
   const chinese = language === "zh";
   return (
@@ -180,11 +229,6 @@ export function CardDetails({ controls, id }: { controls: TableControls; id: str
       {(source || isTwistedIntrigue(id)) && (
         <div className="w-[min(40%,12rem)] shrink-0 short-table:w-28">
           <CardArt card={card} language={language} className={contract ? "aspect-[8/5] w-full" : "aspect-[5/7] w-full"} />
-          {source && /^\d+$/.test(id) && (
-            <p className="mt-1 text-center text-xs text-muted-foreground">
-              {chinese ? "英文牌图，效果以本局说明为准" : "Reference art. Use the effects shown here."}
-            </p>
-          )}
         </div>
       )}
       <div className="w-full min-w-0 space-y-3">

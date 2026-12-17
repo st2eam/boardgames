@@ -19,13 +19,10 @@
   .worm-option[data-blocked=true] {text-decoration:line-through;opacity:.55;position:relative}
   .worm-option[data-blocked=true]:after{content:"";position:absolute;inset:45% 0 auto;height:2px;background:var(--color-red-300);rotate:-30deg}
   .watch-post[data-recall=true]{box-shadow:0 0 0 3px var(--color-sky-300)}
-  .conflict-arena .dune-resource strong{color:inherit;font-size:1em}
-  .battle-grid{grid-template-columns:1fr}
-  .prizes .dune-effect {justify-content:start}
-  .round-notice {position:absolute;z-index:8;top:30%;left:50%;translate:-50% 0;visibility:hidden;pointer-events:none;
-    text-align:center;background:var(--color-primary-dark);border-block:2px solid var(--color-accent);padding:15px 30px;
+  .round-notice {position:absolute;z-index:8;bottom:1%;left:50%;max-width:90%;translate:-50% 0;visibility:hidden;pointer-events:none;
+    text-align:center;background:var(--color-primary-dark);border-block:2px solid var(--color-accent);padding:8px 18px;
     font-weight:bold;color:var(--color-table-cream);box-shadow:0 8px 22px #0006}
-  &:not([data-fast]) .round-notice {animation:round-notice 2s both}
+  &:not([data-fast]) .round-notice {animation:round-notice 3s both}
   @keyframes round-notice {0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
   .hover-card {position:fixed;pointer-events:none;z-index:12;left:50%;bottom:21dvh;transform:translateX(-50%);width:min(34dvh,18rem);box-shadow:0 10px 30px #0009}
   .decision {width:min(40rem,calc(100vw - 2rem));background:var(--color-surface);color:var(--color-primary-dark);font-size:.9rem}
@@ -33,8 +30,6 @@
     background:var(--color-table-rail);border-bottom:2px solid var(--color-accent);padding:4px 16px;color:var(--color-table-cream)}
   .decision>header h2 {font:700 1.14rem var(--font-heading)}
   .decision>header button{color:inherit;flex-shrink:0}
-  .decision .deployment{border-radius:10px;flex-wrap:wrap;color:var(--color-table-cream);gap:10px;padding:12px}
-  .decision .deployment button {padding-inline:10px}
   .decision button:disabled{opacity:.5}
   .decision button:focus-visible {outline:3px solid var(--color-accent);outline-offset:-3px}
   dialog:modal {overscroll-behavior:contain}

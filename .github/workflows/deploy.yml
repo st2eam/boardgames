@@ -26,6 +26,17 @@ jobs:
           cache: "npm"
       - run: npm ci
       - run: npm run build
+      # Keep bookmarks and older clients working without storing ZIPs in Git.
+      - name: Restore legacy card download URLs
+        run: |
+          mkdir -p out/downloads
+          cd out/downloads
+          while read -r checksum file; do
+            curl --fail --silent --show-error --location --retry 3 \
+              "https://github.com/st2eam/boardgames/releases/download/card-packs-v1/$file" \
+              --output "$file"
+            echo "$checksum  $file" | sha256sum --check -
+          done < ../../scripts/card-packs.sha256
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:

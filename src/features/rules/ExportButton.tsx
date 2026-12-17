@@ -7,12 +7,13 @@ import { stripRuleGuideMarkers } from "@/lib/content/ruleGuide";
 
 const basePath = process.env.__NEXT_ROUTER_BASEPATH || "/boardgames";
 
+const CARD_RELEASE = "https://github.com/st2eam/boardgames/releases/download/card-packs-v1";
 const CARD_DOWNLOADS: Record<string, string> = {
-  trio: `${basePath}/downloads/trio-cards.zip`,
-  cabo: `${basePath}/downloads/cabo-cards.zip`,
-  "texas-hold-em": `${basePath}/downloads/texas-hold-em-cards.zip`,
-  "love-letter": `${basePath}/downloads/love-letter-cards.zip`,
-  "love-letter-premium": `${basePath}/downloads/love-letter-cards.zip`,
+  trio: `${CARD_RELEASE}/trio-cards.zip`,
+  cabo: `${CARD_RELEASE}/cabo-cards.zip`,
+  "texas-hold-em": `${CARD_RELEASE}/texas-hold-em-cards.zip`,
+  "love-letter": `${CARD_RELEASE}/love-letter-cards.zip`,
+  "love-letter-premium": `${CARD_RELEASE}/love-letter-cards.zip`,
 };
 
 interface Props {
@@ -187,7 +188,6 @@ export function ExportButton({ markdown, gameName, slug }: Props) {
           {cardDownloadUrl && (
             <a
               href={cardDownloadUrl}
-              download
               onClick={() => setOpen(false)}
               className="shelf-link min-h-11 w-full rounded-button px-3 text-left hover:bg-inset"
             >

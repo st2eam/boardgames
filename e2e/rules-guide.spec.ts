@@ -62,6 +62,18 @@ test("the full rules remain readable without JavaScript", async ({ browser, base
   }
 });
 
+test("card exports point to the correct release ZIP, including both Love Letter editions", async ({ page }) => {
+  const release = "https://github.com/st2eam/boardgames/releases/download/card-packs-v1";
+  for (const slug of ["trio", "cabo", "texas-hold-em", "love-letter", "love-letter-premium"]) {
+    await page.goto(`/boardgames/en/games/${slug}/`);
+    await page.getByRole("button", { name: "Export", exact: true }).click();
+    const pack = slug === "love-letter-premium" ? "love-letter" : slug;
+    await expect(page.getByRole("link", { name: "Download Assets" })).toHaveAttribute(
+      "href", `${release}/${pack}-cards.zip`
+    );
+  }
+});
+
 test("Markdown and print exports include full rules and the rule diagrams", async ({ page }) => {
   await page.goto(brass);
   const exportButton = page.getByRole("button", { name: "Export", exact: true });

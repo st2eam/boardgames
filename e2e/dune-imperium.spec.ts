@@ -245,7 +245,12 @@ test("Uprising keeps the hand private until confirmation and resumes pending pur
   await page.getByTestId("confirm-choice").click();
   const reveal = page.locator('[data-action="reveal"]');
   await expect(reveal).toBeVisible({timeout:18_000});
-  await expect(page.getByTestId("shield-wall")).toBeVisible();
+  const wall = page.getByTestId("shield-wall");
+  await expect(wall).toHaveAccessibleName("盾墙完好");
+  await wall.click();
+  await expect(page.getByRole("dialog")).toContainText("香料精炼厂、厄拉奇恩和帝国盆地");
+  await page.keyboard.press("Escape");
+  await expect(wall).toBeFocused();
   const faces = page.getByTestId("dune-hand").locator('button img[src*="starter-cards/"]');
   await expect(faces).toHaveCount(5);
   await expect.poll(()=>faces.evaluateAll(images=>images.every(image=>(image as HTMLImageElement).naturalWidth>500))).toBe(true);

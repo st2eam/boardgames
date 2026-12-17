@@ -144,7 +144,6 @@
     .arrakis-map .influence { font-size: 14px; border-radius: 4px }
     .watch-post { font-size: 13px; align-items: center; gap: 1px }
     .watch-post > .dune-resource { display: inline-flex }
-    .arrakis-map .shield { font-size: 16px; top: 81.2%; height: 4% }
     .public-contracts { grid-template-columns: repeat(2,minmax(0,1fr)); top: 86%; gap: 10px }
     .public-contracts button { background: var(--night); min-width: 0 }
     .public-contracts button > span:first-child { display: block; height: 70px }

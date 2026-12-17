@@ -45,8 +45,7 @@
 .influence .house {font-size:clamp(8px,.95cqw,12px);width:1.1em;height:1.1em}
 .watch-post {position:absolute;transform:translate(-50%,-50%);display:grid;grid-auto-flow:column;place-content:center;min-width:2.5cqw;min-height:2.5cqw;padding:2px;border-radius:50%;border:1px solid var(--color-border);background:var(--color-primary-dark);color:white;font-size:1.5cqw}
 .watch-post:is([data-lit=true],[aria-pressed=true]) {background:var(--color-accent);outline:2px solid white}
-.shield,.public-contracts {position:absolute;left:28%;width:22%;font-size:clamp(10px,1.15cqw,14px);text-align:center}
-.shield{top:82%;font-weight:700;text-shadow:0 1px 3px black}
+.public-contracts {position:absolute;left:28%;width:22%;font-size:clamp(10px,1.15cqw,14px);text-align:center}
 .public-contracts{top:87%;display:grid;gap:3px}
 .public-contracts button {background:var(--color-table-rail);border:1px solid var(--color-accent);border-radius:3px;padding:3px}
 .conflict-arena {position:absolute;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-items:center;gap:5px;bottom:1.5%;right:1.6%;width:46%;height:28%;background:rgba(20,16,15,.86);border:1px solid var(--color-accent);border-radius:4px;padding:1.2%;font-size:clamp(10px,1.15cqw,15px);text-align:left}

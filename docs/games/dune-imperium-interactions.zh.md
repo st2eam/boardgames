@@ -11,7 +11,7 @@
 | 首轮和派遣 | [演示约 12 分 30 秒](https://www.youtube.com/watch?v=SlLxl6LAmQ4&t=750s)可见左侧玩家与影响力、中央地图、右侧牌列 | 选牌、拖放或先选地点均可预览。本站保留地点名，公共契约放在冲突左边，手机可放大地图 |
 | 间谍 | [演示约 49 分 50 秒](https://www.youtube.com/watch?v=SlLxl6LAmQ4&t=2990s)显示召回并摸牌的确认提示 | 选择渗透或情报后显示独立确认，可返回重选。本站对话框居中 |
 | 契约、招募、部署 | 契约有公开画面，招募与部署仅在本站实测 | 契约显示条件与奖励，部署预览兵力、指挥官和预计战力。可暂时查看地图再继续 |
-| 盾墙与沙虫 | [官方盾墙说明](https://news.direwolfdigital.com/arrakis-reborn-uprising-digital/)与三处受保护冲突的回归测试 | 盾墙沿三个地点下方显示，冲突与地点详情注明禁召原因。凯恩斯的替代效果单独处理 |
+| 盾墙与沙虫 | [官方盾墙说明](https://news.direwolfdigital.com/arrakis-reborn-uprising-digital/)与三处受保护冲突的回归测试 | 盾墙轮廓围住三个地点。受保护的冲突会点亮山脊，破墙后山脊分开，轮廓消失。点击山脊可查看冲突详情。凯恩斯的替代效果单独处理 |
 | 揭示与购牌 | [演示约 1 小时 14 分 45 秒](https://www.youtube.com/watch?v=SlLxl6LAmQ4&t=4485s)可见行动或揭示提示及合法地点高亮 | 本站先显示剩余手牌及牌面效果，再确认揭示。条件收益按引擎结算。购买前显示本次花费和剩余说服力 |
 | 冲突、后期行动 | [约 1 小时 39 分 40 秒](https://www.youtube.com/watch?v=SlLxl6LAmQ4&t=5980s)及[约 1 小时 52 分 5 秒](https://www.youtube.com/watch?v=SlLxl6LAmQ4&t=6725s)可见右下冲突区、玩家战力与奖励 | 本站按战力排序，冲突详情保留上轮奖励及主要资源净变化。没有逐帧匹配人物动画与战场摆件 |
 | 撤销 | [官方更新记录](https://news.direwolfdigital.com/dune-imperium-digital-june-2026-patch-notes/)提及多种撤销情形 | 本站仅保留最近一步。已公开手牌、摸牌、查看新信息、随机结果、移交行动权、切换阶段后均不回退，不保证与 Steam 的全部撤销边界相同 |

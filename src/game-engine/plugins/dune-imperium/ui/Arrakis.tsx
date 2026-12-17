@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { EffectIcons, ResourceIcon } from "./Resources";
+import { ShieldWall } from "./ShieldWall";
 import { locationArtwork } from "./locationArtwork";
 import { activeLocations, posts, spaceBenefits, type Location } from "../board";
 import { accessNames, factions } from "../catalog";
@@ -83,20 +84,15 @@ export function Arrakis({controls, selected, choose}: {controls: TableControls; 
   const [hoverPost,setHoverPost] = useState("");
   const connected = hoverPost || eye;
   const [zoom, setZoom] = useState(false);
-  const protectedConflict = view.shieldWall && !!view.conflict.location;
   const markers = (ids: string[]) => ids.map(id => <i className="house" key={id} data-house={view.players.findIndex(p => p.id === id)} title={name(id)}>{view.players.findIndex(p => p.id === id)+1}</i>);
   return <div className="arrakis-window">
     <button type="button" className="zoom-board" onClick={() => setZoom(!zoom)}>{zoom ? (zh ? "全图":"Fit") : (zh ? "放大":"Zoom")}</button>
     <div className="arrakis-map" data-testid="dune-map" data-zoom={zoom}>
+      <ShieldWall controls={controls} />
       <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 size-full">
         {locations.flatMap(place => place.posts.map(post => <line key={post + place.id} x1={eyes[post][0]} y1={eyes[post][1]}
           x2={centerOf(place.id)[0]} y2={centerOf(place.id)[1]} strokeWidth={connected === post ? 5 : 2}
           stroke={connected === post ? "var(--color-accent)" : "var(--color-table-cream)"}/>))}
-        <g className="wall" data-intact={view.shieldWall} aria-hidden="true">
-          <path d="M336 246L358 265H900L922 246" strokeWidth="13" stroke="var(--color-primary-dark)" fill="none"/>
-          <path d="M336 246L358 265H900L922 246" strokeWidth="9" strokeDasharray="17 2" stroke="var(--color-amber-200)" fill="none"/>
-          <path d="M358 265H900" strokeWidth="3" stroke="var(--color-amber-700)"/>
-        </g>
       </svg>
       {factions.map((faction, index) => <section key={faction} className="influence" style={{top:index*24.8+1+"%"}}>
         <strong>{accessNames[faction][language]}</strong>
@@ -153,10 +149,6 @@ export function Arrakis({controls, selected, choose}: {controls: TableControls; 
           onClick={() => options.length === 1 ? controls.submit(options[0]) : options.length ? inspect({kind:"actions"}) : setEye(eye === post ? "" : post)}>
           {occupants.length ? markers(occupants.map(p => p.id)) : <><ResourceIcon kind="spy" language={language}/>{post}</>}</button>;
       })}
-      <button type="button" data-testid="shield-wall" className="shield" data-active={protectedConflict} onClick={() => inspect({kind:"conflict"})}>
-        {view.shieldWall ? (protectedConflict ? (zh ? "盾墙 · 禁止召唤沙虫" : "Shield Wall · No worms") :
-          (zh ? "盾墙完好" : "Shield Wall intact")) : (zh ? "盾墙已摧毁" : "Wall breached")}
-      </button>
       <div className="public-contracts">
         {view.contracts.map((id,i) => <button type="button" key={i} onClick={() => inspect({kind:"card",id})}>
           <CardArt card={cardById(id)} language={language} className="mx-auto aspect-[8/5]"/>

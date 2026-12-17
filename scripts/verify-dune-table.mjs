@@ -142,6 +142,15 @@ try {
   const reference = await rectangles(page);
   for (const [width,height] of [...desktop,[390,844],[844,390],[360,640]]) {
     await resize(page,width,height);
+    const obstructed = await page.getByTestId("shield-wall").evaluate(button => {
+      const ridge = button.getBoundingClientRect();
+      return [...document.querySelectorAll(".destination,.watch-post")].filter(node => {
+        const area = node.getBoundingClientRect();
+        return area.left < ridge.right && area.right > ridge.left &&
+          area.top < ridge.bottom && area.bottom > ridge.top;
+      }).map(node => node.getAttribute("data-testid") ?? node.getAttribute("aria-label"));
+    });
+    expect(obstructed, "Shield Wall at "+width+"x"+height).toEqual([]);
     await shot(width+"x"+height);
     if (width>=1051) {
       await measure(page,width,height,reference);

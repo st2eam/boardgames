@@ -134,7 +134,9 @@ export function ConflictDetails({ controls }: { controls: TableControls }) {
       </p>
       {conflict.location && <p>{chinese ? "控制 " : "Control "}{board[conflict.location]?.name[language]}</p>}
       {view.firstPlayerId && <p>{chinese?"首玩家":"First player"} · {name(view.firstPlayerId)}</p>}
-      <p>{view.shieldWall ? (chinese ? "盾墙完好" : "Shield Wall intact") : (chinese ? "盾墙已破坏" : "Shield Wall breached")}</p>
+      <p>{view.shieldWall
+        ? (chinese ? "盾墙完好，保护香料精炼厂、厄拉奇恩和帝国盆地。" : "The intact Shield Wall protects Spice Refinery, Arrakeen and Imperial Basin.")
+        : (chinese ? "盾墙已摧毁，后续冲突不再受其限制。" : "The Shield Wall has been breached for the rest of the game.")}</p>
       {view.shieldWall && conflict.location && <p className="font-semibold">{chinese?"本次冲突受盾墙保护，摧毁盾墙后才可召唤沙虫。":"Breach the Shield Wall before summoning worms in this conflict."}</p>}
       <table className="w-full table-fixed text-center text-xs tabular-nums">
         <caption className="py-2 text-left text-sm font-bold">{chinese ? "战场" : "Conflict forces"}</caption>

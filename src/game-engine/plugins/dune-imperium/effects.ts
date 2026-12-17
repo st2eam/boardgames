@@ -148,7 +148,7 @@ function matches(state: DuneState, player: Player, condition?: Condition): boole
     case "bond": return player.played.filter(id => cardById(id).factions?.includes("fremen")).length >= 2;
     case "alliance": return Object.values(state.alliances).includes(player.id);
     case "unit": return units(player) > 0;
-    case "maker": return makerSpaces.includes(state.lastLocation ?? "");
+    case "maker": return makerSpaces(state).includes(state.lastLocation ?? "");
     case "spy": return player.recalledSpy;
     case "council": return player.council;
     case "command": return player.spentPersuasion + player.persuasion >= 6;

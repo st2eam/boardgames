@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("Uprising gates expansions and external opponents before a local match", async ({ page }) => {
   let modelRequests = 0;
@@ -75,10 +75,7 @@ test("Uprising gates expansions and external opponents before a local match", as
   expect(modelRequests).toBe(0);
 });
 
-test("Uprising falls back for just one failed DeepSeek decision in a mixed game", async ({ page }) => {
-  test.setTimeout(45_000);
-  // Fix only the match seed. AI 1 drafts last and makes the first agent move,
-  // so its next model request must be a different decision from the first.
+async function fixMatchSeed(page: Page) {
   await page.addInitScript(() => {
     const fillRandom = crypto.getRandomValues.bind(crypto);
     Object.defineProperty(crypto, "getRandomValues", {
@@ -88,6 +85,39 @@ test("Uprising falls back for just one failed DeepSeek decision in a mixed game"
         : fillRandom(bytes),
     });
   });
+}
+
+test("Esmar adds a usable Sietch beside the conflict on a four-seat board", async ({ page }) => {
+  await fixMatchSeed(page);
+  await page.goto("/boardgames/zh/games/dune-imperium-uprising/play/");
+  await page.locator('input[value="bloodlines"]').check();
+  for (let seat = 1; seat < 4; seat++) {
+    await page.getByRole("button", { name: "加 AI", exact: true }).click();
+  }
+  await page.getByRole("button", { name: "开始游戏", exact: true }).click();
+  await page.locator('[data-action="chooseLeader"]').filter({ hasText: "埃斯马" }).click();
+  const sietch = page.getByTestId("dune-location-tueksSietch");
+  await expect(sietch).toHaveAttribute("data-open", "true", { timeout: 18_000 });
+  await expect(sietch).toBeInViewport({ ratio: 1 });
+  const space = (await sietch.boundingBox())!;
+  const conflict = (await page.locator(".conflict-arena").boundingBox())!;
+  expect(space.x + space.width).toBeLessThanOrEqual(conflict.x);
+  await sietch.press("Enter");
+  await page.getByRole("button", { name: "查看版图" }).click();
+  const dialog = page.getByRole("dialog", { name: "图克的穴地" });
+  const image = dialog.getByRole("img", { name: "图克的穴地" });
+  await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(dialog.getByRole("button", { name: /拿1香料/ })).toBeEnabled();
+  await dialog.getByRole("button", { name: /摸1牌/ }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.locator(".deployment")).toBeVisible();
+});
+
+test("Uprising falls back for just one failed DeepSeek decision in a mixed game", async ({ page }) => {
+  test.setTimeout(45_000);
+  // AI 1 drafts last and makes the first agent move, so its next model
+  // request must be a different decision from the first.
+  await fixMatchSeed(page);
 
   const requests: { seat: string; phase: string }[] = [];
   let firstDestination: string | undefined;

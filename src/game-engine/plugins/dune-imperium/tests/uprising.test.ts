@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { locations, posts } from "../board";
+import { finishRound } from "../combat";
+import { activeLocations, locations, posts } from "../board";
 import { createDuneState } from "../setup";
 import { applyDuneAction, duneAction } from "../rules";
 import { legalChoices } from "../choices";
@@ -343,5 +344,107 @@ describe("Uprising reference positions", () => {
     act(state, { type: "influence", target: "guild" });
     expect(state.players[1].influence.guild).toBe(1);
     expect(state.currentPlayerId).toBe("a");
+  });
+});
+
+describe("Esmar Tuek and Tuek’s Sietch", () => {
+  const location = "tueksSietch";
+  function draft(leader = "188") {
+    const state = createDuneState({
+      seed: "tueks-sietch", playerIds: ["a", "b", "c"], playerNames: {}, enabledExpansions: ["bloodlines"],
+    });
+    state.first = 0;
+    state.currentPlayerId = "c";
+    act(state, { card: "199" });
+    act(state, { card: "194" });
+    act(state, { card: leader });
+    return state;
+  }
+
+  it("adds the shared Maker space only when Esmar is drafted, with no linked spy post", () => {
+    const absent = draft("180");
+    current(absent).hand = ["duneTheDesertPlanet"];
+    expect(activeLocations(absent)).toHaveLength(22);
+    expect(legalChoices(absent).some(choice => choice.location === location)).toBe(false);
+    finishRound(absent);
+    expect(absent.spiceBonus[location]).toBeUndefined();
+    const state = draft();
+    expect(current(state)).toMatchObject({ leader: "188", solari: 0 });
+    expect(activeLocations(projectDuneView(state, "c"))).toHaveLength(23);
+    expect(activeLocations(state).at(-1)).toMatchObject({ id: location, access: "spiceTrade", combat: true, posts: [] });
+    expect(state.spiceBonus[location]).toBe(0);
+    finishRound(state);
+    expect(state.spiceBonus[location]).toBe(1);
+    finishRound(state);
+    expect(state.spiceBonus[location]).toBe(2);
+  });
+
+  it("collects bonus spice with a draw and grants Esmar Solari and a combat deployment", () => {
+    const state = draft();
+    state.spiceBonus[location] = 2;
+    Object.assign(current(state), { hand: ["duneTheDesertPlanet"], deck: ["dagger"] });
+    expect(legalChoices(state).filter(choice => choice.location === location).map(choice => choice.variant)).toEqual(["spice","draw"]);
+    act(state, { location, variant: "draw" });
+    expect(current(state)).toMatchObject({ hand: ["dagger"], solari: 1, spice: 2 });
+    expect(state.spiceBonus[location]).toBe(0);
+    act(state, { type: "deploy", value: 2 });
+    expect(state.players[0].deployed).toBe(2);
+    finishRound(state);
+    expect(state.spiceBonus[location]).toBe(0);
+  });
+
+  it("gives Esmar a private intrigue on an opponent visit and blocks further entry", () => {
+    const state = draft();
+    state.currentPlayerId = "b";
+    state.intrigueDeck = ["133"];
+    state.spiceBonus[location] = 2;
+    Object.assign(current(state), { hand: ["duneTheDesertPlanet"], contracts: ["508"] });
+    const events = act(state, { location, variant: "spice" });
+    expect(current(state)).toMatchObject({ spice: 3, hand: [], completedContracts: 1, intrigues: [] });
+    expect(projectDuneView(state, "a").intrigues).toEqual(["133"]);
+    expect(projectDuneView(state, "b").players[0].intrigueCount).toBe(1);
+    expect(JSON.stringify(events)).not.toContain("Cunning");
+    act(state, { type: "skip" });
+    state.currentPlayerId = "c";
+    Object.assign(current(state), { hand: ["signetRing"], spies: ["J","K","L"] });
+    expect(legalChoices(state).some(choice => choice.location === location)).toBe(false);
+  });
+
+  it.each([true, false])("lets Esmar place spice before harvesting, manual = %s", manual => {
+    const state = draft();
+    current(state).hand = ["signetRing"];
+    act(state, { location, variant: "spice" }, manual);
+    if (manual) act(state, { type: "resolve", card: "signetRing" });
+    act(state, { type: "ability", target: "place" });
+    expect(state.spiceBonus[location]).toBe(1);
+    const restored = JSON.parse(JSON.stringify(state)) as DuneState;
+    act(restored, { type: "resolve" });
+    expect(current(restored)).toMatchObject({ spice: 2, solari: 1 });
+    expect(restored.spiceBonus[location]).toBe(0);
+    expect(legalChoices(restored).some(choice => choice.type === "resolve")).toBe(false);
+  });
+
+  it("can leave the extra spice behind instead, even on an occupied space", () => {
+    const state = draft();
+    current(state).hand = ["signetRing"];
+    act(state, { location, variant: "spice" });
+    act(state, { type: "resolve" });
+    act(state, { type: "ability", target: "place" });
+    expect(current(state).spice).toBe(1);
+    finishRound(state);
+    expect(state.spiceBonus[location]).toBe(1);
+  });
+
+  it("removes exactly one bonus from a nonempty Maker pile, including the Sietch", () => {
+    const state = draft();
+    state.spiceBonus.deepDesert = 2;
+    state.spiceBonus[location] = 1;
+    current(state).hand = ["signetRing"];
+    act(state, { location: "spiceRefinery", variant: "normal" });
+    const targets = legalChoices(state).filter(choice => choice.type === "ability").map(choice => choice.target);
+    expect(targets).toEqual(["place", "deepDesert", location]);
+    act(state, { type: "ability", target: "deepDesert" });
+    expect(current(state).spice).toBe(1);
+    expect(state.spiceBonus).toMatchObject({ deepDesert: 1, tueksSietch: 1 });
   });
 });

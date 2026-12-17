@@ -19,6 +19,8 @@
 .destination[data-access=guild]{--district:var(--color-red-400)}
 .destination[data-access=sisterhood]{--district:var(--color-purple-400)}
 .destination[data-access=fremen]{--district:var(--color-sky-400)}
+.destination[data-testid="dune-location-tueksSietch"] {background-size:cover,360% auto;background-position:center,38% 55%;text-shadow:0 1px 2px black}
+.bonus-spice {position:absolute;left:-5px;top:-6px;background:var(--color-orange-300);color:var(--color-primary-dark);padding:1px 3px;border-radius:5px;font-size:clamp(10px,1.1cqw,14px);text-shadow:none}
 .destination[data-access=city]{--district:var(--color-blue-400)}
 .destination[data-access=landsraad]{--district:var(--color-green-400)}
 .destination > span:nth-child(2){font-size:.87em;color:var(--color-table-cream)}

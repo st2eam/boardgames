@@ -1,5 +1,5 @@
 import type { AiSeat } from "@/game-engine/ai";
-import { locations } from "@/game-engine/plugins/dune-imperium/board";
+import { activeLocations } from "@/game-engine/plugins/dune-imperium/board";
 import { cardById, describeCard, describeEffect } from "@/game-engine/plugins/dune-imperium/library";
 import type { DuneView } from "@/game-engine/plugins/dune-imperium/state";
 import { DeepSeekAdapter } from "@/lib/ai/DeepSeekAdapter";
@@ -39,7 +39,7 @@ function decisionContext(view: DuneView, language: "zh" | "en") {
     const card = cardById(id);
     return { id, name: card.name[language], cost: card.cost, effect: describeCard(card, language) };
   });
-  const spaces = locations.filter(location => destinations.has(location.id)).map(location => ({
+  const spaces = activeLocations(view).filter(location => destinations.has(location.id)).map(location => ({
     id: location.id, benefit: location.description[language], combat: location.combat,
   }));
   return {

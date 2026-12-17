@@ -251,6 +251,10 @@ function DuneSession({
           <ResolutionOrder controls={controls}/>
           {selected.card && <button className="shelf-button" onClick={() => controls.inspect({kind:"card",id:selected.card!})}>{cardById(selected.card).name[language]}</button>}
           {!selected.location && (chinese ? "选择高亮地点" : "Choose a highlighted space")}
+          {selected.location === "tueksSietch" &&
+            <button type="button" className="shelf-button" onClick={() => controls.inspect({kind:"location",id:"tueksSietch"})}>
+              {chinese ? "查看版图" : "View tile"}
+            </button>}
           {selected.location && <span>{board[selected.location].description[language]}</span>}
           {orders.map((choice,index) => <ChoiceButton key={index} choice={choice} controls={controls} primary/>)}
         </div>}

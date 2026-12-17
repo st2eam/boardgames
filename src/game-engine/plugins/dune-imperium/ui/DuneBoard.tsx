@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
+import { gameImageUrl } from "@/game-engine/ui/gameImageUrl";
 import { useScrollActiveSeatIntoView } from "@/game-engine/ui";
 import { board, optionsAt, swordmasterPrice } from "../board";
 import { accessNames, factions, text, type Text } from "../catalog";
@@ -200,6 +202,14 @@ export function LocationDetails({ id, controls }: { id: string; controls: TableC
         {place.combat && (chinese ? " · 可参战" : " · Combat space")}
         {view.commanders.includes(id) && (chinese ? " · 指挥官" : " · Commander")}
       </p>
+      {id === "tueksSietch" && <>
+        <div className="relative aspect-video overflow-hidden rounded-xl bg-black">
+          <Image fill unoptimized src={gameImageUrl("dune-imperium", "tueks-sietch.png")} alt={place.name[language]}
+            className="scale-[1.85] rotate-[4.6deg] object-contain" />
+        </div>
+        <p>{chinese ? "埃斯马·图克亲自前往时获得1索拉里。其他玩家前往时，图克获得1张阴谋。" :
+          "Esmar Tuek gains 1 Solari for visiting or 1 intrigue when another player visits."}</p>
+      </>}
       <p>{place.description[language]}</p>
       {id === "swordmaster" && self && !self.swordmaster && (
         <p>{chinese ? "当前费用 " : "Your cost "}{swordmasterPrice(view.players, self)} {chinese ? "索拉里" : "Solari"}</p>

@@ -1,4 +1,4 @@
-import { board } from "./board";
+import { board, makerSpaces } from "./board";
 import { accessNames, factions, text, type Effect } from "./catalog";
 import { applyEffect, onTrash, removeOne, retreatTroops } from "./effects";
 import { cardById } from "./library";
@@ -19,6 +19,14 @@ export function abilityChoices(state: DuneState, player: Player, source: string)
   }
   const access = board[state.lastLocation ?? ""]?.access;
   switch (source) {
+    case "smuggleSpice":
+      add("在图克的穴地放1额外香料", "Add 1 bonus spice to Tuek’s Sietch", undefined, "place");
+      for (const id of makerSpaces(state)) {
+        if (state.spiceBonus[id] < 1) continue;
+        const space = board[id];
+        add("从" + space.name.zh + "拿1额外香料", "Take 1 bonus spice from " + space.name.en, { spice: 1 }, id);
+      }
+      break;
     case "sortThree": {
       if (player.deck.length < 3) break;
       const top = player.deck.slice(-3);
@@ -127,7 +135,7 @@ export function abilityChoices(state: DuneState, player: Player, source: string)
       for (const pair of spyPairs(player)) add("召回间谍 " + pair + " 换1分", "Recall spies " + pair + " for 1 point", { points: 1 }, pair);
       break;
   }
-  if (!choices.length || !["sortThree", "discard38", "delivery", "logistics", "weapons", "vault", "reserveTech", "train", "kynes", "shaddam"].includes(source))
+  if (!choices.length || !["smuggleSpice", "sortThree", "discard38", "delivery", "logistics", "weapons", "vault", "reserveTech", "train", "kynes", "shaddam"].includes(source))
     add("放弃本次机会", "Skip this opportunity", undefined, "skip");
   return choices;
 }
@@ -136,6 +144,10 @@ export function resolveAbility(state: DuneState, player: Player, source: string,
   const { target, card, effect } = choice;
   if (target === "skip") return;
   const spy = (source: string) => state.tasks.unshift({ type: "spy", count: 1, source });
+  if (source === "smuggleSpice") {
+    if (target === "place") state.spiceBonus.tueksSietch++;
+    else state.spiceBonus[target!]--;
+  }
   if (source.startsWith("discard") && card) {
     const guild = !!cardById(card).factions?.includes("guild");
     discardCard(state, player, card);

@@ -1,6 +1,6 @@
 import { intrigueOptions } from "./intrigueOptions";
 import { abilityChoices } from "./abilities";
-import { board, locations, optionsAt, posts } from "./board";
+import { activeLocations, board, locations, optionsAt, posts } from "./board";
 import { accessNames, factions, text, type Text } from "./catalog";
 import { applicable, commanderCost, current } from "./effects";
 import { cardById } from "./library";
@@ -13,6 +13,7 @@ function cardChoice(type: string, card: string, verb: Text, value?: number): Cho
 }
 
 const variantNames: Record<string, Text> = {
+  spice: text(" · 拿1香料", " · Gain 1 spice"), draw: text(" · 摸1牌", " · Draw 1"),
   waterOnly: text(" · 只取水", " · Water only"),
   normal: text("", ""), refine: text(" · 精炼", " · Refine"),
   water: text(" · 额外取水", " · Buy water"), breach: text(" · 拆墙", " · Breach wall"),
@@ -23,7 +24,7 @@ function agentChoices(state: DuneState, player: Player): Choice[] {
   if (player.agents < 1) return [];
   const moves: Choice[] = [];
   const hand = [...new Set(player.hand)].map(cardById);
-  for (const place of locations) {
+  for (const place of activeLocations(state)) {
     const occupants = state.occupants[place.id] ?? [];
     const spies = place.posts.filter(post => player.spies.includes(post));
     if (occupants.includes(player.id) || (occupants.length && !spies.length) ||

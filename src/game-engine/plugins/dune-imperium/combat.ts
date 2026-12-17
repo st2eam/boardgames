@@ -88,7 +88,7 @@ export function finishRound(state: DuneState) {
     player.reserveCommanders += player.deployedCommanders;
     player.deployed = player.deployedCommanders = player.sandworms = 0;
   }
-  for (const space of makerSpaces) if (!state.occupants[space]?.length) state.spiceBonus[space]++;
+  for (const space of makerSpaces(state)) if (!state.occupants[space]?.length) state.spiceBonus[space]++;
   if (state.players.some(player => player.points >= 10) || !state.conflicts.length) {
     state.phase = "endgame";
     for (const player of state.players) {

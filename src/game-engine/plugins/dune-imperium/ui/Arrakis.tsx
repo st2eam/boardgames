@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { locations, posts, swordmasterPrice } from "../board";
+import { gameImageUrl } from "@/game-engine/ui/gameImageUrl";
+import { activeLocations, posts, swordmasterPrice } from "../board";
 import { accessNames, factions, text } from "../catalog";
 import { cardById, describeEffect } from "../library";
 import { CardArt, ChoiceButton, type TableControls } from "./DuneCards";
@@ -14,7 +15,7 @@ const coordinates: Record<string, Point> = {
   highCouncil:[374,44], imperialPrivilege:[342,137], swordmaster:[512,137],
   assemblyHall:[694,44], gatherSupport:[694,137], shipping:[880,44], acceptContract:[880,137],
   spiceRefinery:[421,228], arrakeen:[616,228], imperialBasin:[837,228],
-  researchStation:[360,338], deepDesert:[602,338], haggaBasin:[828,338], sietchTabr:[360,452],
+  researchStation:[360,338], deepDesert:[602,338], haggaBasin:[828,338], sietchTabr:[360,452], tueksSietch:[447,456],
 };
 const eyes: Record<string, Point> = {
   A:[248,75], B:[248,224], C:[248,373], D:[248,522], G:[536,67], E:[595,92], M:[978,91],
@@ -33,6 +34,7 @@ const labels = {
   spiceRefinery: text("2金 / 1香换4金","2 or trade spice for 4"),
   imperialBasin: text("1香","1 spice"), researchStation: text("2水 → 2兵 2牌","2 water → 2 troops 2 cards"),
   deepDesert: text("3水 → 4香 / 2虫","3 water → 4 spice / 2 worms"), haggaBasin: text("1水 → 2香 / 1虫","1 water → 2 spice / worm"),
+  tueksSietch: text("1香或摸1牌","1 spice or draw 1"),
   sietchTabr: text("弗雷曼2 · 水 钩 兵","Fremen 2 · water hooks"),
 };
 
@@ -56,6 +58,9 @@ export function MarketRail({controls}: {controls: TableControls}) {
 export function Arrakis({controls, selected, choose}: {controls: TableControls; selected?: string; choose: (id: string, card?: string) => void}) {
   const {view, language, myId, inspect, name} = controls;
   const zh = language === "zh";
+  const locations = activeLocations(view);
+  const hasSietch = view.spiceBonus.tueksSietch !== undefined;
+  const centerOf = (id: string): Point => hasSietch && id === "sietchTabr" ? [302,456] : coordinates[id];
   const [eye, setEye] = useState("");
   const [zoom, setZoom] = useState(false);
   const self = view.players.find(player => player.id === myId);
@@ -65,7 +70,7 @@ export function Arrakis({controls, selected, choose}: {controls: TableControls; 
     <div className="arrakis-map" data-testid="dune-map" data-zoom={zoom}>
       <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 size-full">
         {locations.flatMap(place => place.posts.map(post => <line key={post + place.id} x1={eyes[post][0]} y1={eyes[post][1]}
-          x2={coordinates[place.id][0]} y2={coordinates[place.id][1]} strokeWidth={eye === post ? 5 : 2}
+          x2={centerOf(place.id)[0]} y2={centerOf(place.id)[1]} strokeWidth={eye === post ? 5 : 2}
           stroke={eye === post ? "var(--color-accent)" : "var(--color-table-cream)"}/>))}
       </svg>
       {factions.map((faction, index) => <section key={faction} className="influence" style={{top:index*24.8+1+"%"}}>
@@ -77,6 +82,7 @@ export function Arrakis({controls, selected, choose}: {controls: TableControls; 
       </section>)}
       {locations.map(place => {
         const {id,access} = place;
+        const sietchPair = hasSietch && (id === "tueksSietch" || id === "sietchTabr");
         const agents = view.occupants[id] ?? [];
         const open = view.legal.some(choice => choice.location === id && (!selected || choice.card === selected));
         const highlight = eye ? place.posts.includes(eye) : open;
@@ -85,11 +91,16 @@ export function Arrakis({controls, selected, choose}: {controls: TableControls; 
         if (!view.contracts.length) benefit = benefit.replace("契约","2金").replace(/contract/i,"2 Solari");
         if (id === "highCouncil" && self?.council) benefit = zh ? "5金 → 2香 1谋 3兵":"5 → 2 spice, plot, 3 troops";
         return <button type="button" key={id} data-testid={"dune-location-"+id} data-access={access}
-          className="destination" style={position(coordinates[id])} data-open={highlight} data-muted={!highlight && !!(selected || eye)}
+          className="destination" style={{
+            ...position(centerOf(id)),
+            width: sietchPair ? "13.2%" : undefined,
+            backgroundImage: id === "tueksSietch" ? 'linear-gradient(#29150988, #291509dd), url("' + gameImageUrl("dune-imperium", "tueks-sietch.png") + '")' : undefined,
+          }} data-open={highlight} data-muted={!highlight && !!(selected || eye)}
           title={place.description[language]} onClick={() => {setEye("");choose(id);}}
           onDragOver={event => event.preventDefault()} onDrop={event => {event.preventDefault();choose(id,event.dataTransfer.getData("text/plain"));}}>
           <b>{place.combat && "⚔ "}{place.name[language]}{view.commanders.includes(id) && " ♜"}</b>
-          <span>{benefit}{!!view.spiceBonus[id] && " +" + view.spiceBonus[id]}</span>
+          <span>{benefit}</span>
+          {!!view.spiceBonus[id] && <strong className="bonus-spice" aria-label={(zh ? "额外香料 " : "Bonus spice ") + view.spiceBonus[id]}>+{view.spiceBonus[id]}</strong>}
           <span className="board-pieces" key={agents.join("/")}>{view.control[id] && <>⚑{markers([view.control[id]])}</>}{markers(agents)}</span>
           {open && <span className="sr-only">{zh ? "可选" : "Open"}</span>}
           {agents.length > 0 && <span className="sr-only">{zh ? "驻留 " : "Agents "}{agents.map(name).join(" · ")}</span>}

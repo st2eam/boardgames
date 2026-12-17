@@ -74,6 +74,8 @@ const abilityNames: Record<string, Text> = {
   cover: text("本地点潜伏","Deep cover here"), desperate: text("销毁技能换3剑","Trash for 3 swords"),
   withdraw: text("可撤退1兵","Retreat a troop"), train: text("推进训练轨","Advance training"), recallSpy: text("召回间谍换2剑","Recall spy for 2 swords"),
   recallForSwords: text("召回间谍换3剑","Recall spy for 3 swords"), irulan: text("拿1费牌入手，或销毁手牌","Take a 1-cost card or trash from hand"),
+  smuggleSpice: text("在图克的穴地放1额外香料，或从任一采集格拿1额外香料",
+    "Add 1 bonus spice to Tuek’s Sietch or take 1 bonus spice from any Maker space"),
   staban: text("放置间谍并按位置交易","Place spy and trade"), citySpy: text("放置城市间谍","Place a city spy"),
   remember: text("1香料换记忆与阴谋","Pay spice for memory and intrigue"), convert: text("1香料换1水","Trade spice for water"),
   shaddam: text("征兵拿钱或付费提升影响力，本回合禁止部署","Recruit and gain Solari or pay for influence. No deployment"),

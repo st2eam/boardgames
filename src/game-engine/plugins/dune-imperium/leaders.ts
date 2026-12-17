@@ -60,10 +60,10 @@ export const leaders: Card[] = [
   },
   {
     id: "188", name: text("埃斯马·图克", "Esmar Tuek"),
-    rules: text("图克的穴地尚未接入，暂用简化收益。", "Tuek’s Sietch unavailable. Uses simplified rewards."),
+    rules: text("增设图克的穴地。自己前往时获得1索拉里，对手前往时你获得1张阴谋。",
+      "Add Tuek’s Sietch. Gain 1 Solari when you visit it and 1 intrigue when a rival visits."),
     requires: ["bloodlines"],
-    acquire: { solari: 2 },
-    agent: { spice: 1 },
+    agent: { ability: "smuggleSpice" },
   },
   {
     id: "189", name: text("哈西米尔·芬伦伯爵", "Count Hasimir Fenring"),

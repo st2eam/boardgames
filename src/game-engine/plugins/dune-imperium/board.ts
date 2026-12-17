@@ -66,9 +66,20 @@ export const locations: Location[] = [
   space("shipping", text("航运", "Shipping"), "spiceTrade", "M", false,
     text("公会2 · 付3香料，取5索拉里和1任意影响力", "Guild 2 · 3 spice → 5 Solari, 1 influence"), { spice: -3, solari: 5, influence: 1 }, { threshold: "guild" }),
 ];
-export const board: Record<string, Location> = Object.fromEntries(locations.map(place => [place.id, place]));
+const tueksSietch = space("tueksSietch", text("图克的穴地", "Tuek’s Sietch"), "spiceTrade", "", true,
+  text("拿1香料或摸1牌，再收取此处的全部额外香料", "Gain 1 spice or draw 1 card, then collect all bonus spice here"),
+  { spice: 1 });
+const withSietch = [...locations, tueksSietch];
+export const board: Record<string, Location> = Object.fromEntries(withSietch.map(place => [place.id, place]));
+
+// The bonus pile is created during Esmar's draft and travels with every seat's view.
+export function activeLocations(state: Pick<DuneView, "spiceBonus">) {
+  return state.spiceBonus.tueksSietch !== undefined ? withSietch : locations;
+}
 export const posts = [...new Set(locations.flatMap(place => place.posts))].sort();
-export const makerSpaces = ["imperialBasin", "haggaBasin", "deepDesert"];
+export function makerSpaces(state: Pick<DuneView, "spiceBonus">) {
+  return Object.keys(state.spiceBonus);
+}
 
 export function canPay(player: Pick<Player, "solari" | "spice" | "water">, effect: Effect) {
   return (["water", "solari", "spice"] as const).every(key => player[key] + (effect[key] ?? 0) >= 0);
@@ -85,7 +96,9 @@ export function swordmasterPrice(seats: { swordmaster: boolean }[], player?: { l
 }
 
 export function optionsAt(state: Pick<DuneView,"conflict" | "shieldWall"> & { players: Pick<Player,"swordmaster">[] }, player: Pick<PublicPlayer,"leader" | "technologies" | "council" | "solari" | "spice" | "water" | "hooks">, place: Location) {
-  const effects: Record<string, Effect> = { normal: place.effect };
+  const effects: Record<string, Effect> = place.id === tueksSietch.id
+    ? { spice: place.effect, draw: { draw: 1 } }
+    : { normal: place.effect };
   if (place.id === "swordmaster") effects.normal = { solari: -swordmasterPrice(state.players, player) };
   if (place.id === "highCouncil" && player.council) effects.normal = { solari: -5, spice: 2, troops: 3, intrigue: 1 };
   if (place.id === "spiceRefinery") effects.refine = { spice: -1, solari: 4 };

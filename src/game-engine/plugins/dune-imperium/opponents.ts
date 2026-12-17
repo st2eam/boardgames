@@ -46,6 +46,11 @@ function score(choice: Choice, player: PublicPlayer, view: DuneView) {
       if (choice.variant === "worms") score += 10;
       if (choice.variant === "breach" && player.hooks) score += 2;
       if (choice.variant === "refine" && !player.swordmaster) score += 2;
+      if (space.id === "tueksSietch") {
+        if (choice.variant === "draw") score += player.agents > 1 ? 0.7 : -0.5;
+        if (player.leader === "188") score += 1;
+        else if (rivals.some(other => other.leader === "188")) score -= 1.4;
+      }
       if (choice.intelligence) score += 1.5;
       if (choice.target && !view.occupants[space.id]?.length) score += 1.5;
       return score + 1.4 * (view.spiceBonus[space.id] ?? 0);

@@ -31,6 +31,10 @@ function sendAgent(state: DuneState, player: Player, choice: Choice, manual: boo
     drawCards(state, player, 1);
   }
   occupants.push(player.id);
+  if (place.id === "tueksSietch") {
+    const esmar = state.players.find(seat => seat.leader === "188")!;
+    applyEffect(state, esmar, esmar === player ? { solari: 1 } : { intrigue: 1 });
+  }
   const controller = state.players.find(other => other.id === state.control[place.id]);
   if (controller) {
     if (place.id === "imperialBasin") gainSpice(state, controller, 1);
@@ -55,7 +59,11 @@ function sendAgent(state: DuneState, player: Player, choice: Choice, manual: boo
   const influence = faction && (double ? 2 : benefits[faction]);
   if (faction) delete benefits[faction];
   const agent = card.agent && (card.id !== "62" || faction);
-  if (manual) {
+  // Even in quick play Esmar can add the spice before collecting it or leave
+  // it for a future visitor. Both orders use the same once-only space task.
+  const smuggling = place.id === "tueksSietch" && card.agent?.signet && player.leader === "188";
+  if (manual || smuggling) {
+    if (smuggling && !manual) takeAgentBenefit(state, player, card.id);
     state.tasks.push({ type: "resolve", count: 1, location: place.id, variant: choice.variant, effect: benefits,
       label: text("地点 · " + place.name.zh, "Space · " + place.name.en) });
     if (faction && influence) {
@@ -63,7 +71,7 @@ function sendAgent(state: DuneState, player: Player, choice: Choice, manual: boo
       state.tasks.push({ type: "resolve", count: 1, effect: { [faction]: influence },
         label: text(name.zh + " +" + influence, name.en + " +" + influence) });
     }
-    if (agent) state.tasks.push({ type: "resolve", count: 1, variant: "agent", source: card.id, effect: card.agent,
+    if (agent && manual) state.tasks.push({ type: "resolve", count: 1, variant: "agent", source: card.id, effect: card.agent,
       label: text(card.name.zh + " · " + describeEffect(card.agent!, "zh"), card.name.en + " · " + describeEffect(card.agent!, "en")) });
     if (player.contracts.some(id => cardById(id).location === place.id))
       state.tasks.push({ type: "resolve", count: 1, variant: "contracts", label: text("完成地点契约", "Fulfill space contracts") });
@@ -105,7 +113,7 @@ function takeSpaceBenefit(state: DuneState, player: Player, location: string, ef
       suspensorSuits(state, player);
     }
   }
-  if (makerSpaces.includes(place.id)) {
+  if (makerSpaces(state).includes(place.id)) {
     gainSpice(state, player, state.spiceBonus[place.id]);
     for (const other of state.players) {
       if (other !== player && other.leader === "197" && other.spies.some(post => place.posts.includes(post))) other.spice++;
@@ -272,6 +280,7 @@ export function playChoice(state: DuneState, player: Player, choice: Choice, man
     case "chooseLeader": {
       player.leader = choice.card!;
       removeOne(state.leaders, player.leader);
+      if (player.leader === "188") state.spiceBonus.tueksSietch = 0;
       if (player.leader === "197") removeOne(player.deck, "diplomacy");
       if (player.leader === "186") { removeOne(player.deck, "signetRing"); player.water = 0; }
       if (player.leader === "202") player.personalContracts = ["502", "503"];

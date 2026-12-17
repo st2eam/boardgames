@@ -75,8 +75,16 @@ action labels specify the effects used here. The [desert backdrop, districts and
 starter illustrations](../../public/images/game-engine/dune-imperium/) are original
 artwork for the adaptation.
 
-The board uses 22 locations, 13 observation posts and 24 connections. Its
-illustrations and controls come from this project. The base decks have 65
+The base board uses 22 locations, 13 observation posts and 24 connections.
+Drafting Esmar Tuek adds [Tuek’s Sietch](../../public/images/game-engine/dune-imperium/tueks-sietch.png)
+as a combat Maker space with no linked spy post. All seats may visit. Choose
+one spice or one draw, then collect any accumulated spice. Esmar gains one
+Solari for visiting or one intrigue when a rival visits. His Signet may add
+spice before collecting the pile or afterwards, as explained on page 12 of the
+[Bloodlines rulebook](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_BLOODLINES_Rulebook.pdf#page=12).
+
+The Sietch uses the supplied reference image. The other illustrations and
+controls come from this project. The base decks have 65
 Imperium and 40 Intrigue cards. With all three options enabled they have
 101 and 62 respectively. Physical copies share a card definition. Purchases
 address an exact slot, including the discounted cards set aside by Manipulate.
@@ -88,8 +96,7 @@ address an exact slot, including the discounted cards set aside by Manipulate.
   distribution. Shaddam's two personal contracts and ten Ix starting contracts
   stay out of the public supply.
 - Y’rkoon lacks the ten Navigation cards and the four-card sequence. Piter
-  lacks the twelve Twisted Intrigues. Esmar's personal space and its visitor
-  rewards are pending. The draft explains the limits for these seats.
+  lacks the twelve Twisted Intrigues. The draft explains the limits for these seats.
 - Review individual Imperium effects and their combinations with commander
   retreats, deployment windows and simultaneous rewards against reference
   positions. Simulated games check progression and state invariants. They

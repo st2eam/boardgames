@@ -14,6 +14,7 @@ function publicSeat(player: Player): PublicPlayer {
     hooks, spies, garrison, deployed, sandworms, swords, persuasion, revealed, commanders,
     deployedCommanders, reserveCommanders, skills, technologies, contracts, completedContracts,
     played, symbols, discard, revealedCards, victories, objective, removedSpies, memories, training, battleAgent, spentPersuasion, strength: strength(player), handCount: player.hand.length,
+    navigationPlayed: player.navigationPlayed,
     deckCount: player.deck.length, intrigueCount: player.intrigues.length,
   };
 }
@@ -28,6 +29,7 @@ export function projectDuneView(state: DuneState, viewer: string | null): DuneVi
     phase, round, step, currentPlayerId, enabledExpansions, market, reserve, contracts, skills,
     conflict: phase === "leaders" ? { name: { zh: "尚未揭开", en: "Hidden" }, level: 1, symbol: "", rewards: [] } : conflict,
     shieldWall, occupants, control, spiceBonus, commanders, alliances, ranking,
+    navigation: self?.navigation,
     heldMarket: self?.heldMarket,
     topCard: self && (self.technologies.includes("167") ||
       (self.id === state.currentPlayerId && state.tasks[0]?.source === "inspectTop")) ? self.deck.at(-1) : undefined,

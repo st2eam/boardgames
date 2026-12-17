@@ -1,11 +1,12 @@
 import { startingDeck, reserveCards, imperiumCards, intrigueCards } from "./cards";
+import { navigationCards } from "./navigationCards";
 import { twistedIntrigues } from "./twistedIntrigues";
 import { leaders, reverendMother } from "./leaders";
 import { privateContracts, commanderSkills, contracts, technologies } from "./expansions";
 import { accessNames, text, type Card, type Condition, type Effect, type Text } from "./catalog";
 
 const catalog = new Map([...startingDeck, ...reserveCards, ...imperiumCards, ...intrigueCards,
-  ...twistedIntrigues, reverendMother, ...privateContracts, ...leaders, ...commanderSkills, ...contracts, ...technologies].map(card => [card.id, card]));
+  ...navigationCards, ...twistedIntrigues, reverendMother, ...privateContracts, ...leaders, ...commanderSkills, ...contracts, ...technologies].map(card => [card.id, card]));
 
 export function cardById(id: string): Card {
   const entry = catalog.get(id);
@@ -81,7 +82,6 @@ const abilityNames: Record<string, Text> = {
   remember: text("1香料换记忆与阴谋","Pay spice for memory and intrigue"), convert: text("1香料换1水","Trade spice for water"),
   shaddam: text("征兵拿钱或付费提升影响力，本回合禁止部署","Recruit and gain Solari or pay for influence. No deployment"),
   mohiam: text("放置兰兹拉德间谍或付1香料放置间谍","Landsraad spy or pay spice for any post"),
-  navigation: text("获得3香料时摸1牌","Draw when gaining 3 spice this turn"),
   fenring: text("销毁场上牌或皇帝哨站潜伏","Trash in play or deep cover at Emperor"),
   tactics: text("撤军或付水摸牌","Retreat or pay water to draw"), reserveTech: text("预留科技","Reserve technology"),
   kota: text("获得香料或回收科技","Gain spice or recycle tech"), battleAgent: text("派遣特工参战","Deploy an agent"),

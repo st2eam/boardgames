@@ -56,6 +56,11 @@ export function advanceInfluence(state: DuneState, player: Player, faction: Fact
   player.influence[faction] = level;
   if (old < 2 && level >= 2) {
     player.points++;
+    const next = player.navigation?.course.shift();
+    if (next) {
+      const slot = (player.navigationPlayed ??= []).push(next);
+      state.tasks.push({ type: "navigate", count: 1, source: next, slot, faction });
+    }
     if (player.leader === "196" && faction === "emperor") intrigue(state, player);
     if (player.leader === "198" && faction === "sisterhood") gainSpice(state, player, 2);
   }

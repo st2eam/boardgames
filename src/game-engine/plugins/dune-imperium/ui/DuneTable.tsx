@@ -6,6 +6,7 @@ import {
   PlayModal, PlayScrollableRegion, PlaySideSheet, PlayTableShell, type PluginTableProps,
 } from "@/game-engine/ui";
 import { gameImageUrl } from "@/game-engine/ui/gameImageUrl";
+import { CourseActions, PlotCourse } from "./Navigation";
 import { Arrakis, MarketRail, Deployment } from "./Arrakis";
 import { board } from "../board";
 import { text, type Text } from "../catalog";
@@ -183,7 +184,8 @@ function DuneSession({
   const name = (id: string) => nameOf?.(id) ?? view.players.find(player => player.id === id)?.name ?? id;
   const player = view.players.find(entry => entry.id === myId);
   const finished = view.phase === "finished";
-  const drafting = view.legal.some(choice => choice.type === "chooseLeader");
+  const plotting = !!view.navigation?.candidates.length;
+  const drafting = plotting || view.legal.some(choice => choice.type === "chooseLeader");
   const myTurn = view.currentPlayerId === myId && !finished;
   const close = () => setPanels([]);
   const controls: TableControls = {
@@ -216,7 +218,7 @@ function DuneSession({
       : "h-full"}`}>
       <PlayTableShell className="dune-play rounded-none!"
         locale={locale}
-        title={view.phase === "leaders" ? phases.leaders[language] :
+        title={plotting ? view.prompt[language] : view.phase === "leaders" ? phases.leaders[language] :
           `${chinese ? `第 ${view.round} 轮` : `Round ${view.round}`} · ${phases[view.phase][language]}`}
         onOpenLog={() => setLogOpen(true)}
         toolbarExtra={
@@ -240,7 +242,7 @@ function DuneSession({
         <div className="field" style={{ backgroundImage: 'url("' + gameImageUrl("dune-imperium","desert.webp") + '")' }} data-testid="dune-board">
           <Seats controls={controls} />
           {finished || drafting ? <PlayScrollableRegion>
-            {finished ? <FinalStandings controls={controls}/> : <LeaderDraft controls={controls}/>}
+            {finished ? <FinalStandings controls={controls}/> : plotting ? <PlotCourse controls={controls}/> : <LeaderDraft controls={controls}/>}
           </PlayScrollableRegion> : <>
             <Arrakis controls={controls} selected={selected?.card} choose={(location, card = selected?.card) => {
               if (view.legal.some(choice => choice.type === "sendAgent" && choice.location === location && (!card || choice.card === card)))
@@ -263,7 +265,7 @@ function DuneSession({
           {orders.map((choice,index) => <ChoiceButton key={index} choice={choice} controls={controls} primary/>)}
         </div>}
         {!selected && otherChoices.some(option => option.type === "deploy") && <Deployment key={view.step} controls={controls}/>}
-        {!selected && extra.length > 0 && <div className="dune-choices">
+        {!plotting && !selected && extra.length > 0 && <div className="dune-choices">
           {extra.map((choice,index) => <ChoiceButton key={index} choice={choice} controls={controls}/>)}
         </div>}
         <PlayActionDock data-testid="dune-action-dock" className="dune-dock">
@@ -274,7 +276,7 @@ function DuneSession({
               else setDraft({step:view.step,card,location:selected?.location});
             }}/>
           </>}
-          <p role="status" className="line-clamp-2 min-w-0 max-w-48 flex-1 wrap-anywhere text-xs font-bold">{status}</p>
+          {plotting ? <CourseActions controls={controls} /> : <p role="status" className="line-clamp-2 min-w-0 max-w-48 flex-1 wrap-anywhere text-xs font-bold">{status}</p>}
           {finished ? <MatchResultBar locale={locale} onRematch={onRematch} /> : myTurn && !drafting && <>
             <button type="button" disabled={controls.disabled} className="shelf-button" onClick={openActions}>{chinese ? "行动" : "Actions"}</button>
             {primary && !selected && <div><ChoiceButton controls={controls} choice={primary} primary /></div>}

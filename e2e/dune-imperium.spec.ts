@@ -55,7 +55,7 @@ test("Uprising gates expansions and external opponents before a local match", as
   await start.click();
   const table = page.getByTestId("dune-table");
   await expect(table).toBeVisible();
-  const leader = table.locator('[data-testid="dune-choice"][data-action="chooseLeader"]').first();
+  const leader = table.locator('[data-testid="dune-choice"][data-action="chooseLeader"]').filter({ hasNotText: "亚孔" }).first();
   // The random start order can put both computer seats ahead of the host.
   await expect(leader).toBeEnabled({ timeout: 18_000 });
   await leader.click();
@@ -86,6 +86,36 @@ async function fixMatchSeed(page: Page, value = 2) {
     });
   }, value);
 }
+
+test("Y’rkoon can undo a pick and privately inspect the four ordered cards after setup", async ({ page }) => {
+  await fixMatchSeed(page);
+  await page.goto("/boardgames/zh/games/dune-imperium-uprising/play/");
+  await page.locator('input[value="bloodlines"]').check();
+  for (let seat = 1; seat < 4; seat++) {
+    await page.getByRole("button", { name: "加 AI", exact: true }).click();
+  }
+  await page.getByRole("button", { name: "开始游戏", exact: true }).click();
+  await page.locator('[data-action="chooseLeader"]').filter({ hasText: "亚孔" }).click();
+  const plan = page.getByTestId("navigation-plan");
+  const candidates = plan.getByTestId("navigation-candidate");
+  await expect(candidates).toHaveCount(5);
+  await candidates.first().press("Enter");
+  await page.locator('[data-action="undoCourse"]').click();
+  await expect(candidates.first()).toBeEnabled();
+  const order = [2, 1, 0, 4];
+  for (const index of order) await candidates.nth(index).click();
+  const confirm = page.locator('[data-action="confirmCourse"]');
+  await expect(confirm).toBeInViewport({ ratio: 1 });
+  const course = await plan.locator("li span").allTextContents();
+  await confirm.click();
+  await expect(page.locator('[data-action="reveal"]')).toBeVisible({ timeout: 18_000 });
+  await page.locator('.dune-seats [data-self="true"]').click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("button", { name: /仅自己可见/ })).toHaveCount(4);
+  for (const [index, name] of course.entries()) {
+    await expect(dialog.getByRole("button", { name: /仅自己可见/ }).nth(index)).toContainText(name);
+  }
+});
 
 test("Piter can inspect Devious with the keyboard and choose deployment over trashing", async ({ page }) => {
   await fixMatchSeed(page, 20);

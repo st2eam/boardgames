@@ -15,8 +15,8 @@ export const dunePlayModule: PluginPlayModule = {
     allowHotseat: false,
     chooseComputerMode: true,
     notice: text(
-      "3–4 人适配版 · 部分领袖专属牌、契约份数与牌效仍有差异，详见桌面说明。",
-      "3–4 seats · Some leader decks, contract counts and abilities differ. Use the table descriptions.",
+      "3–4 人适配版 · 部分契约份数与牌效仍待核验，详见桌面说明。",
+      "3–4 seats · Some contract counts and card effects still need verification. Use the table descriptions.",
     ),
     expansions: [
       { id: "choam", label: text("宇联商会契约", "CHOAM contracts") },

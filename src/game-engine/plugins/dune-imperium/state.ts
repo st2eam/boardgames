@@ -49,6 +49,7 @@ export interface PublicPlayer {
   handCount: number;
   deckCount: number;
   intrigueCount: number;
+  navigationPlayed?: string[];
   discard: string[];
 }
 export interface Conflict {
@@ -73,7 +74,9 @@ export interface Choice {
   effect?: Effect;
 }
 export type DuneAction = Action<string, { index: number; step: number; manual?: boolean }>;
+export interface NavigationPlan { candidates: string[]; course: string[] }
 export interface DuneView {
+  navigation?: NavigationPlan;
   phase: Phase;
   round: number;
   step: number;
@@ -105,6 +108,7 @@ export interface DuneView {
 }
 export interface Player extends Omit<PublicPlayer, "strength" | "handCount" | "deckCount" | "intrigueCount"> {
   deck: string[];
+  navigation?: NavigationPlan;
   hand: string[];
   intrigues: string[];
   exhausted: string[];
@@ -130,17 +134,19 @@ export interface Player extends Omit<PublicPlayer, "strength" | "handCount" | "d
   honorGuard?: boolean;
 }
 export type Task = {
+  slot?: number;
+  faction?: Faction;
   owner?: string;
   source?: string;
   excluded?: string;
   effect?: Effect;
   label?: Text;
   variant?: string;
-  type: "resolve" | "ability" | "alliance" | "defend" | "discard" | "retreat" | "mobilize" | "exchange" | "influence" | "spy" | "contract" | "deploy" | "trash" | "commander" | "technology" | "recall" | "skill";
+  type: "plotCourse" | "navigate" | "resolve" | "ability" | "alliance" | "defend" | "discard" | "retreat" | "mobilize" | "exchange" | "influence" | "spy" | "contract" | "deploy" | "trash" | "commander" | "technology" | "recall" | "skill";
   count: number;
   location?: string;
 };
-export interface DuneState extends Omit<DuneView, "legal" | "prompt" | "hand" | "intrigues" | "players" | "technologies" | "firstPlayerId"> {
+export interface DuneState extends Omit<DuneView, "legal" | "prompt" | "navigation" | "hand" | "intrigues" | "players" | "technologies" | "firstPlayerId"> {
   players: Player[];
   seed: string;
   shuffleCount: number;

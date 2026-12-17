@@ -28,6 +28,7 @@ function decisionContext(view: DuneView, language: "zh" | "en") {
     ...self.contracts, ...self.technologies, ...self.skills]);
   for (const card of [view.topCard, view.reservedTechnology, ...(view.heldMarket ?? [])]) if (card) faces.add(card);
   if (self.leader) faces.add(self.leader);
+  for (const card of view.navigation?.course ?? []) faces.add(card);
   const destinations = new Set<string>();
   const legal = view.legal.map((choice, index) => {
     if (choice.card) faces.add(choice.card);
@@ -44,7 +45,7 @@ function decisionContext(view: DuneView, language: "zh" | "en") {
   }));
   return {
     self: self.id, phase: view.phase, round: view.round, expansions: view.enabledExpansions,
-    topCard: view.topCard, reservedTechnology: view.reservedTechnology, heldMarket: view.heldMarket,
+    navigation: view.navigation, topCard: view.topCard, reservedTechnology: view.reservedTechnology, heldMarket: view.heldMarket,
     players, hand: view.hand, intrigues: view.intrigues, market: view.market, reserve: view.reserve,
     occupants: view.occupants, control: view.control, shieldWall: view.shieldWall,
     spiceBonus: view.spiceBonus, alliances: view.alliances, commanders: view.commanders,

@@ -1,3 +1,4 @@
+import { navigationCards } from "./navigationCards";
 import { isTwistedIntrigue, twistedIntrigues } from "./twistedIntrigues";
 import { resolveTwisted } from "./twistedEffects";
 import { discardCard, resolveAbility } from "./abilities";
@@ -139,6 +140,36 @@ function resolveTask(state: DuneState, player: Player, choice: Choice) {
   if (choice.type === "skip") return;
   const id = choice.card!;
   switch (task.type) {
+    case "plotCourse": {
+      const plan = player.navigation!;
+      if (choice.type === "confirmCourse") {
+        plan.candidates = [];
+        return;
+      }
+      if (choice.type === "undoCourse") plan.course.pop();
+      else plan.course.push(id);
+      state.tasks.unshift(task);
+      return;
+    }
+    case "navigate": {
+      if (choice.variant === "decline") return;
+      if (id === "navigation2" && choice.target) {
+        removeOne(player.spies, choice.target);
+        player.recalledSpy = true;
+      }
+      if (id === "navigation3" && task.slot === 4 && state.turn === "reveal" && state.phase === "actions") player.persuasion++;
+      if (id === "navigation5") {
+        removeOne(player[choice.variant as "hand" | "played" | "discard"], choice.target!);
+        onTrash(state, player, choice.target!);
+      }
+      if (id === "navigation10") {
+        advanceInfluence(state, player, choice.target as Faction, -1);
+        queue(state, "influence", 1);
+      }
+      applyEffect(state, player, choice.effect);
+      if (choice.variant === "acquire") buy(state, player, "538", undefined, true);
+      return;
+    }
     case "resolve":
       if (task.location) takeSpaceBenefit(state, player, task.location, task.effect!, task.variant);
       else if (task.variant === "agent") takeAgentBenefit(state, player, task.source!);
@@ -287,7 +318,12 @@ export function playChoice(state: DuneState, player: Player, choice: Choice, man
       }
       if (player.leader === "188") state.spiceBonus.tueksSietch = 0;
       if (player.leader === "197") removeOne(player.deck, "diplomacy");
-      if (player.leader === "186") { removeOne(player.deck, "signetRing"); player.water = 0; }
+      if (player.leader === "186") {
+        removeOne(player.deck, "signetRing");
+        player.water = 0;
+        player.navigation = { candidates: randomSource(state).shuffle(navigationCards.map(card => card.id)).slice(0, 5), course: [] };
+        state.tasks.push({ type: "plotCourse", count: 1 });
+      }
       if (player.leader === "202") player.personalContracts = ["502", "503"];
       applyEffect(state, player, cardById(player.leader).acquire);
       break;

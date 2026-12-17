@@ -84,7 +84,9 @@ export function applyDuneAction(state: DuneState, action: DuneAction) {
   // The other card in a gift, discard or trash choice stays private.
   const publicLabel = choice.type === "playIntrigue" && choice.card && isTwistedIntrigue(choice.card)
     ? cardById(choice.card).name
-    : ["discard","exchange","ability","resolve"].includes(choice.type)
+    : choice.type === "navigate" && choice.variant === "hand"
+    ? text("导航 · 销毁1张手牌", "Navigation · Trashed a hand card")
+    : ["discard","exchange","ability","resolve","plotCourse","undoCourse"].includes(choice.type)
     ? text("结算了个人选择", "Resolved a personal choice")
     : choice.type === "contract" && choice.target
     ? text("完成了换取阴谋的契约", "Completed the intrigue exchange contract")

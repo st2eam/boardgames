@@ -5,11 +5,12 @@ import { locations } from "../board";
 import { imperiumCards, intrigueCards, reserveCards, startingDeck } from "../cards";
 import type { Card, Effect, Expansion } from "../catalog";
 import { commanderSkills, contracts, technologies } from "../expansions";
+import { navigationCards } from "../navigationCards";
 import { leaders } from "../leaders";
 import { cardById, describeCard, imageForCard, starterPosition } from "../library";
 
 const illustrated = [...imperiumCards, ...reserveCards, ...intrigueCards, ...leaders, ...contracts, ...technologies];
-const allCards = [...illustrated, ...startingDeck, ...commanderSkills];
+const allCards = [...illustrated, ...startingDeck, ...commanderSkills, ...navigationCards];
 const timings = ["acquire", "agent", "reveal", "combat", "endgame", "passive", "round"] as const;
 
 interface GalleryEntry {
@@ -85,7 +86,7 @@ describe("Dune card data", () => {
     expect(reserveCards.map(card => card.id)).toEqual(["537", "538"]);
     expect(reserveCards.map(card => card.copies)).toEqual([8, 10]);
     expect(leaders).toHaveLength(18);
-    expect(leaders.every(card => card.agent)).toBe(true);
+    expect(leaders.filter(card => !card.agent).map(card => card.id)).toEqual(["186"]);
     expect(intrigueCards.every(card => card.agent || card.combat || card.endgame)).toBe(true);
     expect(technologies.every(card => card.cost && (card.rules || card.acquire || card.round || card.passive))).toBe(true);
     expect(commanderSkills).toHaveLength(7);

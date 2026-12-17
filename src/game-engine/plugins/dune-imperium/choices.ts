@@ -1,3 +1,4 @@
+import { navigationChoices, plotChoices } from "./navigation";
 import { isTwistedIntrigue } from "./twistedIntrigues";
 import { twistedOptions } from "./twistedEffects";
 import { intrigueOptions } from "./intrigueOptions";
@@ -71,6 +72,8 @@ function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
   const choices: Choice[] = [];
   const fee = commanderCost(player);
   switch (task.type) {
+    case "plotCourse": return plotChoices(player);
+    case "navigate": return navigationChoices(state, player, task);
     case "resolve": return [{ type: "resolve", label: task.label!, effect: task.effect, card: task.source }];
     case "ability": return abilityChoices(state, player, task.source!);
     case "discard":
@@ -247,6 +250,8 @@ export function legalChoices(state: DuneState): Choice[] {
     const pending: Choice[] = [];
     for (const [taskIndex, task] of state.tasks.entries()) {
       if (task.owner) break;
+      // Later navigation rewards cannot leapfrog a card to their left.
+      if (task.type === "navigate" && state.tasks.find(item => item.type === "navigate") !== task) continue;
       const options = taskChoices(state, player, task);
       for (const option of options) {
         if (option.type === "skip" && options.length === 1 && taskIndex !== 0) continue;
@@ -270,6 +275,8 @@ export function legalChoices(state: DuneState): Choice[] {
 }
 
 const taskPrompts: Record<Task["type"], Text> = {
+  plotCourse: text("选4张导航牌并排序", "Order 4 Navigation cards"),
+  navigate: text("结算导航牌", "Resolve Navigation"),
   resolve: text("选择下一项结算", "Choose the next effect"),
   ability: text("选择效果", "Resolve effect"), defend: text("防守增援", "Defend territory"), discard: text("选择弃牌", "Discard a card"),
   exchange: text("交换阴谋", "Exchange intrigue"), mobilize: text("部署或撤退", "Deploy or retreat"),

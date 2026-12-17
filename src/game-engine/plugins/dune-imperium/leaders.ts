@@ -48,9 +48,9 @@ export const leaders: Card[] = [
   },
   {
     id: "186", name: text("领航员亚孔", "Steersman Y’rkoon"),
-    rules: text("开局无水，移除印戒。导航专属牌组尚未接入。", "Start without water or the Signet Ring. Navigation cards unavailable."),
+    rules: text("开局无水、无印戒。从5张导航牌中选4张排序。每当任一阵营影响力升至2，依次结算下一张。单回合累计获得至少3香料时摸1张牌。",
+      "Start without water or the Signet Ring. Order 4 of 5 Navigation cards. Resolve the next when you reach 2 influence with a faction. Draw once on gaining 3 or more spice in a turn."),
     requires: ["bloodlines"],
-    agent: { ability: "navigation" },
   },
   {
     id: "187", name: text("彼得·德伏莱", "Piter De Vries"),

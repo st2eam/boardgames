@@ -106,14 +106,24 @@ troop payments, including commanders. Only Shrewd restricts losses to the
 conflict. The host keeps the inspected top card and the identity of gifted
 intrigues out of public events.
 
+### Steersman Y’rkoon
+
+The [source notes and ten card references](dune-imperium-navigation.zh.md)
+use the numbers in the gallery filenames. The rules text and effects live in
+[navigationCards.ts](../../src/game-engine/plugins/dune-imperium/navigationCards.ts)
+and [navigation.ts](../../src/game-engine/plugins/dune-imperium/navigation.ts).
+Only the active seat receives the five candidates. The player may undo picks
+before locking four slots. Confirming discards the unchosen card and continues
+the leader draft. Open the player panel to review the remaining course.
+[Bloodlines, page 12](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_BLOODLINES_Rulebook.pdf#page=12)
+allows repeated triggers after losing and recovering influence.
+
 ### Open checks before replacing the published build
 
 - The public pool currently contains 16 distinct base contracts plus eight
   from Bloodlines. Verify the four additional base tokens against the physical
   distribution. Shaddam's two personal contracts and ten Ix starting contracts
   stay out of the public supply.
-- Y’rkoon lacks the ten Navigation cards and the four-card sequence.
-  The draft explains the current limits for this seat.
 - Review individual Imperium effects and their combinations with commander
   retreats, deployment windows and simultaneous rewards against reference
   positions. Simulated games check progression and state invariants. They

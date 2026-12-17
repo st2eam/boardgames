@@ -100,8 +100,14 @@ export function finishRound(state: DuneState) {
     for (const player of state.players) {
       if (!player.intrigues.some(id => ["115","157","158","159"].includes(id))) scoreWildcards(player);
       if (player.technologies.includes("163") && player.completedContracts >= 4) player.points++;
-      if (player.technologies.includes("170")) for (const faction of factions)
-        if (player.influence[faction] <= 1) advanceInfluence(state, player, faction);
+      if (player.technologies.includes("170")) {
+        const before = state.tasks.length;
+        for (const faction of factions) {
+          if (player.influence[faction] <= 1) advanceInfluence(state, player, faction);
+        }
+        // Panopticon can start a navigation decision before scoring returns to first seat.
+        for (const task of state.tasks.slice(before)) task.owner = player.id;
+      }
     }
     state.currentPlayerId = state.players[state.first].id;
     state.passes = 0;
@@ -197,6 +203,7 @@ export function reveal(state: DuneState, player: Player, manual = false) {
   const cards = player.hand.map(cardById);
   player.hand = [];
   if (player.council) player.persuasion += 2;
+  if (player.navigationPlayed?.[3] === "navigation3") player.persuasion++;
   if (state.occupants.assemblyHall?.includes(player.id)) player.persuasion++;
   // Resolve threshold bonuses only after all regular icons and passive effects.
   const deferred: { effect: Effect; source: string }[] = [];

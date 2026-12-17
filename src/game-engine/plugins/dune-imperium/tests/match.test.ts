@@ -7,6 +7,7 @@ import { projectDuneView } from "../projectView";
 import { dunePlugin } from "../plugin";
 import { checkDuneVictory, applyDuneAction, validateDuneAction } from "../rules";
 import type { DuneState } from "../state";
+import { act } from "./act";
 
 const combinations: Expansion[][] = [
   [], ["choam"], ["bloodlines"], ["bloodlines", "choam"], ["bloodlines", "technology"],
@@ -55,6 +56,17 @@ describe("Uprising full matches", () => {
       }, 120000);
     }
   }
+
+  it.each([3, 4])("finishes a %i-seat match with a computer plotting and flying a course", seats => {
+    const initial = match("navigator-" + seats, seats, combinations[5]);
+    act(initial, { card: "186" });
+    const end = simulate(initial, seats === 4);
+    const navigator = end.players.find(player => player.leader === "186")!;
+    expect(end.ranking).toHaveLength(seats);
+    expect(navigator.navigation?.candidates).toEqual([]);
+    expect(navigator.navigationPlayed?.length).toBeGreaterThan(0);
+    expect(new Set([...navigator.navigationPlayed!, ...navigator.navigation!.course]).size).toBe(4);
+  });
 
   it("replays identically after restoring a saved state", () => {
     const initial = match("replay", 4, combinations[5]);

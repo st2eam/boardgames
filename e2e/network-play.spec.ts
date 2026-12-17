@@ -181,7 +181,7 @@ test("Uprising syncs host options, restores a private hand and broadcasts an age
   }
 });
 
-test("Uprising keeps Piter's Twisted Intrigue private across a guest reconnect", async ({ browser, baseURL }, testInfo) => {
+test("Uprising keeps Piter's intrigue and Y’rkoon's course private across guest reconnects", async ({ browser, baseURL }, testInfo) => {
   const origin = new URL(baseURL!).origin;
   const pages = await Promise.all(["host", "piter", "rival"].map(() =>
     playerPage(browser, origin, testInfo.project.name === "lan")));
@@ -196,9 +196,22 @@ test("Uprising keeps Piter's Twisted Intrigue private across a guest reconnect",
     await host.locator('input[value="bloodlines"]').check();
     await expect(piter.locator('input[value="bloodlines"]')).toBeChecked();
     await host.getByRole("button", { name: "Start match" }).click();
-    const leaders = ["Gurney Halleck", "Piter De Vries", "Lady Amber Metulli"];
-    await Promise.all(pages.map((page, index) =>
-      page.locator('[data-action="chooseLeader"]').filter({ hasText: leaders[index] }).click()));
+    const leaders = ["Gurney Halleck", "Piter De Vries", "Steersman"];
+    await Promise.all(pages.map(async (page, index) => {
+      await page.locator('[data-action="chooseLeader"]').filter({ hasText: leaders[index] }).click();
+      if (page !== rival) return;
+      const plan = page.getByTestId("navigation-plan");
+      const cards = plan.getByTestId("navigation-candidate");
+      await cards.first().click();
+      await expect(cards.first()).toBeDisabled();
+      const first = await plan.locator("li span").first().innerText();
+      await expect(host.getByTestId("navigation-plan")).toHaveCount(0);
+      await expect(piter.getByTestId("navigation-plan")).toHaveCount(0);
+      await page.reload();
+      await expect(plan.locator("li span").first()).toHaveText(first, { timeout: 20_000 });
+      for (const slot of [1, 2, 3]) await cards.nth(slot).click();
+      await page.locator('[data-action="confirmCourse"]').click();
+    }));
     const intrigue = (page: Page) => page.getByTestId("dune-hand").locator('[data-testid^="dune-card-twisted"]');
     await expect(intrigue(piter)).toHaveCount(1);
     const card = await intrigue(piter).getAttribute("data-testid");
@@ -207,6 +220,13 @@ test("Uprising keeps Piter's Twisted Intrigue private across a guest reconnect",
     for (const page of [host, rival]) {
       await expect(page.getByTestId("dune-hand")).toBeVisible();
       await expect(intrigue(page)).toHaveCount(0);
+    }
+    const seat = await seats(rival).filter({ hasText: "You · " }).getAttribute("data-seat-id");
+    for (const page of pages) {
+      await page.locator('[data-seat-id="' + seat + '"]').click();
+      const details = page.getByRole("dialog");
+      await expect(details).toContainText("Revealed Navigation cards");
+      await expect(details.getByRole("button", { name: /Private/ })).toHaveCount(page === rival ? 4 : 0);
     }
   } finally {
     await Promise.all(pages.map(page => page.close()));

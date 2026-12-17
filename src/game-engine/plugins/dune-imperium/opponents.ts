@@ -32,6 +32,22 @@ function score(choice: Choice, player: PublicPlayer, view: DuneView) {
   const opposition = Math.max(...rivals.map(other => other.strength));
   const pressure = Math.max(...rivals.map(other => other.points)) >= 8 || view.round >= 8;
   switch (choice.type) {
+    case "plotCourse": {
+      const slot = (view.navigation?.course.length ?? 0) + 1;
+      if (choice.card === "navigation4") return slot === 1 ? 12 : 1;
+      if (choice.card === "navigation3") return slot === 4 ? 10 : 0;
+      if (choice.card === "navigation8") return 6;
+      if (choice.card === "navigation9") return slot >= 3 ? 8 : 2;
+      return 3;
+    }
+    case "undoCourse": return -100;
+    case "confirmCourse": return 10;
+    case "navigate":
+      if (choice.variant === "decline") return 0;
+      if (choice.variant === "acquire") return 15;
+      if (choice.card === "navigation5") return cardById(choice.target!).cost ? -2 : 2;
+      if (choice.card === "navigation10") return player.influence[choice.target as Faction] === 2 && view.navigation?.course.length ? 3 : -1;
+      return evaluate(choice.effect, player);
     case "sendAgent": {
       const space = board[choice.location!];
       if (space.id === "swordmaster") return 40;

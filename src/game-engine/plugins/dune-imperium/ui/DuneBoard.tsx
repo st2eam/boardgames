@@ -8,6 +8,7 @@ import { board, optionsAt, swordmasterPrice } from "../board";
 import { accessNames, factions, text, type Text } from "../catalog";
 import { cardById, describeEffect } from "../library";
 import type { PublicPlayer } from "../state";
+import { NavigationHistory } from "./Navigation";
 import { CardArt, CardRow, ChoiceList, type TableControls } from "./DuneCards";
 
 const resourceLabels = {
@@ -77,6 +78,7 @@ export function PlayerDetails({ id, controls }: { id: string; controls: TableCon
           {cardById(player.leader).name[language]}
         </button>
       )}
+      {player.leader === "186" && <NavigationHistory controls={controls} id={id} />}
       {player.memories > 0 && <p>{chinese ? "记忆 " : "Memories "}{player.memories}</p>}
       {player.training > 0 && <p>{chinese ? "个人轨道 " : "Personal track "}{player.training}</p>}
       {id === myId && view.topCard && <CardRow controls={controls} title={chinese ? "牌库顶" : "Deck top"} cards={[view.topCard]} />}

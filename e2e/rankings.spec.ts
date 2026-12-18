@@ -4,6 +4,24 @@ const rankings = "/boardgames/zh/games/dune-imperium/rankings/";
 
 test.use({ hasTouch: true });
 
+test("tier lists stay on the rules page and out of tutorial headers", async ({ page }) => {
+  const game = "/boardgames/zh/games/dune-imperium/";
+  await page.goto(game);
+  await expect(page.getByRole("link", { name: "强度榜", exact: true })).toHaveAttribute("href", rankings);
+  await page.getByRole("link", { name: "进阶教程", exact: true }).click();
+  await page.waitForURL(`${game}tutorial/`);
+  const header = page.locator("main header");
+  await expect(header.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(header.locator('a[href*="/rankings/"]')).toHaveCount(0);
+});
+
+test("the English tutorial keeps its reading link without a tier list shortcut", async ({ page }) => {
+  await page.goto("/boardgames/en/games/dune-imperium/tutorial/");
+  const header = page.locator("main header");
+  await expect(header.getByRole("link", { name: "Start reading" })).toBeVisible();
+  await expect(header.locator('a[href*="/rankings/"]')).toHaveCount(0);
+});
+
 test("each Dune list opens the card and notes in one tap", async ({ page }) => {
   await page.goto(rankings + "#leaders");
   const table = page.getByRole("table");

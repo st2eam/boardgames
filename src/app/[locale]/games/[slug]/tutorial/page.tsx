@@ -1,6 +1,5 @@
 import { TutorialReader } from "@/features/tutorial/TutorialReader";
 import { routing } from "@/i18n/routing";
-import { guide } from "@/features/rankings/guides";
 import { GameRepository } from "@/lib/content/GameRepository";
 import { buildPageMetadata, getCoverImageUrl } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -53,8 +52,6 @@ export default async function TutorialPage({ params }: Props) {
       locale={locale}
       gameName={meta.name[locale]}
       markdown={markdown}
-      rankingsTitle={guide(slug, locale).title}
-      rankingsHref={GameRepository.hasRankings(slug) ? `/${locale}/games/${slug}/rankings/` : undefined}
       coverSrc={cover ? new URL(cover).pathname : undefined}
       games={games.map((game) => ({ slug: game.slug, name: game.name[locale] }))}
     />

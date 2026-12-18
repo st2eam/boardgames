@@ -13,8 +13,6 @@ interface Props {
   gameName: string;
   markdown: string;
   coverSrc?: string;
-  rankingsHref?: string;
-  rankingsTitle?: string;
   games: { slug: string; name: string }[];
 }
 
@@ -47,7 +45,7 @@ function TutorialContent({ markdown, tabbed = false }: {
   );
 }
 
-export async function TutorialReader({ locale, gameName, markdown, coverSrc, rankingsHref, rankingsTitle, games }: Props) {
+export async function TutorialReader({ locale, gameName, markdown, coverSrc, games }: Props) {
   const t = await getTranslations({ locale, namespace: "game" });
   const [firstLesson] = extractToc(markdown);
   const { entries } = splitTutorial(markdown, "tab");
@@ -121,21 +119,14 @@ export async function TutorialReader({ locale, gameName, markdown, coverSrc, ran
             <span className="mt-1 block text-lg font-medium tracking-normal text-accent-light sm:mt-2 sm:text-2xl">{gameName}</span>
           </h1>
           <p className="mt-4 max-w-prose text-pretty text-base leading-relaxed text-primary-light sm:pr-14">{t("tutorialDescription")}</p>
-          {(rankingsHref || (firstLesson && groups.length === 0)) && <div className="mt-5 flex flex-wrap gap-2.5">
-            {firstLesson && groups.length === 0 && (
-              <a href={`#${firstLesson.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent-light px-4 text-sm font-bold text-primary-dark hover:bg-white">
-                {t("tutorialStart")}
-                <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 5v14m-5-5 5 5 5-5" />
-                </svg>
-              </a>
-            )}
-            {rankingsHref && (
-              <Link href={rankingsHref} className="inline-flex min-h-11 items-center rounded-lg border border-primary-light/55 px-4 text-sm font-semibold text-white hover:bg-white/10">
-                {rankingsTitle}
-              </Link>
-            )}
-          </div>}
+          {firstLesson && groups.length === 0 && (
+            <a href={`#${firstLesson.id}`} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent-light px-4 text-sm font-bold text-primary-dark hover:bg-white">
+              {t("tutorialStart")}
+              <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 5v14m-5-5 5 5 5-5" />
+              </svg>
+            </a>
+          )}
         </div>
         {coverSrc && (
           <Image

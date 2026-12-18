@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PlayModal } from "@/game-engine/ui";
 import { cardById, describeCard } from "../library";
 import type { Choice } from "../state";
-import { CardArt, type TableControls } from "./DuneCards";
+import { CardArt, IntrigueRack, type TableControls } from "./DuneCards";
 import { ResourceIcon } from "./Resources";
 
 // played also includes cards turned face up during reveal. Remove just the
@@ -126,6 +126,7 @@ export function RevealMarket({controls, close, buy, children}: {
           </div>
         </div>
       </section>
+      <IntrigueRack controls={controls}/>
       <div className="market-action-tray">
         {selected && selectedCard ? <section ref={details} className="offer-details" aria-live="polite">
           <div>

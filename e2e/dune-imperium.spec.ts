@@ -122,7 +122,7 @@ test("Y’rkoon can undo a pick and privately inspect the four ordered cards aft
   }
 });
 
-test("Piter can inspect Devious with the keyboard and choose deployment over trashing", async ({ page }) => {
+async function startPiter(page: Page) {
   await fixMatchSeed(page, 20);
   await page.goto("/boardgames/zh/games/dune-imperium-uprising/play/");
   await page.locator('input[value="bloodlines"]').check();
@@ -132,16 +132,53 @@ test("Piter can inspect Devious with the keyboard and choose deployment over tra
   await page.getByRole("button", { name: "开始游戏", exact: true }).click();
   await page.locator('[data-action="chooseLeader"]').filter({ hasText: "彼得" }).click();
   await page.getByTestId("confirm-choice").click();
-  const hand = page.getByTestId("dune-hand");
-  const intrigue = hand.getByRole("button", { name: "扭曲阴谋 · 诡计" });
   await expect(page.locator('[data-action="reveal"]')).toBeVisible({ timeout: 18_000 });
   await expect(page.getByTestId("dune-conflict-intro")).toBeHidden();
+}
+
+test("Only playable intrigues light up and the event bar stays separate", async ({ page }) => {
+  await startPiter(page);
+  await page.getByTestId("dune-location-secrets").click();
+  const event = page.getByTestId("dune-event-bar");
+  await event.getByRole("checkbox").check();
+  await event.locator('[data-action="sendAgent"]').first().click();
+  await event.locator('[data-action="resolve"]').filter({ hasText: "地点" }).click();
+
+  const rack = page.getByTestId("dune-intrigues");
+  const ready = rack.locator('[data-playable="true"]');
+  const waiting = rack.locator('[data-playable="false"]');
+  await expect(rack.locator(".intrigue-card")).toHaveCount(2);
+  await expect(event).toBeVisible();
+  await expect(event.locator('[data-action="playIntrigue"]')).toHaveCount(0);
+  await expect(ready).toBeInViewport({ ratio: 1 });
+  await expect(waiting).toBeInViewport({ ratio: 1 });
+  await expect(ready).toHaveAccessibleName(/诡计 · 可打出/);
+  await expect(waiting).toHaveAccessibleName(/收网 · 当前不可打出/);
+  expect(await rack.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await waiting.click();
+  const details = page.getByRole("dialog", { name: "收网" });
+  await expect(details).toBeVisible();
+  await expect(details.locator('[data-action="playIntrigue"]')).toHaveCount(0);
+});
+
+test("Piter can inspect Devious with the keyboard and choose deployment over trashing", async ({ page }) => {
+  await startPiter(page);
+  const hand = page.getByTestId("dune-hand");
+  const rack = page.getByTestId("dune-intrigues");
+  const intrigue = rack.getByRole("button", { name: "扭曲阴谋 · 诡计" });
+  await expect(intrigue).toHaveAttribute("data-playable", "true");
+  await expect(intrigue).toBeInViewport({ ratio: 1 });
+  await expect(hand.getByRole("button")).toHaveCount(5);
+  await expect(hand.getByRole("button", { name: /扭曲阴谋/ })).toHaveCount(0);
+  await rack.getByRole("button", { name: /查看全部密牌/ }).click();
+  await expect(page.getByTestId("dune-intrigue-gallery").getByRole("button", { name: /诡计/ })).toBeVisible();
+  await page.keyboard.press("Escape");
   await intrigue.press("Enter");
   const dialog = page.getByRole("dialog", { name: "诡计" });
   await expect(dialog).toContainText("扭曲阴谋 · 谋略");
   await expect(dialog.getByRole("button", { name: /销毁匕首/ })).toBeEnabled();
   await dialog.getByRole("button", { name: /从军营部署/ }).click();
-  await expect(intrigue).toHaveCount(0);
+  await expect(rack).toHaveCount(0);
   await page.getByTestId("dune-battle").click();
   await page.getByRole("button", { name: "全派" }).click();
   await page.locator('[data-action="deploy"]').click();

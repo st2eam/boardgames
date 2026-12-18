@@ -206,3 +206,135 @@
     #dune-deploy-dock button { padding-inline:12px; font-size:14px }
   }
 }
+
+/* Intrigues stay face up for their owner, outside the overlapping agent hand. */
+[data-testid="dune-table"] {
+  .private-cards { display: contents }
+  .intrigue-rack {
+    --card-width: 65px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px;
+    width: fit-content;
+    max-width: 100%;
+    background: var(--night);
+    color: var(--ivory);
+    border: 1px solid var(--rim);
+    border-radius: 6px;
+  }
+  .intrigue-count {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 2px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 12px;
+    color: var(--sand);
+    cursor: pointer;
+  }
+  .intrigue-count strong { font-size: 1.35em; line-height: 1 }
+  .intrigue-rack:has([data-playable=true]) .intrigue-count { color: var(--ready) }
+  .intrigue-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    width: calc(var(--columns) * var(--card-width) / var(--rows));
+    min-width: 0;
+  }
+  .intrigue-card {
+    min-width: 0;
+    padding: 0;
+    margin: min(2px, 3%);
+    position: relative;
+    cursor: pointer;
+    border-radius: 5%;
+    background: var(--slate);
+    color: var(--ivory);
+    outline: 1px solid var(--rim);
+    outline-offset: 0;
+  }
+  .intrigue-card[data-playable=true] {
+    outline: 3px solid var(--ready);
+    filter: brightness(1.12);
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      margin: auto;
+      width: 24%;
+      height: 5%;
+      background: var(--ready);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+  }
+  .intrigue-card:is(:focus-visible,:hover), .intrigue-count:is(:focus-visible,:hover) {
+    outline: 2px solid var(--sand) !important;
+    outline-offset: 1px;
+    z-index: 1;
+  }
+  .intrigue-card > span:first-child { display: block; container-type: inline-size }
+  .intrigue-card > span:first-child > img + span { font-size: 11cqi; padding: 3% 1%; line-height: 1.2 }
+  .intrigue-gallery .intrigue-grid {
+    width: 100%;
+    grid-template-columns: repeat(auto-fill,minmax(min(100%,120px),1fr));
+    gap: 12px;
+  }
+  .intrigue-gallery .intrigue-card { align-self: start }
+  .intrigue-gallery .intrigue-card > span:nth-child(2) { display: block; padding: 5px; font-size: 14px }
+  .contract-picker .intrigue-rack { margin: 6px auto }
+  .market-surface > .intrigue-rack { --card-width: 56px }
+  @media (min-width:1051px) and (min-height:631px) {
+    .market-surface > .intrigue-rack {
+      position: absolute;
+      top: 72%;
+      left: 57%;
+      max-width: 31%;
+      --card-width: min(6cqw, 9cqh);
+    }
+    &[data-expanded=true] .map-active {
+      .private-cards > .intrigue-rack {
+        position: absolute;
+        right: 143px;
+        bottom: 88px;
+        --card-width: 91px;
+        max-width: 350px;
+        pointer-events: auto;
+      }
+      .intrigue-count { font-size: 18px; padding-inline: 5px }
+      &:has(.intrigue-rack) .event-bar { max-width: 48% }
+    }
+    &[data-expanded=false] .private-cards:has(.intrigue-rack) {
+      grid-column: 2;
+      display: flex;
+      min-width: 0;
+      gap: 8px;
+      align-items: center;
+      .intrigue-rack { max-width: 60% }
+    }
+  }
+  @media (max-width:1050px), (max-height:630px) {
+    .private-cards:has(.intrigue-rack) {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 0 100%;
+      order: -1;
+      .hand { flex: 1 1 0; margin: 0 }
+      .intrigue-rack { --card-width: 67px; max-width: 60% }
+      .intrigue-rack:only-child { margin-inline: auto; max-width: 100% }
+    }
+    .market-surface:has(> .intrigue-rack) { grid-template-rows: minmax(0, 1fr) auto auto 64px }
+    .market-surface > .intrigue-rack { justify-self: center; --card-width: 45px }
+  }
+  @media (max-height:500px) and (orientation:landscape) {
+    .private-cards:has(.intrigue-rack) {
+      flex: 1 1 0;
+      order: 0;
+      .intrigue-rack { --card-width: 41px; max-width: 66%; padding: 1px }
+    }
+    .dune-dock:has(.intrigue-rack) .dock-status { display: none }
+    .market-surface:has(> .intrigue-rack) { grid-template-rows: auto minmax(0, 1fr) auto }
+  }
+}

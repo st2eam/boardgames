@@ -6,7 +6,7 @@ import type { Choice } from "../state";
 import { board, canSummon, optionsAt } from "../board";
 import { cardById, describeCard } from "../library";
 import { RevealMarket } from "./RevealMarket";
-import { CardArt, CardRow, ChoiceList, ContractTerms, type TableControls } from "./DuneCards";
+import { CardArt, CardRow, ChoiceList, ContractTerms, IntrigueRack, type TableControls } from "./DuneCards";
 import { EffectIcons, ResourceIcon } from "./Resources";
 
 export function ResolutionOrder({ controls }: { controls: TableControls }) {
@@ -217,6 +217,7 @@ function ContractPicker({controls, choices, close, commit, children, contractInd
       {choice && <div className="contract-info" aria-live="polite"><ContractTerms card={cardById(choice.card!)} language={language}/></div>}
       <button type="button" className="contract-confirm" data-testid="confirm-choice" disabled={!choice || controls.disabled}
         onClick={()=>choice && commit(choice)}>{zh?"确认":"Confirm"}</button>
+      <IntrigueRack controls={controls}/>
       <div className="event-options">{children}</div>
     </section>
   </PlayModal>;
@@ -229,7 +230,7 @@ export function Decision({controls,close,undo,deploy,commit,contractIndex,pickCo
   const deployments = [...new Set(view.legal.filter(c=>c.type==="deploy").map(c=>c.taskIndex))];
   const contracts = view.legal.filter(c=>c.type==="contract" && c.card);
   const shopping = seat.revealed && view.phase==="actions" && !contracts.length;
-  const others = view.legal.filter(c=> !(shopping && c.type==="pass") && c.type!=="buyCard" && !contracts.includes(c) && c.type!=="deploy" &&
+  const others = view.legal.filter(c=> c.type!=="playIntrigue" && !(shopping && c.type==="pass") && c.type!=="buyCard" && !contracts.includes(c) && c.type!=="deploy" &&
     !(c.type==="skip" && deployments.includes(c.taskIndex)));
   const effects = <>
     {deployments.map(index=><button type="button" key={index??"only"} className="battle-trigger" data-testid="dune-battle"

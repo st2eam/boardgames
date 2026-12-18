@@ -12,11 +12,10 @@ import { ResourceIcon } from "./Resources";
 import { Arrakis, MarketRail } from "./Arrakis";
 import { board } from "../board";
 import { text, type Text } from "../catalog";
-import { isTwistedIntrigue } from "../twistedIntrigues";
 import { cardById } from "../library";
 import type { Choice, DuneView, Phase } from "../state";
 import {
-  CardArt, CardDetails, CardRow, ChoiceButton, ChoiceList, LeaderDraft, type Inspection, type TableControls,
+  CardArt, CardDetails, CardRow, ChoiceButton, ChoiceList, IntrigueRack, LeaderDraft, type Inspection, type TableControls,
 } from "./DuneCards";
 import { LocationDetails, Market, PlayerDetails, Seats } from "./DuneBoard";
 import { TableViewport } from "./TableViewport";
@@ -47,7 +46,7 @@ function Hand({ controls, selected, location, pick, highlight }: {
   const [hovered,setHovered] = useState<string>();
   useEffect(() => () => clearTimeout(timer.current), []);
   const { view, language, inspect } = controls;
-  const cards = [...view.hand, ...view.intrigues];
+  const cards = view.hand;
   const preview = (id?: string) => {
     setHovered(id);
     highlight(id && view.legal.some(c => c.type === "sendAgent" && c.card === id) ? id : undefined);
@@ -65,20 +64,17 @@ function Hand({ controls, selected, location, pick, highlight }: {
         {cards.map((id, index) => {
           const card = cardById(id);
           const playable = view.legal.some(choice => choice.card === id && (!location || choice.location === location));
-          const intrigue = index >= view.hand.length;
           return (
             <button
               type="button"
               key={`${id}-${index}`}
               data-testid={`dune-card-${id}`}
-              draggable={playable && !intrigue && view.legal.some(choice => choice.type === "sendAgent" && choice.card === id)}
+              draggable={playable && view.legal.some(choice => choice.type === "sendAgent" && choice.card === id)}
                 aria-pressed={selected === index}
                 data-playable={playable}
                 data-chosen={!!location && selected===index}
                 onFocus={event=>{if (event.currentTarget.matches(":focus-visible")) preview(id);}}
                 onBlur={()=>preview()}
-                aria-label={isTwistedIntrigue(id) ? (language === "zh" ? "扭曲阴谋 · " : "Twisted Intrigue · ") + card.name[language] : undefined}
-
                 onPointerEnter={event=>{if(event.pointerType==="mouse") preview(id);}}
                 onPointerLeave={()=>{clearTimeout(timer.current);preview();}}
                 onDragStart={event => {preview();event.dataTransfer.setData("text/plain",id);pick(id,index,true);}}
@@ -96,17 +92,14 @@ function Hand({ controls, selected, location, pick, highlight }: {
                 onClick={() => {
                   preview();
                   if (held.current) { held.current = false; return; }
-                  if (!intrigue && playable && view.legal.some(choice => choice.type === "sendAgent" && choice.card === id)) pick(id,index);
+                  if (playable && view.legal.some(choice => choice.type === "sendAgent" && choice.card === id)) pick(id,index);
                   else inspect({kind:"card",id});
                 }}
               className={`group relative flex w-16 shrink-0 cursor-pointer flex-col items-center gap-1 rounded-lg border-2 p-0.5 text-xs sm:w-20 short-table:w-32 short-table:flex-row short-table:p-1 motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 ${playable ? "border-accent bg-accent-light" : "border-border bg-surface"}`}
             >
               <CardArt mode="compact" card={card} language={language} className="aspect-[5/7] h-[clamp(3.25rem,9dvh,6.25rem)] short-table:h-9" />
               <span className="block w-full truncate font-semibold short-table:w-auto">
-                {isTwistedIntrigue(id) ? (language === "zh" ? "扭曲阴谋" : "Twisted") : <>
-                  {intrigue && <span className="mr-1 text-primary">{language === "zh" ? "阴谋" : "Intrigue"}</span>}
-                  {card.name[language]}
-                </>}
+                {card.name[language]}
               </span>
             </button>
           );
@@ -125,7 +118,7 @@ function Actions({ controls }: { controls: TableControls }) {
   const cards = [...new Set(view.legal.flatMap(choice =>
     choice.type === "sendAgent" && choice.card ? [choice.card] : []
   ))];
-  const other = view.legal.filter(choice => choice.type !== "sendAgent");
+  const other = view.legal.filter(choice => choice.type !== "sendAgent" && choice.type !== "playIntrigue");
   return (
     <div className="space-y-3">
       <p className="text-sm font-semibold">{view.prompt[language]}</p>
@@ -152,6 +145,8 @@ function InspectPanel({ controls, panel, back, close }: {
         return { title: board[panel.id].name[language], body: <LocationDetails id={panel.id} controls={controls} /> };
       case "card":
         return { title: cardById(panel.id).name[language], body: <CardDetails id={panel.id} controls={controls} /> };
+      case "intrigues":
+        return { title: chinese ? "密牌" : "Intrigues", body: <IntrigueRack controls={controls} expanded /> };
       case "market":
         return { title: chinese ? "公共牌列" : "Market", body: <Market controls={controls} /> };
       case "conflict":
@@ -296,6 +291,9 @@ function DuneSession({
   const intro = !fast && !result && view.phase==="actions" && introduced < view.round;
   const overlay = !intro && !result && !panel && !logOpen && !settings;
   const showDecision = decide && minimized!==view.step && !deployment;
+  // A modal makes the dock inert. Keep the same private cards accessible inside it.
+  const modalDecision = overlay && !confirmation && !selected?.location && showDecision &&
+    ((player?.revealed && view.phase === "actions") || view.legal.some(c => c.type === "contract" && c.card));
   const event = playLog.findLast(entry=>entry.id.startsWith("dune-"));
   const limit = deployment && Math.max(...deployment.choices.map(move=>(move.value ?? 0)+Number(move.target ?? 0)));
   const prompt = limit ? (chinese ? "最多部署 " + limit + " 个单位" : "Deploy up to " + limit + " units")
@@ -367,14 +365,17 @@ function DuneSession({
               </span>
               <ResourceIcon kind="strength" value={player.strength} language={language}/>
             </span>
-            <Hand controls={controls} highlight={setHoverCard} selected={selected?.index} location={selected?.location} pick={(card,index,dragging) => {
-              if (!dragging && selected?.index === index) cancel();
-              else {
-                const location = view.legal.some(move=>move.type==="sendAgent" && move.card===card && move.location===selected?.location)
-                  ? selected?.location : undefined;
-                setDraft({step:view.step,card,index,location});
-              }
-            }}/>
+            <div className="private-cards">
+              <Hand controls={controls} highlight={setHoverCard} selected={selected?.index} location={selected?.location} pick={(card,index,dragging) => {
+                if (!dragging && selected?.index === index) cancel();
+                else {
+                  const location = view.legal.some(move=>move.type==="sendAgent" && move.card===card && move.location===selected?.location)
+                    ? selected?.location : undefined;
+                  setDraft({step:view.step,card,index,location});
+                }
+              }}/>
+              {!modalDecision && <IntrigueRack controls={controls}/>}
+            </div>
           </>}
           {selected?.card && !selected.location ? <div className="dispatch-hint">
             <button className="shelf-button" onClick={cancel}>{chinese ? "取消" : "Cancel"}</button>

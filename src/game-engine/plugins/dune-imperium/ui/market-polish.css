@@ -178,7 +178,7 @@
   .market-sheet header strong { color: var(--sand); font-size: 1.08em }
   .market-sheet header strong .dune-resource { color: white }
   .market-sheet header > span { color: var(--color-sky-100); font-size: .9em }
-  .market-surface button:not(.reveal-tile) {
+  .market-surface button:not(.reveal-tile, .intrigue-rack button) {
     background: var(--color-sky-950);
     padding: .36em .96em;
     color: var(--ivory);
@@ -186,7 +186,7 @@
     min-height: max(34px, 2.2em);
     cursor: pointer;
   }
-  .market-surface button:not(.reveal-tile):enabled:hover { border-color: var(--ready); background: var(--color-sky-900) }
+  .market-surface button:not(.reveal-tile, .intrigue-rack button):enabled:hover { border-color: var(--ready); background: var(--color-sky-900) }
   .market-surface .reveal-tile {
     flex: 0 0 clamp(86px,8.65cqw,16cqh);
     position: relative;
@@ -352,7 +352,7 @@
       clip-path: none;
     }
     .market-action-tray .event-options { padding-inline: 0 }
-    .market-surface button:not(.reveal-tile) { min-height: 44px }
+    .market-surface button:not(.reveal-tile, .intrigue-rack button) { min-height: 44px }
     .market-receipt {
       position: static;
       width: 100%;

@@ -14,7 +14,7 @@ import type { Choice, DuneView } from "../state";
 
 export type Inspection =
   | { kind: "player" | "location" | "card"; id: string }
-  | { kind: "market" | "conflict" | "actions" };
+  | { kind: "market" | "conflict" | "actions" | "intrigues" };
 
 export interface TableControls {
   language: keyof Text;
@@ -50,7 +50,7 @@ export function CardArt({ card, language, className, mode = "face", price = card
       <span aria-hidden="true" className={`relative block shrink-0 overflow-hidden rounded-md bg-table-rail text-table-cream ${className}`}>
         <Image fill unoptimized alt="" src={imageForCard(cardById("187"))!}
           className="scale-[1.7] object-cover object-[62%_center] origin-[50%_30%]" />
-        <span className="absolute inset-x-0 bottom-0 truncate border-t border-accent bg-table-rail px-0.5 py-0.5 text-center font-heading text-xs font-bold">
+        <span className="absolute inset-x-0 bottom-0 wrap-anywhere border-t border-accent bg-table-rail px-0.5 py-0.5 text-center font-heading text-xs font-bold">
           {card.name[language]}
         </span>
       </span>
@@ -105,6 +105,49 @@ export function CardArt({ card, language, className, mode = "face", price = card
       )}
     </span>
   );
+}
+
+/** One button per physical card, even when it offers several ways to play. */
+export function IntrigueRack({ controls, expanded = false }: { controls: TableControls; expanded?: boolean }) {
+  const { view, language, inspect, disabled } = controls;
+  const [preview, setPreview] = useState<string>();
+  const cards = view.intrigues;
+  if (!cards.length) return null;
+  const zh = language === "zh";
+  const title = zh ? "密牌" : "Intrigues";
+  const playable = new Set(view.legal.filter(c => c.type === "playIntrigue").map(c => c.card));
+  const columns = Math.min(cards.length, Math.ceil(Math.sqrt(cards.length * 3)));
+  const rows = Math.ceil(cards.length / columns);
+  return <section className={expanded ? "intrigue-gallery" : "intrigue-rack"}
+    aria-label={title} data-testid={expanded ? "dune-intrigue-gallery" : "dune-intrigues"}>
+    {!expanded && <button type="button" className="intrigue-count" aria-haspopup="dialog"
+      aria-label={zh ? `查看全部密牌，共${cards.length}张` : `View all intrigues (${cards.length})`}
+      onClick={() => inspect({ kind: "intrigues" })}>
+      {title}<strong>{cards.length}</strong>
+    </button>}
+    <div className="intrigue-grid" style={{ "--columns": columns, "--rows": rows } as React.CSSProperties}>
+      {cards.map((id, index) => {
+        const card = cardById(id);
+        const ready = !disabled && playable.has(id);
+        const type = isTwistedIntrigue(id) ? (zh ? "扭曲阴谋" : "Twisted Intrigue") : (zh ? "阴谋" : "Intrigue");
+        const state = ready ? (zh ? "可打出" : "Playable") : (zh ? "当前不可打出" : "Not playable now");
+        return <button key={id + "-" + index} type="button" className="intrigue-card"
+          data-testid={`dune-card-${id}`} data-playable={ready} aria-haspopup="dialog"
+          aria-label={type + " · " + card.name[language] + " · " + state}
+          onPointerEnter={event => { if (event.pointerType === "mouse") setPreview(id); }}
+          onPointerLeave={() => setPreview(undefined)}
+          onFocus={event => { if (event.currentTarget.matches(":focus-visible")) setPreview(id); }}
+          onBlur={() => setPreview(undefined)}
+          onClick={() => { setPreview(undefined); inspect({ kind: "card", id }); }}>
+          <CardArt card={card} language={language} className="aspect-[5/7] w-full"/>
+          {expanded && <span>{card.name[language]}</span>}
+        </button>;
+      })}
+    </div>
+    {!expanded && preview && cards.includes(preview) && <span className="hover-card" aria-hidden="true">
+      <CardArt card={cardById(preview)} language={language} mode="large" className="aspect-[5/7] w-full"/>
+    </span>}
+  </section>;
 }
 
 export function ChoiceButton({ controls, choice, primary = false, preview = false }: {

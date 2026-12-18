@@ -187,7 +187,8 @@ export function resolveAbility(state: DuneState, player: Player, source: string,
     discardCard(state, player, card!);
     discardCard(state, player, target!);
   }
-  const spy = (source: string) => state.tasks.unshift({ type: "spy", count: 1, source });
+  const spy = (source: string) => state.tasks.unshift({ type: "spy", count: 1, source,
+    ...(choice.sourceLeader && { sourceLeader: choice.sourceLeader }) });
   if (source === "inspectTop" && target === "discardTop") player.discard.push(player.deck.pop()!);
   if (source === "smuggleSpice") {
     if (target === "place") state.spiceBonus.tueksSietch++;
@@ -280,7 +281,7 @@ export function resolveAbility(state: DuneState, player: Player, source: string,
     player.water--;
     const benefits = { ...board[state.lastLocation!].effect };
     for (const key of ["spice","water","solari"] as const) if ((benefits[key] ?? 0) < 0) delete benefits[key];
-    applyEffect(state, player, benefits);
+    applyEffect(state, player, benefits, choice.sourceLeader);
   }
   if (source === "battleAgent") {
     removeOne(state.occupants[state.lastLocation!], player.id);
@@ -291,7 +292,7 @@ export function resolveAbility(state: DuneState, player: Player, source: string,
     player.recalledSpy = true;
   }
   if (source === "staban" || source === "citySpy" || target === "landsraad") spy(target!);
-  applyEffect(state, player, effect);
+  applyEffect(state, player, effect, choice.sourceLeader);
   if (source === "transfer") state.tasks.at(-1)!.excluded = target;
 }
 

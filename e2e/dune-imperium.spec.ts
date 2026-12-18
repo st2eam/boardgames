@@ -136,6 +136,24 @@ async function startPiter(page: Page) {
   await expect(page.getByTestId("dune-conflict-intro")).toBeHidden();
 }
 
+test("A Signet action shows the leader portrait only on the skill item", async ({ page }) => {
+  await startPiter(page);
+  await page.getByTestId("dune-card-signetRing").click();
+  await page.getByTestId("dune-location-assemblyHall").click();
+  const bar = page.getByTestId("dune-event-bar");
+  await bar.locator('[data-action="sendAgent"]').first().click();
+  const skill = bar.locator('[data-action="resolve"][data-source-leader="187"]');
+  const portrait = skill.locator(".event-portrait");
+  await expect(skill).toHaveAccessibleName(/彼得.*印戒/);
+  await expect(bar.locator(".event-portrait")).toHaveCount(1);
+  await expect(portrait).toBeInViewport({ ratio: 1 });
+  await expect(portrait.locator("image")).toHaveAttribute("href", /187\.webp$/);
+  await expect(bar.locator('[data-action="resolve"]')).toHaveCount(2);
+  await skill.click();
+  await expect(bar.locator(".event-portrait")).toHaveCount(0);
+  await expect(bar.locator('[data-action="resolve"]')).toContainText("议事堂");
+});
+
 test("Only playable intrigues light up and the event bar stays separate", async ({ page }) => {
   await startPiter(page);
   await page.getByTestId("dune-location-secrets").click();

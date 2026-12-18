@@ -4,6 +4,15 @@
   .dune-portrait { display:block; overflow:hidden; background:var(--night) }
   .dune-portrait > svg { display:block; overflow:hidden }
   .seat-portrait { width:48px; aspect-ratio:1.2 }
+  button[data-source-leader] { display:flex; align-items:center; gap:6px }
+  .event-portrait {
+    flex:none;
+    width:clamp(30px,2.2em,42px);
+    aspect-ratio:1;
+    border:1px solid var(--rim);
+    border-radius:4px;
+    pointer-events:none;
+  }
   .seat-agents, .seat-deck, .inventory [data-resource=handCount], .influence-reward,
   .influence strong > .dune-resource, .space-access > .dune-resource { display:none }
   .agent-silhouette { height:100%; min-width:0 }

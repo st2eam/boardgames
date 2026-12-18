@@ -7,6 +7,7 @@ import { isTwistedIntrigue } from "../twistedIntrigues";
 import { imperiumCards, intrigueCards, reserveCards, startingDeck } from "../cards";
 import { contracts } from "../expansions";
 import { EffectIcons, ResourceIcon } from "./Resources";
+import { Portrait } from "./Portrait";
 import { board } from "../board";
 import { accessNames, type Card, type Text } from "../catalog";
 import { cardById, describeCard, imageForCard } from "../library";
@@ -155,6 +156,8 @@ export function ChoiceButton({ controls, choice, primary = false, preview = fals
   preview?: boolean;
 }) {
   const label = choice.label[controls.language];
+  const leader = choice.sourceLeader && cardById(choice.sourceLeader);
+  const leaderName = leader ? leader.name[controls.language] : undefined;
   const inTwistedDetails = preview && choice.type === "playIntrigue" && choice.card && isTwistedIntrigue(choice.card);
   const place = preview && choice.type === "sendAgent" && choice.location ? board[choice.location] : null;
   return (
@@ -163,9 +166,13 @@ export function ChoiceButton({ controls, choice, primary = false, preview = fals
       disabled={controls.disabled}
       data-testid="dune-choice"
       data-action={choice.type}
+      data-source-leader={choice.sourceLeader}
+      title={leaderName}
+      aria-label={leaderName ? leaderName + " · " + label : undefined}
       onClick={() => controls.submit(choice)}
       className={`shelf-button w-full rounded-xl px-3 py-2 leading-snug ${primary ? "shelf-button-primary" : ""} ${place ? "flex-col gap-1" : ""}`}
     >
+      {leader && <Portrait id={leader.id} className="event-portrait"/>}
       {choice.type==="spy" && <ResourceIcon kind="spy" language={controls.language}/>}
       {inTwistedDetails ? label.replace(cardById(choice.card!).name[controls.language] + " · ", "") : label}
       {place && <span className="text-xs font-normal">

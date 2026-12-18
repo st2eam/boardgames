@@ -60,7 +60,7 @@ export function advanceInfluence(state: DuneState, player: Player, faction: Fact
     const next = player.navigation?.course.shift();
     if (next) {
       const slot = (player.navigationPlayed ??= []).push(next);
-      state.tasks.push({ type: "navigate", count: 1, source: next, slot, faction });
+      state.tasks.push({ type: "navigate", count: 1, source: next, sourceLeader: player.leader ?? undefined, slot, faction });
     }
     if (player.leader === "196" && faction === "emperor") intrigue(state, player);
     if (player.leader === "198" && faction === "sisterhood") gainSpice(state, player, 2);
@@ -301,6 +301,7 @@ export function applyEffect(state: DuneState, player: Player, effect?: Effect, s
     return;
   }
   if (!applicable(state, player, effect)) return;
+  const firstTask = state.tasks.length;
   if (effect.spice) gainSpice(state, player, effect.spice);
   for (const key of ["water", "solari", "swords", "persuasion", "points"] as const) {
     player[key] += effect[key] ?? 0;
@@ -308,7 +309,7 @@ export function applyEffect(state: DuneState, player: Player, effect?: Effect, s
   if (effect.troops) recruit(player, effect.troops);
   if (effect.sandworm) {
     if (player.leader === "193") {
-      for (let i = 0; i < effect.sandworm; i++) applyEffect(state, player, { trash: 1, spice: 1, intrigue: 1 });
+      for (let i = 0; i < effect.sandworm; i++) applyEffect(state, player, { trash: 1, spice: 1, intrigue: 1 }, player.leader);
     } else player.sandworms += effect.sandworm;
   }
   if (effect.ability === "deployRecruits") allowDeployment(state, player, true);
@@ -359,8 +360,13 @@ export function applyEffect(state: DuneState, player: Player, effect?: Effect, s
     }
   }
   if (effect.trashSelf && source && removeOne(player.played, source)) onTrash(state, player, source);
-  if (effect.signet && player.leader) applyEffect(state, player, cardById(player.leader).agent);
+  if (effect.signet && player.leader) applyEffect(state, player, cardById(player.leader).agent, player.leader);
   if (effect.bonus) applyEffect(state, player, effect.bonus, source);
+  // Effects append tasks. Preserve the origin of nested effects and leave
+  // unrelated choices already waiting in the same event bar untouched.
+  if (source && source === player.leader) {
+    for (const task of state.tasks.slice(firstTask)) task.sourceLeader ??= source;
+  }
 }
 
 export function onTrash(state: DuneState, player: Player, id: string) {

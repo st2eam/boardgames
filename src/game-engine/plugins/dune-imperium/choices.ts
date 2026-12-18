@@ -70,6 +70,14 @@ function agentChoices(state: DuneState, player: Player): Choice[] {
 const skip = { type: "skip", label: text("跳过此项", "Skip this effect") };
 
 function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
+  const options = taskOptions(state, player, task);
+  // A Signet agent effect invokes the leader. Its ordinary reveal does not.
+  const invokesLeader = task.type === "resolve" && (task.effect?.signet || task.source === player.leader);
+  const sourceLeader = task.sourceLeader ?? (invokesLeader ? player.leader : undefined);
+  return sourceLeader ? options.map(option => ({ ...option, sourceLeader })) : options;
+}
+
+function taskOptions(state: DuneState, player: Player, task: Task): Choice[] {
   const choices: Choice[] = [];
   const fee = commanderCost(player);
   switch (task.type) {

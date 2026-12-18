@@ -37,6 +37,46 @@ describe("Player effect order", () => {
   });
 });
 
+describe("Leader portraits on pending effects", () => {
+  const options = (state: DuneState) => projectDuneView(state, "a").legal;
+
+  it("keeps a Signet skill distinct from a space and carries it through the spy choice", () => {
+    const state = table();
+    state.tasks = [];
+    state.players[0].hand = ["signetRing"];
+    act(state, { location: "assemblyHall" }, true);
+    expect(options(state).filter(c => c.type === "resolve").map(c => c.sourceLeader)).toEqual([undefined, "198"]);
+    act(state, { type: "resolve", card: "signetRing" });
+    expect(options(state).find(c => c.type === "ability")).toMatchObject({ sourceLeader: "198" });
+    act(state, { type: "ability", target: "citySpy" });
+    const restored = JSON.parse(JSON.stringify(state)) as DuneState;
+    expect(options(restored).find(c => c.type === "spy")).toMatchObject({ sourceLeader: "198" });
+    expect(options(restored).find(c => c.type === "resolve")?.sourceLeader).toBeUndefined();
+    expect(projectDuneView(restored, "b").legal).toEqual([]);
+  });
+
+  it("marks the leader passive but not the Signet Ring's persuasion", () => {
+    const state = table();
+    state.tasks = [];
+    Object.assign(state.players[0], { leader: "195", hand: ["signetRing"], spies: ["A"] });
+    act(state, { type: "reveal" }, true);
+    expect(options(state).filter(c => c.type === "resolve").map(c => [c.card, c.sourceLeader]))
+      .toEqual([["signetRing", undefined], ["195", "195"]]);
+    act(state, { type: "resolve", card: "195" });
+    expect(options(state).find(c => c.target === "A")).toMatchObject({ sourceLeader: "195" });
+  });
+
+  it.each(["200", "201"])("uses Jessica's active face %s for her space trigger only", leader => {
+    const state = table();
+    state.tasks = [];
+    Object.assign(state.players[0], { leader, hand: ["diplomacy"], water: 1 });
+    act(state, { location: "secrets" }, true);
+    act(state, { type: "resolve", taskIndex: 0 });
+    expect(options(state).find(c => c.type === "ability")).toMatchObject({ sourceLeader: leader });
+    expect(options(state).find(c => c.type === "resolve")?.sourceLeader).toBeUndefined();
+  });
+});
+
 describe("Host checkpoints", () => {
   it("undoes only the latest decision and does not disclose history to players or computers", () => {
     const state = table();

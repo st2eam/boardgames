@@ -61,6 +61,8 @@ export interface Conflict {
   rewards: Effect[];
 }
 export interface Choice {
+  /** Leader who triggered this option, independent of its target card. */
+  sourceLeader?: string;
   type: string;
   label: Text;
   card?: string;
@@ -159,6 +161,7 @@ export interface Player extends Omit<PublicPlayer, "strength" | "handCount" | "d
   honorGuard?: boolean;
 }
 export type Task = {
+  sourceLeader?: string;
   slot?: number;
   faction?: Faction;
   owner?: string;

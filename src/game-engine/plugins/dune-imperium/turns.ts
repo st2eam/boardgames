@@ -104,8 +104,8 @@ function takeSpaceBenefit(state: DuneState, player: Player, location: string, ef
   const place = board[location];
   applyEffect(state, player, effect);
   if (place.id === "imperialPrivilege") queue(state, "exchange", 1);
-  if (place.access === "sisterhood" && player.leader === "200") applyEffect(state, player, { ability: "awaken" });
-  if (["sisterhood", "fremen"].includes(place.access) && player.leader === "201") applyEffect(state, player, { ability: "repeat" });
+  if (place.access === "sisterhood" && player.leader === "200") applyEffect(state, player, { ability: "awaken" }, player.leader);
+  if (["sisterhood", "fremen"].includes(place.access) && player.leader === "201") applyEffect(state, player, { ability: "repeat" }, player.leader);
   if (place.id === "swordmaster") {
     player.swordmaster = true;
     player.agents++;
@@ -172,9 +172,9 @@ function resolveTask(state: DuneState, player: Player, choice: Choice) {
       }
       if (id === "navigation10") {
         advanceInfluence(state, player, choice.target as Faction, -1);
-        queue(state, "influence", 1);
+        state.tasks.push({ type: "influence", count: 1, sourceLeader: task.sourceLeader });
       }
-      applyEffect(state, player, choice.effect);
+      applyEffect(state, player, choice.effect, task.sourceLeader);
       if (choice.variant === "acquire") buy(state, player, "538", undefined, true);
       return;
     }
@@ -221,8 +221,8 @@ function resolveTask(state: DuneState, player: Player, choice: Choice) {
       if (choice.variant) removeOne(player.spies, choice.variant);
       player.spies.push(choice.target!);
       if (task.source === "staban") {
-        if (["E","G"].includes(choice.target!)) applyEffect(state, player, { ability: "tradeSpice" });
-        if (["A","B","C","D"].includes(choice.target!)) applyEffect(state, player, { ability: "tradeSolari" });
+        if (["E","G"].includes(choice.target!)) applyEffect(state, player, { ability: "tradeSpice" }, task.sourceLeader);
+        if (["A","B","C","D"].includes(choice.target!)) applyEffect(state, player, { ability: "tradeSolari" }, task.sourceLeader);
       }
       break;
     case "contract": {
@@ -358,7 +358,7 @@ export function playChoice(state: DuneState, player: Player, choice: Choice, man
           player.personalContracts.push(id);
         }
       }
-      applyEffect(state, player, cardById(player.leader).acquire);
+      applyEffect(state, player, cardById(player.leader).acquire, player.leader);
       break;
     }
     case "sendAgent": sendAgent(state, player, choice, manual); break;

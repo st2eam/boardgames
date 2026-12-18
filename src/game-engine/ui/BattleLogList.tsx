@@ -75,13 +75,13 @@ export function BattleLogList({
                 tone,
               ].join(" ")}
             >
-              {e.text}
+              {e.displayText ?? e.text}
             </div>
           );
         }
         return (
           <p key={e.id} className={["text-[11px] leading-snug", tone].join(" ")}>
-            {e.text}
+            {e.displayText ?? e.text}
           </p>
         );
       })}

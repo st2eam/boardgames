@@ -77,7 +77,7 @@ export function SiteDocument({ children, locale }: { children: ReactNode; locale
         {children}
         <script
           dangerouslySetInnerHTML={{
-            __html: `if("serviceWorker"in navigator){window.addEventListener("load",function(){var hadController=!!navigator.serviceWorker.controller;var refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(!hadController){hadController=true;return}if(refreshing)return;refreshing=true;location.reload()});navigator.serviceWorker.register("/boardgames/sw.js").then(function(reg){function check(){reg.update()}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check()});setInterval(check,36e5)}).catch(function(){})})}`,
+            __html: `if(!window.__GAME_ENGINE_OFFLINE__&&"serviceWorker"in navigator){window.addEventListener("load",function(){var hadController=!!navigator.serviceWorker.controller;var refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(!hadController){hadController=true;return}if(refreshing)return;refreshing=true;location.reload()});navigator.serviceWorker.register("/boardgames/sw.js").then(function(reg){function check(){reg.update()}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check()});setInterval(check,36e5)}).catch(function(){})})}`,
           }}
         />
       </body>

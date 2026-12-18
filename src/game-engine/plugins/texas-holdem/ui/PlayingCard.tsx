@@ -1,3 +1,5 @@
+import { ThemeMark } from "./themes/Portrait";
+import { useTableTheme } from "./themes/ThemeProvider";
 import { rankLabel, type Rank } from "../cards";
 
 const suits = {
@@ -17,12 +19,13 @@ export function PlayingCard({ card, zh, delay, highlight, deal }: {
   highlight?: boolean;
   deal?: boolean;
 }) {
+  const { theme } = useTableTheme();
   const suit = card.suit as keyof typeof suits;
   if (!card.rank || !suits[suit]) {
     return (
-      <div className="pine-card pine-back" data-deal-card={deal || undefined}
+      <div className="holdem-card holdem-back" data-deal-card={deal || undefined}
         role="img" aria-label={zh ? "暗牌" : "Face-down card"}>
-        <span className="pine-cone" />
+        <ThemeMark theme={theme} />
       </div>
     );
   }
@@ -30,11 +33,11 @@ export function PlayingCard({ card, zh, delay, highlight, deal }: {
   const symbol = <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d={suits[suit]} /></svg>;
   return (
     <div role="img" aria-label={zh ? labels[suit][0] + rank : rank + " of " + labels[suit][1]}
-      className="pine-card" data-red={suit === "h" || suit === "d" || undefined}
+      className="holdem-card" data-red={suit === "h" || suit === "d" || undefined}
       data-testid="holdem-card-face" data-flip={delay != null || undefined}
       data-deal-card={deal || undefined} data-best={highlight || undefined}
       style={delay == null ? undefined : { animationDelay: delay + "ms" }}>
-      <div className="pine-index">{rank}{symbol}</div>
+      <div className="holdem-index">{rank}{symbol}</div>
       {symbol}
     </div>
   );

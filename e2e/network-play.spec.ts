@@ -4,16 +4,20 @@ const gameUrl = "/boardgames/en/games/6-nimmt-30th-anniversary/play/?edition=cla
 const hand = (page: Page) => page.getByTestId("nimmt-hand-rail").getByRole("button");
 const seats = (page: Page) => page.locator("[data-seat-id]");
 
-async function playerPage(browser: Browser, origin: string, lan: boolean) {
+async function playerPage(browser: Browser, origin: string, lan: boolean, onSocket?: () => void) {
   const page = await browser.newPage({ baseURL: origin, serviceWorkers: "block" });
   if (lan) {
     await page.route("**/*", (route) => new URL(route.request().url()).origin === origin
       ? route.continue()
       : route.abort());
     await page.routeWebSocket("**/*", (socket) => {
-      if (new URL(socket.url()).host === new URL(origin).host) socket.connectToServer();
-      else socket.close();
+      if (new URL(socket.url()).host === new URL(origin).host) {
+        onSocket?.();
+        socket.connectToServer();
+      } else socket.close();
     });
+  } else if (onSocket) {
+    page.on("websocket", onSocket);
   }
   return page;
 }
@@ -23,6 +27,85 @@ async function invitation(host: Page) {
   await expect(link).toBeEnabled({ timeout: 20_000 });
   return link.inputValue();
 }
+
+test("Hold'em keeps themes local and remembers each action's name without reconnecting", async ({ browser, baseURL }, testInfo) => {
+  const origin = new URL(baseURL!).origin;
+  const lan = testInfo.project.name === "lan";
+  let sockets = 0;
+  const players = await Promise.all([0, 1].map(() => playerPage(browser, origin, lan, () => { sockets++; })));
+  const [host, guest] = players;
+  const table = (page: Page) => page.locator("[data-holdem-table]");
+  const aiName = (page: Page) => table(page).locator('[data-seat-id="ai-1"] .holdem-name');
+  const history = (page: Page, text: string) => page.locator(".holdem-log").getByText(text, { exact: true });
+  const selectTheme = async (page: Page, theme: string) => {
+    await page.getByTestId("holdem-settings").click();
+    await page.getByTestId("theme-" + theme).check();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(page.locator("[data-holdem-theme]")).toHaveAttribute("data-holdem-theme", theme);
+  };
+  try {
+    // Pin only the eight-byte deal seed. Guest acts first, AI has the big blind.
+    await host.addInitScript(() => {
+      const random = crypto.getRandomValues.bind(crypto);
+      Object.defineProperty(crypto, "getRandomValues", {
+        configurable: true,
+        value: (bytes: Uint8Array) => bytes instanceof Uint8Array && bytes.length === 8
+          ? bytes.fill(1) : random(bytes),
+      });
+    });
+    await host.goto("/boardgames/zh/games/texas-hold-em/play/");
+    const invite = host.getByRole("textbox", { name: "邀请链接" });
+    await expect(invite).toBeEnabled({ timeout: 20_000 });
+    const displayName = host.getByRole("textbox", { name: "显示名称" });
+    await displayName.fill("林一");
+    await displayName.blur();
+    await host.getByRole("button", { name: "加 AI", exact: true }).click();
+    const computer = host.locator('[data-lobby-seat-id="ai-1"]');
+    await expect(computer).toContainText("折线");
+    const link = await invite.inputValue();
+    await guest.goto(link);
+    await expect(host.getByTestId("lobby-seat")).toHaveCount(3, { timeout: 25_000 });
+    await expect(guest.getByText("折线", { exact: true })).toBeVisible();
+    const connected = sockets;
+    expect(connected).toBeGreaterThanOrEqual(2);
+    await selectTheme(guest, "forest");
+    await expect(guest.getByText("枫糖", { exact: true })).toBeVisible();
+    await expect(guest.getByTestId("holdem-portrait")).toHaveCount(3);
+    await expect(guest.getByTestId("holdem-portrait").nth(1)).toHaveCSS("background-image", /forest-players/);
+    await expect(computer.getByTestId("holdem-portrait").locator("svg")).toBeVisible();
+    await expect(guest.getByText("林一", { exact: true })).toBeVisible();
+    await expect(computer).toContainText("折线");
+    await expect(invite).toHaveValue(link);
+    await host.getByRole("button", { name: "开始游戏", exact: true }).click();
+    for (const page of players) {
+      await expect(table(page)).toHaveAttribute("data-theme", page === host ? "token" : "forest");
+      await expect(aiName(page)).toHaveText(page === host ? "折线" : "枫糖");
+      await page.getByRole("button", { name: "牌谱与赔率" }).click();
+    }
+    const human = table(guest).locator('[data-seat-id="host"] .holdem-name');
+    await expect(human).toHaveText("林一");
+    await guest.getByRole("button", { name: /^跟注/ }).click();
+    await host.getByRole("button", { name: /^跟注/ }).click();
+    await expect(history(guest, "② 枫糖 过牌")).toHaveCount(1);
+    await expect(history(host, "② 折线 过牌")).toHaveCount(1);
+    await selectTheme(guest, "steam");
+    await expect(table(guest)).toHaveAttribute("data-theme", "steam");
+    await expect(aiName(guest)).toHaveText("夜枭");
+    await expect(human).toHaveText("林一");
+    await expect(aiName(host)).toHaveText("折线");
+    await expect(history(guest, "② 枫糖 过牌")).toHaveCount(1);
+    await host.getByRole("button", { name: "过牌", exact: true }).click();
+    await expect(history(guest, "② 夜枭 过牌")).toHaveCount(1);
+    await expect(history(guest, "② 枫糖 过牌")).toHaveCount(1);
+    await expect(history(host, "② 折线 过牌")).toHaveCount(2);
+    await guest.getByRole("button", { name: "过牌", exact: true }).click();
+    await expect(history(host, "③ 玩家 过牌")).toHaveCount(1);
+    expect(sockets).toBe(connected);
+  } finally {
+    await Promise.all(players.map((page) => page.close()));
+  }
+});
 
 test("three players start a match, sync actions and restore a guest seat", async ({ browser, baseURL }, testInfo) => {
   const origin = new URL(baseURL!).origin;

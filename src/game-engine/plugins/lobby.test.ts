@@ -54,10 +54,10 @@ describe("plugin lobby settings", () => {
       smallBlind: 10, bigBlind: 20, startingStack: 400,
     });
     const poker = renderLobby(texasHoldemPlayModule);
-    expect(poker).toContain("盲注与松果");
-    expect(poker).toContain("起始松果");
+    expect(poker).toContain("盲注与起始分数");
+    expect(poker).toContain("起始分数");
     expect(poker).not.toContain("筹码");
-    expect(renderLobby(caboPlayModule)).not.toContain("盲注与松果");
+    expect(renderLobby(caboPlayModule)).not.toContain("盲注与起始分数");
     expect(renderLobby(caboPlayModule, "classic")).not.toContain("选择版本");
     expect(texasHoldemPlayModule.rematch?.keepSessionLog).toBe(true);
     expect(loveLetterPlayModule.rematch?.keepSessionLog).toBe(true);

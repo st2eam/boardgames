@@ -12,7 +12,7 @@ The felt table, betting controls, and motion feedback follow the [project compon
 | **Plugin** | `texas-holdem` |
 | **Match** | **Cash session**: hands repeat until host leaves; host deals **下一手** |
 | **Players** | **2–9** |
-| **Play UI** | Pinewood Poker (松林夜局) · forest oval, animal portraits and pine cones |
+| **Play UI** | TOKEN (default), Pinewood Poker (松林夜局), Brass Works (黄铜工坊) |
 | **Card art** | `src/game-engine/plugins/texas-holdem/ui/PlayingCard.tsx` renders ranks and suits directly |
 | **AI** | Local strategy by default. The host can opt individual seats into DeepSeek. |
 
@@ -34,7 +34,7 @@ until the room is dissolved.
 | Stakes | Lobby **custom**: `smallBlind`, `bigBlind`, `startingStack` (defaults 1/2/200) |
 | AI | The host runs the local seat without a key. Only an explicitly selected DeepSeek seat uses the external model and the public battle log. |
 | Actions | Seat labels show the active player, action and committed amount. The journal keeps the full hand history. |
-| Motion | Web Animations API for dealing and pine cones, CSS for card turns and folds |
+| Motion | Web Animations API for dealing and wagers, CSS for card turns and folds |
 | Showdown | Contested hands appear at each seat. Folded and uncontested opponents' cards stay hidden. |
 | Out | Tournament, straddle, ante, timers, Pixi |
 
@@ -104,25 +104,37 @@ GameHeader [开始游戏] → /games/texas-hold-em/play/
 - Set the total bet for this round with the amount field, slider, step buttons or presets. Pot fractions cover a call first, then add a fraction of the resulting pot. Selecting all-in sets the amount. Press the action button to commit.
 - Open **牌谱与赔率** to see community cards, action history, awards and chat. At a call decision the threshold equals the cost to call divided by the eligible pot after calling, excluding future action and inaccessible side pots.
 - Shared-device turns remove the card elements during handoff. The next player confirms before receiving a private view. The device keeps its sound setting.
-- The website preloads the three WebP assets in the lobby. After loading the page, local AI and hotseat play can continue offline. A first visit to the website, remote seats and external models need a connection.
+- The browser decodes artwork for all themes in the background. Until a set is ready, geometric portraits and numeric wagers keep the table playable. After loading the page, local AI and hotseat play can continue offline. A first visit to the website, remote seats and external models need a connection.
 
 ---
 
 ## 8. Table and motion
 
-- The site header stays in the lobby. During a hand, the top bar contains the exit, hand number, blinds, sound and journal. The bottom dock holds the viewer's status and actions.
-- The viewer sits at the lower edge. Animals occupy the other seats in clockwise order. D, SB and BB identify positions. On narrow portrait tables with seven to nine players, the opponent rail scrolls to the actor.
+- The site header stays in the lobby. During a hand, the top bar contains the exit, hand number, blinds, theme settings, sound and journal. The bottom dock holds the viewer's status and actions.
+- The viewer sits at the lower edge. Opponents sit clockwise. Their seat numbers follow the room order, independent of viewing direction. D, SB and BB identify positions. On narrow portrait tables with seven to nine players, the opponent rail scrolls to the actor.
 - The journal docks on the right on large screens and opens in the shared `PlaySideSheet` on smaller screens.
-- Deal in two passes. Turn new board cards in sequence. Fold cards toward the table and move pine cones between the bettor, pot and winners. A winning viewer's best five cards get a gold outline.
+- Deal in two passes. Turn new board cards in sequence. Fold cards toward the table. Move numbers, pine cones or gears between the bettor, pot and winners. Outline the winning hand in the theme’s accent color.
 - Respect reduced motion and stop animations when the page is hidden. Audio is optional and starts muted.
 
 ---
+
+### Local table themes
+
+The [theme provider](../../src/game-engine/plugins/texas-holdem/ui/themes/ThemeProvider.tsx) wraps the same play session throughout the lobby, match and rematch. Its settings are local. Neither the invitation nor the room protocol carries a theme. Switching leaves the pending bet intact. Active animations finish with their original artwork. The next movement uses the new theme.
+
+AI seats use the local nickname and portrait for their position. Human names survive disconnections and temporary computer control. The log freezes each line’s local display text at receipt, including seat numbers for split pots. The original log text and seat names remain available to the model.
+
+To add a theme, declare its relative image paths in [assets.json](../../src/game-engine/plugins/texas-holdem/ui/themes/assets.json), register its bilingual labels, nine identities, artwork and wager strategy in [registry.ts](../../src/game-engine/plugins/texas-holdem/ui/themes/registry.ts), and scope its styling in [themes.css](../../src/game-engine/plugins/texas-holdem/ui/themes/themes.css). Reuse a motion strategy when the trajectory matches. The selector, preload list and offline packager follow the registry and manifest.
+
+The website stores the theme per browser profile. The [offline package](../../scripts/holdem-offline/README.md) includes all themes and uses the system user's preference, independent of the randomly assigned loopback port. An invalid value falls back to TOKEN.
 
 ## 9. Testing
 
 ```bash
 npm run test:game-engine
 npm run test:mobile -- holdem-offline
+npm run test:network -- --grep "Hold'em"
+node --test scripts/holdem-offline/offline.test.mjs
 ```
 
 The engine suite covers card privacy, blinds, reopening, settlement, equity, a river best-response check and legal play with up to nine seats. Browser tests cover offline showdown and the next hand, six and nine seats, pot sizing, reduced motion, keyboard shortcuts, the journal and private handoffs.

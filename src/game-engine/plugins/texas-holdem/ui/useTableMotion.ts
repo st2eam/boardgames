@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useRef, type RefObject } from "react";
+import { artStyle, type Theme } from "./themes/registry";
+import { transfer } from "./themes/wager";
 import type { projectHoldemView } from "../projectView";
 
 type View = ReturnType<typeof projectHoldemView>;
@@ -82,7 +84,7 @@ function createPlayer() {
     notes.clear();
   }
 
-  function update(root: HTMLDivElement, view: View, sound: boolean) {
+  function update(root: HTMLDivElement, view: View, sound: boolean, theme: Theme, ready: boolean) {
     if (!sound && audio) mute();
     const before = previous;
     const now = snapshot(view);
@@ -152,35 +154,32 @@ function createPlayer() {
       return;
     }
 
-    function fly(from: Point, to: Point, delay: number, duration: number) {
+    function fly(from: Point, to: Point, delay: number, duration: number, amount: number) {
       if (!motion) return;
       const item = document.createElement("i");
-      item.className = "pine-flight";
+      item.className = "holdem-flight";
       item.setAttribute("aria-hidden", "true");
       item.style.left = `${from.x}px`;
       item.style.top = `${from.y}px`;
       root.append(item);
       const x = to.x - from.x;
       const y = to.y - from.y;
-      const lift = Math.min(48, Math.hypot(x, y) * 0.2);
-      track(item.animate([
-        { transform: "translate(0, 0) scale(.55) rotate(-18deg)", opacity: 0 },
-        { opacity: 1, offset: 0.14 },
-        { transform: `translate(${x * 0.5}px, ${y * 0.5 - lift}px) scale(1.07) rotate(6deg)`, offset: 0.5 },
-        { opacity: 1, offset: 0.84 },
-        { transform: `translate(${x}px, ${y}px) scale(.65) rotate(24deg)`, opacity: 0 },
-      ], { delay, duration, easing: "cubic-bezier(.25,.43,.32,1)", fill: "both" }), item);
+      const strategy = ready ? theme.wager : transfer;
+      const frames = strategy(item, {
+        x, y, amount, large: amount >= view.bigBlind * 4, images: artStyle(theme),
+      });
+      track(item.animate(frames, { delay, duration, easing: "cubic-bezier(.25,.43,.32,1)", fill: "both" }), item);
     }
 
     const bettor = betting && seats.get(action.playerId);
     const recipients = settling
       ? view.winners.flatMap((id) => {
           const seat = seats.get(id);
-          return seat ? [point(seat)] : [];
+          return seat ? [{ to: point(seat), amount: view.lastAward?.amounts[id] ?? 0 }] : [];
         })
       : [];
     if (bettor) {
-      fly(point(bettor), pot, 0, 350);
+      fly(point(bettor), pot, 0, 350, action.amount ?? 0);
       note(0, 410, 185, 0.095, 0.065);
       note(motion ? 275 : 55, 650, 335, 0.07, 0.045);
     }
@@ -190,7 +189,7 @@ function createPlayer() {
       // the flop or turn was already on the table before the last call.
       const reveal = flipped > 0 ? 400 + (now.board - 1) * 105 : 0;
       const delay = motion ? Math.max(bettor ? 360 : 0, reveal) : 0;
-      recipients.forEach((to, i) => fly(pot, to, delay + i * 46, 450));
+      recipients.forEach(({ to, amount }, i) => fly(pot, to, delay + i * 46, 450, amount));
       [523.25, 659.25, 783.99].forEach((pitch, i) => {
         note(delay + i * 85, pitch, pitch, 0.31, 0.045);
       });
@@ -216,6 +215,8 @@ export function useTableMotion(
   root: RefObject<HTMLDivElement | null>,
   view: View,
   sound: boolean,
+  theme: Theme,
+  ready: boolean,
 ): () => void {
   const player = useRef<ReturnType<typeof createPlayer> | null>(null);
   useLayoutEffect(() => {
@@ -230,7 +231,7 @@ export function useTableMotion(
     // Commit before paint, but discard React Strict Mode's trial mount.
     const instance = player.current;
     queueMicrotask(() => {
-      if (instance === player.current && root.current) instance?.update(root.current, view, sound);
+      if (instance === player.current && root.current) instance?.update(root.current, view, sound, theme, ready);
     });
   });
   return useCallback(() => player.current?.unlock(), []);

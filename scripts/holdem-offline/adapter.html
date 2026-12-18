@@ -1,0 +1,51 @@
+<script>
+  (() => {
+    window.__GAME_ENGINE_OFFLINE__ = true;
+    const allowed = new Set(__HOLDEM_THEME_IDS__);
+    const endpoint = "/boardgames/_holdem/theme";
+    const request = {
+      mode: "same-origin",
+      credentials: "omit",
+      redirect: "error",
+      cache: "no-store",
+      headers: { "X-Holdem-Preferences": "1" },
+    };
+    let pending = Promise.resolve();
+    window.holdemPreferences = Object.freeze({
+      async read() {
+        await pending;
+        const response = await fetch(endpoint, request);
+        if (!response.ok) throw new Error("Cannot read table theme");
+        const id = await response.json();
+        return allowed.has(id) ? id : null;
+      },
+      async write(id) {
+        if (!allowed.has(id)) throw new TypeError("Unknown table theme");
+        // Rapid switches must persist in selection order, even after an error.
+        const task = pending.then(async () => {
+          const result = await fetch(endpoint + "/" + id, { ...request, method: "PUT", keepalive: true });
+          if (!result.ok) throw new Error("Cannot save table theme");
+        });
+        pending = task.catch(() => {});
+        return task;
+      },
+    });
+
+    // Only play routes are installed. Leave the current session and reopen a
+    // clean local lobby instead of navigating to the full website.
+    function localNavigation(event) {
+      const link = event.target.closest?.("a[href]");
+      if (!link) return;
+      const destination = new URL(link.href);
+      if (destination.origin === location.origin && destination.pathname === location.pathname &&
+          !destination.search && destination.hash) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (destination.origin !== location.origin || event.type === "auxclick") return;
+      const locale = destination.pathname.startsWith("/boardgames/en/") ? "en" : "zh";
+      location.assign("/boardgames/" + locale + "/games/texas-hold-em/play/");
+    }
+    document.addEventListener("click", localNavigation, true);
+    document.addEventListener("auxclick", localNavigation, true);
+  })();
+</script>

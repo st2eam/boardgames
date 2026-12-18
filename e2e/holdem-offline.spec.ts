@@ -66,7 +66,7 @@ test("Hold'em plays through showdown and deals again offline without a model key
 
 // Both seeds put the host first to act, so the layout stays still during inspection.
 for (const [players, seed] of [[6, 4], [9, 20]]) {
-  test(`Pine forest Hold'em keeps cards and all ${players - 1} opponents reachable`, async ({ page }) => {
+  test(`Hold'em keeps cards and all ${players - 1} opponents reachable`, async ({ page }) => {
     await openLobby(page, seed);
     const add = page.getByRole("button", { name: "加 AI", exact: true });
     for (let i = 1; i < players; i++) await add.click();
@@ -134,10 +134,10 @@ test("Hold'em sizes raises from the pot after calling and requires an explicit a
   }
   await expect(amount).toHaveValue("4");
   // The site's global reduced-motion rule sets transitions to 0.01ms.
-  // Only count effects that could still visibly move a card or a cone.
+  // Only count effects that could still visibly move a card or a wager.
   expect(await table.evaluate((node) => node.getAnimations({ subtree: true })
     .filter((a) => a.effect instanceof KeyframeEffect &&
-      a.effect.target?.matches(".pine-card, .pine-flight") &&
+      a.effect.target?.matches(".holdem-card, .holdem-flight") &&
       Number(a.effect.getComputedTiming().activeDuration) > 1).length)).toBe(0);
   await preset("满池");
   await expect(amount).toHaveValue("6");
@@ -200,4 +200,88 @@ test("Hold'em hotseat conceals cards at both handoffs and accepts C, R and F", a
   await page.keyboard.press("f");
   await expect(page.getByRole("button", { name: "下一手", exact: true })).toBeVisible();
   await expect(opponent.getByTestId("holdem-card-face")).toHaveCount(0);
+});
+
+test("Hold'em switches theme locally with a pending raise and restores the preference", async ({ page }) => {
+  await openLobby(page);
+  const settings = page.getByTestId("holdem-settings");
+  const holder = page.locator("[data-holdem-theme]");
+  await expect(holder).toHaveAttribute("data-holdem-theme", "token");
+  await page.getByRole("button", { name: "加 AI", exact: true }).click();
+  await expect(page.getByTestId("lobby-seat").last()).toContainText("折线");
+  const portrait = page.getByTestId("lobby-seat").last().getByTestId("holdem-portrait");
+  await expect(portrait.locator("svg")).toBeVisible();
+  await settings.click();
+  await expect(page.getByTestId("theme-token")).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("theme-forest")).toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("lobby-seat").last()).toContainText("枫糖");
+  await expect(portrait).toHaveCSS("background-image", /forest-players/);
+  await page.getByRole("button", { name: "开始游戏", exact: true }).click();
+
+  const table = page.locator("[data-holdem-table]");
+  const amount = table.getByRole("spinbutton", { name: "加至" });
+  const faces = table.getByTestId("holdem-card-face");
+  await amount.fill("60");
+  const before = await faces.evaluateAll((cards) => cards.map((c) => c.getAttribute("aria-label")));
+  const pot = await table.locator("[data-pot]").textContent();
+  const desktop = page.viewportSize()!.width >= 1024;
+  if (desktop) await page.getByRole("button", { name: "牌谱与赔率" }).click();
+  await settings.focus();
+  await settings.press("Enter");
+  await page.getByTestId("theme-steam").check();
+  await expect(table).toHaveAttribute("data-theme", "steam");
+  await expect(holder).toHaveAttribute("data-art-ready", "true");
+  for (const key of ["f", "c", "r"]) await page.keyboard.press(key);
+  await page.keyboard.press("Escape");
+  await expect(settings).toBeFocused();
+  if (desktop) await expect(page.getByText("所需胜率", { exact: true })).toBeVisible();
+  await expect(table.getByTestId("holdem-seat-rail")).toContainText("夜枭");
+  await expect(amount).toHaveValue("60");
+  await expect(amount).toBeEnabled();
+  await expect(table.locator("[data-pot]")).toHaveText(pot!);
+  expect(await faces.evaluateAll((cards) => cards.map((c) => c.getAttribute("aria-label")))).toEqual(before);
+  await page.reload();
+  await expect(holder).toHaveAttribute("data-holdem-theme", "steam");
+  await settings.click();
+  await expect(page.getByTestId("theme-steam")).toBeChecked();
+});
+
+test.describe("Hold'em image loading", () => {
+  // A service worker can serve an image before the page-level route sees it.
+  // Give this test exclusive control of response order.
+  test.use({ serviceWorkers: "block" });
+
+  test("Hold'em starts before artwork arrives and ignores stale images", async ({ page }) => {
+    let release!: () => void;
+    const waiting = new Promise<void>((resolve) => { release = resolve; });
+    const requests = new Set<string>();
+    await page.route("**/images/game-engine/texas-holdem/*", async (route) => {
+      const file = new URL(route.request().url()).pathname.split("/").pop()!;
+      requests.add(file);
+      if (file === "gear-table.webp") await waiting;
+      await route.continue();
+    });
+    try {
+      await openLobby(page);
+      await expect.poll(() => requests.has("gear-table.webp") && requests.has("grove.webp")).toBe(true);
+      await page.getByRole("button", { name: "加 AI", exact: true }).click();
+      await page.getByRole("button", { name: "开始游戏", exact: true }).click();
+      const holder = page.locator("[data-holdem-theme]");
+      await page.getByTestId("holdem-settings").click();
+      await page.getByTestId("theme-steam").check();
+      await expect(holder).toHaveAttribute("data-art-ready", "false");
+      await expect(page.locator(".holdem-seat .holdem-portrait svg")).toBeVisible();
+      await page.getByTestId("theme-forest").check();
+      await expect(holder).toHaveAttribute("data-art-ready", "true");
+      release();
+      await expect(page.locator('[data-holdem-choice="steam"]')).toHaveAttribute("style", /gear-table/);
+      await page.keyboard.press("Escape");
+      await expect(holder).toHaveAttribute("data-holdem-theme", "forest");
+      await expect(page.getByRole("button", { name: /跟注/ })).toBeEnabled();
+    } finally {
+      release();
+    }
+  });
 });

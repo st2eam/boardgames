@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  PlayHorizontalRail, PlayLogChatPanel, PlaySideSheet, useMediaQuery,
+  PlayHorizontalRail, PlayLogChatPanel, PlaySideSheet, useMediaQuery, usePlayPresentation,
   useScrollActiveSeatIntoView, type PluginTableProps,
 } from "@/game-engine/ui";
-import { gameImageUrl } from "@/game-engine/ui/gameImageUrl";
+import { Portrait, ThemeMark } from "./themes/Portrait";
+import { useTableTheme } from "./themes/ThemeProvider";
 import { bestHandScore, CATEGORY_NAME } from "../handEval";
 import type { Card } from "../cards";
 import type { projectHoldemView } from "../projectView";
@@ -14,12 +15,11 @@ import { BettingDock } from "./BettingDock";
 import { PlayingCard } from "./PlayingCard";
 import { potOdds } from "./odds";
 import { useTableMotion } from "./useTableMotion";
-import "./pine.css";
+import "./table.css";
 
 type View = ReturnType<typeof projectHoldemView>;
 type Seat = View["seats"][number];
 const count = (n: number) => n.toLocaleString("en-US");
-const image = (name: string) => 'url("' + gameImageUrl("texas-holdem", name + ".webp") + '")';
 const streets = {
   preflop: ["翻牌前", "Preflop"], flop: ["翻牌圈", "Flop"],
   turn: ["转牌圈", "Turn"], river: ["河牌圈", "River"],
@@ -37,14 +37,9 @@ const layouts: Record<number, [number, number][]> = {
   8: [[25, 79], [11, 54], [17, 24], [38, 13], [62, 13], [83, 24], [89, 54], [75, 79]],
 };
 
-function Portrait({ index }: { index: number }) {
-  return <span aria-hidden="true" className="pine-portrait" data-testid="holdem-portrait"
-    style={{ backgroundPosition: (index % 3) * 50 + "% " + Math.floor(index / 3) * 50 + "%" }} />;
-}
-
 function Position({ seat, zh }: { seat: Seat; zh: boolean }) {
   return (
-    <span className="pine-position">
+    <span className="holdem-position">
       {seat.isButton && <b title={zh ? "庄家 / 按钮" : "Dealer / Button"}>D</b>}
       {seat.isSmallBlind && <b title={zh ? "小盲" : "Small Blind"}>SB</b>}
       {seat.isBigBlind && <b title={zh ? "大盲" : "Big Blind"}>BB</b>}
@@ -52,7 +47,8 @@ function Position({ seat, zh }: { seat: Seat; zh: boolean }) {
   );
 }
 
-function SeatView({ seat, location, view, zh }: {
+function SeatView({ seat, name, location, view, zh }: {
+  name: string;
   seat: Seat; location: [number, number]; view: View; zh: boolean;
 }) {
   const [x, y] = location;
@@ -70,26 +66,27 @@ function SeatView({ seat, location, view, zh }: {
     : last === "raise" ? (view.lastAction?.opening
       ? (zh ? "下注" : "Bet") : (zh ? "加注" : "Raise")) : null;
   return (
-    <div className="pine-seat" data-seat-id={seat.id} style={{ left: x + "%", top: y + "%" }}
+    <div className="holdem-seat" data-seat-id={seat.id} style={{ left: x + "%", top: y + "%" }}
       data-right={x > 50 || undefined} data-folded={seat.folded || undefined}
       data-active={active || undefined} data-win={!!seat.wonAmount || undefined}>
-      <div className="pine-head">
+      <div className="holdem-head">
+        <span className="holdem-seat-number">{seat.index + 1}</span>
         <Portrait index={seat.index} />
-        <div className="pine-pocket" data-reveal={reveal || undefined}>
+        <div className="holdem-pocket" data-reveal={reveal || undefined}>
           {seat.hole.map((card, i) => (
             <PlayingCard card={card} key={card.id} zh={zh} delay={reveal ? i * 90 : undefined} deal={!reveal} />
           ))}
         </div>
       </div>
-      <div className="pine-nameplate">
-        <span className="pine-name" title={seat.name}>{seat.name}</span>
+      <div className="holdem-nameplate">
+        <span className="holdem-name" title={name}>{name}</span>
         <Position seat={seat} zh={zh} />
-        <strong><span className="pine-cone" />{count(seat.stack)}</strong>
+        <strong><span className="holdem-unit" aria-hidden="true" />{count(seat.stack)}</strong>
       </div>
-      <div className="pine-tag">
+      <div className="holdem-tag">
         {label && <span>{label}</span>}
         {seat.wonAmount || seat.streetBet ? (
-          <strong><span className="pine-cone" data-pile={seat.streetBet >= view.bigBlind * 4 || undefined} />
+          <strong><span className="holdem-unit" aria-hidden="true" data-pile={seat.streetBet >= view.bigBlind * 4 || undefined} />
             {seat.wonAmount ? "+" + count(seat.wonAmount) : count(seat.streetBet)}
           </strong>
         ) : null}
@@ -101,15 +98,15 @@ function SeatView({ seat, location, view, zh }: {
 function Odds({ view, zh }: { view: View; zh: boolean }) {
   const { call, required, contestable } = potOdds(view);
   return (
-    <section className="pine-odds" aria-label={zh ? "底池赔率" : "Pot odds"}>
+    <section className="holdem-odds" aria-label={zh ? "底池赔率" : "Pot odds"}>
       <dl>
         <div><dt>{zh ? "跟注额" : "To call"}</dt><dd>{count(call)}</dd></div>
         <div><dt>{zh ? "底池赔率" : "Pot odds"}</dt><dd>{call ? ((contestable - call) / call).toFixed(2) + " : 1" : "—"}</dd></div>
         <div><dt>{zh ? "所需胜率" : "Break-even"}</dt><dd>{required === null ? "—" : (required * 100).toFixed(1) + "%"}</dd></div>
       </dl>
       {required !== null && <p>{zh
-        ? `跟注后可争取 ${count(contestable)} 颗松果。所需胜率只考虑本次跟注。`
-        : `Eligible pot after calling: ${count(contestable)} pine cones. Excludes future bets.`}</p>}
+        ? `跟注后可争取的底池为 ${count(contestable)}。所需胜率只考虑本次跟注。`
+        : `Eligible pot after calling: ${count(contestable)}. Excludes future bets.`}</p>}
     </section>
   );
 }
@@ -125,7 +122,9 @@ export function TexasHoldemTable({
   const rail = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const journal = useRef<HTMLButtonElement>(null);
-  const enableSound = useTableMotion(stage, view, sound);
+  const { theme, ready } = useTableTheme();
+  const { settings } = usePlayPresentation();
+  const enableSound = useTableMotion(stage, view, sound, theme, ready);
   const reduce = useMediaQuery("(prefers-reduced-motion: reduce)");
   const current = view.currentPlayerId;
   const done = view.phase === "finished";
@@ -150,7 +149,7 @@ export function TexasHoldemTable({
   const closeJournal = () => { setOpen(false); journal.current?.focus({ preventScroll: true }); };
   useEffect(() => {
     if (!open || sheet) return;
-    const escape = (e: KeyboardEvent) => { if (e.key === "Escape") closeJournal(); };
+    const escape = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) closeJournal(); };
     window.addEventListener("keydown", escape);
     return () => window.removeEventListener("keydown", escape);
   }, [open, sheet]);
@@ -163,24 +162,23 @@ export function TexasHoldemTable({
   const panel = (
     <PlayLogChatPanel locale={locale} playLog={playLog.filter((line) => !line.id.startsWith("think-"))}
       chat={chat} onChat={onChat}
-      className="pine-log" nameOf={nameOf} header={<Odds view={view} zh={zh} />} />
+      className="holdem-log" nameOf={nameOf} header={<Odds view={view} zh={zh} />} />
   );
 
   return (
-    <div data-holdem-table="" className="pine-room" style={{
-      "--grove": image("grove"), "--portraits": image("forest-players"), "--cones": image("cones"),
-    } as CSSProperties}>
-      <div className="pine-bar">
+    <div data-holdem-table="" className="holdem-room" data-theme={theme.id}>
+      <div className="holdem-bar">
         <Link href={`/${locale}/games/texas-hold-em/`} prefetch={false} aria-label={zh ? "返回德州扑克" : "Back to Texas Hold'em"}>
           <svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
-          <span className="pine-cone" />
-          {zh ? "松林夜局" : "Pinewood Poker"}
+          <ThemeMark theme={theme} />
+          {theme.title[zh ? 0 : 1]}
         </Link>
-        <div className="pine-meta">
+        <div className="holdem-meta">
           <span>{zh ? `第 ${view.handNumber} 手` : `Hand ${view.handNumber}`}</span>
           <span>{zh ? "盲注" : "Blinds"} {view.smallBlind} / {view.bigBlind}</span>
         </div>
-        <div className="pine-tools">
+        <div className="holdem-tools">
+          {settings}
           <button type="button" aria-label={zh ? "音效" : "Sound"} title={zh ? "音效" : "Sound"}
             aria-pressed={sound} onClick={() => { if (!sound) enableSound(); setSound(!sound); }}>
             <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/>
@@ -193,51 +191,52 @@ export function TexasHoldemTable({
           </button>
         </div>
       </div>
-      <div className="pine-body">
-        <div ref={stage} className="pine-stage" data-players={view.seats.length}>
-          <div className="pine-table" aria-hidden="true"><div className="pine-felt" /></div>
-          <PlayHorizontalRail ref={rail} data-testid="holdem-seat-rail" className="pine-seats"
+      <div className="holdem-body">
+        <div ref={stage} className="holdem-stage" data-players={view.seats.length}>
+          <div className="holdem-table" aria-hidden="true"><div className="holdem-felt" /></div>
+          <PlayHorizontalRail ref={rail} data-testid="holdem-seat-rail" className="holdem-seats"
             aria-label={zh ? "对手" : "Opponents"}>
             {opponents.map((seat, i) => (
               <SeatView key={seat.id + "-" + view.handNumber} seat={seat} view={view}
-                location={layouts[opponents.length][i]} zh={zh} />
+                name={nameOf?.(seat.id) ?? seat.name} location={layouts[opponents.length][i]} zh={zh} />
             ))}
           </PlayHorizontalRail>
-          <div className="pine-center">
-            <div className="pine-pot" data-pot="">
-              <span className="pine-cone" data-hoard={view.potTotal >= view.bigBlind * 6 || undefined}
+          <div className="holdem-center">
+            <div className="holdem-pot" data-pot="">
+              <span className="holdem-unit" aria-hidden="true" data-hoard={view.potTotal >= view.bigBlind * 6 || undefined}
                 data-pile={view.potTotal < view.bigBlind * 6 || undefined} />
               <span>{zh ? "底池" : "Pot"}</span>
               <b key={view.potTotal}>{count(view.potTotal)}</b>
             </div>
-            <div className="pine-board" key={view.handNumber} aria-label={zh ? "公共牌" : "Community cards"}>
+            <div className="holdem-board" key={view.handNumber} aria-label={zh ? "公共牌" : "Community cards"}>
               {Array.from({ length: 5 }, (_, i) => view.board[i]
                 ? <PlayingCard key={view.board[i].id} card={view.board[i]} zh={zh}
                     delay={(i < 3 || done ? i : 0) * 105} highlight={best.has(view.board[i].id)} />
-                : <div key={i} className="pine-empty" aria-hidden="true" />)}
+                : <div key={i} className="holdem-empty" aria-hidden="true" />)}
             </div>
-            <span className="pine-phase">
+            <span className="holdem-phase">
               {done ? view.seats.some((s) => s.handCategory) ? (zh ? "摊牌" : "Showdown") :
                 (zh ? "本手结束" : "Hand over") : streets[view.street][zh ? 0 : 1]}
             </span>
           </div>
           {hero && (
-            <div className="pine-hero" key={view.handNumber + hero.id} data-seat-id={myId}
+            <div className="holdem-hero" key={view.handNumber + hero.id} data-seat-id={myId}
               data-active={myTurn || undefined} data-win={!!hero.wonAmount || undefined}>
-              <div className="pine-hand" data-folded={hero.folded || undefined} aria-label={zh ? "你的底牌" : "Your cards"}>
+              <div className="holdem-hand" data-folded={hero.folded || undefined} aria-label={zh ? "你的底牌" : "Your cards"}>
                 {view.you?.hole.map((c) => <PlayingCard key={c.id} card={c} zh={zh} deal highlight={best.has(c.id)} />)}
               </div>
-              <div className="pine-nameplate">
+              <div className="holdem-nameplate">
                 <Position seat={hero} zh={zh} />
-                <span className="pine-name" title={hero.name}>{zh ? "你" : "You"}</span>
-                <strong><span className="pine-cone" />{count(hero.stack)}</strong>
-                {!!hero.streetBet && <span className="pine-paid">{zh ? "已下 " : "In "}{count(hero.streetBet)}</span>}
+                <span className="holdem-self-number">{hero.index + 1}</span>
+                <span className="holdem-name" title={hero.name}>{zh ? "你" : "You"}</span>
+                <strong><span className="holdem-unit" aria-hidden="true" />{count(hero.stack)}</strong>
+                {!!hero.streetBet && <span className="holdem-paid">{zh ? "已下 " : "In "}{count(hero.streetBet)}</span>}
               </div>
             </div>
           )}
         </div>
         {open && !sheet && (
-          <aside className="pine-journal" aria-label={title}>
+          <aside className="holdem-journal" aria-label={title}>
             <div><strong>{title}</strong><button type="button" onClick={closeJournal}>{zh ? "关闭" : "Close"}</button></div>
             {panel}
           </aside>

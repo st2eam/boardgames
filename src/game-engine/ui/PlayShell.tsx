@@ -2,13 +2,15 @@
 
 import { gameImageUrl } from "./gameImageUrl";
 import { PlayModal } from "./PlayModal";
-import { Component, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Action, Event } from "@/game-engine/core";
 import { createRng } from "@/game-engine/core";
 import { HostSession, type AiChatMessage, type ComputerMode, type LobbyState } from "@/game-engine/runtime";
 import type { AiSeat } from "@/game-engine/ai";
 import type { RoomConnectionStatus, RoomGuestTransport, RoomHostTransport } from "@/game-engine/network";
 import { ExpansionPicker, LobbyView } from "./LobbyView";
+import { displaySeats, formatPresentedLog, seatNames, usePlayPresentation } from "./PlayPresentation";
+import { battleLogLinesForAi } from "./formatPlayLog";
 import { createComputerSeat } from "./lobby-options";
 import type { PlayLogEntry, PluginPlayModule } from "./plugin-types";
 import { nextPendingLocalSeat } from "./hotseat";
@@ -17,6 +19,13 @@ import {
   HostRoomController,
   type GuestRoomUpdate,
 } from "./room-controller";
+
+declare global {
+  interface Window {
+    /** Injected before hydration by the standalone local-only launcher. */
+    __GAME_ENGINE_OFFLINE__?: boolean;
+  }
+}
 
 export interface PlayShellProps {
   locale: string;
@@ -62,18 +71,6 @@ class ErrorBoundary extends Component<
     }
     return this.props.children;
   }
-}
-
-/** Strip UI-only log lines; keep recent action/result text for LLM context. */
-function battleLogLinesForAi(entries: PlayLogEntry[], max = 100): string[] {
-  return entries
-    .filter(
-      (e) =>
-        !/^(think-|think-parallel-|fallback-|illegal)/.test(e.id) &&
-        e.text.trim().length > 0,
-    )
-    .slice(-max)
-    .map((e) => e.text);
 }
 
 function newRoomId(prefix: string): string {
@@ -207,7 +204,13 @@ function collectPendingAiIds(
   return out;
 }
 
-export function PlayShell({
+export function PlayShell(props: PlayShellProps) {
+  const Provider = props.playModule.PresentationProvider;
+  const room = <PlayRoom {...props} />;
+  return Provider ? <Provider locale={props.locale}>{room}</Provider> : room;
+}
+
+function PlayRoom({
   locale,
   gameName,
   playModule: mod,
@@ -219,6 +222,14 @@ export function PlayShell({
   modelSettings,
 }: PlayShellProps) {
   const pluginId = mod.id;
+  const presentation = usePlayPresentation();
+  const { LobbySeatBadge } = presentation;
+  // Async decisions and long-lived room listeners need the latest committed
+  // presentation, without using a presentation change to reconnect the room.
+  const presentationRef = useRef(presentation);
+  useLayoutEffect(() => {
+    presentationRef.current = presentation;
+  }, [presentation]);
   const pluginVersion = mod.requireMatchingVersion ? mod.plugin.version : undefined;
   const isHost = !roomIdFromUrl;
   const language = locale === "zh" ? "zh" : "en";
@@ -262,13 +273,13 @@ export function PlayShell({
     "connecting" | "joined" | "error"
   >("connecting");
   const [hostConnection, setHostConnection] = useState<{
-    status: RoomConnectionStatus | "connecting";
+    status: RoomConnectionStatus | "connecting" | "offline";
     detail?: string;
   }>({ status: "connecting" });
   const [lanHost, setLanHost] = useState(false);
   const [guestActionPending, setGuestActionPending] = useState(false);
   const [guestRetryNonce, setGuestRetryNonce] = useState(0);
-  const requiresModel = isHost && phase === "lobby" &&
+  const requiresModel = hostConnection.status !== "offline" && isHost && phase === "lobby" &&
     lobby?.seats.some((seat) => seat.computerMode === "external");
   const [keyConfigured, setKeyConfigured] = useState(false);
   useEffect(() => {
@@ -320,10 +331,14 @@ export function PlayShell({
     playLogRef.current = playLog;
   }, [playLog]);
 
-  const seatNames = useCallback((): Record<string, string> => {
-    const seats = sessionRef.current?.getLobby().seats ?? lobby?.seats ?? [];
-    return Object.fromEntries(seats.map((s) => [s.id, s.name]));
-  }, [lobby]);
+  const appendLog = useCallback((
+    format: (names: Record<string, string>) => PlayLogEntry[],
+    snapshot?: LobbyState,
+  ) => {
+    const seats = snapshot?.seats ?? sessionRef.current?.getLobby().seats ?? [];
+    const lines = formatPresentedLog(format, seats, presentationRef.current);
+    if (lines.length) setPlayLog((prev) => [...prev, ...lines]);
+  }, []);
 
   /** Push one atomic, per-seat snapshot after a host-authoritative action. */
   const publishActionResult = useCallback(
@@ -334,20 +349,17 @@ export function PlayShell({
   );
 
   const appendEvents = useCallback(
-    (events: Event[], opts?: { stripBubbleFor?: string }) => {
-      const lines = modRef.current.formatEvents(events, locale, seatNames());
-      if (lines.length === 0) return lines;
-      const stripped = opts?.stripBubbleFor
-        ? lines.map((l) =>
-            l.speakerId === opts.stripBubbleFor
-              ? { ...l, bubble: undefined }
-              : l,
-          )
-        : lines;
-      setPlayLog((prev) => [...prev, ...stripped]);
-      return lines;
+    (events: Event[], opts?: { stripBubbleFor?: string; snapshot?: LobbyState }) => {
+      appendLog((names) => {
+        const lines = modRef.current.formatEvents(events, locale, names);
+        return opts?.stripBubbleFor
+          ? lines.map((line) => line.speakerId === opts.stripBubbleFor
+            ? { ...line, bubble: undefined }
+            : line)
+          : lines;
+      }, opts?.snapshot);
     },
-    [locale, seatNames],
+    [appendLog, locale],
   );
 
   const tick = useCallback(() => {
@@ -435,7 +447,8 @@ export function PlayShell({
   /** AI table talk: LLM speak, else first-person event bubble (e.g. Guard guess). */
   const publishAiSpeak = useCallback(
     (playerId: string, events: Event[], speak?: string) => {
-      const lines = modRef.current.formatEvents(events, locale, seatNames());
+      const seats = sessionRef.current?.getLobby().seats ?? [];
+      const lines = modRef.current.formatEvents(events, locale, seatNames(seats));
       const fallback = lines.find(
         (l) => l.speakerId === playerId && l.bubble,
       )?.bubble;
@@ -444,15 +457,13 @@ export function PlayShell({
       if (!text) return;
       // Record model speak in battle log (action bubbles stay on formatEvents).
       if (spoken) {
-        const name = seatNames()[playerId] ?? playerId;
         const at = Date.now();
-        setPlayLog((prev) => [
-          ...prev,
+        appendLog((names) => [
           {
             id: `speak-${playerId}-${at}`,
             at,
             text:
-              locale === "zh" ? `${name}：${spoken}` : `${name}: ${spoken}`,
+              locale === "zh" ? `${names[playerId] ?? playerId}：${spoken}` : `${names[playerId] ?? playerId}: ${spoken}`,
             tone: "info",
             speakerId: playerId,
           },
@@ -460,19 +471,20 @@ export function PlayShell({
       }
       publishChat({ playerId, text, at: Date.now() });
     },
-    [locale, seatNames, publishChat],
+    [appendLog, locale, publishChat],
   );
 
   useEffect(() => {
     if (!isHost) return;
+    const offline = window.__GAME_ENGINE_OFFLINE__ === true;
     const prefix = mod.roomIdPrefix ?? "game-engine";
-    const rid = newRoomId(prefix);
+    const rid = offline ? "" : newRoomId(prefix);
     queueMicrotask(() => setRoomId(rid));
-    queueMicrotask(() => setHostConnection({ status: "connecting" }));
+    queueMicrotask(() => setHostConnection({ status: offline ? "offline" : "connecting" }));
     const session = new HostSession(mod.plugin, {
       seed: newSeed(),
       hostPlayerId: hostId,
-      canStartAi: async () => !mod.lobby?.chooseComputerMode ||
+      canStartAi: async () => offline || !mod.lobby?.chooseComputerMode ||
         Boolean(createModelSeat && (await loadApiKey())?.trim()),
       gameConfig: {
         ...(stakes ? stakes : { edition }),
@@ -489,6 +501,9 @@ export function PlayShell({
     const seats = aiRef.current;
     const llmSeats = llmSeatIdsRef.current;
     (async () => {
+      // The packaged game still needs the host session and its normal cleanup.
+      // It has no transport, signaling service, or LAN discovery endpoint.
+      if (offline) return;
       try {
         const { createPeerRoomHost, createLanRoomHost, detectLanServer } = await import("@/game-engine/network");
         const useLan = await detectLanServer(attempt.signal);
@@ -507,7 +522,7 @@ export function PlayShell({
           transport: host,
           maxSeats: () => maxSeatsRef.current,
           onLobbyChanged: () => {
-            const names = session.getLobby().seats;
+            const names = displaySeats(session.getLobby().seats, presentationRef.current.nameOf);
             const newest = names[names.length - 1];
             if (newest && newest.id !== hostId) {
               setJoinNotice(locale === "zh" ? `${newest.name} 已加入房间` : `${newest.name} joined the room`);
@@ -565,7 +580,7 @@ export function PlayShell({
   }, [edition, stakes, isHost, roomIdFromUrl]);
 
   useEffect(() => {
-    if (isHost || !roomIdFromUrl) return;
+    if (isHost || !roomIdFromUrl || window.__GAME_ENGINE_OFFLINE__ === true) return;
     const attempt = new AbortController();
     let active = true;
     let handshakeTimer: number | undefined;
@@ -605,7 +620,8 @@ export function PlayShell({
       setPhase(sync.phase);
       setView(sync.view);
       setChat((sync.chat ?? []) as AiChatMessage[]);
-      if (sync.events?.length) appendEvents(sync.events as Event[]);
+      // setLobby has not committed yet. These events belong to this revision.
+      if (sync.events?.length) appendEvents(sync.events as Event[], { snapshot: lb });
       if (editions && typeof lb.edition === "string" && lb.edition) {
         setEdition(editions.normalize(lb.edition));
       }
@@ -697,8 +713,9 @@ export function PlayShell({
 
   const resolveAiSeat = async (
     seatId: string,
-    mode?: ComputerMode,
+    requestedMode?: ComputerMode,
   ): Promise<{ seat: AiSeat; isLlm: boolean }> => {
+    const mode = window.__GAME_ENGINE_OFFLINE__ === true ? "local" : requestedMode;
     const existing = aiRef.current.get(seatId);
     if (existing && (mode !== "local" || !llmSeatIdsRef.current.has(seatId))) {
       return { seat: existing, isLlm: llmSeatIdsRef.current.has(seatId) };
@@ -908,15 +925,14 @@ export function PlayShell({
               : locale === "zh"
                 ? "模型未能给出有效行动"
                 : "The model could not choose a valid action";
-        setPlayLog((prev) => [
-          ...prev,
+        appendLog((names) => [
           {
             id: `fallback-${current}-${Date.now()}`,
             at: Date.now(),
             text:
               locale === "zh"
-                ? `${seatNames()[current] ?? current} · ${why}，仅这一步暂用本地决策。`
-                : `${seatNames()[current] ?? current} · ${why}. Used a local decision for this step only.`,
+                ? `${names[current] ?? current} · ${why}，仅这一步暂用本地决策。`
+                : `${names[current] ?? current} · ${why}. Used a local decision for this step only.`,
             tone: "warn",
           },
         ]);
@@ -949,15 +965,14 @@ export function PlayShell({
       if (!result.ok && decided.isLlm) {
         const rejectErr = result.error;
         const rejected = action;
-        setPlayLog((prev) => [
-          ...prev,
+        appendLog((names) => [
           {
             id: `illegal-retry-${Date.now()}`,
             at: Date.now(),
             text:
               locale === "zh"
-                ? `${seatNames()[current] ?? current}：出牌非法（${rejectErr}），把错误反馈给 LLM 重试…`
-                : `${seatNames()[current] ?? current}: illegal (${rejectErr}); retrying LLM with feedback…`,
+                ? `${names[current] ?? current}：出牌非法（${rejectErr}），把错误反馈给 LLM 重试…`
+                : `${names[current] ?? current}: illegal (${rejectErr}); retrying LLM with feedback…`,
             tone: "warn",
           },
         ]);
@@ -1005,15 +1020,14 @@ export function PlayShell({
           setError(result.error);
           return false;
         }
-        setPlayLog((prev) => [
-          ...prev,
+        appendLog((names) => [
           {
             id: `illegal-${Date.now()}`,
             at: Date.now(),
             text:
               locale === "zh"
-                ? `${seatNames()[current] ?? current} · 模型重试后仍未给出合法行动，仅这一步暂用本地决策。`
-                : `${seatNames()[current] ?? current} · The retry was invalid. Used a local decision for this step only.`,
+                ? `${names[current] ?? current} · 模型重试后仍未给出合法行动，仅这一步暂用本地决策。`
+                : `${names[current] ?? current} · The retry was invalid. Used a local decision for this step only.`,
             tone: "warn",
           },
         ]);
@@ -1035,15 +1049,14 @@ export function PlayShell({
             ? `${actors.length} 名 AI 同时选牌…`
             : `${actors.length} AIs choosing cards…`,
         );
-        setPlayLog((prev) => [
-          ...prev,
+        appendLog((names) => [
           {
             id: `think-parallel-${thinkStarted}`,
             at: thinkStarted,
             text:
               locale === "zh"
-                ? `${actors.map((id) => seatNames()[id] ?? id).join("、")} 同时选牌…`
-                : `${actors.map((id) => seatNames()[id] ?? id).join(", ")} choosing…`,
+                ? `${actors.map((id) => names[id] ?? id).join("、")} 同时选牌…`
+                : `${actors.map((id) => names[id] ?? id).join(", ")} choosing…`,
           },
         ]);
         const decidedList = await Promise.all(
@@ -1060,15 +1073,14 @@ export function PlayShell({
           [current],
           locale === "zh" ? "准备决策…" : "Preparing decision…",
         );
-        setPlayLog((prev) => [
-          ...prev,
+        appendLog((names) => [
           {
             id: `think-${current}-${thinkStarted}`,
             at: thinkStarted,
             text:
               locale === "zh"
-                ? `${seatNames()[current] ?? current} 正在思考…`
-                : `${seatNames()[current] ?? current} is thinking…`,
+                ? `${names[current] ?? current} 正在思考…`
+                : `${names[current] ?? current} is thinking…`,
           },
         ]);
         const decided = await decideForSeat(current);
@@ -1165,7 +1177,8 @@ export function PlayShell({
     while (seats.some((seat) => seat.id === `ai-${n}`)) n++;
     const id = `ai-${n}`;
     const name = mod.lobby?.computerNames?.[n - 1]?.[language];
-    s.addAiSeat(id, name ?? `AI ${n}`, mod.lobby?.chooseComputerMode ? "local" : undefined);
+    const local = hostConnection.status === "offline" || mod.lobby?.chooseComputerMode;
+    s.addAiSeat(id, name ?? `AI ${n}`, local ? "local" : undefined);
     setStartError(null);
     broadcastLobby();
     return id;
@@ -1378,8 +1391,11 @@ export function PlayShell({
     publishChat({ playerId, text, at: Date.now() });
   };
 
+  const displayLobby = lobby && presentation.nameOf
+    ? { ...lobby, seats: displaySeats(lobby.seats, presentation.nameOf) }
+    : lobby;
   const nameOf = (playerId: string) => {
-    const seat = lobby?.seats.find((s) => s.id === playerId);
+    const seat = displayLobby?.seats.find((s) => s.id === playerId);
     return seat?.name ?? playerId;
   };
 
@@ -1431,7 +1447,7 @@ export function PlayShell({
         <div data-game-lobby={pluginId} className="relative min-h-0 flex-1 overflow-hidden">
           <LobbyView
             locale={locale}
-            lobby={lobby}
+            lobby={displayLobby}
             shareUrl={shareUrl}
             roomStatus={hostConnection.status}
             roomStatusDetail={hostConnection.detail}
@@ -1441,8 +1457,9 @@ export function PlayShell({
             onDisplayNameCommit={onHostDisplayNameCommit}
             onAddAi={onAddAi}
             onAddHotseat={mod.lobby?.allowHotseat === false ? undefined : onAddHotseat}
-            onComputerModeChange={mod.lobby?.chooseComputerMode ? onComputerModeChange : undefined}
-            onModelSettings={modelSettings?.open}
+            onComputerModeChange={hostConnection.status !== "offline" && mod.lobby?.chooseComputerMode
+              ? onComputerModeChange : undefined}
+            onModelSettings={hostConnection.status === "offline" ? undefined : modelSettings?.open}
             expansions={mod.lobby?.expansions}
             onExpansionsChange={onExpansionsChange}
             onStart={() => void onStart()}
@@ -1477,9 +1494,13 @@ export function PlayShell({
 
       {phase === "lobby" && !isHost && (
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface p-4 sm:p-5">
-          <h2 className="shrink-0 font-heading text-lg font-bold text-primary-dark">
-            {zhUi ? `加入「${gameName}」` : `Joining “${gameName}”`}
-          </h2>
+          <div className="flex shrink-0 items-center justify-between gap-3">
+            <h2 className="font-heading text-lg font-bold text-primary-dark">
+              {zhUi ? `加入「${gameName}」` : `Joining “${gameName}”`}
+            </h2>
+            {presentation.settings}
+          </div>
+          {presentation.banner && <div className="mt-3 shrink-0">{presentation.banner}</div>}
           <p role="status" className="mt-1 shrink-0 text-sm text-stone-700">
             {guestStatus === "connecting"
               ? zhUi
@@ -1545,7 +1566,7 @@ export function PlayShell({
                   : "Seats appear once the host answers…"}
               </p>
             )}
-            {(lobby?.seats ?? []).map((s) => (
+            {(displayLobby?.seats ?? []).map((s, index) => (
               <div
                 key={s.id}
                 className={`flex items-center gap-2 rounded-2xl border px-3 py-2 ${
@@ -1554,9 +1575,9 @@ export function PlayShell({
                     : "border-border bg-surface"
                 }`}
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-heading text-sm font-bold text-white">
+                {LobbySeatBadge ? <LobbySeatBadge index={index} /> : <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-heading text-sm font-bold text-white">
                   {s.name.slice(0, 1)}
-                </span>
+                </span>}
                 <div className="min-w-0 flex-1">
                   <span className="text-sm font-medium text-primary-dark">
                     {s.name}

@@ -31,7 +31,10 @@ export {
 } from "./useSeatBubbles";
 export { useScrollActiveSeatIntoView } from "./useScrollActiveSeatIntoView";
 export type { PlayLogEntry } from "./formatPlayLog";
-export type { PluginPlayModule, PluginTableProps } from "./plugin-types";
+export { PlayPresentationContext, usePlayPresentation } from "./PlayPresentation";
+export type {
+  PlayPresentation, PlayPresentationProviderProps, PluginPlayModule, PluginTableProps,
+} from "./plugin-types";
 export { PlayingCard, type PlayingCardProps } from "./components/PlayingCard";
 export { useMediaQuery, useIsMobileLayout } from "./useMediaQuery";
 export {

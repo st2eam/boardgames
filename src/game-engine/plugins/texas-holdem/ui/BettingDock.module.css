@@ -1,10 +1,10 @@
 .dock {
-  --key-bg: color-mix(in srgb, var(--pine-bg) 93%, var(--pine-gold));
-  --wood: color-mix(in srgb, var(--pine-bg) 76%, black);
-  --brass: color-mix(in srgb, var(--pine-line) 68%, var(--pine-bg));
-  background: linear-gradient(var(--pine-bg), var(--wood));
-  border-top: 1px solid var(--pine-line);
-  color: var(--pine-cream);
+  --key-bg: color-mix(in srgb, var(--holdem-bg) 93%, var(--holdem-accent));
+  --wood: color-mix(in srgb, var(--holdem-bg) 76%, black);
+  --brass: color-mix(in srgb, var(--holdem-line) 68%, var(--holdem-bg));
+  background: linear-gradient(var(--holdem-bg), var(--wood));
+  border-top: 1px solid var(--holdem-line);
+  color: var(--holdem-text);
   padding: 14px clamp(16px, 3.2vw, 68px) max(14px, env(safe-area-inset-bottom));
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -32,7 +32,7 @@
   width: clamp(52px, 4.6vw, 72px);
   aspect-ratio: 1;
   flex: none;
-  border: 2px solid var(--pine-gold);
+  border: 2px solid var(--holdem-accent);
   border-radius: 50%;
   overflow: hidden;
 }
@@ -48,12 +48,12 @@
 }
 .copy strong {
   font-size: clamp(16px, 1.3vw, 21px);
-  color: var(--pine-gold);
+  color: var(--holdem-accent);
   line-height: 1.35;
 }
 .copy span,
 .wait {
-  color: var(--pine-muted);
+  color: var(--holdem-muted);
   font-size: 14px;
 }
 .copy span { margin-top: 3px; }
@@ -115,20 +115,20 @@
   border-radius: 7px;
 }
 .presets button[aria-pressed="true"] span {
-  border-color: var(--pine-gold);
-  background: color-mix(in srgb, var(--pine-bg) 85%, var(--pine-gold));
-  color: var(--pine-gold);
+  border-color: var(--holdem-accent);
+  background: color-mix(in srgb, var(--holdem-bg) 85%, var(--holdem-accent));
+  color: var(--holdem-accent);
 }
 .dock .adjust button {
   border-radius: 50%;
   background: transparent;
-  color: var(--pine-gold);
+  color: var(--holdem-accent);
 }
 .dock .amount {
   text-align: center;
   cursor: text;
   background: var(--wood);
-  caret-color: var(--pine-gold);
+  caret-color: var(--holdem-accent);
   appearance: textfield;
   font-size: 16px;
 }
@@ -137,13 +137,13 @@
   appearance: none;
   margin: 0;
 }
-.amount[aria-invalid="true"] { border-color: var(--pine-gold); }
+.amount[aria-invalid="true"] { border-color: var(--holdem-accent); }
 .slider {
   width: 100%;
   min-width: 0;
   height: 44px;
   cursor: pointer;
-  accent-color: var(--pine-gold);
+  accent-color: var(--holdem-accent);
 }
 .actions button,
 .inner > button {
@@ -153,15 +153,15 @@
 }
 .inner > button { min-width: clamp(130px, 16vw, 255px); }
 .actions .call {
-  border-color: color-mix(in srgb, var(--pine-muted) 42%, var(--pine-bg));
-  background: color-mix(in srgb, var(--pine-bg) 76%, var(--color-emerald-400, var(--pine-muted)));
+  border-color: color-mix(in srgb, var(--holdem-muted) 42%, var(--holdem-bg));
+  background: color-mix(in srgb, var(--holdem-bg) 76%, var(--holdem-call, var(--color-emerald-400)));
 }
 .dock .gold {
   color: var(--wood);
-  border-color: var(--pine-gold);
-  background: linear-gradient(178deg, color-mix(in srgb, var(--pine-gold) 82%, var(--pine-cream)),
-    color-mix(in srgb, var(--pine-gold) 74%, var(--pine-line)));
-  box-shadow: 0 3px 2px var(--pine-line);
+  border-color: var(--holdem-accent);
+  background: var(--holdem-action, linear-gradient(178deg, color-mix(in srgb, var(--holdem-accent) 82%, var(--holdem-text)),
+    color-mix(in srgb, var(--holdem-accent) 74%, var(--holdem-line))));
+  box-shadow: var(--holdem-relief, 0 3px 2px var(--holdem-line));
 }
 .actions kbd {
   border: 1px solid currentColor;
@@ -173,7 +173,7 @@
 }
 .dock :disabled { opacity: 0.46; cursor: default; }
 .dock :is(input, button, select):focus-visible {
-  outline: 2px solid var(--pine-cream);
+  outline: 2px solid var(--holdem-text);
   outline-offset: 1px;
   box-shadow: 0 0 0 1px var(--wood);
 }

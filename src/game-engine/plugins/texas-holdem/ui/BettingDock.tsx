@@ -131,7 +131,7 @@ function BettingControls({
             {labels.map((label, i) => <option key={label} value={presets[i]}>{label}</option>)}
           </select>
           <button
-            type="button" aria-label={zh ? "减少一颗松果" : "Decrease by one pine cone"}
+            type="button" aria-label={zh ? "减少 1" : "Decrease by one"}
             disabled={!canRaise || amount <= min} onClick={() => adjust(amount - 1)}
           >
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
@@ -145,7 +145,7 @@ function BettingControls({
             onChange={(event) => adjust(event.target.valueAsNumber)}
           />
           <button
-            type="button" aria-label={zh ? "增加一颗松果" : "Increase by one pine cone"}
+            type="button" aria-label={zh ? "增加 1" : "Increase by one"}
             disabled={!canRaise || amount >= max} onClick={() => adjust(amount + 1)}
           >
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">

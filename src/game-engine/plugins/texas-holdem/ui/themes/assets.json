@@ -1,0 +1,15 @@
+{
+  "token": {},
+  "forest": {
+    "scene": "grove.webp",
+    "portraits": "forest-players.webp",
+    "unit-image": "cones.webp"
+  },
+  "steam": {
+    "scene": "gear-table.webp",
+    "portraits": "gear-players.webp",
+    "unit-image": "gear-brass.webp",
+    "large-image": "gear-blue.webp",
+    "card-back": "gear-back.svg"
+  }
+}

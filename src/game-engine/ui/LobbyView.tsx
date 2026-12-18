@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { ComputerMode, LobbyState } from "@/game-engine/runtime";
 import { enabledExpansions, type ExpansionOptions } from "./lobby-options";
+import { usePlayPresentation } from "./PlayPresentation";
 
 export type LobbyEditionOption = {
   id: string;
@@ -14,7 +15,7 @@ interface Props {
   locale: string;
   lobby: LobbyState | null;
   shareUrl: string;
-  roomStatus?: "connecting" | "open" | "disconnected" | "failed";
+  roomStatus?: "connecting" | "open" | "disconnected" | "failed" | "offline";
   roomStatusDetail?: string;
   lan?: boolean;
   displayName: string;
@@ -132,19 +133,20 @@ function SeatCard({
   onMoveDown?: () => void;
   onRemove?: () => void;
 }) {
+  const { LobbySeatBadge } = usePlayPresentation();
   return (
     <div
       data-testid="lobby-seat"
       data-lobby-seat-id={id}
       className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 ${onComputerModeChange ? "flex-wrap" : ""} ${added ? "border-accent bg-accent-light" : "border-border bg-white"}`}
     >
-      <span
+      {LobbySeatBadge ? <LobbySeatBadge index={index} /> : <span
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface font-heading text-xs font-bold tabular-nums text-stone-600"
         title={zh ? "行动顺序" : "Turn order"}
       >
         {index + 1}
-      </span>
-      {!onComputerModeChange && <div
+      </span>}
+      {!LobbySeatBadge && !onComputerModeChange && <div
         className={[
           "flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold text-white",
           kind === "ai"
@@ -262,6 +264,7 @@ export function LobbyView({
   lobbyNotice,
 }: Props) {
   const zh = locale === "zh";
+  const presentation = usePlayPresentation();
   const inviteRef = useRef<HTMLInputElement>(null);
   const seatListRef = useRef<HTMLElement>(null);
   const startMessageId = useId();
@@ -311,11 +314,12 @@ export function LobbyView({
         <h2 className="font-heading text-lg font-bold">
           {zh ? "准备开局" : "Ready the table"}
         </h2>
+        {presentation.settings}
       </header>
 
       <div className="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto overscroll-contain p-3 sm:p-4 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,34%)] lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden short-table:grid-cols-[minmax(0,1fr)_minmax(16rem,40%)] short-table:grid-rows-[minmax(0,1fr)] short-table:gap-3 short-table:overflow-hidden short-table:p-2">
         <section aria-label={zh ? "对局设置" : "Match settings"} className="min-w-0 space-y-4 rounded-xl border border-border bg-surface p-3 lg:overflow-y-auto lg:overscroll-contain short-table:overflow-y-auto short-table:overscroll-contain">
-          {banner && (
+          {presentation.banner !== undefined ? presentation.banner : banner && (
             <div className="lobby-banner" style={{ backgroundImage: 'url("' + banner.image + '")' }}>
               <strong>{banner.title}</strong>
             </div>
@@ -328,7 +332,7 @@ export function LobbyView({
           {stakes && (
             <div className="shrink-0 rounded-xl border border-border bg-surface/80 p-3">
               <p className="mb-2 font-heading text-xs font-bold text-stone-500">
-                {zh ? "盲注与松果" : "Blinds and pine cones"}
+                {zh ? "盲注与起始分数" : "Blinds and starting stack"}
               </p>
               <div className="grid grid-cols-3 gap-2">
                 {(
@@ -337,7 +341,7 @@ export function LobbyView({
                     ["bigBlind", zh ? "大盲" : "BB", stakes.bigBlind],
                     [
                       "startingStack",
-                      zh ? "起始松果" : "Pine cones",
+                      zh ? "起始分数" : "Starting stack",
                       stakes.startingStack,
                     ],
                   ] as const
@@ -361,10 +365,10 @@ export function LobbyView({
                   </label>
                 ))}
               </div>
-              <p className="mt-1.5 text-[11px] text-stone-400">
+              <p className="mt-1.5 text-[11px] text-stone-600">
                 {zh
-                  ? "大盲至少为小盲的 2 倍，起始松果至少为大盲的 20 倍。"
-                  : "The big blind is at least twice the small blind. Start with at least 20 big blinds in pine cones."}
+                  ? "大盲至少为小盲的 2 倍，起始分数至少为大盲的 20 倍。"
+                  : "The big blind must be at least twice the small blind. Start with at least 20 big blinds."}
               </p>
             </div>
           )}
@@ -447,7 +451,7 @@ export function LobbyView({
             />
           )}
 
-          <div className="grid shrink-0 gap-3 sm:grid-cols-2">
+          <div className={`grid shrink-0 gap-3 ${roomStatus === "offline" ? "" : "sm:grid-cols-2"}`}>
             <label className="block">
               <span className="mb-1 block font-heading text-xs font-bold text-stone-500">
                 {zh ? "显示名称" : "Display name"}
@@ -459,7 +463,7 @@ export function LobbyView({
                 onBlur={onDisplayNameCommit}
               />
             </label>
-            <div>
+            {roomStatus !== "offline" && <div>
               <span className="mb-1 block font-heading text-xs font-bold text-stone-500">
                 {zh ? "邀请链接" : "Invite link"}
               </span>
@@ -493,7 +497,7 @@ export function LobbyView({
               <p className="mt-2 text-xs leading-relaxed text-stone-600">
                 {zh ? "房主关闭页面后，房间会结束。" : "Closing the host page ends the room."}
               </p>
-            </div>
+            </div>}
           </div>
         </section>
 

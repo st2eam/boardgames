@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { Action, Event, GamePlugin, PlayerId } from "@/game-engine/core";
 import type { AiSeat } from "@/game-engine/ai";
 import type { AiChatMessage } from "@/game-engine/runtime";
@@ -6,13 +6,35 @@ import type { AiChatMessage } from "@/game-engine/runtime";
 export type PlayLogEntry = {
   id: string;
   at: number;
+  /** Canonical wording used in the AI's public action history. */
   text: string;
+  /** Local wording captured when the event arrived. Never sent to the model. */
+  displayText?: string;
   tone?: "info" | "warn" | "win";
   /** Seat that should show an avatar speech bubble */
   speakerId?: string;
   /** First-person line next to avatar (action or chat) */
   bubble?: string;
 };
+
+export interface PlayPresentationProviderProps {
+  locale: string;
+  children: ReactNode;
+}
+
+type SeatLabel = (id: PlayerId, fallbackName: string, seatIndex: number) => string;
+
+/** Local presentation only. The seat index is zero-based in lobby order. */
+export interface PlayPresentation {
+  settings?: ReactNode;
+  /** Both sides of the lobby use the same seat order as the table. */
+  LobbySeatBadge?: ComponentType<{ index: number }>;
+  /** Overrides the default lobby artwork. Use null to hide the artwork. */
+  banner?: ReactNode;
+  nameOf?: SeatLabel;
+  /** Allows historical names to include a stable seat number. */
+  logNameOf?: SeatLabel;
+}
 
 /** Props every plugin table UI must accept (PlayShell contract). */
 export interface PluginTableProps {
@@ -72,6 +94,7 @@ export interface PluginPlayModule {
   plugin: GamePlugin;
   requireMatchingVersion?: boolean;
   Table: ComponentType<PluginTableProps>;
+  PresentationProvider?: ComponentType<PlayPresentationProviderProps>;
   lobby?: PluginLobby;
   /** Shorter pauses for games that split one turn into several decisions. */
   computerPacing?: { decisionMilliseconds: number; betweenMilliseconds: number };

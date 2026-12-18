@@ -103,12 +103,12 @@ export function RevealMarket({controls, close, buy, children}: {
     </button>;
   }
 
-  return <PlayModal label={zh ? "揭示与购买" : "Reveal and acquire"} onDismiss={selected ? unselect : close} testId="dune-market">
+  return <PlayModal label={zh ? "揭示与购买" : "Reveal and buy"} onDismiss={selected ? unselect : close} testId="dune-market">
     <div className="market-surface">
       <section className="market-sheet">
         <header>
           <strong>{zh ? "剩余说服力" : "Persuasion left"} <ResourceIcon kind="persuasion" language={language} value={self.persuasion}/></strong>
-          <span>{zh ? "悬停放大，双击直接购买" : "Hover to enlarge · Double-click to buy"}</span>
+          <span>{zh ? "悬停可放大。双击直接购买。" : "Hover to enlarge · Double-click to buy"}</span>
           <button type="button" onClick={close}>{zh ? "查看棋桌" : "View board"}</button>
         </header>
         <div className="reveal-row market-offers">{offers.map((id,i)=>tile(id,i,"offer"))}</div>
@@ -134,7 +134,7 @@ export function RevealMarket({controls, close, buy, children}: {
               <span>{zh ? "费用 " : "Cost "}{selected.price}</span>
               <span>{selected.price > self.persuasion
                 ? (zh ? "还差 " : "Short by ") + (selected.price - self.persuasion)
-                : (zh ? "购买后剩余 " : "After purchase ") + (self.persuasion - selected.price)}</span>
+                : (zh ? "购买后剩余说服力 " : "Persuasion after purchase") + (self.persuasion - selected.price)}</span>
             </>}
           </div>
           <p>{describeCard(selectedCard, language)}</p>
@@ -153,7 +153,7 @@ export function RevealMarket({controls, close, buy, children}: {
         <div>{acquired.map((id, i) => tile(id, i, "acquired"))}</div>
       </aside>
       {pass && <div className="market-finish">
-        {!!purchases.length && <small>{zh ? "还有可购买的牌" : "Cards still available"}</small>}
+        {!!purchases.length && <small>{zh ? "你还可以买牌" : "You can buy more cards"}</small>}
         <button type="button" data-action="pass" disabled={disabled} onClick={() => submit(pass)}>
           {pass.label[language]}
         </button>

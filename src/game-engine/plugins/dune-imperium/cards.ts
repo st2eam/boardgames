@@ -173,7 +173,7 @@ export const imperiumCards: Card[] = [
     acquire: { spy: 1 },
     agent: { ability: "discard43" },
     reveal: { persuasion: 2 },
-    rules: text("揭示时购买香料永流传，每个受监视派系各提升1影响力。", "On reveal, buying The Spice Must Flow advances every faction you spy on."),
+    rules: text("揭示时，若购买「香料永流传」，在你监视的每个阵营各提升1点影响力。", "At reveal, if you buy The Spice Must Flow, gain 1 influence with each faction you spy on."),
   },
   {
     id: "44", name: text("危险言辞", "Dangerous Rhetoric"),
@@ -258,7 +258,7 @@ export const imperiumCards: Card[] = [
     acquire: { spy: 1 },
     agent: { trashSelf: true },
     reveal: { persuasion: 1 },
-    rules: text("到派系格时改为提升2影响力并销毁本牌。", "At a faction space advance twice instead, then trash this card."),
+    rules: text("前往阵营地点时，改为在该阵营提升2点影响力。然后销毁本牌。", "At a faction space, gain 2 influence with that faction instead of 1. Then trash this card."),
   },
   {
     id: "63", name: text("领导力", "Leadership"),
@@ -334,7 +334,7 @@ export const imperiumCards: Card[] = [
     cost: 8, access: ["emperor", "guild", "sisterhood", "fremen"],
     acquire: { intrigue: 1 },
     reveal: { persuasion: 2, swords: 2, troops: 1 },
-    rules: text("本次派系影响力改为提升2。", "Advance twice with the visited faction."),
+    rules: text("本次在该阵营提升2点影响力，取代原来的1点。", "Gain 2 influence with the faction you visit instead of 1."),
   },
   {
     id: "76", name: text("领航员", "Steersman"),
@@ -424,7 +424,7 @@ export const imperiumCards: Card[] = [
     id: "94", name: text("交运物流", "Delivery Logistics"),
     copies: 2, factions: ["guild"], cost: 2, requires: ["bloodlines", "choam"],
     reveal: { ability: "logistics" },
-    rules: text("可用未完成契约的地点图标派遣。", "Use access icons on outstanding contracts."),
+    rules: text("可用你未完成的契约上的地点图标派遣特工。", "You may use the access icons on your unfulfilled contracts to send an agent."),
   },
   {
     id: "95", name: text("扰乱战术", "Disruption Tactics"),
@@ -491,7 +491,7 @@ export const imperiumCards: Card[] = [
     id: "107", name: text("无惧祷文", "Litany Against Fear"),
     factions: ["sisterhood"], cost: 3, requires: ["bloodlines"],
     reveal: { persuasion: 2 },
-    rules: text("回合开始时可打出，摸1牌并跳过本回合。", "Play at the start of your turn to draw a card and pass."),
+    rules: text("回合开始时可打出本牌。摸1张牌，然后跳过本回合。", "You may play this card at the start of your turn. Draw 1 card. Then skip this turn."),
   },
   {
     id: "108", name: text("商业事务", "Mercantile Affairs"),

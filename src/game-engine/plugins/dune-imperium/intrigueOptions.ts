@@ -90,20 +90,20 @@ export function intrigueOptions(state: DuneState, player: Player, id: string): C
   if (state.phase !== "actions") return;
   switch (id) {
     case "111":
-      if (player.deployedThisTurn >= 3 && state.contractDeck.length) add("翻开3份契约选1份", "Choose one of three contracts", {}, { variant: "bank" });
+      if (player.deployedThisTurn >= 3 && state.contractDeck.length) add("翻开至多3份契约，选择1份", "Choose 1 of up to 3 contracts", {}, { variant: "bank" });
       break;
     case "113":
-      add("摸1牌", "Draw 1", { draw: 1 });
+      add("摸1张牌", "Draw 1", { draw: 1 });
       if (state.turn === "choose") add("本回合可派往皇帝格", "Gain Emperor access", {}, { variant: "invitation" });
       break;
     case "114":
       if (state.turn === "agent" && state.lastLocation) add("调离对手间谍并放置间谍", "Move rival spies and place a spy", {}, { variant: "orders" });
       break;
     case "116":
-      add("征兵并减免指挥官费用", "Recruit and discount commanders", { troops: 1 }, { variant: "honorGuard" });
+      add("征召1名士兵，本回合征召指挥官少付1索拉里", "Recruit 1 troop. Pay 1 less Solari per commander this turn", { troops: 1 }, { variant: "honorGuard" });
       break;
     case "117":
-      for (const post of player.spies) add("召回" + post + "，销毁并摸牌", "Recall " + post + ", trash and draw", { trash: 1, draw: 1 }, { variant: "recall", target: post });
+      for (const post of player.spies) add("召回" + post + " 的间谍，摸1张牌并可销毁1张牌", "Recall " + post + " to draw 1 card. You may trash 1 card", { trash: 1, draw: 1 }, { variant: "recall", target: post });
       if (state.turn === "choose") add("忽略影响力门槛", "Ignore influence requirements", {}, { variant: "ignoreThreshold" });
       break;
     case "121":
@@ -115,7 +115,7 @@ export function intrigueOptions(state: DuneState, player: Player, id: string): C
       break;
     case "123":
       if (player.solari) add("付1索拉里放置间谍", "1 Solari to place spy", { solari: -1, spy: 1 });
-      for (const post of player.spies) add("召回" + post + "征2兵", "Recall " + post + " for 2 troops", { troops: 2 }, { variant: "recall", target: post });
+      for (const post of player.spies) add("召回" + post + "的间谍，征召2名士兵", "Recall the spy at " + post + " to recruit 2 troops", { troops: 2 }, { variant: "recall", target: post });
       break;
     case "127":
       player.hand.forEach((face, slot) => {
@@ -126,9 +126,9 @@ export function intrigueOptions(state: DuneState, player: Player, id: string): C
       break;
     case "130": {
       const water = player.influence.fremen >= 3 && player.water >= 3;
-      if (player.spice >= 5) add("5香料换1分", "5 spice for 1 point", { spice: -5, points: 1 });
-      if (water) add("3水换1分", "3 water for 1 point", { water: -3, points: 1 });
-      if (water && player.spice >= 5) add("5香料和3水换2分", "5 spice and 3 water for 2 points", { spice: -5, water: -3, points: 2 });
+      if (player.spice >= 5) add("5香料换1胜利点", "5 spice for 1 VP", { spice: -5, points: 1 });
+      if (water) add("3水换1胜利点", "3 water for 1 VP", { water: -3, points: 1 });
+      if (water && player.spice >= 5) add("5香料和3水换2胜利点", "5 spice and 3 water for 2 VP", { spice: -5, water: -3, points: 2 });
       break;
     }
     case "134":
@@ -137,20 +137,24 @@ export function intrigueOptions(state: DuneState, player: Player, id: string): C
         for (const second of factions.slice(index)) {
           if (!player.influence[first] || player.influence[second] < (first === second ? 2 : 1)) continue;
           const cost = first === second ? { [first]: -2 } : { [first]: -1, [second]: -1 };
-          add(accessNames[first].zh + "、" + accessNames[second].zh + " 各−1，付2索拉里", accessNames[first].en + " / " + accessNames[second].en + " −1 each, pay 2 Solari",
+          const loss = first === second
+            ? text(accessNames[first].zh + "影响力 −2", accessNames[first].en + " influence −2")
+            : text(accessNames[first].zh + "、" + accessNames[second].zh + "影响力各 −1",
+              accessNames[first].en + " and " + accessNames[second].en + " influence −1 each");
+          add(loss.zh + "，支付2索拉里获得1胜利点", loss.en + ", pay 2 Solari for 1 VP",
             { ...cost, solari: -2, points: 1 });
         }
       });
       break;
     case "124": case "135":
       for (const faction of factions) if (player.influence[faction])
-        add(accessNames[faction].zh + " −1，另选阵营+1", accessNames[faction].en + " −1, another +1", { [faction]: -1, influence: 1 }, { variant: "transfer", target: faction });
-      if (id === "135" && player.spice >= 3) add("3香料换影响力", "3 spice for influence", { spice: -3, influence: 1 });
+        add(accessNames[faction].zh + "影响力 −1，另一阵营影响力 +1", accessNames[faction].en + " influence −1, another faction +1", { [faction]: -1, influence: 1 }, { variant: "transfer", target: faction });
+      if (id === "135" && player.spice >= 3) add("支付3香料提升1点影响力", "Pay 3 spice for 1 influence", { spice: -3, influence: 1 });
       break;
     case "136":
       add("放置兰兹拉德间谍", "Place Landsraad spy", { spy: 1 }, { variant: "landsraad" });
       for (const post of player.spies)
-        add("召回" + post + "，拆墙并获得2香料", "Recall " + post + ", breach wall and gain 2 spice", { spice: 2 }, { variant: "recall", target: post });
+        add("召回" + post + "，摧毁盾墙并获得2香料", "Recall " + post + ", breach the Shield Wall and gain 2 spice", { spice: 2 }, { variant: "recall", target: post });
       break;
     case "140":
       if (player.solari) for (const faction of ["emperor","guild"] as const)

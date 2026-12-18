@@ -21,7 +21,7 @@ export function ConflictIntro({controls, dismiss}: {controls:TableControls; dism
   },[round,dismiss]);
   return <PlayModal testId="dune-conflict-intro" label={conflict.name[language]} onDismiss={()=>dismiss(round)}>
     <button type="button" className="conflict-intro" onClick={()=>dismiss(round)}>
-      <strong>{zh?"已展示冲突":"Conflict revealed"}</strong>
+      <strong>{zh?"已揭示冲突牌":"Conflict revealed"}</strong>
       <span className="intro-title">{conflict.name[language]}</span>
       <span className="conflict-card">
         {conflict.rewards.map((reward,i)=><span key={i}>

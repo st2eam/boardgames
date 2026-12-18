@@ -25,14 +25,14 @@ export function abilityChoices(state: DuneState, player: Player, source: string)
     case "inspectTop": {
       const id = player.deck.at(-1)!;
       const face = cardById(id).name;
-      add("放回" + face.zh, "Keep " + face.en, undefined, "keepTop", id);
+      add("放回牌库顶 · " + face.zh, "Keep on top of deck · " + face.en, undefined, "keepTop", id);
       add("弃掉" + face.zh, "Discard " + face.en, undefined, "discardTop", id);
       if (player.solari) add("付1索拉里摸取" + face.zh, "Draw " + face.en + " for 1 Solari",
         { solari: -1, draw: 1 }, "drawTop", id);
       return choices;
     }
     case "smuggleSpice":
-      add("在图克的穴地放1额外香料", "Add 1 bonus spice to Tuek’s Sietch", undefined, "place");
+      add("在图克的穴地放置1额外香料", "Add 1 bonus spice to Tuek’s Sietch", undefined, "place");
       for (const id of makerSpaces(state)) {
         if (state.spiceBonus[id] < 1) continue;
         const space = board[id];
@@ -57,15 +57,15 @@ export function abilityChoices(state: DuneState, player: Player, source: string)
       select(player.hand, "弃掉", "Discard ");
       break;
     case "spiceInfluence":
-      if (player.spice >= 3) add("3香料换影响力", "3 spice for influence", { spice: -3, influence: 1 });
+      if (player.spice >= 3) add("支付3香料，提升1点影响力", "Pay 3 spice for 1 influence", { spice: -3, influence: 1 });
       break;
     case "transfer":
       for (const faction of factions) if (player.influence[faction])
-        add(accessNames[faction].zh + " −1，另选阵营+1", accessNames[faction].en + " −1, another +1", { [faction]: -1, influence: 1 }, faction);
+        add(accessNames[faction].zh + "影响力 −1，另一阵营影响力 +1", accessNames[faction].en + " influence −1, another faction +1", { [faction]: -1, influence: 1 }, faction);
       break;
     case "logistics":
-      add("获得说服力", "Gain persuasion", { persuasion: 1 });
-      add("拿取契约", "Take a contract", { contract: 1 });
+      add("获得1说服力", "Gain 1 persuasion", { persuasion: 1 });
+      add("接受1份契约", "Accept 1 contract", { contract: 1 });
       break;
     case "forceRetreat":
       for (const rival of state.players) {
@@ -77,7 +77,7 @@ export function abilityChoices(state: DuneState, player: Player, source: string)
       }
       break;
     case "disruption":
-      if (player.played.includes("95")) add("销毁本牌并部署", "Trash and deploy", { deploy: 2 }, "trash", "95");
+      if (player.played.includes("95")) add("销毁本牌并部署部队", "Trash this card to deploy troops", { deploy: 2 }, "trash", "95");
       break;
     case "completeContract":
       for (const id of new Set(player.contracts)) {
@@ -94,27 +94,27 @@ export function abilityChoices(state: DuneState, player: Player, source: string)
       const spice = id === "182" ? 1 : 2;
       add("获得" + spice + "香料", "Gain " + spice + " spice", { spice });
       if (player.completedContracts >= 4 && player.played.includes(id))
-        add("销毁本牌换1分", "Trash for a point", { points: 1 }, "trash", id);
+        add("销毁本牌，获得1胜利点", "Trash this card for 1 VP", { points: 1 }, "trash", id);
       break;
     }
     case "miracle":
       if (player.played.includes("98")) select(state.market, "销毁本牌并获得", "Trash this to acquire ");
       break;
-    case "blades": add("销毁塑钢刀获得技能", "Trash Plasteel Blades for skill"); break;
-    case "vault": add("获取阴谋", "Gain intrigue", { intrigue: 1 }); add("摸牌", "Draw", { draw: 1 }); break;
+    case "blades": add("销毁塑钢刀，学习1项技能", "Trash Plasteel Blades to learn 1 skill"); break;
+    case "vault": add("获得1张阴谋", "Gain 1 intrigue", { intrigue: 1 }); add("摸1张牌", "Draw 1 card", { draw: 1 }); break;
     case "weapons":
       for (const faction of Object.keys(player.influence) as (keyof Player["influence"])[]) {
-        if (player.influence[faction]) add("降1影响力获得3剑 · " + faction, "-1 influence for 3 swords · " + faction, { [faction]: -1, swords: 3 });
+        if (player.influence[faction]) add(accessNames[faction].zh + "影响力 −1，获得3剑", accessNames[faction].en + " influence −1 for 3 swords", { [faction]: -1, swords: 3 });
       }
-      add("失去所有香料并销毁技术", "Lose all spice and trash technology", undefined, "destroy");
+      add("失去全部香料并销毁本技术", "Lose all your spice and trash this technology", undefined, "destroy");
       break;
     case "reserveTech": select(state.technologyStacks.flatMap(stack => stack.slice(-1)), "预留", "Reserve "); break;
     case "kota":
-      add("获得香料", "Gain spice", { spice: 1 });
-      select(player.technologies, "销毁技术，摸牌并获得阴谋 · ", "Recycle tech · ");
+      add("获得1香料", "Gain 1 spice", { spice: 1 });
+      select(player.technologies, "销毁技术，摸1张牌并获得1张阴谋 · ", "Trash for 1 card and 1 intrigue · ");
       break;
     case "irulan":
-      select(state.market, "获取到手牌 · ", "Take into hand · ", id => cardById(id).cost === 1);
+      select(state.market, "加入手牌 · ", "Take into hand · ", id => cardById(id).cost === 1);
       player.hand.forEach((id, index) => add("销毁 · " + cardById(id).name.zh, "Trash · " + cardById(id).name.en, undefined, "trash", id, index));
       break;
     case "elite": select(player.hand, "销毁手牌 · ", "Trash from hand · "); break;
@@ -134,48 +134,48 @@ export function abilityChoices(state: DuneState, player: Player, source: string)
     case "train": {
       const step = player.training + 1;
       if (step === 1 || step === 3) add("放置间谍" + (step === 3 ? "＋2香料" : ""), "Place spy" + (step === 3 ? " +2 spice" : ""), { spy: 1, spice: step === 3 ? 2 : 0 });
-      if ((step === 1 && player.solari) || step === 2 || step === 3) add("训练 · 销毁牌", "Train · Trash", { trash: 1, solari: step === 1 ? -1 : 0 });
-      if (step >= 4) add("征兵并放置间谍", "Recruit and place spy", { troops: 1, spy: 1 });
+      if ((step === 1 && player.solari) || step === 2 || step === 3) add("训练 · 销毁1张牌" + (step === 1 ? "（支付1索拉里）" : ""), "Train · Trash 1 card" + (step === 1 ? " (pay 1 Solari)" : ""), { trash: 1, solari: step === 1 ? -1 : 0 });
+      if (step >= 4) add("征召1名士兵并放置1名间谍", "Recruit 1 troop and place 1 spy", { troops: 1, spy: 1 });
       break;
     }
     case "recallSpy": case "recallForSwords":
       for (const post of player.spies) add("召回间谍 " + post, "Recall spy " + post, { swords: source === "recallSpy" ? 2 : 3 }, post);
       break;
     case "mohiam":
-      add("兰兹拉德间谍", "Landsraad spy", undefined, "landsraad");
-      if (player.spice) add("付1香料放置间谍", "1 spice for spy", { spice: -1, spy: 1 });
+      add("在兰兹拉德放置1名间谍", "Place 1 spy at a Landsraad post", undefined, "landsraad");
+      if (player.spice) add("支付1香料放置1名间谍", "Pay 1 spice to place 1 spy", { spice: -1, spy: 1 });
       break;
-    case "staban": case "citySpy": add("放置间谍", "Place spy", undefined, source); break;
+    case "staban": case "citySpy": add("放置1名间谍", "Place 1 spy", undefined, source); break;
     case "tradeSpice": if (player.spice) add("1香料换3索拉里", "1 spice for 3 Solari", { spice: -1, solari: 3 }); break;
-    case "tradeSolari": if (player.solari >= 2) add("2索拉里换阴谋", "2 Solari for intrigue", { solari: -2, intrigue: 1 }); break;
+    case "tradeSolari": if (player.solari >= 2) add("支付2索拉里，获得1张阴谋", "Pay 2 Solari for 1 intrigue", { solari: -2, intrigue: 1 }); break;
     case "remember":
       if (player.spice && player.memories + player.garrison + player.deployed < 12)
-        add("付1香料获得阴谋并留下记忆", "Spend spice to gain intrigue and store memory", { spice: -1, intrigue: 1 });
+        add("支付1香料，获得1张阴谋和1记忆", "Pay 1 spice for 1 intrigue and 1 memory", { spice: -1, intrigue: 1 });
       break;
-    case "awaken": add("收回记忆并翻面", "Recall memories and transform", { draw: player.memories }); break;
+    case "awaken": add("收回全部记忆并翻面，每收回1记忆摸1张牌", "Flip your leader and recover all memories. Draw 1 card per memory", { draw: player.memories }); break;
     case "repeat":
       if (player.water) add("付1水重复地点效果", "1 water to repeat space benefits");
       break;
-    case "convert": if (player.spice) add("1香料换1水", "Spice for water", { spice: -1, water: 1 }); break;
-    case "battleAgent": add("派特工参战", "Deploy agent"); break;
+    case "convert": if (player.spice) add("支付1香料，获得1水", "Pay 1 spice for 1 water", { spice: -1, water: 1 }); break;
+    case "battleAgent": add("派遣特工参战", "Send this agent into combat"); break;
     case "kynes":
-      if (access === "city") add("获得索拉里", "Gain Solari", { solari: 1 });
-      if (access === "spiceTrade") add("获得香料", "Gain spice", { spice: 1 });
-      if (access === "landsraad" && player.influence.emperor >= 2) add("获得水", "Gain water", { water: 1 });
+      if (access === "city") add("获得1索拉里", "Gain 1 Solari", { solari: 1 });
+      if (access === "spiceTrade") add("获得1香料", "Gain 1 spice", { spice: 1 });
+      if (access === "landsraad" && player.influence.emperor >= 2) add("获得1水", "Gain 1 water", { water: 1 });
       break;
     case "shaddam":
-      add("征兵并获得索拉里", "Recruit and gain Solari", { solari: 1, troops: 1 });
-      if (player.solari >= 3) add("付3索拉里提升影响力", "3 Solari for influence", { solari: -3, influence: 1 });
+      add("征召1名士兵并获得1索拉里", "Recruit 1 troop and gain 1 Solari", { solari: 1, troops: 1 });
+      if (player.solari >= 3) add("支付3索拉里，提升1点影响力", "Pay 3 Solari for 1 influence", { solari: -3, influence: 1 });
       break;
-    case "paySpice": if (player.spice >= 4) add("4香料换1分", "4 spice for 1 point", { spice: -4, points: 1 }); break;
-    case "paySolari": if (player.solari >= 6) add("6索拉里换1分", "6 Solari for 1 point", { solari: -6, points: 1 }); break;
-    case "freighters": if (player.spice >= 3) add("3香料换1分", "3 spice for 1 point", { spice: -3, points: 1 }); break;
+    case "paySpice": if (player.spice >= 4) add("4香料换1胜利点", "4 spice for 1 VP", { spice: -4, points: 1 }); break;
+    case "paySolari": if (player.solari >= 6) add("6索拉里换1胜利点", "6 Solari for 1 VP", { solari: -6, points: 1 }); break;
+    case "freighters": if (player.spice >= 3) add("3香料换1胜利点", "3 spice for 1 VP", { spice: -3, points: 1 }); break;
     case "paySpies":
-      for (const pair of spyPairs(player)) add("召回间谍 " + pair + " 换1分", "Recall spies " + pair + " for 1 point", { points: 1 }, pair);
+      for (const pair of spyPairs(player)) add("召回间谍 " + pair + " 换1胜利点", "Recall spies " + pair + " for 1 VP", { points: 1 }, pair);
       break;
   }
   if (!choices.length || !["smuggleSpice", "sortThree", "discard38", "completeContract", "forceRetreat", "priority", "delivery", "logistics", "weapons", "vault", "reserveTech", "train", "kynes", "shaddam"].includes(source))
-    add("放弃本次机会", "Skip this opportunity", undefined, "skip");
+    add("跳过此项", "Skip this effect", undefined, "skip");
   return choices;
 }
 

@@ -38,7 +38,7 @@ export function navigationChoices(state: DuneState, player: Player, task: Task) 
     case "navigation2":
       add({ spy: 1 });
       for (const post of player.spies) {
-        add({ intrigue: 1, spice: 2 }, text("召回 " + post + "，获得1阴谋和2香料",
+        add({ intrigue: 1, spice: 2 }, text("召回 " + post + "，获得1张阴谋和2香料",
           "Recall " + post + " for 1 intrigue and 2 spice"), { target: post });
       }
       break;

@@ -8,7 +8,7 @@ import type { Card, Effect, Expansion } from "../catalog";
 import { commanderSkills, contracts, technologies } from "../expansions";
 import { navigationCards } from "../navigationCards";
 import { leaders } from "../leaders";
-import { cardById, describeCard, imageForCard } from "../library";
+import { cardById, describeCard, describeEffect, imageForCard } from "../library";
 import { locationArtwork } from "../ui/locationArtwork";
 
 const illustrated = [...imperiumCards, ...reserveCards, ...intrigueCards, ...leaders, ...contracts, ...technologies];
@@ -62,6 +62,26 @@ describe("Dune card data", () => {
         expect(description, card.id).not.toMatch(/undefined|NaN/);
       }
     }
+  });
+
+  it("distinguishes influence, card draws and optional trash effects in both languages", () => {
+    const effect = { emperor: 1, draw: 2, trash: 1, bonus: { condition: "command", draw: 1 } } as const;
+    expect(describeEffect(effect, "zh")).toBe("皇帝影响力 +1 · 摸2张牌 · 可销毁1张牌 · [说服力总计≥6，含已花费的说服力] 摸1张牌");
+    expect(describeEffect(effect, "en")).toBe("Emperor influence +1 · Draw 2 cards · You may trash 1 card · [At least 6 persuasion, including spent persuasion] Draw 1 card");
+  });
+
+  it("keeps the basic cost, optional benefit and fallback visible on spaces", () => {
+    const spaces = Object.fromEntries(locations.map(place => [place.id, place.description]));
+    expect(spaces.gatherSupport.zh).toContain("还可以支付2索拉里");
+    expect(spaces.gatherSupport.en).toContain("may also pay 2 Solari");
+    expect(spaces.dutifulService.zh).toContain("若没有可选契约，改为获得2索拉里");
+    expect(spaces.dutifulService.en).toContain("If none are available, gain 2 Solari instead");
+  });
+
+  it("distinguishes a combat icon from a separate deployment limit", () => {
+    expect(describeCard(cardById("109"), "zh")).toContain("可部署部队");
+    expect(describeCard(cardById("131"), "zh")).toContain("可部署至多4个单位");
+    expect(describeCard(cardById("131"), "en")).toContain("Deploy up to 4 units");
   });
 
   it("maps 201 distinct standard and expansion faces to the matching local artwork and edition", () => {

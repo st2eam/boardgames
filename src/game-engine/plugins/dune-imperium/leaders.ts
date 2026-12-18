@@ -48,20 +48,20 @@ export const leaders: Card[] = [
   },
   {
     id: "186", name: text("领航员亚孔", "Steersman Y’rkoon"),
-    rules: text("开局无水、无印戒。从5张导航牌中选4张排序。每当任一阵营影响力升至2，依次结算下一张。单回合累计获得至少3香料时摸1张牌。",
-      "Start without water or the Signet Ring. Order 4 of 5 Navigation cards. Resolve the next when you reach 2 influence with a faction. Draw once on gaining 3 or more spice in a turn."),
+    rules: text("开局时没有水和印戒。从5张导航牌中按顺序选择4张。每当你在任一阵营的影响力升至2，结算下一张导航牌。每回合累计获得至少3香料时，摸1张牌，仅触发一次。",
+      "Start without water or the Signet Ring. Choose 4 of 5 Navigation cards in order. Each time you reach 2 influence with a faction, resolve the next Navigation card. Once per turn, when you gain a total of at least 3 spice, draw 1 card."),
     requires: ["bloodlines"],
   },
   {
     id: "187", name: text("彼得·德伏莱", "Piter De Vries"),
     requires: ["bloodlines"],
-    rules: text("每轮开始抽1张扭曲阴谋，和普通阴谋一样可被窃取。印戒征召的士兵本回合无法部署。", "Draw a Twisted Intrigue each round. It can be stolen. Your Signet recruit cannot deploy this turn."),
+    rules: text("每轮开始时，获得1张扭曲阴谋。对手可以像偷取普通阴谋一样偷取它。本回合不能部署用印戒征召的士兵。", "At the start of each round, gain 1 Twisted Intrigue. Opponents can steal it like a regular intrigue. You cannot deploy the troop you recruit with the Signet Ring this turn."),
     agent: { troops: 1 },
   },
   {
     id: "188", name: text("埃斯马·图克", "Esmar Tuek"),
-    rules: text("增设图克的穴地。自己前往时获得1索拉里，对手前往时你获得1张阴谋。",
-      "Add Tuek’s Sietch. Gain 1 Solari when you visit it and 1 intrigue when a rival visits."),
+    rules: text("加入图克的穴地。你前往此处时，获得1索拉里。对手前往此处时，你获得1张阴谋。",
+      "Add Tuek’s Sietch. When you visit it, gain 1 Solari. When an opponent visits it, gain 1 intrigue."),
     requires: ["bloodlines"],
     agent: { ability: "smuggleSpice" },
   },
@@ -72,7 +72,7 @@ export const leaders: Card[] = [
   },
   {
     id: "190", name: text("契妮", "Chani"),
-    rules: text("撤退或损失部队时推进轨道，第3格得香料，第8格得水并重置。", "Advance per retreat or loss. Gain spice at 3 and water at 8, then reset."),
+    rules: text("每有1名士兵或指挥官撤出战场或在战场损失，轨道前进1格。到达或经过第3格时获得1香料。到达第8格时获得1水，轨道归零。", "Advance 1 space per troop or commander that retreats or is lost in combat. At or past space 3, gain 1 spice once. At space 8, gain 1 water and reset the track."),
     requires: ["bloodlines"],
     agent: { ability: "tactics" },
   },
@@ -89,7 +89,7 @@ export const leaders: Card[] = [
   },
   {
     id: "193", name: text("列特·凯恩斯", "Liet Kynes"),
-    rules: text("忽略泰布穴地门槛。每次召虫改为销毁1牌、拿1香料和1阴谋。", "Ignore the Sietch Tabr threshold. Replace each worm with a trash, spice and intrigue."),
+    rules: text("前往泰布穴地时，忽略弗雷曼影响力要求。每当你要召唤1条沙虫，改为获得1香料和1张阴谋，还可销毁1张牌。", "Ignore the Fremen influence requirement at Sietch Tabr. Instead of each sandworm, gain 1 spice and 1 intrigue. You may also trash 1 card per sandworm."),
     requires: ["bloodlines"],
     agent: { ability: "kynes" },
   },

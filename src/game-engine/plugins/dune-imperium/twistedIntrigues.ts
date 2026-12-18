@@ -27,8 +27,8 @@ export const twistedIntrigues = [
     text("弃掉1张手牌，摸1张牌。若持有同盟，也可直接摸1张牌。",
       "Discard a hand card to draw a card. With an alliance you may draw without discarding.")),
   twisted("twistedInsidious", text("挑拨", "Insidious"),
-    text("把另1张阴谋交给一名对手，获得1香料。若交出的是普通阴谋，再获得1香料。",
-      "Give another intrigue to a rival for 1 spice, plus 1 more if it was a regular intrigue.")),
+    text("将另1张阴谋交给1名对手，获得1香料。若交出的是普通阴谋，再获得1香料。",
+      "Give another intrigue to an opponent for 1 spice. If it is a regular intrigue, gain 1 more spice.")),
   twisted("twistedResourceful", text("应变", "Resourceful"),
     text("本回合打出的牌额外拥有兰兹拉德、城市和香料贸易图标。",
       "This turn your agent card also grants Landsraad, city and spice trade access.")),
@@ -37,13 +37,13 @@ export const twistedIntrigues = [
   twisted("twistedShrewd", text("精算", "Shrewd"),
     text("损失冲突区的1名士兵，获得1香料。", "Lose 1 fighting troop for 1 spice."), "combat"),
   twisted("twistedSinister", text("阴险", "Sinister"),
-    text("损失2名士兵，抽1张阴谋并获得1索拉里。",
+    text("损失2名士兵，获得1张阴谋和1索拉里。",
       "Lose 2 troops for 1 intrigue and 1 Solari."), "combat"),
   twisted("twistedUnnatural", text("异变", "Unnatural"),
-    text("销毁另1张阴谋，抽1张阴谋。若销毁的是普通阴谋，再征召1名士兵。",
+    text("销毁另1张阴谋，获得1张阴谋。若销毁的是普通阴谋，再征召1名士兵。",
       "Trash another intrigue to draw a replacement. If you trashed a regular intrigue, recruit 1 troop too.")),
   twisted("twistedWithdrawn", text("隐忍", "Withdrawn"),
-    text("仅限你的回合开始时打出。跳过这个回合。", "Pass your turn before taking any action.")),
+    text("只能在你的回合开始时打出本牌。跳过本回合。", "Play only at the start of your turn. Skip this turn.")),
 ];
 
 const identifiers = new Set(twistedIntrigues.map(card => card.id));

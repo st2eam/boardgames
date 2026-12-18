@@ -103,7 +103,7 @@ export function applyDuneAction(state: DuneState, action: DuneAction) {
     : choice.type === "navigate" && choice.variant === "hand"
     ? text("导航 · 销毁1张手牌", "Navigation · Trashed a hand card")
     : ["discard","exchange","ability","resolve","plotCourse","undoCourse"].includes(choice.type)
-    ? text("结算了个人选择", "Resolved a personal choice")
+    ? text("已完成秘密选择", "Made a private choice")
     : choice.type === "contract" && choice.target
     ? text("完成了换取阴谋的契约", "Completed the intrigue exchange contract")
     : choice.type === "trash" && choice.target === "hand"
@@ -119,7 +119,7 @@ export function applyDuneAction(state: DuneState, action: DuneAction) {
       ), seat.id);
     }
     for (const seat of next.players) {
-      log(text("轮末 " + seat.points + " 分", "Round total " + seat.points + " VP"), seat.id);
+      log(text("轮末累计 " + seat.points + " 胜利点", "Total at round end · " + seat.points + " VP"), seat.id);
     }
     if (next.phase !== "endgame") log(text("第 " + next.round + " 轮", "Round " + next.round));
   }

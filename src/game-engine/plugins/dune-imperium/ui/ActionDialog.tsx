@@ -12,7 +12,7 @@ import { EffectIcons, ResourceIcon } from "./Resources";
 export function ResolutionOrder({ controls }: { controls: TableControls }) {
   return <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2">
     <input type="checkbox" checked={controls.manual} onChange={event => controls.setManual(event.target.checked)} />
-    {controls.language === "zh" ? "逐项结算" : "Choose effect order"}
+    {controls.language === "zh" ? "选择结算顺序" : "Choose effect order"}
   </label>;
 }
 
@@ -43,8 +43,8 @@ export function Confirmation({controls,choice,confirm,close}:{
       <p className="font-bold">{choice.label[language]}</p>
       <p><ResourceIcon kind="spy" language={language}/> {choice.target} · {infiltrate ?
         (zh?"渗透已占用的地点":"Infiltrate an occupied space") :
-        (zh?"获取情报，摸 1 张牌":"Gather intelligence and draw a card")}</p>
-      {choice.intelligence && <p><ResourceIcon kind="spy" language={language}/> {choice.intelligence} · {zh?"获取情报，摸 1 张牌":"Gather intelligence and draw a card"}</p>}
+        (zh?"获取情报，摸1张牌":"Gather intelligence to draw 1 card")}</p>
+      {choice.intelligence && <p><ResourceIcon kind="spy" language={language}/> {choice.intelligence} · {zh?"获取情报，摸1张牌":"Gather intelligence to draw 1 card"}</p>}
       <button className="shelf-button shelf-button-primary w-full" data-testid="confirm-choice"
         disabled={controls.disabled} onClick={confirm}>{zh?"确认召回并派遣":"Recall and send agent"}</button>
     </Window>;
@@ -80,7 +80,7 @@ export function Confirmation({controls,choice,confirm,close}:{
           {face.name[language]}{face.reveal ? <EffectIcons effect={face.reveal} language={language}/> : "—"}
         </div>;
       })}
-      <p>{zh?"牌面基础收益，条件效果按实际顺序结算。揭示后本轮不能再派遣特工。":"Printed effects resolve in order, subject to conditions. Revealing ends agent placements this round."}</p>
+      <p>{zh?"揭示后，本轮不能再派遣特工。这里只显示牌面的基础收益。结算每项效果时，再检查它的触发条件。":"After you reveal, you cannot send more agents this round. This preview shows base effects. The game checks each condition when the effect resolves."}</p>
       <ResolutionOrder controls={controls}/>
     </>}
     <button type="button" className="shelf-button shelf-button-primary w-full" disabled={controls.disabled}
@@ -125,7 +125,7 @@ export function Orders({controls,location,choices,close,changeCard}:{
   const estimates = group.map(choice=>view.dispatchPersuasion?.[view.legal.indexOf(choice)]);
   const shared = estimates.every(n=>n===estimates[0]);
   const change = (to?:number) => current!==undefined && to!==undefined &&
-    <span className="power-change" title={zh?"按当前手牌估算，不含未知摸牌":"Known hand only, excluding draws"}>
+    <span className="power-change" title={zh?"只计算当前手牌，不含之后摸到的牌":"The estimate uses your current hand only. It excludes future draws."}>
       <small>{zh?"预计说服力":"Projected"}</small>
       <ResourceIcon kind="persuasion" language={language}/> {current} → {to}
     </span>;
@@ -148,7 +148,7 @@ export function Orders({controls,location,choices,close,changeCard}:{
         const [target,intel] = path.split("/");
         const infiltrate = view.occupants[location]?.length;
         const mode = infiltrate ? (zh?"渗透 ":"Infiltrate ") : (zh?"情报 ":"Intel ");
-        return <option key={path} value={index}>{target ? mode + target : zh?"不召回":"No recall"}
+        return <option key={path} value={index}>{target ? mode + target : zh?"不召回":"Keep spies in place"}
           {intel && (zh?" + 情报 ":" + Intel ") + intel}</option>;
       })}
     </select>}
@@ -182,7 +182,7 @@ export function Orders({controls,location,choices,close,changeCard}:{
         </button>
       </>}
     </div>
-    {!!view.spiceBonus[location] && <span><small>{zh?"另取积存":"Bonus"}</small>
+    {!!view.spiceBonus[location] && <span><small>{zh?"额外香料":"Bonus"}</small>
       <ResourceIcon kind="spice" signed value={view.spiceBonus[location]} language={language}/></span>}
     {shared && change(estimates[0])}
     {card.agent && <button type="button" className="agent-benefit" onClick={()=>controls.inspect({kind:"card",id:card.id})}>

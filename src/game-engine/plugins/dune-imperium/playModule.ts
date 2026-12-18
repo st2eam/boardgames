@@ -16,13 +16,13 @@ export const dunePlayModule: PluginPlayModule = {
     allowHotseat: false,
     chooseComputerMode: true,
     notice: text(
-      "起义 · 3–4 席 · 轮末达到 10 分或冲突牌耗尽进入终局。未开启契约时，契约格改得 2 索拉里。",
-      "Uprising · 3–4 seats · Endgame at round end with 10 points or no conflicts left. Without CHOAM, contract spaces grant 2 Solari.",
+      "起义 · 3–4人。每轮结束时，若有玩家达到10胜利点，或冲突牌已用尽，进入终局。未启用契约时，每份契约改为2索拉里。",
+      "Uprising · 3–4 players. Check at the end of each round. If anyone has at least 10 VP or the conflict deck is empty, start the endgame. Without CHOAM, gain 2 Solari instead of each contract.",
     ),
     expansions: [
-      { id: "choam", description: text("开放公共契约和相关牌", "Public contracts and related cards"), label: text("宇联商会契约", "CHOAM contracts") },
+      { id: "choam", description: text("加入公共契约和相关卡牌", "Public contracts and related cards"), label: text("宇联商会契约", "CHOAM contracts") },
       { id: "bloodlines", description: text("加入指挥官、技能与扩展领袖", "Commanders, skills and additional leaders"), label: text("血脉永续", "Bloodlines") },
-      { id: "technology", requires: "bloodlines", description: text("开放三叠技术板块", "Three technology stacks"), label: text("技术模组", "Technology") },
+      { id: "technology", requires: "bloodlines", description: text("加入3叠技术板块", "Three technology stacks"), label: text("技术模组", "Technology") },
     ],
   },
   formatEvents: formatDuneEvents,

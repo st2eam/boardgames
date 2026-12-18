@@ -67,7 +67,7 @@ export function CardArt({ card, language, className, mode = "face", price = card
       </span>;
     }
     if (intrigueIds.has(card.id) && zh) {
-      const timing = [card.agent && "谋划", card.combat && "战斗", card.endgame && "终局"].filter(Boolean);
+      const timing = [card.agent && "谋略", card.combat && "战斗", card.endgame && "终局"].filter(Boolean);
       return <span aria-hidden="true" className={`dune-intrigue-face ${className}`} data-combat={!!card.combat}>
         <span>{name}</span><span>{describeCard(card, language)}</span><span>{timing.join(" / ") || "阴谋"}</span>
       </span>;
@@ -204,13 +204,13 @@ export function CardRow({ controls, cards, title, wide = false, compact = false 
 export function ContractTerms({card,language}: {card:Card; language:keyof Text}) {
   const zh = language==="zh";
   const trigger = card.location;
-  const condition = trigger && board[trigger] ? (zh?"派遣到":"Send an agent to ") + board[trigger].name[language]
-    : trigger==="harvestThree" ? (zh?"一次收获至少 3 香料":"Harvest at least 3 spice at once")
-    : trigger==="harvestFour" ? (zh?"一次收获至少 4 香料":"Harvest at least 4 spice at once")
-    : trigger==="spiceMustFlow" ? (zh?"购入「香料永流传」":"Acquire The Spice Must Flow")
-    : trigger==="alliance" ? (zh?"缔结任意盟约":"Earn an alliance")
+  const condition = trigger && board[trigger] ? (zh?"派遣特工到":"Send an agent to ") + board[trigger].name[language]
+    : trigger==="harvestThree" ? (zh?"前往香料采集地点，本回合累计获得至少3香料":"Visit a Maker space and gain at least 3 spice in total this turn")
+    : trigger==="harvestFour" ? (zh?"前往香料采集地点，本回合累计获得至少4香料":"Visit a Maker space and gain at least 4 spice in total this turn")
+    : trigger==="spiceMustFlow" ? (zh?"购买「香料永流传」":"Acquire The Spice Must Flow")
+    : trigger==="alliance" ? (zh?"获得任一阵营的同盟":"Earn an alliance")
     : card.id==="520" ? (zh?"立即销毁 1 张阴谋":"Immediately trash an intrigue")
-    : (zh?"接取后立即完成":"Complete immediately");
+    : (zh?"接受后立即完成":"Complete immediately");
   return <div className="space-y-1">
     <p>{condition}</p>
     {card.acquire && <p>{zh?"完成奖励":"Reward"}　<EffectIcons effect={card.acquire} language={language}/></p>}

@@ -80,7 +80,7 @@ function sendAgent(state: DuneState, player: Player, choice: Choice, manual: boo
     if (faction && influence) {
       const name = accessNames[faction];
       state.tasks.push({ type: "resolve", count: 1, effect: { [faction]: influence },
-        label: text(name.zh + " +" + influence, name.en + " +" + influence) });
+        label: text(name.zh + "影响力 +" + influence, name.en + " influence +" + influence) });
     }
     if (agent && manual) state.tasks.push({ type: "resolve", count: 1, variant: "agent", source: card.id, effect: card.agent,
       label: text(card.name.zh + " · " + describeEffect(card.agent!, "zh"), card.name.en + " · " + describeEffect(card.agent!, "en")) });

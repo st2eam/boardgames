@@ -17,11 +17,11 @@ function cardChoice(type: string, card: string, verb: Text, value?: number): Cho
 }
 
 const variantNames: Record<string, Text> = {
-  spice: text(" · 拿1香料", " · Gain 1 spice"), draw: text(" · 摸1牌", " · Draw 1"),
+  spice: text(" · 获得1香料", " · Gain 1 spice"), draw: text(" · 摸1张牌", " · Draw 1 card"),
   waterOnly: text(" · 只取水", " · Water only"),
   normal: text("", ""), refine: text(" · 精炼", " · Refine"),
-  water: text(" · 额外取水", " · Buy water"), breach: text(" · 拆墙", " · Breach wall"),
-  worms: text(" · 召唤沙虫", " · Summon worms"),
+  water: text(" · 额外取水", " · Buy water"), breach: text(" · 摧毁盾墙", " · Breach the Shield Wall"),
+  worms: text(" · 召唤沙虫", " · Summon sandworms"),
 };
 
 function agentChoices(state: DuneState, player: Player): Choice[] {
@@ -67,7 +67,7 @@ function agentChoices(state: DuneState, player: Player): Choice[] {
   return moves;
 }
 
-const skip = { type: "skip", label: text("放弃本次机会", "Skip this opportunity") };
+const skip = { type: "skip", label: text("跳过此项", "Skip this effect") };
 
 function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
   const choices: Choice[] = [];
@@ -87,17 +87,17 @@ function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
       for (const id of new Set(player.hand)) choices.push(cardChoice("discard", id, text("弃掉", "Discard")));
       break;
     case "exchange":
-      for (const id of new Set(player.intrigues)) choices.push(cardChoice("exchange", id, text("弃掉再抽 · ", "Exchange · ")));
+      for (const id of new Set(player.intrigues)) choices.push(cardChoice("exchange", id, text("弃掉并补1张阴谋 ·", "Discard for 1 new intrigue ·")));
       choices.push(skip);
       break;
     case "defend":
-      choices.push({ type: "defend", label: text("增援1兵", "Deploy defender") }, skip);
+      choices.push({ type: "defend", label: text("增援1名士兵", "Deploy 1 defender") }, skip);
       break;
     case "retreat": case "mobilize":
       for (const option of retreatOptions(player, 1, 1)) choices.push({ type: "retreat", ...option });
       if (task.type === "mobilize" && !player.noDeployment) {
-        if (player.garrison > player.protectedTroops) choices.push({ type: "mobilize", label: text("部署1兵", "Deploy one troop") });
-        if (player.commanders) choices.push({ type: "mobilize", target: "commander", label: text("部署1指挥官", "Deploy one commander") });
+        if (player.garrison > player.protectedTroops) choices.push({ type: "mobilize", label: text("部署1名士兵", "Deploy 1 troop") });
+        if (player.commanders) choices.push({ type: "mobilize", target: "commander", label: text("部署1名指挥官", "Deploy 1 commander") });
       }
       choices.push(skip);
       break;
@@ -105,14 +105,14 @@ function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
       const faction = task.source as typeof factions[number];
       const highest = Math.max(...state.players.map(seat => seat.influence[faction]));
       for (const seat of state.players) if (seat.influence[faction] === highest)
-        choices.push({ type: "alliance", target: seat.id, label: text("同盟转交 " + seat.name, "Give alliance to " + seat.name) });
+        choices.push({ type: "alliance", target: seat.id, label: text("将同盟交给 " + seat.name, "Give the alliance to " + seat.name) });
       break;
     }
     case "influence":
       for (const faction of factions) {
         if (player.influence[faction] >= 6 || faction === task.excluded) continue;
         const name = accessNames[faction];
-        choices.push({ type: task.type, target: faction, label: text(name.zh + " +1", name.en + " +1") });
+        choices.push({ type: task.type, target: faction, label: text(name.zh + "影响力 +1", name.en + " influence +1") });
       }
       break;
     case "spy":
@@ -136,13 +136,13 @@ function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
       break;
     case "contract":
       if (!task.source && !state.contracts.length && !player.personalContracts.length)
-        choices.push({ type: "contract", variant: "empty", label: text("契约已用尽，取2索拉里", "No contracts left · Gain 2 Solari") });
+        choices.push({ type: "contract", variant: "empty", label: text("没有可选契约，获得2索拉里", "No contracts left · Gain 2 Solari") });
       for (const id of new Set(task.source === "bank" ? state.contractDeck.slice(-3) : [...state.contracts, ...player.personalContracts])) {
         if (id !== "520") choices.push(cardChoice("contract", id, text("接受", "Accept")));
         else for (const target of new Set(player.intrigues)) {
           const name = cardById(target).name;
           choices.push({ type: "contract", card: id, target,
-            label: text("销毁「" + name.zh + "」换阴谋并摸1牌", "Trash " + name.en + " for a new intrigue and draw 1") });
+            label: text("销毁「" + name.zh + "」，获得1张阴谋并摸1张牌", "Trash " + name.en + " for 1 new intrigue and draw 1 card") });
         }
       }
       break;
@@ -154,16 +154,17 @@ function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
           if (task.source === "combat" && Math.max(0, commanders - player.newCommanders) +
             Math.max(0, troops - player.recruited) > state.garrisonAllowance!) continue;
           choices.push({ type: "deploy", value: troops, target: String(commanders),
-            label: text("部署 " + troops + " 兵" + (commanders ? "、" + commanders + " 指挥官" : ""),
-              "Deploy " + troops + " troops" + (commanders ? " + " + commanders + " commanders" : "")) });
+            label: text("部署" + [troops && troops + "名士兵", commanders && commanders + "名指挥官"].filter(Boolean).join("、"),
+              "Deploy " + [troops && troops + (troops === 1 ? " troop" : " troops"),
+                commanders && commanders + (commanders === 1 ? " commander" : " commanders")].filter(Boolean).join(" + ")) });
         }
       }
-      choices.push({ type: "skip", label: text("保留在军营", "Keep in garrison") });
+      choices.push({ type: "skip", label: text("不部署部队", "Keep units in the garrison") });
       break;
     case "trash":
       for (const zone of ["hand", "discard", "played"] as const) {
         const label = zone === "hand" ? text("销毁手牌", "Trash from hand") :
-          zone === "played" ? text("销毁已出牌", "Trash in play") : text("销毁弃牌", "Trash from discard");
+          zone === "played" ? text("销毁场上的牌", "Trash in play") : text("销毁弃牌堆中的牌", "Trash from discard pile");
         for (const id of new Set(player[zone])) choices.push({ ...cardChoice("trash", id, label), target: zone });
       }
       choices.push(skip);
@@ -171,13 +172,13 @@ function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
     case "recall":
       for (const [id, occupants] of Object.entries(state.occupants)) {
         if (occupants.includes(player.id) && id !== (task.location ?? state.lastLocation)) {
-          choices.push({ type: "recall", location: id, label: text("召回 · " + board[id].name.zh, "Recall · " + board[id].name.en) });
+          choices.push({ type: "recall", location: id, label: text("召回特工 · " + board[id].name.zh, "Recall agent · " + board[id].name.en) });
         }
       }
       break;
     case "commander":
       if (player.solari >= fee && state.commanders.includes(task.location!)) {
-        choices.push({ type: "commander", location: task.location, label: text("付"+fee+"索拉里招募指挥官", "Recruit commander for "+fee+" Solari") });
+        choices.push({ type: "commander", location: task.location, label: text("付"+fee+"索拉里征召指挥官", "Recruit a commander for "+fee+" Solari") });
       }
       choices.push(skip);
       break;
@@ -190,8 +191,11 @@ function taskChoices(state: DuneState, player: Player, task: Task): Choice[] {
         const cost = Math.max(0, cardById(stack[0]).cost! - Number(player.council) - Number(stack[0] === player.reservedTechnology) - Number(task.source === "discount"));
         if (player.spice < cost) continue;
         for (const post of stack[0] === "162" ? player.spies : [""]) {
-          const suffix = post ? " · −◉ " + post : "";
-          choices.push({ ...cardChoice("technology", stack[0], text(cost + "香料购入" + suffix, cost + " spice · Buy" + suffix), cost), target: post });
+          const price = text(
+            (post ? "销毁哨站 " + post + " 的间谍，" : "") + "支付" + cost + "香料购买",
+            (post ? "Trash the spy at " + post + " and pay " : "Pay ") + cost + " spice for",
+          );
+          choices.push({ ...cardChoice("technology", stack[0], price, cost), target: post });
         }
       }
       choices.push(skip);
@@ -211,25 +215,25 @@ function optionalActions(state: DuneState, player: Player) {
     }
     const effect = cardById(id)[timing];
     if (id === "133" && timing === "agent" && player.spice)
-      choices.push({ ...cardChoice("playIntrigue", id, text("付1香料摸牌并销毁 · ", "1 spice, draw and trash · ")), variant: "cunning" });
+      choices.push({ ...cardChoice("playIntrigue", id, text("付1香料摸1张牌，可销毁1张牌 ·", "Pay 1 spice to draw 1 card. You may trash 1 card ·")), variant: "cunning" });
     if (id === "143" && timing === "agent") {
       state.market.forEach((face, slot) => choices.push({ ...cardChoice("playIntrigue", id, text("预留" + cardById(face).name.zh, "Reserve " + cardById(face).name.en)), slot }));
       continue;
     }
     if (id === "110" && timing === "combat") {
       for (const { label, value, retreatCommanders } of retreatOptions(player, 1, 2))
-        choices.push({ ...cardChoice("playIntrigue", id, text(label.zh + "购买技术", label.en + " for tech")), value, retreatCommanders, variant:"discount" });
+        choices.push({ ...cardChoice("playIntrigue", id, text(label.zh + "，购买技术少付1香料 ·", label.en + " for a 1 spice discount on technology ·")), value, retreatCommanders, variant:"discount" });
     }
     if (id === "118" && timing === "agent") {
-      player.hand.forEach((_,slot) => choices.push({ ...cardChoice("playIntrigue", id, text("弃第"+(slot+1)+"张手牌购买技术", "Discard card "+(slot+1)+" for tech")), slot, variant:"discount" }));
+      player.hand.forEach((_,slot) => choices.push({ ...cardChoice("playIntrigue", id, text("弃第"+(slot+1)+"张手牌，购买技术少付1香料 ·", "Discard card "+(slot+1)+" for a 1 spice discount on technology ·")), slot, variant:"discount" }));
     }
     if (id === "137" && timing === "agent" && player.water >= 2) {
-      choices.push(cardChoice("playIntrigue", id, text("拆墙并召唤 · ", "Breach and summon · ")));
+      choices.push(cardChoice("playIntrigue", id, text("付2水，摧毁盾墙并召唤1条沙虫 ·", "Pay 2 water to breach the Shield Wall and summon 1 sandworm ·")));
       continue;
     }
     if (id === "131" && timing === "agent" && state.shieldWall)
-      choices.push({ ...cardChoice("playIntrigue", id, text("拆墙 · ", "Breach · ")), variant: "breach" });
-    if (applicable(state, player, effect)) choices.push(cardChoice("playIntrigue", id, text("使用阴谋", "Play intrigue")));
+      choices.push({ ...cardChoice("playIntrigue", id, text("摧毁盾墙 ·", "Breach the Shield Wall ·")), variant: "breach" });
+    if (applicable(state, player, effect)) choices.push(cardChoice("playIntrigue", id, text("打出阴谋", "Play intrigue")));
   }
   if (state.phase === "actions") {
     for (const id of player.technologies) {
@@ -250,7 +254,7 @@ function purchases(state: DuneState, player: Player): Choice[] {
   return [...state.market, ...state.reserve, ...player.heldMarket].flatMap((id, slot) => {
     const held = slot >= state.market.length + state.reserve.length;
     const cost = Math.max(0, cardById(id).cost! - Number(held));
-    return cost <= player.persuasion ? [{ ...cardChoice("buyCard", id, text(cost + "说服力购入", cost + " persuasion · Buy"), cost), slot }] : [];
+    return cost <= player.persuasion ? [{ ...cardChoice("buyCard", id, text(cost + "说服力购买", cost + " persuasion · Buy"), cost), slot }] : [];
   });
 }
 
@@ -277,38 +281,38 @@ export function legalChoices(state: DuneState): Choice[] {
   if (state.phase === "leaders") return state.leaders.map(id => cardChoice("chooseLeader", id, text("选择", "Choose")));
   const choices = optionalActions(state, player);
   if (state.phase === "actions" && state.turn === "choose") {
-    if (player.hand.includes("107")) choices.push(cardChoice("skipTurn", "107", text("摸1牌并跳过本回合", "Draw 1 and skip turn")));
+    if (player.hand.includes("107")) choices.push(cardChoice("skipTurn", "107", text("摸1张牌并跳过本回合", "Draw 1 card and skip this turn")));
     return [...agentChoices(state, player), ...choices, { type: "reveal", label: text("揭示剩余手牌", "Reveal remaining hand") }];
   }
   choices.push(...purchases(state, player));
-  const label = state.phase === "combat" ? text("跳过战斗响应", "Pass combat priority")
-    : state.phase === "endgame" ? text("确认终局分数", "Confirm final score")
+  const label = state.phase === "combat" ? text("本次不打出战斗阴谋", "Pass this combat opportunity")
+    : state.phase === "endgame" ? text("结束终局行动", "Finish endgame actions")
       : state.turn === "reveal" ? text("结束揭示", "Finish reveal") : text("结束行动", "End turn");
   return [...choices, { type: "pass", label }];
 }
 
 const taskPrompts: Record<Task["type"], Text> = {
   loseTroop: text("选择损失的部队", "Choose a troop to lose"),
-  plotCourse: text("选4张导航牌并排序", "Order 4 Navigation cards"),
+  plotCourse: text("按顺序选择4张导航牌", "Choose 4 Navigation cards in order"),
   navigate: text("结算导航牌", "Resolve Navigation"),
-  resolve: text("选择下一项结算", "Choose the next effect"),
-  ability: text("选择效果", "Resolve effect"), defend: text("防守增援", "Defend territory"), discard: text("选择弃牌", "Discard a card"),
-  exchange: text("交换阴谋", "Exchange intrigue"), mobilize: text("部署或撤退", "Deploy or retreat"),
+  resolve: text("选择下一项要结算的效果", "Choose the next effect"),
+  ability: text("选择效果", "Choose an effect"), defend: text("是否派兵增援？", "Deploy a defender?"), discard: text("选择要弃掉的手牌", "Choose a card to discard"),
+  exchange: text("可弃1张阴谋，再获得1张阴谋", "You may discard 1 intrigue for a new one"), mobilize: text("部署或撤退", "Deploy or retreat"),
   retreat: text("撤退", "Retreat"), alliance: text("决定同盟归属", "Choose alliance holder"),
-  commander: text("是否招募指挥官？", "Recruit this commander?"),
+  commander: text("是否征召指挥官？", "Recruit this commander?"),
   skill: text("选择指挥官技能", "Choose a commander skill"),
-  spy: text("选择间谍观察哨", "Choose a spy post"), recall: text("召回另一名特工", "Recall another agent"),
-  contract: text("挑选契约", "Choose a contract"), influence: text("提升一项影响力", "Advance one faction"),
-  technology: text("可购买一项技术", "Acquire a technology"),
+  spy: text("选择放置间谍的哨站", "Choose a spy post"), recall: text("召回另一名特工", "Recall another agent"),
+  contract: text("选择契约", "Choose a contract"), influence: text("选择一个阵营提升1点影响力", "Choose a faction to gain 1 influence"),
+  technology: text("可购买1项技术", "You may buy 1 technology"),
   deploy: text("选择参战单位", "Deploy to the conflict"), trash: text("选择要销毁的牌", "Choose a card to trash"),
 };
 export function promptFor(state: DuneState): Text {
   if (state.tasks.length) return taskPrompts[state.tasks[0].type];
   if (state.phase === "leaders") return text("选择你的领袖", "Choose your leader");
   if (state.phase === "combat") return text("打出战斗阴谋或跳过", "Play a combat intrigue or pass");
-  if (state.phase === "endgame") return text("结算终局阴谋", "Resolve endgame intrigues");
+  if (state.phase === "endgame") return text("打出终局阴谋或结束终局行动", "Play an endgame intrigue or finish");
   if (state.phase === "finished") return text("对局结束", "Game over");
-  if (state.turn === "reveal") return text("购买卡牌或结束揭示", "Acquire cards or finish reveal");
+  if (state.turn === "reveal") return text("购买卡牌或结束揭示", "Buy cards or finish your reveal");
   if (state.turn === "agent") return text("使用额外能力或结束行动", "Use an ability or end turn");
-  return text("派遣特工或揭示手牌", "Send an agent or reveal");
+  return text("派遣特工或揭示手牌", "Send an agent or reveal your hand");
 }

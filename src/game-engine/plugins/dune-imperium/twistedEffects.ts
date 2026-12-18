@@ -50,15 +50,15 @@ export function twistedOptions(state: DuneState, player: Player, id: string): Ch
         add(text("销毁" + face.zh, "Trash " + face.en), {}, { variant: "trashHand", target });
       }
       if (!player.noDeployment && (player.garrison > player.protectedTroops || player.commanders)) {
-        add(text("从军营部署至多2兵", "Deploy up to 2 troops"), {}, { variant: "deployGarrison" });
+        add(text("从军营部署至多2名士兵", "Deploy up to 2 troops"), {}, { variant: "deployGarrison" });
       }
       break;
     case "twistedDiscerning":
       for (const target of new Set(player.hand)) {
         const face = cardById(target).name;
-        add(text("弃掉" + face.zh + "摸1牌", "Discard " + face.en + " to draw 1"), { draw: 1 }, { variant: "discard", target });
+        add(text("弃掉" + face.zh + "摸1张牌", "Discard " + face.en + " to draw 1"), { draw: 1 }, { variant: "discard", target });
       }
-      if (Object.values(state.alliances).includes(player.id)) add(text("同盟 · 摸1牌", "Alliance · Draw 1"), { draw: 1 });
+      if (Object.values(state.alliances).includes(player.id)) add(text("同盟 · 摸1张牌", "Alliance · Draw 1"), { draw: 1 });
       break;
     case "twistedInsidious":
     case "twistedUnnatural":
@@ -67,7 +67,7 @@ export function twistedOptions(state: DuneState, player: Player, id: string): Ch
         const face = cardById(target).name;
         const regular = !isTwistedIntrigue(target);
         if (id === "twistedUnnatural") {
-          add(text("销毁" + face.zh + "换阴谋" + (regular ? "并征1兵" : ""),
+          add(text("销毁" + face.zh + "换1张阴谋" + (regular ? "并征召1名士兵" : ""),
             "Trash " + face.en + " for 1 intrigue" + (regular ? " and 1 troop" : "")),
           { intrigue: 1, troops: Number(regular) }, { target });
         } else {
@@ -84,7 +84,7 @@ export function twistedOptions(state: DuneState, player: Player, id: string): Ch
         add(text("增加兰兹拉德、城市和香料贸易图标", "Add Landsraad, city and spice trade access"), {});
       }
       break;
-    case "twistedSadistic": sacrifice(1, text("摸1牌", "Draw 1"), { draw: 1 }); break;
+    case "twistedSadistic": sacrifice(1, text("摸1张牌", "Draw 1"), { draw: 1 }); break;
     case "twistedWithdrawn":
       if (state.turn === "choose" && !state.turnStarted && !state.tasks.length) {
         add(text("跳过本回合", "Pass this turn"), {});

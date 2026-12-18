@@ -327,7 +327,7 @@ function Battlefield({controls, deployment}: {controls:TableControls; deployment
             {row && <span>{row.tied && (zh ? "并列" : "Tie ")}#{row.position+1} </span>}{name(seat.id)}
           </span>
           <span className="battle-reserve">
-            {zh?"驻军":"Base"} <ResourceIcon kind="garrison" language={language} value={seat.garrison}/>
+            {zh?"驻军":"Garrison"} <ResourceIcon kind="garrison" language={language} value={seat.garrison}/>
             {seat.commanders>0 && <ResourceIcon kind="commanders" language={language} value={seat.commanders}/>}
           </span>
           <Formation seat={seat} language={language}/>

@@ -7,7 +7,7 @@ export function ShieldWall({ controls }: { controls: TableControls }) {
   const state = !view.shieldWall ? "breached" : view.conflict.location ? "protected" : "intact";
   const label = {
     intact: zh ? "盾墙完好" : "Shield Wall intact",
-    protected: zh ? "本次冲突受盾墙保护，禁止召唤沙虫" : "Shield Wall protects this conflict. No sandworms.",
+    protected: zh ? "本次冲突受盾墙保护，禁止召唤沙虫" : "The Shield Wall blocks sandworm summons in this conflict.",
     breached: zh ? "盾墙已摧毁" : "Shield Wall breached",
   }[state];
 

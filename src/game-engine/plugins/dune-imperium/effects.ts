@@ -124,8 +124,8 @@ export function retreatOptions(player: Player, minimum: number, maximum: number)
   for (let total = minimum; total <= Math.min(maximum, player.deployed + player.deployedCommanders); total++) {
     for (let commanders = Math.max(0, total - player.deployed); commanders <= Math.min(total, player.deployedCommanders); commanders++) {
       const troops = total - commanders;
-      const label = text("撤退" + [troops && troops + "兵", commanders && commanders + "指挥官"].filter(Boolean).join("、"),
-        "Retreat " + [troops && troops + " troops", commanders && commanders + " commanders"].filter(Boolean).join(" + "));
+      const label = text("撤退" + [troops && troops + "名士兵", commanders && commanders + "名指挥官"].filter(Boolean).join("、"),
+        "Retreat " + [troops && troops + (troops === 1 ? " troop" : " troops"), commanders && commanders + (commanders === 1 ? " commander" : " commanders")].filter(Boolean).join(" + "));
       options.push({ label, value: total, retreatCommanders: commanders });
     }
   }

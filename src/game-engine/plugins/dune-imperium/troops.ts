@@ -4,10 +4,10 @@ import type { Choice, DuneState, Player } from "./state";
 
 type Losses = NonNullable<Choice["losses"]>;
 export const troopZones = {
-  garrison: text("驻军", "garrison troops"),
-  deployed: text("参战士兵", "fighting troops"),
+  garrison: text("驻军士兵", "garrison troops"),
+  deployed: text("参战士兵", "troops in combat"),
   commanders: text("驻军指挥官", "garrison commanders"),
-  deployedCommanders: text("参战指挥官", "fighting commanders"),
+  deployedCommanders: text("参战指挥官", "commanders in combat"),
 };
 
 // Exact payments only. A commander is a troop, a worm or agent is not.

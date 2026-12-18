@@ -25,122 +25,140 @@ export function imageForCard(card: Card) {
 }
 
 const conditions: Record<Condition, Text> = {
-  emperorThree: text("皇帝≥3", "Emperor ≥3"), enemyWorm: text("对手有沙虫", "Opponent has a worm"),
-  landsraadAgent: text("特工在兰兹拉德", "Agent on Landsraad"),
-  fourGarrison: text("军营≥4单位", "4+ units in garrison"), completedThisTurn: text("本回合完成契约", "Fulfilled a contract this turn"),
-  guildThree: text("公会≥3", "Guild ≥3"), sisterhoodThree: text("姐妹会≥3", "Sisterhood ≥3"),
-  rivalAlliance: text("他人持有同盟且自己影响力≥4", "4+ influence where a rival holds the alliance"),
-  deployedThree: text("本回合部署≥3", "Deployed 3+ this turn"), gainedSpice: text("本回合获得过香料", "Gained spice this turn"),
+  emperorThree: text("皇帝影响力≥3", "Emperor influence ≥3"), enemyWorm: text("对手有沙虫参战", "An opponent has a sandworm in combat"),
+  landsraadAgent: text("你的特工在兰兹拉德", "You have an agent on a Landsraad space"),
+  fourGarrison: text("驻军至少有4个单位", "At least 4 units in your garrison"), completedThisTurn: text("本回合完成契约", "Fulfilled a contract this turn"),
+  guildThree: text("宇航公会影响力≥3", "Guild influence ≥3"), sisterhoodThree: text("姐妹会影响力≥3", "Bene Gesserit influence ≥3"),
+  rivalAlliance: text("你在某阵营的影响力≥4，且对手持有该阵营的同盟", "You have at least 4 influence with a faction allied to an opponent"),
+  deployedThree: text("本回合已部署至少3个单位", "You deployed at least 3 units this turn"), gainedSpice: text("本回合获得过香料", "Gained spice this turn"),
   bond: text("弗雷曼羁绊", "Fremen Bond"), swordmaster: text("有剑术大师", "Swordmaster"),
-  twoSpice: text("本回合获得香料≥2", "Gained 2+ spice this turn"), twoTechnology: text("技术≥2", "2+ techs"),
-  emperor: text("皇帝≥2", "Emperor ≥2"), guild: text("公会≥2", "Guild ≥2"),
-  sisterhood: text("姐妹会≥2", "Bene Gesserit ≥2"), fremen: text("弗雷曼≥2", "Fremen ≥2"),
-  unit: text("有参战单位", "In combat"), alliance: text("拥有同盟", "With alliance"),
-  maker: text("采香料地点", "Maker space"), spy: text("已召回间谍", "Spy recalled"),
-  council: text("有议席", "Council seat"), command: text("说服力≥6", "Persuasion ≥6"),
-  contract: text("已完成契约", "Completed contract"), sandworm: text("有参战沙虫", "Worm in combat"),
-  commander: text("有参战指挥官", "Commander in combat"), technology: text("有技术", "Own tech"),
-  fourContracts: text("完成4份契约", "4 contracts fulfilled"), twoContracts: text("完成2份契约", "2 contracts fulfilled"),
-  threeWater: text("水≥3", "Water ≥3"), threeTechnology: text("技术≥3", "3+ techs"),
-  spiceMustFlowPair: text("持有2张香料永流传", "2 copies of The Spice Must Flow"),
-  twoSpies: text("版图间谍≥2", "2 spies placed"), threeUnits: text("参战单位≥3", "3 units in combat"),
+  twoSpice: text("本回合获得香料≥2", "Gained 2+ spice this turn"), twoTechnology: text("拥有至少2项技术", "You have at least 2 technologies"),
+  emperor: text("皇帝影响力≥2", "Emperor influence ≥2"), guild: text("宇航公会影响力≥2", "Guild influence ≥2"),
+  sisterhood: text("姐妹会影响力≥2", "Bene Gesserit influence ≥2"), fremen: text("弗雷曼影响力≥2", "Fremen influence ≥2"),
+  unit: text("你有单位参战", "You have a unit in combat"), alliance: text("持有同盟", "You hold an alliance"),
+  maker: text("特工前往香料采集地点", "Your agent went to a Maker space"), spy: text("已召回间谍", "Spy recalled"),
+  council: text("拥有最高委员会议席", "You have a High Council seat"), command: text("说服力总计≥6，含已花费的说服力", "At least 6 persuasion, including spent persuasion"),
+  contract: text("已完成至少1份契约", "At least 1 contract fulfilled"), sandworm: text("你有沙虫参战", "You have a sandworm in combat"),
+  commander: text("你有指挥官参战", "You have a commander in combat"), technology: text("拥有至少1项技术", "You have at least 1 technology"),
+  fourContracts: text("已完成至少4份契约", "At least 4 contracts fulfilled"), twoContracts: text("已完成至少2份契约", "At least 2 contracts fulfilled"),
+  threeWater: text("水≥3", "Water ≥3"), threeTechnology: text("拥有至少3项技术", "You have at least 3 technologies"),
+  spiceMustFlowPair: text("拥有至少2张「香料永流传」", "At least 2 copies of The Spice Must Flow"),
+  twoSpies: text("版图上有至少2名己方间谍", "You have at least 2 spies on the board"), threeUnits: text("你有至少3个单位参战", "You have at least 3 units in combat"),
   sixStrength: text("战力≥6", "Strength ≥6"),
 };
 const abilityNames: Record<string, Text> = {
-  discard12: text("弃1摸1，弃公会牌再摸1", "Discard to draw 1, plus 1 for Guild"),
-  discard38: text("弃1牌，若为公会牌则摸2", "Discard a card. Draw 2 if Guild"),
-  discard43: text("弃1摸1，弃公会牌再拿阴谋", "Discard to draw 1, plus intrigue for Guild"),
-  discard61: text("弃1摸1并拿阴谋", "Discard for a draw and intrigue"),
-  discard98: text("弃牌换水", "Discard for water"), discard101: text("弃1摸1", "Discard to draw 1"),
-  discard182: text("弃牌拿契约", "Discard for a contract"),
-  spiceInfluence: text("可付3香料提升影响力", "Pay 3 spice for influence"),
-  transfer: text("转移1影响力", "Transfer 1 influence"),
-  logistics: text("获得1说服力或1契约", "1 persuasion or a contract"),
-  weirdingWoman: text("另有姐妹会牌在场时，本牌回到手中", "With another Bene Gesserit card in play, return this to hand"),
-  makerKeeper: text("姐妹会2得1水，弗雷曼2得1香料", "2 Bene Gesserit: 1 water. 2 Fremen: 1 spice"),
-  wheelsWithinWheels: text("皇帝2得2索拉里，公会2得1香料", "2 Emperor: 2 Solari. 2 Guild: 1 spice"),
-  network: text("有至少2间谍时可召回1名拿1阴谋", "With 2+ spies, recall one for 1 intrigue"),
-  undercover: text("放置间谍或获得2剑", "Place a spy or gain 2 swords"),
-  calculus: text("销毁另一张在场皇帝牌获得3剑", "Trash another Emperor card in play for 3 swords"),
-  branchingPath: text("持姐妹会同盟可销毁1阴谋换1阴谋和2香料", "Bene Gesserit alliance: trash an intrigue for 1 intrigue and 2 spice"),
-  smugglersHaven: text("付4香料换1分", "Pay 4 spice for 1 point"),
-  makerSpy: text("监视造物主地点时得2香料", "2 spice if spying on a Maker space"),
-  shishakli: text("销毁1牌摸1牌", "Trash a card to draw a card"),
-  paracompass: text("最高委员会席位得2说服力，剑术大师另得1说服力", "2 persuasion for Council, 1 for Swordmaster"),
-  elders: text("另有姐妹会牌在场时征召2兵", "Another Bene Gesserit in play: recruit 2"),
-  darkness: text("另有姐妹会牌在场时可销毁1牌并摸1牌", "Another Bene Gesserit in play: trash and draw"),
-  highPlaces: text("另有姐妹会牌在场时摸1牌并放置间谍", "Another Bene Gesserit in play: draw and place a spy"),
-  recallPair: text("召回2名间谍得3说服力", "Recall 2 spies for 3 persuasion"),
-  maneuver: text("可销毁本牌和1张皇帝手牌，将本次阵营影响力改为+2", "Trash this and an Emperor card in hand for 2 faction influence instead of 1"),
-  tactician: text("撤退2兵得4剑", "Retreat 2 troops for 4 swords"),
-  junction: text("持公会同盟可销毁1阴谋并付2香料换1分", "Guild alliance: trash an intrigue and pay 2 spice for 1 point"),
-  corrinth: text("弃2牌并付5索拉里换1分", "Discard two and pay 5 Solari for 1 point"),
-  councilSeat: text("拿5索拉里或付5索拉里入席最高委员会", "Gain 5 Solari or pay 5 to join the Council"),
-  desertPower: text("获得2说服力，或有钩时付1水召唤沙虫", "2 persuasion or, with hooks, pay 1 water for a worm"),
-  price: text("用索拉里替代说服力购买1牌加入手中", "Acquire to hand with Solari instead of persuasion"),
-  futures: text("影响力+1或征召2兵，另有姐妹会牌在场时两者兼得", "Advance or recruit two, both with another Bene Gesserit in play"),
-  southernFaith: text("摸1牌，或另有姐妹会牌在场时提高姐妹会影响力", "Draw or, with another Bene Gesserit in play, advance with them"),
-  commandCenter: text("撤退2兵得2说服力", "Retreat 2 troops for 2 persuasion"),
-  holyWar: text("每位对手损失1兵，并移走监视该地点的间谍", "Each rival loses a troop and moves any spies watching this space"),
-  forceRetreat: text("令1名敌方部队撤退", "Force one enemy troop to retreat"),
-  disruption: text("可销毁本牌以部署部队", "May trash this card to deploy troops"),
-  deployRecruits: text("可部署本回合新征召的部队", "May deploy troops recruited this turn"),
-  emperorSwords: text("每揭示1张皇帝牌得1剑", "1 sword per Emperor card revealed"),
-  completeContract: text("完成一份已有契约", "Complete one of your contracts"),
-  demands: text("可销毁本牌，四阵营影响力各+1", "May trash this card to advance with each faction"),
-  priority: text("拿2香料，完成4份契约可改为销毁本牌得1分", "2 spice or trash for a point after 4 contracts"),
-  delivery: text("拿1香料，完成4契约可改为销毁本牌得1分", "1 spice or trash for a point after 4 contracts"),
-  miracle: text("可销毁本牌获得1张帝国牌列中的牌", "Trash this to acquire from the row"),
-  wormDraw: text("每条参战沙虫摸1牌", "Draw 1 per worm"),
-  swordBonus: text("其他带剑揭示牌每张再加1剑", "Add 1 sword per other revealed card with swords"),
-  fremenIncome: text("其他场上弗雷曼牌每张再加2说服力", "2 more persuasion per other Fremen in play"),
-  contractIncome: text("每份已完成契约得1说服力", "1 persuasion per fulfilled contract"),
-  shigawire: text("本轮下一张姐妹会牌可派往任意地点并额外摸1牌", "Next Sisterhood card this round gains all access icons and draws 1"),
-  sortThree: text("牌库够3张时，顶3张各摸、弃、销毁1张", "With 3+ cards left, draw, discard and trash one each from the top three"),
-  weapons: text("失去1影响力得3剑，或失去全部香料并销毁本技术","Lose 1 influence for 3 swords or all spice and this tech"),
-  vault: text("取阴谋或摸牌，5张阴谋才可被偷", "Intrigue or draw. Protect up to 4 intrigues"),
-  doubleCover: text("放置2名潜伏间谍","Place 2 deep cover spies"),
-  blades: text("销毁获得1项技能","Trash for a skill"),
-  research: text("可付2水摸2张牌","Pay 2 water for 2 cards"), elite: text("销毁手中皇帝牌可征兵、拿阴谋并部署","Trash an Emperor card from hand to recruit, gain intrigue and deploy"),
-  discardOthers: text("对手各弃1张牌","Each opponent discards"), observer: text("弃牌潜伏，弃公会牌再获2香料","Discard for deep cover, +2 spice for Guild"),
-  cover: text("本地点潜伏","Deep cover here"), desperate: text("销毁技能换3剑","Trash for 3 swords"),
-  withdraw: text("可撤退1兵","Retreat a troop"), train: text("推进训练轨","Advance training"), recallSpy: text("召回间谍换2剑","Recall spy for 2 swords"),
-  recallForSwords: text("召回间谍换3剑","Recall spy for 3 swords"), irulan: text("拿1费牌入手，或销毁手牌","Take a 1-cost card or trash from hand"),
-  smuggleSpice: text("在图克的穴地放1额外香料，或从任一采集格拿1额外香料",
-    "Add 1 bonus spice to Tuek’s Sietch or take 1 bonus spice from any Maker space"),
-  staban: text("放置间谍并按位置交易","Place spy and trade"), citySpy: text("放置城市间谍","Place a city spy"),
-  remember: text("1香料换记忆与阴谋","Pay spice for memory and intrigue"), convert: text("1香料换1水","Trade spice for water"),
-  shaddam: text("征兵拿钱或付费提升影响力，本回合禁止部署","Recruit and gain Solari or pay for influence. No deployment"),
-  mohiam: text("放置兰兹拉德间谍或付1香料放置间谍","Landsraad spy or pay spice for any post"),
-  fenring: text("销毁场上牌或皇帝哨站潜伏","Trash in play or deep cover at Emperor"),
-  tactics: text("撤军或付水摸牌","Retreat or pay water to draw"), reserveTech: text("预留科技","Reserve technology"),
-  kota: text("获得香料或回收科技","Gain spice or recycle tech"), battleAgent: text("派遣特工参战","Deploy an agent"),
-  kynes: text("按本回合地点获得资源","Gain resources by location"),
-  paySpice: text("可付4香料换1分","4 spice for 1 point"), paySolari: text("可付6索拉里换1分","6 Solari for 1 point"),
-  freighters: text("可付3香料换1分","3 spice for 1 point"),
-  paySpies: text("可召回2名间谍换1分","Recall 2 spies for 1 point"), deep: text("潜伏间谍","Deep cover"),
+  discard12: text("可弃1张手牌，摸1张牌。若弃的是宇航公会牌，再摸1张。", "You may discard 1 card to draw 1 card. If you discard a Guild card, draw 1 more."),
+  discard38: text("弃1张手牌。若弃的是宇航公会牌，摸2张牌。", "Discard 1 card. If it is a Guild card, draw 2 cards."),
+  discard43: text("可弃1张手牌，摸1张牌。若弃的是宇航公会牌，再获得1张阴谋。", "You may discard 1 card to draw 1 card. If you discard a Guild card, also gain 1 intrigue."),
+  discard61: text("可弃1张手牌，摸1张牌并获得1张阴谋。", "You may discard 1 card to draw 1 card and gain 1 intrigue."),
+  discard98: text("可弃1张手牌，获得1水。", "You may discard 1 card for 1 water."), discard101: text("可弃1张手牌，摸1张牌。", "You may discard 1 card to draw 1 card."),
+  discard182: text("可弃1张手牌，接受1份契约。", "You may discard 1 card to accept 1 contract."),
+  spiceInfluence: text("可支付3香料，任选一个阵营提升1点影响力。", "You may pay 3 spice for 1 influence with a faction of your choice."),
+  transfer: text("可将1点影响力转移到另一个阵营。", "You may move 1 influence from one faction to another."),
+  logistics: text("获得1说服力或接受1份契约。", "Gain 1 persuasion or accept 1 contract."),
+  weirdingWoman: text("若你场上还有其他姐妹会牌，将本牌收回手中。", "If you have another Bene Gesserit card in play, return this card to your hand."),
+  makerKeeper: text("姐妹会影响力至少为2时，获得1水。弗雷曼影响力至少为2时，获得1香料。", "With at least 2 Bene Gesserit influence, gain 1 water. With at least 2 Fremen influence, gain 1 spice."),
+  wheelsWithinWheels: text("皇帝影响力至少为2时，获得2索拉里。宇航公会影响力至少为2时，获得1香料。", "With at least 2 Emperor influence, gain 2 Solari. With at least 2 Guild influence, gain 1 spice."),
+  network: text("若版图上有至少2名己方间谍，可召回其中1名，获得1张阴谋。", "If you have at least 2 spies on the board, you may recall 1 for 1 intrigue."),
+  undercover: text("放置1名间谍或获得2剑。", "Place 1 spy or gain 2 swords."),
+  calculus: text("可销毁场上另1张己方皇帝牌，获得3剑。", "You may trash another Emperor card you have in play for 3 swords."),
+  branchingPath: text("若持有姐妹会同盟，可销毁1张阴谋，获得1张新阴谋和2香料。", "With the Bene Gesserit alliance, you may trash 1 intrigue for 1 new intrigue and 2 spice."),
+  smugglersHaven: text("可支付4香料，获得1胜利点。", "You may pay 4 spice for 1 VP."),
+  makerSpy: text("若你的间谍监视着香料采集地点，获得2香料。", "If you have a spy watching a Maker space, gain 2 spice."),
+  shishakli: text("可销毁1张牌，摸1张牌。", "You may trash 1 card to draw 1 card."),
+  paracompass: text("若拥有最高委员会议席，获得2说服力。若拥有剑术大师，获得1说服力。", "If you have a High Council seat, gain 2 persuasion. If you have a Swordmaster, gain 1 persuasion."),
+  elders: text("若你场上还有其他姐妹会牌，征召2名士兵。", "If you have another Bene Gesserit card in play, recruit 2 troops."),
+  darkness: text("若你场上还有其他姐妹会牌，摸1张牌，还可销毁1张牌。", "If you have another Bene Gesserit card in play, draw 1 card. You may then trash 1 card."),
+  highPlaces: text("若你场上还有其他姐妹会牌，摸1张牌并放置1名间谍。", "If you have another Bene Gesserit card in play, draw 1 card and place 1 spy."),
+  recallPair: text("可召回2名间谍，获得3说服力。", "You may recall 2 spies for 3 persuasion."),
+  maneuver: text("可销毁本牌和手中1张皇帝牌。若这样做，本次在该阵营提升2点影响力，取代原来的1点。", "You may trash this card and 1 Emperor card from your hand. If you do, gain 2 influence with this faction instead of 1."),
+  tactician: text("可撤退2名士兵，获得4剑。", "You may retreat 2 troops for 4 swords."),
+  junction: text("若持有宇航公会同盟，可销毁1张阴谋并支付2香料，获得1胜利点。", "With the Guild alliance, you may trash 1 intrigue and pay 2 spice for 1 VP."),
+  corrinth: text("可弃2张手牌并支付5索拉里，获得1胜利点。", "You may discard 2 cards and pay 5 Solari for 1 VP."),
+  councilSeat: text("获得5索拉里，或支付5索拉里获得最高委员会议席。", "Gain 5 Solari or pay 5 Solari for a High Council seat."),
+  desertPower: text("获得2说服力。若有制造者钩，也可改为支付1水召唤1条沙虫。", "Gain 2 persuasion. If you have Maker hooks, you may instead pay 1 water to summon 1 sandworm."),
+  price: text("可用索拉里代替说服力购买1张牌，直接加入手牌。", "You may buy 1 card with Solari instead of persuasion. Add it to your hand."),
+  futures: text("任选一个阵营提升1点影响力，或征召2名士兵。若你场上还有其他姐妹会牌，同时获得两项效果。", "Gain 1 influence with any faction or recruit 2 troops. If you have another Bene Gesserit card in play, get both benefits."),
+  southernFaith: text("摸1张牌。若你场上还有其他姐妹会牌，也可改为提升1点姐妹会影响力。", "Draw 1 card. If you have another Bene Gesserit card in play, you may instead gain 1 Bene Gesserit influence."),
+  commandCenter: text("可撤退2名士兵，获得2说服力。", "You may retreat 2 troops for 2 persuasion."),
+  holyWar: text("每名对手损失1名士兵。对手还须调离监视此处的所有间谍。", "Each opponent loses 1 troop. Each opponent must move all their spies that watch this space."),
+  forceRetreat: text("令对手撤退1名士兵。", "Make an opponent retreat 1 troop."),
+  disruption: text("可销毁本牌来部署部队。", "You may trash this card to deploy troops."),
+  deployRecruits: text("可部署本回合新征召的部队。", "You may deploy troops you recruited this turn."),
+  emperorSwords: text("你每揭示1张皇帝牌，获得1剑。", "Gain 1 sword for each Emperor card you reveal."),
+  completeContract: text("完成你持有的1份契约。", "Fulfill 1 of your contracts."),
+  demands: text("可销毁本牌，在每个阵营各提升1点影响力。", "You may trash this card for 1 influence with each faction."),
+  priority: text("获得2香料。若已完成至少4份契约，可改为销毁本牌，获得1胜利点。", "Gain 2 spice. If you fulfilled at least 4 contracts, you may instead trash this card for 1 VP."),
+  delivery: text("获得1香料。若已完成至少4份契约，可改为销毁本牌，获得1胜利点。", "Gain 1 spice. If you fulfilled at least 4 contracts, you may instead trash this card for 1 VP."),
+  miracle: text("可销毁本牌，获得帝国牌列中的1张牌。", "You may trash this card to acquire 1 card from the Imperium row."),
+  wormDraw: text("你每有1条沙虫参战，摸1张牌。", "Draw 1 card for each of your sandworms in combat."),
+  swordBonus: text("你揭示的其他牌中，每张带剑的牌额外提供1剑。", "Gain 1 extra sword for each other card you reveal with a sword."),
+  fremenIncome: text("你场上的其他弗雷曼牌每张提供2说服力。", "Gain 2 persuasion for each other Fremen card you have in play."),
+  contractIncome: text("每份已完成的契约提供1说服力。", "Gain 1 persuasion for each contract you have fulfilled."),
+  shigawire: text("本轮下一张用于派遣的姐妹会牌拥有所有地点图标。用它派遣时，额外摸1张牌。", "This round, your next Bene Gesserit agent card has all access icons. When you use it, draw 1 extra card."),
+  sortThree: text("若牌库至少有3张牌，查看顶端3张。选1张摸入手中，弃1张，销毁剩下的1张。", "If your deck has at least 3 cards, look at the top 3. Draw 1 of them. Discard another. Trash the last card."),
+  weapons: text("二选一。失去1点阵营影响力，获得3剑。或失去全部香料并销毁本技术。", "Choose one option. Lose 1 influence with a faction for 3 swords. Or lose all your spice and trash this technology."),
+  vault: text("获得1张阴谋或摸1张牌。你有至少5张阴谋时，对手才能从你这里偷取阴谋。", "Gain 1 intrigue or draw 1 card. Opponents can steal from you only if you have at least 5 intrigues."),
+  doubleCover: text("放置2名潜伏间谍。", "Place 2 spies in deep cover."),
+  blades: text("可销毁本技术，学习1项技能。", "You may trash this technology to learn 1 skill."),
+  research: text("可支付2水，摸2张牌。", "You may pay 2 water to draw 2 cards."), elite: text("可销毁1张手牌。若销毁的是皇帝牌，征召1名士兵，获得1张阴谋，并可部署部队。", "You may trash 1 card from your hand. For an Emperor card, recruit 1 troop and gain 1 intrigue. In this case, you may also deploy troops."),
+  discardOthers: text("每名对手弃1张手牌。", "Each opponent discards 1 card."), observer: text("可弃1张手牌，放置1名潜伏间谍。若弃的是宇航公会牌，再获得2香料。", "You may discard 1 card to place 1 spy in deep cover. If you discard a Guild card, also gain 2 spice."),
+  cover: text("在此处放置1名潜伏间谍。", "Place 1 spy in deep cover here."), desperate: text("可销毁本技能，获得3剑。", "You may trash this skill for 3 swords."),
+  withdraw: text("可撤退1名士兵。", "You may retreat 1 troop."), train: text("推进训练轨。", "Advance on the training track."), recallSpy: text("可召回1名间谍，获得2剑。", "You may recall 1 spy for 2 swords."),
+  recallForSwords: text("可召回1名间谍，获得3剑。", "You may recall 1 spy for 3 swords."), irulan: text("可从帝国牌列拿1张费用为1的牌加入手牌，或销毁1张手牌。若销毁的牌费用至少为1，获得2香料。", "You may trash 1 hand card or take a cost-1 card from the Imperium row into your hand. If you trash a card costing at least 1, gain 2 spice."),
+  smuggleSpice: text("在图克的穴地放置1额外香料，或从任一香料采集地点拿取1额外香料。", "Add 1 bonus spice to Tuek’s Sietch or take 1 bonus spice from any Maker space."),
+  staban: text("可放置1名间谍。若放在E或G，可支付1香料获得3索拉里。若放在A至D，可支付2索拉里获得1张阴谋。", "You may place 1 spy. At E or G, you may pay 1 spice for 3 Solari. At A through D, you may pay 2 Solari for 1 intrigue."), citySpy: text("可在城市相邻的哨站放置1名间谍。", "You may place 1 spy at a post linked to a city."),
+  remember: text("可支付1香料，获得1记忆和1张阴谋。", "You may pay 1 spice for 1 memory and 1 intrigue."), convert: text("可支付1香料，获得1水。", "You may pay 1 spice for 1 water."),
+  shaddam: text("本回合不能部署部队。征召1名士兵并获得1索拉里，或支付3索拉里提升1点影响力。", "You cannot deploy troops this turn. Recruit 1 troop and gain 1 Solari, or pay 3 Solari for 1 influence."),
+  mohiam: text("可在兰兹拉德放置1名间谍，或支付1香料在任意可用哨站放置1名间谍。", "You may place 1 spy at a Landsraad post or pay 1 spice to use any available post."),
+  fenring: text("可销毁场上1张己方牌，或在皇帝哨站放置1名潜伏间谍。", "You may trash 1 of your cards in play or place 1 spy in deep cover at the Emperor post."),
+  tactics: text("可撤退任意数量的士兵。若弗雷曼影响力至少为2，也可改为支付1水摸2张牌。", "You may retreat any number of troops. With at least 2 Fremen influence, you may instead pay 1 water to draw 2 cards."), reserveTech: text("预留1项技术。", "Reserve 1 technology."),
+  kota: text("可获得1香料，或销毁1项技术。若销毁技术，摸1张牌并获得1张阴谋。", "You may gain 1 spice or trash 1 technology. If you trash a technology, draw 1 card and gain 1 intrigue."), battleAgent: text("可让刚派遣的特工参战，提供2战力。若有剑术大师，改为提供3战力。", "You may move this agent into combat for 2 strength. If you have a Swordmaster, the agent adds 3 strength instead."),
+  kynes: text("前往城市时获得1索拉里。前往香料贸易地点时获得1香料。前往兰兹拉德且皇帝影响力至少为2时，获得1水。", "At a city, gain 1 Solari. At a spice trade space, gain 1 spice. At a Landsraad space, if you have at least 2 Emperor influence, gain 1 water."),
+  paySpice: text("可支付4香料，获得1胜利点。", "You may pay 4 spice for 1 VP."), paySolari: text("可支付6索拉里，获得1胜利点。", "You may pay 6 Solari for 1 VP."),
+  freighters: text("可支付3香料，获得1胜利点。", "You may pay 3 spice for 1 VP."),
+  paySpies: text("可召回2名间谍，获得1胜利点。", "You may recall 2 spies for 1 VP."), deep: text("放置1名潜伏间谍。", "Place 1 spy in deep cover."),
 };
 const items = {
-  mobilize: text("部署或撤退", "Deploy or retreat"), ...accessNames, spice: text("香料", "spice"), solari: text("索拉里", "Solari"),
-  water: text("水", "water"), troops: text("兵", "troops"), draw: text("摸牌", "draw"),
+  mobilize: (n: number) => text(`可部署或撤退${n}名士兵`, `You may deploy or retreat ${n} ${n === 1 ? "troop" : "troops"}`),
+  ...accessNames,
+  spice: text("香料", "spice"), solari: text("索拉里", "Solari"), water: text("水", "water"),
+  troops: (n: number) => text(`征召${n}名士兵`, `Recruit ${n} ${n === 1 ? "troop" : "troops"}`),
+  draw: (n: number) => text(`摸${n}张牌`, `Draw ${n} ${n === 1 ? "card" : "cards"}`),
   intrigue: text("阴谋", "intrigue"), persuasion: text("说服力", "persuasion"), swords: text("剑", "swords"),
-  points: text("分", "points"), spy: text("间谍", "spy"), contract: text("契约", "contract"),
-  deploy: text("部署", "deploy"), sandworm: text("沙虫", "worm"), trash: text("精简", "trash"),
-  influence: text("任选影响力", "influence"), recall: text("召回特工", "recall agent"),
-  trashSelf: text("销毁本牌", "trash this card"), signet: text("触发印戒", "use signet")
+  points: text("胜利点", "VP"),
+  spy: (n: number) => text(`可放置${n}名间谍`, `You may place ${n} ${n === 1 ? "spy" : "spies"}`),
+  contract: text("契约", "contract"),
+  // Only Detonation has its own deployment limit. Combat icons share the normal allowance.
+  deploy: (n: number, source?: string) => source === "131"
+    ? text(`可部署至多${n}个单位`, `Deploy up to ${n} units`)
+    : text("可部署部队", "You may deploy troops"),
+  sandworm: (n: number) => text(`召唤${n}条沙虫`, `Summon ${n} ${n === 1 ? "sandworm" : "sandworms"}`),
+  trash: (n: number) => text(`可销毁${n}张牌`, `You may trash ${n} ${n === 1 ? "card" : "cards"}`),
+  influence: text("任选阵营的影响力", "influence with any faction"),
+  recall: (n: number) => text(`召回${n}名特工`, `Recall ${n} ${n === 1 ? "agent" : "agents"}`),
+  trashSelf: text("销毁本牌", "Trash this card"), signet: text("触发印戒", "Use the Signet Ring")
 };
-export function describeEffect(effect: Effect, locale: string): string {
+
+export function describeEffect(effect: Effect, locale: string, source?: string): string {
   const lang = locale === "zh" ? "zh" : "en";
   const output: string[] = [];
   for (const key of Object.keys(items) as (keyof typeof items)[]) {
     if (!(key in effect)) continue;
     const value = effect[key as keyof Effect];
     if (!value) continue;
-    output.push(items[key][lang] + (typeof value === "number" ? (value > 0 ? " +" : " ") + value : ""));
+    const label = items[key];
+    if (typeof label === "function") {
+      if (typeof value === "number") output.push(label(value, source)[lang]);
+      continue;
+    }
+    const influence = key in accessNames ? (lang === "zh" ? "影响力" : " influence") : "";
+    const change = typeof value === "number" ? (value > 0 ? " +" : " ") + value : "";
+    output.push(label[lang] + influence + change);
   }
   if (effect.ability) output.push(abilityNames[effect.ability][lang]);
   const prefix = effect.condition ? "[" + conditions[effect.condition][lang] + "] " : "";
-  if (effect.bonus) output.push(describeEffect(effect.bonus, locale));
+  if (effect.bonus) output.push(describeEffect(effect.bonus, locale, source));
   return prefix + output.join(" · ");
 }
 
@@ -156,8 +174,12 @@ export function describeCard(card: Card, locale: string) {
   for (const key of Object.keys(timings) as (keyof typeof timings)[]) {
     const effect = card[key];
     if (!effect || !Object.keys(effect).length) continue;
-    const title = key === "agent" && leaders.some(item => item.id === card.id) ? text("印戒", "Signet") : timings[key];
-    output.push(title[lang] + " · " + describeEffect(effect, locale));
+    let title = timings[key];
+    if (key === "agent") {
+      if (card.id === reverendMother.id || leaders.some(item => item.id === card.id)) title = text("印戒", "Signet");
+      else if (intrigueCards.some(item => item.id === card.id)) title = text("谋略", "Plot");
+    }
+    output.push(title[lang] + " · " + describeEffect(effect, locale, card.id));
   }
   return output.join("  /  ");
 }

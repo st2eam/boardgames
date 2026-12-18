@@ -48,8 +48,8 @@ export function Seats({ controls }: { controls: TableControls }) {
               </span>}
             </span>
           </span>
-          <span className="seat-agents" title={(chinese?"剩余特使 ":"Available agents ") + player.agents}>
-            <span className="sr-only">{chinese?"剩余特使 ":"Available agents "}{player.agents}</span>
+          <span className="seat-agents" title={(chinese?"剩余特工 ":"Available agents ") + player.agents}>
+            <span className="sr-only">{chinese?"剩余特工 ":"Available agents "}{player.agents}</span>
             {Array.from({length:player.swordmaster ? 3 : 2}, (_,i) =>
               <AgentToken key={i} seat={index} state={i < player.agents ? "available" : "spent"}/>)}
           </span>
@@ -94,7 +94,7 @@ export function PlayerDetails({ id, controls }: { id: string; controls: TableCon
       {player.memories > 0 && <p>{chinese ? "记忆 " : "Memories "}{player.memories}</p>}
       {player.training > 0 && <p>{chinese ? "个人轨道 " : "Personal track "}{player.training}</p>}
       {id === myId && view.topCard && <CardRow controls={controls} title={chinese ? "牌库顶" : "Deck top"} cards={[view.topCard]} />}
-      {id === myId && view.reservedTechnology && <CardRow controls={controls} title={chinese ? "预留科技" : "Reserved tech"} cards={[view.reservedTechnology]} />}
+      {id === myId && view.reservedTechnology && <CardRow controls={controls} title={chinese ? "预留技术" : "Reserved technology"} cards={[view.reservedTechnology]} />}
       <Supplies player={player} language={language} />
       <p>{chinese
         ? `胜利点 ${player.points} · 战力 ${player.strength} · 战场部队 ${player.deployed} · 沙虫 ${player.sandworms} · 剑 ${player.swords}`
@@ -146,19 +146,19 @@ export function ConflictDetails({ controls }: { controls: TableControls }) {
         {conflict.rewards.map((reward, index) => <li key={index}><EffectIcons effect={reward} language={language}/></li>)}
       </ol>
       <p className="text-xs leading-relaxed">
-        {players.length === 3 && (chinese ? "三人局仅在并列第二时发放第三档奖励。" : "In a three-seat game, only a tie for second pays the third prize. ")}
-        {chinese ? "沙虫让本次奖励翻倍，多条沙虫只翻倍一次。" : "One or more sandworms double your prize once."}
+        {players.length === 3 && (chinese ? "三人局中，只有并列第二的玩家能获得第三档奖励。" : "In a 3-player game, only players tied for second get the third prize. ")}
+        {chinese ? "若你有沙虫参战，本次冲突奖励翻倍。多条沙虫也只翻倍一次。" : "If you have sandworms in combat, double your reward only once."}
       </p>
       {conflict.location && <p>{chinese ? "控制 " : "Control "}{board[conflict.location]?.name[language]}</p>}
       {view.firstPlayerId && <p>{chinese?"首玩家":"First player"} · {name(view.firstPlayerId)}</p>}
       <p>{view.shieldWall
         ? (chinese ? "盾墙完好，保护香料精炼厂、厄拉奇恩和帝国盆地。" : "The intact Shield Wall protects Spice Refinery, Arrakeen and Imperial Basin.")
-        : (chinese ? "盾墙已摧毁，后续冲突不再受其限制。" : "The Shield Wall has been breached for the rest of the game.")}</p>
-      {view.shieldWall && conflict.location && <p className="font-semibold">{chinese?"本次冲突受盾墙保护，摧毁盾墙后才可召唤沙虫。":"Breach the Shield Wall before summoning worms in this conflict."}</p>}
+        : (chinese ? "盾墙已摧毁。本局剩余冲突都不受盾墙保护。" : "The Shield Wall no longer protects any space this game.")}</p>
+      {view.shieldWall && conflict.location && <p className="font-semibold">{chinese?"本次冲突受盾墙保护。先摧毁盾墙，才能召唤沙虫。":"To summon sandworms in this conflict, first breach the Shield Wall."}</p>}
       <table className="w-full table-fixed text-center text-xs tabular-nums">
         <caption className="py-2 text-left text-sm font-bold">{chinese ? "战场" : "Conflict forces"}</caption>
         <thead>
-          <tr>{(chinese ? ["玩家", "部队", "指挥官", "沙虫", "剑", "战力"] : ["Player", "Troops", "Commanders", "Worms", "Swords", "Power"]).map(label =>
+          <tr>{(chinese ? ["玩家", "部队", "指挥官", "沙虫", "剑", "战力"] : ["Player", "Troops", "Commanders", "Worms", "Swords", "Strength"]).map(label =>
             <th scope="col" className="wrap-anywhere p-1" key={label}>{label}</th>
           )}</tr>
         </thead>
@@ -198,10 +198,10 @@ export function WormNotice({controls}:{controls:TableControls}) {
   const location = view.conflict.location;
   return <p className="rounded-lg border border-border bg-white p-2 text-sm text-primary-dark">
     <ResourceIcon kind="sandworm" language={language}/> {player?.leader === "193"
-      ? (zh ? "凯恩斯改为每条沙虫精简 1 牌并获得 1 香料、1 阴谋。":"Kynes replaces each worm with a trash, spice and intrigue.")
+      ? (zh ? "凯恩斯每次要召唤1条沙虫时，改为获得1香料和1张阴谋，还可销毁1张牌。":"Kynes gains 1 spice and 1 intrigue instead of each sandworm. He may also trash 1 card per sandworm.")
       : view.shieldWall && location
-        ? (zh ? "盾墙保护" + board[location].name.zh + "，本场冲突无法召唤沙虫。" : "The Shield Wall protects " + board[location].name.en + ". No worms in this conflict.")
-        : (zh ? "每条沙虫提供 3 战力，冲突奖励翻倍一次。":"Each worm adds 3 strength. Double your prize once.")}
+        ? (zh ? "盾墙保护" + board[location].name.zh + "，本场冲突无法召唤沙虫。" : "The Shield Wall protects " + board[location].name.en + ". You cannot summon sandworms here.")
+        : (zh ? "每条参战沙虫提供3战力。冲突奖励只翻倍一次。":"Each sandworm adds 3 strength. Double your reward only once.")}
     {!player?.hooks && (zh ? " 在这里召唤需要制造者钩。":" Maker hooks required here.")}
   </p>;
 }
@@ -214,21 +214,21 @@ export function unavailableLocation(id: string, controls: TableControls) {
   const alternative = view.legal.find(move => move.type === "sendAgent" && move.location === id);
   if (alternative?.card) {
     const name = cardById(alternative.card).name;
-    return text(`此牌不能前往，可改用「${name.zh}」。`, `This card cannot go here. Try ${name.en}.`);
+    return text(`这张牌不能派遣特工到此处。可改用「${name.zh}」。`, `This card does not give access to this space. Try ${name.en}.`);
   }
   if (!self || !view.legal.some(move => move.type === "reveal")) return view.prompt;
   if (!self.agents) return text("本轮已无可用特工。", "No agents remaining this round.");
   if (occupants.includes(self.id)) return text("你的特工已在此处。", "You already have an agent here.");
   if (occupants.length && !place.posts.some(post => self.spies.includes(post)))
-    return text("此处已有特工，需召回相邻哨站的间谍才能渗透。", "Occupied. Recall a spy from a linked post to infiltrate.");
+    return text("此处已有特工。召回相邻哨站的间谍才能渗透。", "An agent occupies this space. To infiltrate, recall a spy from a linked post.");
   if (id === "swordmaster" && self.swordmaster) return text("你已拥有剑术大师。", "You already have a Swordmaster.");
   if (place.threshold && self.influence[place.threshold] < 2 && !view.hand.includes("28") &&
       !(id === "sietchTabr" && self.leader === "193")) {
     const faction = accessNames[place.threshold];
-    return text(faction.zh + "影响力需达到2。", "Requires 2 influence with " + faction.en + ".");
+    return text(faction.zh + "影响力需至少为2。", "You need at least 2 influence with " + faction.en + ".");
   }
-  if (!optionsAt(view, self, place).length) return text("资源不足，无法支付地点费用。", "Insufficient resources for the space cost.");
-  return text("没有可派往此处的手牌。", "No card in hand grants access to this space.");
+  if (!optionsAt(view, self, place).length) return text("资源不足，无法支付地点费用。", "You do not have enough resources to pay the cost.");
+  return text("你没有能派遣特工到此处的手牌。", "No card in hand grants access to this space.");
 }
 
 export function LocationDetails({ id, controls }: { id: string; controls: TableControls }) {
@@ -251,7 +251,7 @@ export function LocationDetails({ id, controls }: { id: string; controls: TableC
           <Image fill unoptimized src={src} alt={place.name[language]}
             className="scale-[1.85] rotate-[4.6deg] object-contain" />
         </div>
-        <p>{chinese ? "埃斯马·图克亲自前往时获得1索拉里。其他玩家前往时，图克获得1张阴谋。" :
+        <p>{chinese ? "埃斯马·图克派遣特工到此处时，获得1索拉里。其他玩家派遣特工到此处时，图克获得1张阴谋。" :
           "Esmar Tuek gains 1 Solari for visiting or 1 intrigue when another player visits."}</p>
       </> : (
         <Image unoptimized src={src} alt={place.name[language]} width={width} height={height}

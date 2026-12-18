@@ -32,8 +32,8 @@ export function PlotCourse({ controls }: { controls: TableControls }) {
               {chinese ? "亚孔 · 规划航线" : "Y’rkoon · Plot course"}
             </h2>
             <p className="text-sm">
-              {chinese ? "依次选4张。每当一个阵营的影响力升至2，翻开最左边未使用的导航牌。" :
-                "Choose 4 in order. Each time you reach 2 influence with a faction, play the next card from the left."}
+              {chinese ? "按结算顺序选择4张导航牌。每当你在任一阵营的影响力升至2，翻开最左边未使用的导航牌。" :
+                "Choose 4 Navigation cards in order. Each time you reach 2 influence with a faction, reveal the leftmost unused card."}
             </p>
           </div>
         </header>

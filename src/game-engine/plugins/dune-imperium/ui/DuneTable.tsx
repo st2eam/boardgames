@@ -130,7 +130,7 @@ function Actions({ controls }: { controls: TableControls }) {
     <div className="space-y-3">
       <p className="text-sm font-semibold">{view.prompt[language]}</p>
       {view.legal.some(choice => choice.type === "reveal") && <ResolutionOrder controls={controls}/>}
-      <CardRow controls={controls} cards={cards} title={chinese ? "选牌派遣特工" : "Choose an agent card"} />
+      <CardRow controls={controls} cards={cards} title={chinese ? "选择派遣用牌" : "Choose an agent card"} />
       <ChoiceList controls={controls} choices={other} inspectCards />
     </div>
   );
@@ -197,12 +197,12 @@ function FinalStandings({ controls }: { controls: TableControls }) {
             <div className="flex flex-wrap items-center gap-2 text-sm">
               {(["spice","solari","water","garrison"] as const).map(kind=>
                 <ResourceIcon key={kind} kind={kind} value={seat[kind]} language={language}/>)}
-              <span>{language==="zh"?"末轮揭示步骤":"Last reveal step"} {seat.lastReveal}</span>
+              <span>{language==="zh"?"末轮揭示时序":"Last reveal step"} {seat.lastReveal}</span>
             </div>
           </li>
         );})}
       </ol>
-      <p className="mb-4 text-sm">{language==="zh"?"同分依次比较香料、索拉里、水、驻军，仍相同则较晚揭示者领先。":"Ties compare spice, Solari, water, garrison, then later reveal."}</p>
+      <p className="mb-4 text-sm">{language==="zh"?"胜利点相同时，依次比较香料、索拉里、水和驻军数量。先出现差异的一项，数量多者领先。若仍相同，末轮较晚揭示者领先。":"For tied scores, compare spice, Solari, water and garrison size in that order. The first higher value breaks the tie. If still tied, the player who revealed later in the last round ranks higher."}</p>
       <LastConflict controls={controls}/>
     </section>
   );
@@ -299,7 +299,7 @@ function DuneSession({
   const event = playLog.findLast(entry=>entry.id.startsWith("dune-"));
   const limit = deployment && Math.max(...deployment.choices.map(move=>(move.value ?? 0)+Number(move.target ?? 0)));
   const prompt = limit ? (chinese ? "最多部署 " + limit + " 个单位" : "Deploy up to " + limit + " units")
-    : selected?.location ? (chinese?"选择一项能力来使用":"Choose an ability")
+    : selected?.location ? (chinese?"选择要使用的能力":"Choose an ability")
     : selected?.card ? (chinese?"选择高亮地点":"Choose a highlighted space") : status;
   const escape = () => {
     if (deployment) deployment.close();

@@ -171,8 +171,8 @@ test("Esmar adds a usable Sietch beside the conflict on a four-seat board", asyn
   const dialog = page.getByRole("dialog", { name: "图克的穴地" });
   const image = dialog.getByRole("img", { name: "图克的穴地" });
   await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  await expect(dialog.getByRole("button", { name: /拿1香料/ })).toBeEnabled();
-  await dialog.getByRole("button", { name: /摸1牌/ }).click();
+  await expect(dialog.getByRole("button", { name: /获得1香料/ })).toBeEnabled();
+  await dialog.getByRole("button", { name: /摸1张牌/ }).click();
   await page.getByTestId("dune-battle").click();
   await expect(page.locator(".deployment")).toBeVisible();
 });

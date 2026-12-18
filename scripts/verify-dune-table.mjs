@@ -208,7 +208,7 @@ try {
   await checkDialog("reveal");
   await escape();
   await place.click();
-  await page.getByRole("checkbox").check();
+  await expect(page.getByRole("checkbox",{name:"选择结算顺序"})).toHaveCount(0);
   await action("sendAgent").first().click();
   await action("resolve").filter({hasText:"地点"}).click();
   await checkDialog("contract-offers");

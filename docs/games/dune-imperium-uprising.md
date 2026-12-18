@@ -32,12 +32,11 @@ match. A rematch keeps the seats and options and deals again with a new seed.
    highlight eligible cards. Dragging a card onto a location also previews
    orders. Press Escape to cancel before submitting. Orders that recall spies show a separate
    confirmation. Committed draws cannot be undone.
-3. Check **Choose effect order** in the preview or **Actions** before sending
-   an agent or revealing. The host charges entry costs and queues the space,
-   faction, card and qualifying contract effects. Pick the next effect in the
-   decision dialog. A reveal allows purchases between cards. The default resolves simple
-   effects automatically. Deploy troops and commanders using the strength
-   preview, or keep them in the garrison.
+3. When you send an agent, the game deducts the entry cost. Select each space,
+   faction, card or contract effect in the order you want. After you reveal,
+   select each effect, even when only one remains. You can buy cards between
+   effects. Deploy troops and commanders using the strength preview, or keep
+   them in the garrison.
 4. Open **Market** for the row, reserve and available expansion items. Select
    a seat for its resources, influence, possessions and discarded cards.
    **Combat** shows live strength, prizes and the previous settlement. **Log** opens the shared

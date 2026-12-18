@@ -26,8 +26,13 @@ export function validateDuneAction(state: DuneState, action: DuneAction): true |
   return matchChoice(state, action) ? true : { error: "Illegal or outdated choice", code: "invalid_choice" };
 }
 
-export function duneAction(step: number, playerId: string, choices: Choice[], index: number): DuneAction {
-  return { type: choices[index].type, playerId, payload: { step, index } };
+// Always queue effects for new player orders. Keep the original wire format
+// for computer turns and replay of actions recorded before manual play.
+export function duneAction(step: number, playerId: string, choices: Choice[], index: number, manual = true): DuneAction {
+  const type = choices[index].type;
+  const action: DuneAction = { type, playerId, payload: { step, index } };
+  if (manual && (type === "sendAgent" || type === "reveal")) action.payload.manual = true;
+  return action;
 }
 
 export interface PublicLog { playerId?: string; label: Text }

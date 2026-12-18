@@ -54,8 +54,17 @@
   .event-bar .event-options .battle-trigger { background:linear-gradient(130deg,#801c13,#390606); border:2px solid #e8bf77; min-height:64px; font-size:1.1em }
   .event-bar .event-options .battle-trigger svg { color:white }
   .event-bar .event-options button:enabled:hover { background:#304e63; border-color:var(--ready) }
-  .event-bar .event-options label { color:#d8d7cb; font-size:.8em; padding:4px }
-  .event-bar .event-options input { width:18px; height:18px }
+  /* Keep each effect next to its details button, including on narrow screens. */
+  .event-bar:has([data-action=resolve]) { width:max-content }
+  .event-options:has([data-action=resolve]) {
+    flex-wrap:wrap;
+    align-content:start;
+    max-height:min(31dvh,240px);
+    > .grid { display:contents }
+    > .grid > div { max-width:100% }
+    button { min-width:0; overflow-wrap:anywhere }
+    .shelf-link { flex:none }
+  }
   .event-bar .event-close { color:var(--ivory); padding-inline:8px; align-self:stretch; min-width:44px }
   .event-bar .event-close:hover { background:#633d36 }
 
@@ -178,6 +187,17 @@
     .contract-picker h2 { font-size:18px; padding:10px 0 }
     .event-bar { max-width:99%; bottom:0; border-radius:0 }
     .event-bar .event-options { padding:4px; gap:6px }
+    .market-action-tray .event-options:has([data-action=resolve]) {
+      max-height:none;
+      gap:4px;
+      > .grid > div:has([data-action=resolve]) {
+        flex:1 0 min(100%,150px);
+        gap:4px;
+        button { padding:3px; line-height:1.25 }
+        [data-action=resolve] { flex:1 }
+        .shelf-link { min-width:44px }
+      }
+    }
     .event-bar .event-options button,.event-bar select { padding:3px 5px; min-height:44px }
     .event-bar .event-options .event-group button { min-width:64px; min-height:48px }
     .event-bar .order-context { flex-direction:column; gap:0 }
@@ -192,7 +212,6 @@
       .event-options {
         flex-wrap:wrap; justify-content:center; max-height:min(36dvh,196px); gap:4px 8px; flex:1;
       }
-      .event-options label { font-size:11px }
       .event-options :is(.order-context, .power-change) { font-size:12px }
       .order-context { max-width:100px }
       .event-options > .power-change { display:flex; gap:3px; font-size:13px }

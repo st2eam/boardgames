@@ -26,7 +26,7 @@
 ## 结算核对
 
 - [《起义》第 16 页](https://www.direwolfdigital.com/assets/dune/DUNE_IMPERIUM_UPRISING_Main_Rulebook_23-10-12.pdf#page=16)规定地点契约在派遣时检查。到达后才获得的同款契约要留到下一次派遣。收获契约还要求前往造物主地点，整回合从不同来源获得的香料可以相加。用尽契约后，每个契约图标改给 2 索拉里。
-- [官方 FAQ 第 1 页](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_FAQ_25-1-13.pdf#page=1)规定一次到达必须完成全部符合条件的地点契约。手动模式可分别选择它们与地点、特工效果的结算顺序。
+- [官方 FAQ 第 1 页](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_FAQ_25-1-13.pdf#page=1)规定一次到达必须完成全部符合条件的地点契约。玩家可选择各份契约、地点收益和特工效果的结算顺序。
 - [实物对照和回归用例](../../src/game-engine/plugins/dune-imperium/tests/contracts.test.ts)用上图 20 格的独立清单核对开局，不从引擎的印数配置生成预期值。
 
 ## 本轮规则核验范围

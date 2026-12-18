@@ -7,10 +7,11 @@ import {
 } from "@/game-engine/ui";
 import { gameImageUrl } from "@/game-engine/ui/gameImageUrl";
 import { CourseActions, PlotCourse } from "./Navigation";
-import { Confirmation, Decision, LastConflict, Orders, ResolutionOrder } from "./ActionDialog";
+import { Confirmation, Decision, LastConflict, Orders } from "./ActionDialog";
 import { ResourceIcon } from "./Resources";
 import { Arrakis, MarketRail } from "./Arrakis";
 import { board } from "../board";
+import { duneAction } from "../rules";
 import { text, type Text } from "../catalog";
 import { cardById } from "../library";
 import type { Choice, DuneView, Phase } from "../state";
@@ -122,7 +123,6 @@ function Actions({ controls }: { controls: TableControls }) {
   return (
     <div className="space-y-3">
       <p className="text-sm font-semibold">{view.prompt[language]}</p>
-      {view.legal.some(choice => choice.type === "reveal") && <ResolutionOrder controls={controls}/>}
       <CardRow controls={controls} cards={cards} title={chinese ? "选择派遣用牌" : "Choose an agent card"} />
       <ChoiceList controls={controls} choices={other} inspectCards />
     </div>
@@ -225,7 +225,6 @@ function DuneSession({
   } : undefined;
   const [minimized,setMinimized] = useState<number>();
   const confirmation = preview?.step===view.step ? view.legal[preview.index] : undefined;
-  const [manual, setManual] = useState(false);
   const [settings, setSettings] = useState(false);
   const [fast, setFast] = useState(false);
   const selected = draft?.step === view.step ? draft : undefined;
@@ -255,15 +254,14 @@ function DuneSession({
     const index = view.legal.indexOf(choice);
     if (index < 0 || disabled || !myTurn) return;
     clear();
-    const ordered = manual && ["sendAgent", "reveal"].includes(choice.type);
-    onAction({ playerId: myId, type: choice.type, payload: { index, step: view.step, ...(ordered ? { manual: true } : {}) } });
+    onAction(duneAction(view.step, myId, view.legal, index));
   };
   const undo = myTurn && view.canUndo && <button type="button" className="shelf-button" disabled={disabled}
     onClick={()=>{clear();onAction({playerId:myId,type:"undo",payload:{step:view.step,index:-1}});}}>
     {chinese?"撤销上一步":"Undo"}
   </button>;
   const controls: TableControls = {
-    view, language, myId, name, manual, setManual, disabled: !!disabled || !myTurn,
+    view, language, myId, name, disabled: !!disabled || !myTurn,
     inspect: next => setPanels(current => [...current, next]),
     submit(choice) {
       if (panel && choice.type === "sendAgent" && choice.location &&
@@ -404,7 +402,6 @@ function DuneSession({
               <input type="checkbox" checked={fast} onChange={e=>{setIntroduced(view.round);setFast(e.target.checked);}}/>
               {chinese?"跳过棋桌动画":"Skip table animations"}
             </label>
-            <ResolutionOrder controls={controls}/>
             {!native && <button type="button" className="shelf-button" onClick={()=>{
               setExpandPreference(!expanded); setSettings(false);
             }}>{sizeLabel}</button>}

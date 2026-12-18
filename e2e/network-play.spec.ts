@@ -170,7 +170,7 @@ test("Uprising syncs host options, restores a private hand and broadcasts an age
     expect(await handCards(actor).allTextContents()).toEqual(originalHand);
     const location = await destination(actor).getAttribute("data-testid");
     await destination(actor).click();
-    await actor.getByRole("checkbox", { name: "Choose effect order" }).check();
+    await expect(actor.getByRole("checkbox", { name: "Choose effect order" })).toHaveCount(0);
     await actor.getByTestId("dune-event-bar").locator('[data-action="sendAgent"]').first().click();
     await expect(actor.locator('[data-action="resolve"]').first()).toBeVisible();
     await expect((actor === host ? guest : host).locator('[data-action="resolve"]')).toHaveCount(0);

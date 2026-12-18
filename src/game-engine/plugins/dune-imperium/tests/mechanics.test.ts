@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { text } from "../catalog";
+import { act } from "./act";
 import { legalChoices } from "../choices";
 import { advanceTurn, reveal } from "../combat";
 import { advanceInfluence, applyEffect, completeContracts, current, drawCards, strength } from "../effects";
@@ -115,6 +116,9 @@ describe("Dune influence and action tasks", () => {
     const index = choices.findIndex(choice => choice.location === "heighliner");
     expect(index).toBeGreaterThanOrEqual(0);
     const next = applyDuneAction(state, duneAction(state.step, red.id, choices, index)).state;
+    expect(current(next).garrison).toBe(5);
+    act(next, { type: "resolve", card: "97" });
+    act(next, { type: "resolve" });
     expect(next.tasks.filter(task => task.type === "deploy")).toMatchObject([{ count: 7 }]);
     const extra = chooseCard(next, "15");
     expect(extra.tasks.filter(task => task.type === "deploy")).toMatchObject([{ count: 8 }]);

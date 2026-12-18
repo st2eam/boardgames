@@ -140,7 +140,7 @@ test("Only playable intrigues light up and the event bar stays separate", async 
   await startPiter(page);
   await page.getByTestId("dune-location-secrets").click();
   const event = page.getByTestId("dune-event-bar");
-  await event.getByRole("checkbox").check();
+  await expect(event.getByRole("checkbox")).toHaveCount(0);
   await event.locator('[data-action="sendAgent"]').first().click();
   await event.locator('[data-action="resolve"]').filter({ hasText: "地点" }).click();
 
@@ -279,6 +279,26 @@ test("Uprising falls back for just one failed DeepSeek decision in a mixed game"
   expect(requests.every(({ seat }) => seat === "ai-1")).toBe(true);
 });
 
+async function resolveStartingHand(page: Page) {
+  const market = page.getByTestId("dune-market");
+  const effects = market.locator('[data-action="resolve"]');
+  const persuasion = market.locator("header [data-resource=persuasion] strong");
+  // Seek Allies has no reveal icon. The other four cards each wait for a click.
+  await expect(effects).toHaveCount(4);
+  const options = market.locator(".event-options");
+  expect(await options.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await expect(persuasion).toHaveText("0");
+  await expect(market.locator('[data-action="pass"]')).toHaveCount(0);
+  await effects.filter({ hasText: "有说服力的论点" }).click();
+  await expect(persuasion).toHaveText("2");
+  for (const remaining of [3, 2, 1]) {
+    await expect(effects).toHaveCount(remaining);
+    await effects.first().click();
+  }
+  await expect(effects).toHaveCount(0);
+  await expect(persuasion).toHaveText("3");
+}
+
 test("Uprising keeps the hand private until confirmation and resumes pending purchases", async ({page}) => {
   await fixMatchSeed(page);
   await page.goto("/boardgames/zh/games/dune-imperium-uprising/play/");
@@ -304,11 +324,13 @@ test("Uprising keeps the hand private until confirmation and resumes pending pur
   await reveal.press("Enter");
   const dialog = page.getByRole("dialog");
   await expect(dialog).toContainText("剩余手牌");
+  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(reveal).toBeFocused();
   await expect(faces).toHaveCount(5);
   await reveal.click();
   await page.getByTestId("confirm-choice").click();
+  await resolveStartingHand(page);
   const offer = dialog.locator('[data-action="buyCard"]').first();
   await expect(offer).toBeVisible();
   await page.keyboard.press("Escape");
@@ -335,13 +357,13 @@ test("contract selection can be reopened and an exposed replacement prevents und
   await expect(page.locator('[data-action="reveal"]')).toBeEnabled({timeout:18_000});
   await page.getByTestId("dune-location-dutifulService").click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("checkbox").check();
+  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
   await dialog.getByRole("button", { name: "查看版图" }).press("Enter");
   const tile = dialog.getByRole("img", { name: "恪尽职守" });
   await expect(tile).toHaveAttribute("src", /locations\/dutiful-service\.webp$/);
   await expect.poll(() => tile.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBe(1332);
   await page.keyboard.press("Escape");
-  await expect(dialog.getByRole("checkbox")).toBeChecked();
+  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
   await dialog.locator('[data-action="sendAgent"]').first().click();
   const benefit = dialog.locator('[data-action="resolve"]').filter({hasText:"地点"});
   await benefit.click();
@@ -389,6 +411,7 @@ test("A double-click buys once before the conflict result and next reveal", asyn
   await expect(revealed.locator("button")).toHaveCount(5);
   await expect(revealed.locator("button").first()).toBeInViewport({ratio:0.98});
   await expect(revealed.locator("button").last()).toBeInViewport({ratio:0.98});
+  await resolveStartingHand(page);
   const offer = market.locator('[data-action="buyCard"]').first();
   await offer.hover();
   await expect(market.locator(".reveal-preview")).toBeVisible();
@@ -433,6 +456,7 @@ test("Hagga Basin keeps the board still and previews troops before committing", 
   await bar.locator('[data-action="sendAgent"]').first().click();
   await expect(power).toHaveText("2");
   await expect(space.locator(".agent-token")).toHaveCount(1);
+  await bar.locator('[data-action="resolve"]').filter({ hasText: "地点" }).click();
   await page.getByTestId("dune-battle").press("Enter");
   const troops = page.locator(".deploy-controls [data-resource=troops] strong");
   const addTroop = page.getByRole("button",{name:"增加部队"});

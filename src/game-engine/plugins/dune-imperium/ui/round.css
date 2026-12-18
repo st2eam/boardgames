@@ -47,7 +47,6 @@
   .event-group > span[aria-hidden=true] { height:50px }
   .event-options [data-action=sendAgent] { border-color:var(--sand); flex-direction:column; gap:0 }
   .event-options button:disabled { opacity:.46 }
-  .event-options label { white-space:nowrap; font-size:.84em }
   .event-options .battle-trigger { background:var(--color-red-950); border-color:var(--color-red-400) }
   .battle-trigger svg { width:2em; height:2em }
   .event-close { border:none; font-size:1.5rem; background:transparent }

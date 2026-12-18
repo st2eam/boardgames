@@ -9,13 +9,6 @@ import { RevealMarket } from "./RevealMarket";
 import { CardArt, CardRow, ChoiceList, ContractTerms, IntrigueRack, type TableControls } from "./DuneCards";
 import { EffectIcons, ResourceIcon } from "./Resources";
 
-export function ResolutionOrder({ controls }: { controls: TableControls }) {
-  return <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2">
-    <input type="checkbox" checked={controls.manual} onChange={event => controls.setManual(event.target.checked)} />
-    {controls.language === "zh" ? "选择结算顺序" : "Choose effect order"}
-  </label>;
-}
-
 function Window({title,close,children,closeLabel}:{
   title:string;close:()=>void;children:ReactNode;closeLabel:string;
 }) {
@@ -80,8 +73,7 @@ export function Confirmation({controls,choice,confirm,close}:{
           {face.name[language]}{face.reveal ? <EffectIcons effect={face.reveal} language={language}/> : "—"}
         </div>;
       })}
-      <p>{zh?"揭示后，本轮不能再派遣特工。这里只显示牌面的基础收益。结算每项效果时，再检查它的触发条件。":"After you reveal, you cannot send more agents this round. This preview shows base effects. The game checks each condition when the effect resolves."}</p>
-      <ResolutionOrder controls={controls}/>
+      <p>{zh?"揭示后，本轮不能再派遣特工。请逐项选择要结算的效果。这里只显示基础收益。结算时检查触发条件。":"After you reveal, you cannot send more agents this round. Resolve each effect in the order you choose. This preview shows base effects. The game checks conditions when you resolve each effect."}</p>
     </>}
     <button type="button" className="shelf-button shelf-button-primary w-full" disabled={controls.disabled}
       data-testid="confirm-choice" onClick={confirm}>{choice.label[language]}</button>
@@ -188,7 +180,6 @@ export function Orders({controls,location,choices,close,changeCard}:{
     {card.agent && <button type="button" className="agent-benefit" onClick={()=>controls.inspect({kind:"card",id:card.id})}>
       <small>{zh?"卡牌效果":"Card effect"}</small><EffectIcons effect={card.agent} language={language}/>
     </button>}
-    <ResolutionOrder controls={controls}/>
   </EventBar>;
 }
 

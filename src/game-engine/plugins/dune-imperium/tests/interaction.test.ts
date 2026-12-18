@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { optionsAt, board } from "../board";
-import { applyDuneAction, validateDuneAction } from "../rules";
+import { applyDuneAction, duneAction, validateDuneAction } from "../rules";
 import { projectDuneView } from "../projectView";
 import { createDuneState } from "../setup";
 import { checkpoint } from "../undo";
@@ -16,6 +16,26 @@ function table() {
   return state;
 }
 const undo = (state:DuneState) => ({type:"undo", playerId:"a", payload:{index:-1,step:state.step}});
+
+describe("Player effect order", () => {
+  it("waits for the player even when only one reveal effect remains", () => {
+    const state = table();
+    state.tasks = [];
+    state.players[0].hand = ["convincingArgument", "dagger"];
+    const { legal } = projectDuneView(state, "a");
+    const reveal = legal.findIndex(choice => choice.type === "reveal");
+    const next = applyDuneAction(state, duneAction(state.step, "a", legal, reveal)).state;
+    expect(next.players[0]).toMatchObject({ persuasion: 0, swords: 0 });
+    act(next, { type: "resolve", card: "dagger" });
+    expect(next.players[0]).toMatchObject({ persuasion: 0, swords: 1 });
+    const restored = JSON.parse(JSON.stringify(next));
+    const pending = projectDuneView(restored, "a").legal;
+    expect(pending.filter(choice => choice.type === "resolve")).toHaveLength(1);
+    expect(pending.some(choice => choice.type === "pass")).toBe(false);
+    act(restored, { type: "resolve", card: "convincingArgument" });
+    expect(restored.players[0]).toMatchObject({ persuasion: 2, swords: 1 });
+  });
+});
 
 describe("Host checkpoints", () => {
   it("undoes only the latest decision and does not disclose history to players or computers", () => {

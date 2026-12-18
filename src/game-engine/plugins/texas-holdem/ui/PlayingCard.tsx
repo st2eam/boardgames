@@ -1,111 +1,41 @@
-"use client";
+import { rankLabel, type Rank } from "../cards";
 
-import { motion, useReducedMotion } from "motion/react";
-
-const SUIT_GLYPH: Record<string, string> = {
-  s: "♠",
-  h: "♥",
-  d: "♦",
-  c: "♣",
+const suits = {
+  s: "M50 2C44 15 6 35 6 58C6 83 36 89 46 69Q45 86 30 96H70Q55 86 54 69C64 89 94 83 94 58C94 35 56 15 50 2Z",
+  h: "M50 95C38 76 4 54 4 29C4 2 36 -4 50 20C64 -4 96 2 96 29C96 54 62 76 50 95Z",
+  c: "M50 3A24 24 0 0 1 68 43A23 23 0 1 1 54 71Q55 88 70 96H30Q45 88 46 71A23 23 0 1 1 32 43A24 24 0 0 1 50 3Z",
+  d: "M50 1 90 50 50 99 10 50Z",
 };
+const labels = { s: ["黑桃", "spades"], h: ["红桃", "hearts"], d: ["方块", "diamonds"], c: ["梅花", "clubs"] };
 
-const SUIT_COLOR: Record<string, string> = {
-  s: "#1a1a1a",
-  h: "#c62828",
-  d: "#c62828",
-  c: "#1a1a1a",
-};
+type Face = { id: string; rank?: number; suit?: string };
 
-function rankChar(rank: number): string {
-  if (rank <= 9) return String(rank);
-  return ({ 10: "T", 11: "J", 12: "Q", 13: "K", 14: "A" } as const)[
-    rank as 10 | 11 | 12 | 13 | 14
-  ];
-}
-
-type Props = {
-  rank?: number;
-  suit?: string;
-  faceDown?: boolean;
-  size?: "sm" | "md" | "lg";
-  folded?: boolean;
-  dealDelay?: number;
-  flip?: boolean;
-};
-
-const SIZES = {
-  sm: "h-14 w-10 text-[11px]",
-  md: "h-[4.5rem] w-[3.2rem] text-sm",
-  lg: "h-24 w-[4.25rem] text-base",
-};
-
-export function PlayingCard({
-  rank,
-  suit,
-  faceDown,
-  size = "md",
-  folded,
-  dealDelay = 0,
-  flip,
-}: Props) {
-  const reduce = useReducedMotion();
-  const red = suit === "h" || suit === "d";
-
-  if (faceDown || rank == null || !suit) {
+export function PlayingCard({ card, zh, delay, highlight, deal }: {
+  card: Face;
+  zh: boolean;
+  delay?: number;
+  highlight?: boolean;
+  deal?: boolean;
+}) {
+  const suit = card.suit as keyof typeof suits;
+  if (!card.rank || !suits[suit]) {
     return (
-      <motion.div
-        className={[
-          SIZES[size],
-          "rounded-lg border-2 border-[#3E2723]/40 bg-gradient-to-br from-[#1a237e] to-[#0d47a1] shadow-md",
-          folded ? "opacity-40" : "",
-        ].join(" ")}
-        initial={reduce ? false : { y: -40, opacity: 0, scale: 0.7 }}
-        animate={{ y: 0, opacity: folded ? 0.4 : 1, scale: 1 }}
-        transition={{ delay: dealDelay, type: "spring", stiffness: 280, damping: 20 }}
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 2px, transparent 2px 6px)",
-        }}
-      />
+      <div className="pine-card pine-back" data-deal-card={deal || undefined}
+        role="img" aria-label={zh ? "暗牌" : "Face-down card"}>
+        <span className="pine-cone" />
+      </div>
     );
   }
-
+  const rank = card.rank === 10 ? "10" : rankLabel(card.rank as Rank);
+  const symbol = <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d={suits[suit]} /></svg>;
   return (
-    <motion.div
-      className={[
-        SIZES[size],
-        "relative flex flex-col justify-between rounded-lg border border-stone-300 bg-[#fffef8] p-1 shadow-md",
-        folded ? "opacity-35 grayscale" : "",
-      ].join(" ")}
-      style={{ color: SUIT_COLOR[suit] ?? "#111" }}
-      initial={
-        reduce
-          ? false
-          : flip
-            ? { rotateY: -90, opacity: 0.3 }
-            : { y: -36, opacity: 0, scale: 0.75 }
-      }
-      animate={{ rotateY: 0, y: 0, opacity: folded ? 0.35 : 1, scale: 1 }}
-      transition={{
-        delay: dealDelay,
-        type: "spring",
-        stiffness: 260,
-        damping: 18,
-      }}
-    >
-      <div className="font-heading font-bold leading-none">
-        {rankChar(rank)}
-        <span className="ml-0.5">{SUIT_GLYPH[suit]}</span>
-      </div>
-      <div
-        className={`self-center font-heading ${size === "lg" ? "text-2xl" : "text-lg"} ${red ? "" : ""}`}
-      >
-        {SUIT_GLYPH[suit]}
-      </div>
-      <div className="self-end rotate-180 font-heading font-bold leading-none">
-        {rankChar(rank)}
-        <span className="ml-0.5">{SUIT_GLYPH[suit]}</span>
-      </div>
-    </motion.div>
+    <div role="img" aria-label={zh ? labels[suit][0] + rank : rank + " of " + labels[suit][1]}
+      className="pine-card" data-red={suit === "h" || suit === "d" || undefined}
+      data-testid="holdem-card-face" data-flip={delay != null || undefined}
+      data-deal-card={deal || undefined} data-best={highlight || undefined}
+      style={delay == null ? undefined : { animationDelay: delay + "ms" }}>
+      <div className="pine-index">{rank}{symbol}</div>
+      {symbol}
+    </div>
   );
 }

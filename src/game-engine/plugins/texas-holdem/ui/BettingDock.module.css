@@ -1,0 +1,227 @@
+.dock {
+  --key-bg: color-mix(in srgb, var(--pine-bg) 93%, var(--pine-gold));
+  --wood: color-mix(in srgb, var(--pine-bg) 76%, black);
+  --brass: color-mix(in srgb, var(--pine-line) 68%, var(--pine-bg));
+  background: linear-gradient(var(--pine-bg), var(--wood));
+  border-top: 1px solid var(--pine-line);
+  color: var(--pine-cream);
+  padding: 14px clamp(16px, 3.2vw, 68px) max(14px, env(safe-area-inset-bottom));
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color-scheme: dark;
+}
+.inner {
+  display: grid;
+  max-width: 1680px;
+  margin-inline: auto;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 2fr) minmax(0, 2.65fr);
+  gap: clamp(12px, 2.8vw, 48px);
+}
+.inner[data-finished="true"] {
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 88px;
+}
+.status {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+.portrait {
+  width: clamp(52px, 4.6vw, 72px);
+  aspect-ratio: 1;
+  flex: none;
+  border: 2px solid var(--pine-gold);
+  border-radius: 50%;
+  overflow: hidden;
+}
+.copy {
+  min-width: 0;
+}
+.copy strong,
+.copy span {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.copy strong {
+  font-size: clamp(16px, 1.3vw, 21px);
+  color: var(--pine-gold);
+  line-height: 1.35;
+}
+.copy span,
+.wait {
+  color: var(--pine-muted);
+  font-size: 14px;
+}
+.copy span { margin-top: 3px; }
+.inner[data-finished="true"] .copy strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-height: 3.9em;
+  overflow-y: auto;
+}
+
+.sizing { min-width: 0; }
+.presets,
+.adjust,
+.actions {
+  display: grid;
+  align-items: center;
+  gap: clamp(4px, 0.52vw, 10px);
+}
+.presets { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.adjust { grid-template-columns: 44px minmax(0, 1fr) 44px max(80px, 19%); }
+.actions {
+  grid-template-columns: 0.8fr 1fr 1.35fr;
+  gap: clamp(6px, 1vw, 16px);
+}
+.dock button,
+.amount,
+.compact {
+  min-width: 0;
+  height: 44px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  color: inherit;
+  background: var(--key-bg);
+  border: 1px solid var(--brass);
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: filter 130ms ease-out, transform 130ms ease-out;
+}
+.dock button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.compact { display: none; }
+.presets button {
+  background: transparent;
+  border: 0;
+}
+.presets span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 36px;
+  background: var(--key-bg);
+  border: 1px solid var(--brass);
+  border-radius: 7px;
+}
+.presets button[aria-pressed="true"] span {
+  border-color: var(--pine-gold);
+  background: color-mix(in srgb, var(--pine-bg) 85%, var(--pine-gold));
+  color: var(--pine-gold);
+}
+.dock .adjust button {
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pine-gold);
+}
+.dock .amount {
+  text-align: center;
+  cursor: text;
+  background: var(--wood);
+  caret-color: var(--pine-gold);
+  appearance: textfield;
+  font-size: 16px;
+}
+.amount::-webkit-inner-spin-button,
+.amount::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.amount[aria-invalid="true"] { border-color: var(--pine-gold); }
+.slider {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  cursor: pointer;
+  accent-color: var(--pine-gold);
+}
+.actions button,
+.inner > button {
+  height: clamp(50px, 4.4vw, 68px);
+  font-size: clamp(14px, 1.16vw, 19px);
+  font-weight: 800;
+}
+.inner > button { min-width: clamp(130px, 16vw, 255px); }
+.actions .call {
+  border-color: color-mix(in srgb, var(--pine-muted) 42%, var(--pine-bg));
+  background: color-mix(in srgb, var(--pine-bg) 76%, var(--color-emerald-400, var(--pine-muted)));
+}
+.dock .gold {
+  color: var(--wood);
+  border-color: var(--pine-gold);
+  background: linear-gradient(178deg, color-mix(in srgb, var(--pine-gold) 82%, var(--pine-cream)),
+    color-mix(in srgb, var(--pine-gold) 74%, var(--pine-line)));
+  box-shadow: 0 3px 2px var(--pine-line);
+}
+.actions kbd {
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 2px 4px;
+  font-size: 12px;
+  font-family: inherit;
+  opacity: 0.8;
+}
+.dock :disabled { opacity: 0.46; cursor: default; }
+.dock :is(input, button, select):focus-visible {
+  outline: 2px solid var(--pine-cream);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--wood);
+}
+.dock button:enabled:active { transform: translateY(2px); }
+@media (hover: hover) {
+  .dock button:enabled:hover { filter: brightness(1.18); }
+}
+@media (max-width: 1119px), (pointer: coarse) {
+  .actions kbd { display: none; }
+}
+@media (max-width: 1119px) {
+  .inner { grid-template-columns: minmax(0, 1fr) minmax(270px, 1.5fr) minmax(0, 2fr); gap: 14px; }
+  .dock { padding-inline: 14px; }
+  .status { gap: 8px; }
+}
+@media (max-width: 879px) {
+  .dock { padding: 1px 8px max(6px, env(safe-area-inset-bottom)); }
+  .inner { grid-template-columns: 100%; gap: 0; }
+  .status { min-height: 22px; }
+  .portrait { display: none; }
+  .copy { display: flex; gap: 8px; align-items: baseline; }
+  .copy strong { font-size: 14px; flex: none; max-width: 100%; }
+  .copy span { font-size: 12px; margin: 0; }
+  .inner[data-finished="true"] { gap: 10px; min-height: 74px; }
+  .inner[data-finished="true"] .copy { display: block; }
+  .inner > button { min-width: 98px; }
+  .dock button { font-size: 14px; }
+  .dock .adjust button { border-color: transparent; }
+  .actions button { height: 44px; }
+  .actions { grid-template-columns: 0.76fr 1fr 1.35fr; }
+}
+@media (orientation: landscape) and (max-height: 510px) {
+  .dock { padding: 4px max(8px, env(safe-area-inset-left)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-right)); }
+  .inner { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 10px; }
+  .inner[data-finished="true"] { min-height: 44px; }
+  .inner:not([data-finished="true"]) .status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .presets,
+  .adjust button,
+  .portrait,
+  .actions kbd { display: none; }
+  .adjust { grid-template-columns: 62px minmax(0, 1fr) 76px; }
+  .compact { display: block; padding-inline: 4px; }
+  .actions button,
+  .inner > button { height: 44px; font-size: 14px; }
+}

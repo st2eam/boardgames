@@ -1,7 +1,9 @@
 import type { Event } from "@/game-engine/core";
 import type { PlayLogEntry } from "@/game-engine/ui";
 import { CATEGORY_NAME } from "../handEval";
-import { cardCode, type Card } from "../cards";
+import { rankLabel, type Rank, type Card } from "../cards";
+
+const suits: Record<string, string> = { s: "♠", h: "♥", c: "♣", d: "♦" };
 
 function nameOf(
   id: string,
@@ -17,7 +19,7 @@ function holeLabel(
   return hole
     .map((c) =>
       c.rank != null && c.suit
-        ? cardCode({ id: c.id, rank: c.rank, suit: c.suit } as Card)
+        ? (c.rank === 10 ? "10" : rankLabel(c.rank as Rank)) + suits[c.suit]
         : "??",
     )
     .join(" ");
@@ -40,7 +42,6 @@ export function formatHoldemEvents(
         id: `fold-${id}-${at}-${out.length}`,
         at,
         speakerId: id,
-        bubble: zh ? "弃牌" : "I fold",
         text: zh
           ? `${nameOf(id, names)} 弃牌`
           : `${nameOf(id, names)} folds`,
@@ -51,7 +52,6 @@ export function formatHoldemEvents(
         id: `check-${id}-${at}-${out.length}`,
         at,
         speakerId: id,
-        bubble: zh ? "过牌" : "Check",
         text: zh
           ? `${nameOf(id, names)} 过牌`
           : `${nameOf(id, names)} checks`,
@@ -64,13 +64,6 @@ export function formatHoldemEvents(
         id: `call-${id}-${at}-${out.length}`,
         at,
         speakerId: id,
-        bubble: allIn
-          ? zh
-            ? "全下"
-            : "All-in"
-          : zh
-            ? "跟注"
-            : "Call",
         text: zh
           ? `${nameOf(id, names)} ${allIn ? "全下" : "跟注"} ${amount}`
           : `${nameOf(id, names)} ${allIn ? "all-in" : "calls"} ${amount}`,
@@ -83,25 +76,20 @@ export function formatHoldemEvents(
         id: `raise-${id}-${at}-${out.length}`,
         at,
         speakerId: id,
-        bubble: allIn
-          ? zh
-            ? `全下 ${to}`
-            : `All-in ${to}`
-          : zh
-            ? `加注至 ${to}`
-            : `Raise to ${to}`,
         text: zh
-          ? `${nameOf(id, names)} ${allIn ? "全下" : "加注至"} ${to}`
-          : `${nameOf(id, names)} ${allIn ? "all-in" : "raises to"} ${to}`,
+          ? `${nameOf(id, names)} ${allIn ? "全下" : p.opening ? "下注" : "加注至"} ${to}`
+          : `${nameOf(id, names)} ${allIn ? "all-in" : p.opening ? "bets" : "raises to"} ${to}`,
       });
     } else if (e.type === "holdem/boardDealt") {
       const street = p.street as string;
+      const phase = { flop: "翻牌", turn: "转牌", river: "河牌" }[street] ?? street;
+      const cards = holeLabel(p.cards as Card[]);
       out.push({
         id: `board-${street}-${at}-${out.length}`,
         at,
         text: zh
-          ? `发公共牌 · ${street}`
-          : `Board dealt · ${street}`,
+          ? `${phase} · ${cards}`
+          : `${street} · ${cards}`,
         tone: "info",
       });
     } else if (e.type === "holdem/handEnded") {
@@ -121,8 +109,8 @@ export function formatHoldemEvents(
           const n = amounts[id];
           if (n == null) return nameOf(id, names);
           return zh
-            ? `${nameOf(id, names)} +${n}`
-            : `${nameOf(id, names)} +${n}`;
+            ? `${nameOf(id, names)} 分得 ${n}`
+            : `${nameOf(id, names)} receives ${n}`;
         })
         .join(zh ? "、" : ", ");
       out.push({
@@ -143,7 +131,6 @@ export function formatHoldemEvents(
             id: `show-${s.playerId}-${at}-${out.length}`,
             at,
             speakerId: s.playerId,
-            bubble: zh ? "亮牌" : "Show",
             text: zh
               ? `${nameOf(s.playerId, names)} 亮牌 ${cards}${cat ? ` · ${cat.zh}` : ""}`
               : `${nameOf(s.playerId, names)} shows ${cards}${cat ? ` · ${cat.en}` : ""}`,

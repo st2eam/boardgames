@@ -20,6 +20,8 @@ export interface PluginTableProps {
   view: unknown;
   /** Seat this client may view / act as */
   myId: string;
+  /** A private hotseat table must omit all card DOM until the next viewer accepts. */
+  handoff?: boolean;
   disabled?: boolean;
   thinkingId?: string | null;
   /** Simultaneous pacing: multiple AI seats thinking at once. */
@@ -45,6 +47,11 @@ interface PluginLobby {
   notice?: LocalizedText;
   expansions?: readonly { id: string; label: LocalizedText; description?: LocalizedText; requires?: string }[];
   chooseComputerMode?: boolean;
+  computerNames?: readonly LocalizedText[];
+  /** Keep a private turn behind a handoff screen on shared devices. */
+  privateTurnHandoff?: boolean;
+  /** Load board artwork in the lobby so a local match can start offline. */
+  preloadImages?: readonly string[];
   /** Hide shared-device seats when each player needs a private screen. */
   allowHotseat?: boolean;
   editions?: {

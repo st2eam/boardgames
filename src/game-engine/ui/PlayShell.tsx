@@ -359,6 +359,17 @@ export function PlayShell({
     if (s.getPhase() !== "lobby") {
       const current = s.getCurrentPlayerId();
       const local = localSeatIdsRef.current;
+      if (isHost && local.size > 1 && modRef.current.lobby?.privateTurnHandoff) {
+        // Keep the last local owner while an AI or a remote player thinks.
+        // Only the recipient can reveal their cards after a seat change.
+        const owner = controllingIdRef.current;
+        const viewer = current && local.has(current) ? current : owner;
+        setHotseatHandoffId(owner === viewer ? null : viewer);
+        // A hand can start with another local seat. The shell needs a view
+        // even then to mount the handoff, but only the owner is confirmed.
+        setView(s.getView(owner));
+        return;
+      }
       if (isHost && modRef.current.plugin.metadata.pacing === "simultaneous") {
         const candidates = s
           .getLobby()
@@ -1153,7 +1164,8 @@ export function PlayShell({
     let n = seats.filter((seat) => seat.kind === "ai").length + 1;
     while (seats.some((seat) => seat.id === `ai-${n}`)) n++;
     const id = `ai-${n}`;
-    s.addAiSeat(id, `AI ${n}`, mod.lobby?.chooseComputerMode ? "local" : undefined);
+    const name = mod.lobby?.computerNames?.[n - 1]?.[language];
+    s.addAiSeat(id, name ?? `AI ${n}`, mod.lobby?.chooseComputerMode ? "local" : undefined);
     setStartError(null);
     broadcastLobby();
     return id;
@@ -1320,6 +1332,7 @@ export function PlayShell({
       setPlayLog([line]);
       setChat([]);
     }
+    if (result.events.length) appendEvents(result.events);
     hostRoomRef.current?.publishState(result.events);
     tick();
     void (async () => {
@@ -1361,7 +1374,8 @@ export function PlayShell({
   };
 
   const onChat = (text: string) => {
-    publishChat({ playerId: myId, text, at: Date.now() });
+    const playerId = isHost && mod.lobby?.privateTurnHandoff ? controllingId : myId;
+    publishChat({ playerId, text, at: Date.now() });
   };
 
   const nameOf = (playerId: string) => {
@@ -1385,6 +1399,9 @@ export function PlayShell({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-2 overflow-hidden">
+      {mod.lobby?.preloadImages?.map((image) => (
+        <link key={image} rel="preload" as="image" href={gameImageUrl(pluginId, image)} />
+      ))}
       {error && (
         <div className="shrink-0 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800">
           {error}
@@ -1595,6 +1612,7 @@ export function PlayShell({
           )}
           <ErrorBoundary>
             <Table
+              handoff={!!(mod.lobby?.privateTurnHandoff && hotseatHandoffId)}
               locale={locale}
               view={view}
               myId={controllingId}

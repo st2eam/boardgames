@@ -263,14 +263,16 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
       this.plugin as GamePlugin<TState, TAction, unknown> & {
         continueMatch?: (
           state: TState,
-          ctx: { rng: ReturnType<typeof createRng> },
+          ctx: { rng: ReturnType<typeof createRng>; events: Event[] },
         ) => TState;
       }
     ).continueMatch;
 
     if (typeof cont === "function" && this.state) {
+      // Some hands run to showdown on the blinds before anyone acts.
+      const events: Event[] = [];
       try {
-        this.state = cont(this.state, { rng: createRng(seed) });
+        this.state = cont(this.state, { rng: createRng(seed), events });
       } catch (e) {
         return {
           ok: false,
@@ -281,7 +283,7 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
       this.phase = "playing";
       const victory = this.plugin.checkVictory(this.state);
       if (victory) this.phase = "finished";
-      return { ok: true, events: [], views: this.allViews(), seq: this.seq };
+      return { ok: true, events, views: this.allViews(), seq: this.seq };
     }
 
     this.chat = [];

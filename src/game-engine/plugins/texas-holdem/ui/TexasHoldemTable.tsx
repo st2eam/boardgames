@@ -1,648 +1,253 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import type { Action } from "@/game-engine/core";
-import type { PluginTableProps } from "@/game-engine/ui";
+import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
-  MatchResultBar,
-  PlayActionDock,
-  PlayFeltFrame,
-  PlayHorizontalRail,
-  PlayLogChatPanel,
-  PlaySideSheet,
-  PlayTableShell,
-  SeatSpeechSlot,
-  ThinkingStatusBanner,
-  useIsMobileLayout,
-  useScrollActiveSeatIntoView,
-  useSeatBubbles,
+  PlayHorizontalRail, PlayLogChatPanel, PlaySideSheet, useMediaQuery,
+  useScrollActiveSeatIntoView, type PluginTableProps,
 } from "@/game-engine/ui";
+import { gameImageUrl } from "@/game-engine/ui/gameImageUrl";
+import { bestHandScore, CATEGORY_NAME } from "../handEval";
+import type { Card } from "../cards";
+import type { projectHoldemView } from "../projectView";
+import { BettingDock } from "./BettingDock";
 import { PlayingCard } from "./PlayingCard";
+import { potOdds } from "./odds";
+import { useTableMotion } from "./useTableMotion";
+import "./pine.css";
 
-type ArenaView = {
-  phase: string;
-  street: string;
-  smallBlind: number;
-  bigBlind: number;
-  currentPlayerId: string | null;
-  currentBet: number;
-  minRaiseTo: number;
-  potTotal: number;
-  board: { id: string; rank?: number; suit?: string }[];
-  winners: string[];
-  handNumber?: number;
-  you: {
-    id: string;
-    hole: { id: string; rank?: number; suit?: string }[];
-    stack: number;
-    streetBet: number;
-    toCall: number;
-    folded: boolean;
-    allIn: boolean;
-  } | null;
-  seats: {
-    id: string;
-    name: string;
-    index: number;
-    isButton: boolean;
-    isSmallBlind: boolean;
-    isBigBlind: boolean;
-    stack: number;
-    streetBet: number;
-    folded: boolean;
-    allIn: boolean;
-    hole: { id: string; rank?: number; suit?: string }[];
-    handCategory?: { en: string; zh: string } | null;
-    wonAmount?: number;
-  }[];
-  legal: { type: string; toAmount?: number; callAmount?: number }[];
-  lastAward?: { amounts: Record<string, number>; potTotal: number } | null;
+type View = ReturnType<typeof projectHoldemView>;
+type Seat = View["seats"][number];
+const count = (n: number) => n.toLocaleString("en-US");
+const image = (name: string) => 'url("' + gameImageUrl("texas-holdem", name + ".webp") + '")';
+const streets = {
+  preflop: ["翻牌前", "Preflop"], flop: ["翻牌圈", "Flop"],
+  turn: ["转牌圈", "Turn"], river: ["河牌圈", "River"],
 };
 
+// Clockwise from the viewer's left. Reserve the bottom arc for the viewer.
+const layouts: Record<number, [number, number][]> = {
+  1: [[50, 15]],
+  2: [[24, 23], [76, 23]],
+  3: [[12, 50], [50, 15], [88, 50]],
+  4: [[12, 57], [32, 18], [68, 18], [88, 57]],
+  5: [[12, 55], [26, 21], [50, 14], [74, 21], [88, 55]],
+  6: [[20, 74], [12, 37], [34, 15], [66, 15], [88, 37], [80, 74]],
+  7: [[22, 75], [11, 42], [27, 18], [50, 13], [73, 18], [89, 42], [78, 75]],
+  8: [[25, 79], [11, 54], [17, 24], [38, 13], [62, 13], [83, 24], [89, 54], [75, 79]],
+};
 
-export function TexasHoldemTable({
-  locale,
-  view: viewUnknown,
-  myId,
-  disabled,
-  thinkingId,
-  thinkingDetail,
-  onAction,
-  onRematch,
-  playLog = [],
-  chat = [],
-  onChat,
-  nameOf,
-}: PluginTableProps) {
-  const view = viewUnknown as ArenaView;
-  const zh = locale === "zh";
-  const reduce = useReducedMotion();
-  const mobile = useIsMobileLayout();
-  const actorId = myId;
-  const [raiseTo, setRaiseTo] = useState(view.minRaiseTo ?? view.bigBlind * 2);
-  const [sideOpen, setSideOpen] = useState(false);
-  const seatsRowRef = useRef<HTMLDivElement>(null);
-  const heroSeatRef = useRef<HTMLDivElement>(null);
-  const handNumber = view.handNumber ?? 1;
-  const cardSize = mobile ? "md" : "lg";
-  const showdownOpen =
-    view.phase === "finished" &&
-    view.seats.some((s) => !s.folded && s.hole.some((c) => c.rank != null));
-  const bubbles = useSeatBubbles({
-    playLog,
-    chat,
-    durationMs: 3800,
-    resetKey: handNumber,
-  });
-  useScrollActiveSeatIntoView({
-    activeSeatId: view.currentPlayerId,
-    enabled: mobile && view.phase === "playing",
-    smooth: !reduce,
-    roots: [seatsRowRef, heroSeatRef],
-    resetKey: handNumber,
-  });
+function Portrait({ index }: { index: number }) {
+  return <span aria-hidden="true" className="pine-portrait" data-testid="holdem-portrait"
+    style={{ backgroundPosition: (index % 3) * 50 + "% " + Math.floor(index / 3) * 50 + "%" }} />;
+}
 
-  useEffect(() => {
-    queueMicrotask(() =>
-      setRaiseTo(Math.max(view.minRaiseTo, view.currentBet + view.bigBlind)),
-    );
-  }, [view.minRaiseTo, view.currentBet, view.bigBlind]);
-
-  const isMyTurn =
-    view.phase === "playing" && view.currentPlayerId === actorId;
-  const interactive = isMyTurn && !disabled;
-  const toCall = view.you?.toCall ?? 0;
-  const maxRaise = (view.you?.streetBet ?? 0) + (view.you?.stack ?? 0);
-  const canRaise = interactive && maxRaise > view.currentBet;
-
-  const status = useMemo(() => {
-    if (view.phase === "finished") {
-      const bits = view.winners.map((id) => {
-        const won = view.lastAward?.amounts[id];
-        const name = nameOf?.(id) ?? id;
-        return won != null && won > 0
-          ? zh
-            ? `${name} +${won}`
-            : `${name} +${won}`
-          : name;
-      });
-      return zh
-        ? `本手结束 · ${bits.join("、")}${view.potTotal ? ` · 底池 ${view.potTotal}` : ""}`
-        : `Hand over · ${bits.join(", ")}${view.potTotal ? ` · pot ${view.potTotal}` : ""}`;
-    }
-    if (thinkingId) {
-      return zh
-        ? `${nameOf?.(thinkingId) ?? thinkingId} 思考中…`
-        : `${nameOf?.(thinkingId) ?? thinkingId} thinking…`;
-    }
-    if (!isMyTurn) {
-      return zh
-        ? `等待 ${nameOf?.(view.currentPlayerId ?? "") ?? "…"} · ${view.street}`
-        : `Waiting for ${nameOf?.(view.currentPlayerId ?? "") ?? "…"} · ${view.street}`;
-    }
-    return zh
-      ? `轮到你 · ${view.street}${toCall ? ` · 需跟 ${toCall}` : ""}`
-      : `Your turn · ${view.street}${toCall ? ` · to call ${toCall}` : ""}`;
-  }, [view, thinkingId, isMyTurn, toCall, zh, nameOf]);
-
-  const dispatch = (action: Action) => onAction(action);
-
-  const submitRaise = () => {
-    const toAmount = Math.min(Math.max(raiseTo, view.minRaiseTo), maxRaise);
-    setRaiseTo(toAmount);
-    dispatch({
-      type: "raise",
-      playerId: actorId,
-      payload: { toAmount },
-    });
-  };
-
-  const sidePanel = (
-    <PlayLogChatPanel
-      locale={locale}
-      playLog={playLog}
-      chat={chat}
-      onChat={onChat}
-      nameOf={nameOf}
-    />
-  );
-
+function Position({ seat, zh }: { seat: Seat; zh: boolean }) {
   return (
-    <PlayTableShell
-      locale={locale}
-      title={zh ? "德州扑克 · 现金桌" : "Texas Hold'em · Cash"}
-      onOpenLog={mobile ? () => setSideOpen(true) : undefined}
-      toolbarExtra={
-        <>
-          <span>
-            {zh ? "盲注" : "Blinds"}{" "}
-            <strong className="text-accent">
-              {view.smallBlind}/{view.bigBlind}
-            </strong>
-          </span>
-          <span>
-            {zh ? "底池" : "Pot"}{" "}
-            <strong className="text-accent">{view.potTotal}</strong>
-          </span>
-          <span className="uppercase tracking-wide">{view.street}</span>
-        </>
-      }
-    >
-        <ThinkingStatusBanner
-          locale={locale}
-          text={status}
-          tone={
-            view.phase === "finished"
-              ? "done"
-              : thinkingId
-                ? "wait"
-                : isMyTurn
-                  ? "you"
-                  : "idle"
-          }
-          detail={thinkingId ? thinkingDetail : null}
-        />
-
-        <div className="grid min-h-0 flex-1 gap-2 overflow-hidden lg:grid-cols-[1fr_220px]">
-          <PlayFeltFrame>
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse at 50% 45%, #2e7d32 0%, #1b5e20 50%, #0d3b12 100%)",
-              }}
-            />
-            <div className="relative z-10 flex h-full min-h-0 flex-col justify-between gap-1 p-2 sm:gap-2 sm:p-3">
-              <PlayHorizontalRail
-                ref={seatsRowRef}
-                data-testid="holdem-seat-rail"
-                className="items-start gap-1.5 scroll-smooth pt-0.5 lg:justify-center"
-              >
-                {view.seats
-                  .filter((s) => s.id !== actorId)
-                  .map((s) => (
-                    <SeatChip
-                      key={`${s.id}-h${handNumber}`}
-                      seat={s}
-                      locale={locale}
-                      active={view.currentPlayerId === s.id}
-                      thinking={thinkingId === s.id}
-                      bubble={bubbles[s.id]}
-                      foldedAnim={s.folded}
-                      compact={mobile}
-                      hideHole={showdownOpen}
-                    />
-                  ))}
-              </PlayHorizontalRail>
-
-              <div className="flex flex-col items-center gap-1.5 py-1 sm:gap-2 sm:py-2">
-                <div className="flex max-w-full flex-nowrap justify-center gap-1 overflow-x-auto sm:gap-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                  {view.board.map((c, i) => (
-                    <PlayingCard
-                      key={`${handNumber}-${c.id}`}
-                      rank={c.rank}
-                      suit={c.suit}
-                      size={cardSize}
-                      flip
-                      dealDelay={reduce ? 0 : Math.min(i, 2) * 0.06}
-                    />
-                  ))}
-                  {view.board.length === 0 && (
-                    <p className="font-heading text-xs font-bold text-emerald-100/70 sm:text-sm">
-                      {zh ? "等待翻牌" : "Waiting for flop"}
-                    </p>
-                  )}
-                </div>
-                <motion.div
-                  className="rounded-full bg-black/35 px-3 py-1 font-heading text-xs font-bold text-amber-100 backdrop-blur sm:px-4 sm:text-sm"
-                  animate={reduce ? undefined : { scale: [1, 1.04, 1] }}
-                  transition={{ duration: 0.45 }}
-                  key={view.potTotal}
-                >
-                  {zh ? "底池" : "Pot"} {view.potTotal}
-                </motion.div>
-                {showdownOpen && (
-                    <div className="mt-0.5 flex max-w-full flex-wrap justify-center gap-2 sm:gap-3">
-                      {view.seats
-                        .filter(
-                          (s) =>
-                            !s.folded &&
-                            s.hole.some((c) => c.rank != null),
-                        )
-                        .map((s) => {
-                          const cat = s.handCategory
-                            ? zh
-                              ? s.handCategory.zh
-                              : s.handCategory.en
-                            : null;
-                          const won = (s.wonAmount ?? 0) > 0;
-                          return (
-                            <motion.div
-                              key={`sd-${s.id}-h${handNumber}`}
-                              className={[
-                                "rounded-xl border px-2 py-1.5 backdrop-blur sm:px-2.5",
-                                won
-                                  ? "border-amber-300/80 bg-amber-100/90"
-                                  : "border-white/25 bg-black/40",
-                              ].join(" ")}
-                              initial={
-                                reduce ? false : { opacity: 0, y: 8 }
-                              }
-                              animate={{ opacity: 1, y: 0 }}
-                            >
-                              <p
-                                className={[
-                                  "mb-1 truncate text-center font-heading text-[10px] font-bold sm:text-[11px]",
-                                  won
-                                    ? "text-amber-950"
-                                    : "text-amber-50",
-                                ].join(" ")}
-                              >
-                                {s.id === actorId
-                                  ? zh
-                                    ? "你"
-                                    : "You"
-                                  : s.name}
-                                {cat ? ` · ${cat}` : ""}
-                                {won ? ` +${s.wonAmount}` : ""}
-                              </p>
-                              <div className="flex justify-center gap-0.5 sm:gap-1">
-                                {s.hole.map((c, i) => (
-                                  <PlayingCard
-                                    key={`${c.id}-show`}
-                                    rank={c.rank}
-                                    suit={c.suit}
-                                    size={mobile ? "sm" : "md"}
-                                    flip
-                                    dealDelay={reduce ? 0 : 0.06 * i}
-                                  />
-                                ))}
-                              </div>
-                            </motion.div>
-                          );
-                        })}
-                    </div>
-                  )}
-              </div>
-
-              <div
-                ref={heroSeatRef}
-                className="flex flex-col items-center gap-1.5 sm:gap-2"
-              >
-                {view.you && (
-                  <SeatChip
-                    key={`hero-h${handNumber}`}
-                    seat={{
-                      ...view.seats.find((s) => s.id === actorId)!,
-                      name: zh ? "你" : "You",
-                    }}
-                    locale={locale}
-                    active={view.currentPlayerId === actorId}
-                    thinking={thinkingId === actorId}
-                    bubble={bubbles[actorId]}
-                    foldedAnim={view.you.folded}
-                    you
-                    compact={mobile}
-                    hideHole
-                  />
-                )}
-                {!showdownOpen && (
-                  <div className="flex gap-1.5 sm:gap-2" key={`hole-h${handNumber}`}>
-                    {(view.you?.hole ?? []).map((c, i) => (
-                      <PlayingCard
-                        key={c.id}
-                        rank={c.rank}
-                        suit={c.suit}
-                        size={cardSize}
-                        folded={view.you?.folded}
-                        dealDelay={reduce ? 0 : 0.05 * i}
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </PlayFeltFrame>
-
-          <aside className="hidden min-h-0 flex-col gap-2 overflow-hidden lg:flex">
-            {sidePanel}
-          </aside>
-        </div>
-
-        {/* Action bar */}
-        <PlayActionDock className="rounded-xl border border-border p-2 shadow-sm sm:p-2.5">
-          <div className="flex flex-col gap-2">
-            <div className="flex flex-wrap items-stretch gap-1.5 sm:items-end sm:gap-2">
-              <button
-                type="button"
-                disabled={!interactive}
-                onClick={() =>
-                  dispatch({ type: "fold", playerId: actorId, payload: {} })
-                }
-                className="min-h-11 flex-1 cursor-pointer rounded-xl bg-stone-700 px-3 py-2.5 font-heading text-sm font-bold text-white hover:bg-stone-800 disabled:opacity-35 sm:flex-none sm:px-4"
-              >
-                {zh ? "弃牌" : "Fold"}
-              </button>
-              {toCall <= 0 ? (
-                <button
-                  type="button"
-                  disabled={!interactive}
-                  onClick={() =>
-                    dispatch({ type: "check", playerId: actorId, payload: {} })
-                  }
-                  className="min-h-11 flex-1 cursor-pointer rounded-xl bg-emerald-700 px-3 py-2.5 font-heading text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-35 sm:flex-none sm:px-4"
-                >
-                  {zh ? "过牌" : "Check"}
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  disabled={!interactive}
-                  onClick={() =>
-                    dispatch({ type: "call", playerId: actorId, payload: {} })
-                  }
-                  className="min-h-11 flex-1 cursor-pointer rounded-xl bg-emerald-700 px-3 py-2.5 font-heading text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-35 sm:flex-none sm:px-4"
-                >
-                  {zh ? `跟注 ${toCall}` : `Call ${toCall}`}
-                </button>
-              )}
-              {view.phase === "finished" && (
-                <MatchResultBar
-                  locale={locale}
-                  onRematch={onRematch}
-                  label={zh ? "下一手" : "Next hand"}
-                />
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5 border-t border-border/70 pt-2">
-              <label className="flex items-center gap-1.5 text-[11px] font-semibold text-stone-600">
-                <span>{zh ? "加至" : "To"}</span>
-                <input
-                  type="number"
-                  inputMode="numeric"
-                  min={Math.min(view.minRaiseTo, maxRaise)}
-                  max={Math.max(maxRaise, view.minRaiseTo)}
-                  step={1}
-                  value={Number.isFinite(raiseTo) ? raiseTo : ""}
-                  disabled={!canRaise}
-                  onChange={(e) => {
-                    const raw = e.target.value;
-                    if (raw === "") {
-                      setRaiseTo(view.minRaiseTo);
-                      return;
-                    }
-                    const n = Number(raw);
-                    if (!Number.isFinite(n)) return;
-                    setRaiseTo(Math.floor(n));
-                  }}
-                  onBlur={() =>
-                    setRaiseTo((v) =>
-                      Math.min(
-                        Math.max(
-                          Math.floor(v) || view.minRaiseTo,
-                          view.minRaiseTo,
-                        ),
-                        maxRaise,
-                      ),
-                    )
-                  }
-                  className="w-[4.5rem] rounded-lg border border-border bg-white px-2 py-2.5 font-heading text-sm font-bold text-primary-dark tabular-nums disabled:opacity-35 sm:w-20"
-                />
-              </label>
-              <input
-                type="range"
-                min={Math.min(view.minRaiseTo, maxRaise)}
-                max={Math.max(maxRaise, view.minRaiseTo)}
-                value={Math.min(
-                  Math.max(raiseTo, view.minRaiseTo),
-                  Math.max(maxRaise, view.minRaiseTo),
-                )}
-                disabled={!canRaise}
-                onChange={(e) => setRaiseTo(Number(e.target.value))}
-                className="min-w-0 flex-1 accent-[#C4952A] disabled:opacity-35 sm:max-w-[10rem] sm:flex-none sm:w-28"
-              />
-              <button
-                type="button"
-                disabled={!canRaise}
-                onClick={submitRaise}
-                className="min-h-11 cursor-pointer rounded-xl bg-accent-dark px-4 py-2.5 font-heading text-sm font-bold text-white hover:bg-primary disabled:opacity-35"
-              >
-                {zh ? "加注" : "Raise"}
-              </button>
-              {[2, 3, 4].map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  disabled={!canRaise}
-                  onClick={() =>
-                    setRaiseTo(
-                      Math.min(
-                        Math.max(view.potTotal + toCall * n, view.minRaiseTo),
-                        maxRaise,
-                      ),
-                    )
-                  }
-                  className="min-h-9 cursor-pointer rounded-lg bg-surface px-2.5 py-1.5 text-[11px] font-bold text-primary-dark hover:bg-primary-light disabled:opacity-35"
-                >
-                  {n}x
-                </button>
-              ))}
-            </div>
-          </div>
-        </PlayActionDock>
-      <PlaySideSheet
-        locale={locale}
-        open={Boolean(mobile && sideOpen)}
-        onClose={() => setSideOpen(false)}
-        title={zh ? "战报 / 聊天" : "Log / Chat"}
-      >
-        {sidePanel}
-      </PlaySideSheet>
-    </PlayTableShell>
+    <span className="pine-position">
+      {seat.isButton && <b title={zh ? "庄家 / 按钮" : "Dealer / Button"}>D</b>}
+      {seat.isSmallBlind && <b title={zh ? "小盲" : "Small Blind"}>SB</b>}
+      {seat.isBigBlind && <b title={zh ? "大盲" : "Big Blind"}>BB</b>}
+    </span>
   );
 }
 
-function SeatChip({
-  seat,
-  locale,
-  active,
-  thinking,
-  bubble,
-  foldedAnim,
-  you,
-  compact,
-  hideHole,
-}: {
-  seat: ArenaView["seats"][0];
-  locale: string;
-  active: boolean;
-  thinking: boolean;
-  bubble?: { id: string; text: string };
-  foldedAnim: boolean;
-  you?: boolean;
-  compact?: boolean;
-  /** When true, skip hole faces (e.g. center showdown strip owns them). */
-  hideHole?: boolean;
+function SeatView({ seat, location, view, zh }: {
+  seat: Seat; location: [number, number]; view: View; zh: boolean;
 }) {
-  const zh = locale === "zh";
-  const revealed = seat.hole?.some((c) => c.rank != null) ?? false;
-  const showHoleCards = !hideHole && !you && (!compact || revealed);
-  const showHolePlaceholder =
-    !hideHole &&
-    !you &&
-    compact &&
-    !revealed &&
-    (seat.hole?.length ?? 0) > 0;
+  const [x, y] = location;
+  const active = view.currentPlayerId === seat.id;
+  const reveal = !!seat.handCategory;
+  const last = view.lastAction?.playerId === seat.id ? view.lastAction.type : "";
+  const out = !seat.holeCount;
+  const label = reveal ? seat.handCategory?.[zh ? "zh" : "en"]
+    : out ? (zh ? "离桌" : "Out")
+    : seat.folded ? (zh ? "已弃牌" : "Folded")
+    : seat.allIn ? (zh ? "全下" : "All-in")
+    : active ? (zh ? "行动中" : "Acting")
+    : last === "check" ? (zh ? "过牌" : "Check")
+    : last === "call" ? (zh ? "跟注" : "Call")
+    : last === "raise" ? (view.lastAction?.opening
+      ? (zh ? "下注" : "Bet") : (zh ? "加注" : "Raise")) : null;
   return (
-    <motion.div
-      layout
-      data-seat-id={seat.id}
-      className={[
-        "relative shrink-0 scroll-mx-4 rounded-xl border-2 px-2 py-1.5 sm:px-2.5 sm:py-2",
-        compact ? "min-w-[6.25rem] max-w-[9rem]" : "min-w-[7.5rem]",
-        you ? "bg-amber-50/95" : "bg-white/90",
-        active
-          ? "border-amber-400 bg-amber-100/95 shadow-[0_0_0_3px_rgba(196,149,42,0.55),0_0_18px_rgba(251,191,36,0.55)]"
-          : "border-border shadow-sm",
-      ].join(" ")}
-      animate={{
-        opacity: foldedAnim ? 0.5 : 1,
-        scale: active ? 1.03 : 1,
-      }}
-      transition={{ duration: 0.25 }}
-    >
-      <SeatSpeechSlot bubble={bubble} />
-      <div className="flex items-center justify-between gap-1">
-        <div className="flex min-w-0 items-center gap-1">
-          {(seat.isButton || seat.isSmallBlind || seat.isBigBlind) && (
-            <span className="flex shrink-0 gap-0.5">
-              {seat.isButton && (
-                <PositionBadge
-                  kind="d"
-                  label={zh ? "庄家 / 按钮" : "Dealer / Button"}
-                />
-              )}
-              {seat.isSmallBlind && (
-                <PositionBadge kind="s" label={zh ? "小盲" : "Small Blind"} />
-              )}
-              {seat.isBigBlind && (
-                <PositionBadge kind="b" label={zh ? "大盲" : "Big Blind"} />
-              )}
-            </span>
-          )}
-          <p className="truncate font-heading text-xs font-bold text-primary-dark">
-            {seat.name}
-          </p>
-        </div>
-        {thinking && (
-          <span className="text-[10px] text-accent-dark">…</span>
-        )}
-      </div>
-      <p className="text-[11px] text-stone-600">
-        {compact ? seat.stack : `${zh ? "筹码" : "Stack"} ${seat.stack}`}
-        {seat.streetBet > 0 ? ` · ${seat.streetBet}` : ""}
-      </p>
-      {(seat.wonAmount ?? 0) > 0 && (
-        <p className="text-[11px] font-bold text-emerald-700">
-          +{seat.wonAmount}
-        </p>
-      )}
-      {seat.allIn && (
-        <p className="text-[10px] font-bold text-red-700">ALL-IN</p>
-      )}
-      {seat.handCategory && (
-        <p className="text-[10px] font-semibold text-emerald-800">
-          {zh ? seat.handCategory.zh : seat.handCategory.en}
-        </p>
-      )}
-      {showHolePlaceholder && (
-        <p className="mt-0.5 text-[10px] text-stone-400">
-          {seat.folded ? (zh ? "已弃" : "Folded") : "🂠🂠"}
-        </p>
-      )}
-      {showHoleCards && (
-        <div className="mt-1 flex gap-0.5">
-          {(seat.hole ?? []).map((c) => (
-            <PlayingCard
-              key={`${c.id}-${c.rank != null ? "up" : "dn"}`}
-              rank={c.rank}
-              suit={c.suit}
-              faceDown={c.rank == null}
-              size="sm"
-              folded={foldedAnim}
-              flip={revealed && c.rank != null}
-            />
+    <div className="pine-seat" data-seat-id={seat.id} style={{ left: x + "%", top: y + "%" }}
+      data-right={x > 50 || undefined} data-folded={seat.folded || undefined}
+      data-active={active || undefined} data-win={!!seat.wonAmount || undefined}>
+      <div className="pine-head">
+        <Portrait index={seat.index} />
+        <div className="pine-pocket" data-reveal={reveal || undefined}>
+          {seat.hole.map((card, i) => (
+            <PlayingCard card={card} key={card.id} zh={zh} delay={reveal ? i * 90 : undefined} deal={!reveal} />
           ))}
         </div>
-      )}
-    </motion.div>
+      </div>
+      <div className="pine-nameplate">
+        <span className="pine-name" title={seat.name}>{seat.name}</span>
+        <Position seat={seat} zh={zh} />
+        <strong><span className="pine-cone" />{count(seat.stack)}</strong>
+      </div>
+      <div className="pine-tag">
+        {label && <span>{label}</span>}
+        {seat.wonAmount || seat.streetBet ? (
+          <strong><span className="pine-cone" data-pile={seat.streetBet >= view.bigBlind * 4 || undefined} />
+            {seat.wonAmount ? "+" + count(seat.wonAmount) : count(seat.streetBet)}
+          </strong>
+        ) : null}
+      </div>
+    </div>
   );
 }
 
-function PositionBadge({
-  kind,
-  label,
-}: {
-  kind: "d" | "s" | "b";
-  label: string;
-}) {
-  const tone =
-    kind === "d"
-      ? "bg-white text-[#1a1a1a] ring-1 ring-black/25"
-      : kind === "s"
-        ? "bg-sky-500 text-white ring-1 ring-sky-800/30"
-        : "bg-rose-600 text-white ring-1 ring-rose-900/30";
+function Odds({ view, zh }: { view: View; zh: boolean }) {
+  const { call, required, contestable } = potOdds(view);
   return (
-    <span
-      title={label}
-      className={[
-        "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-heading text-[11px] font-black shadow-sm",
-        tone,
-      ].join(" ")}
-    >
-      {kind === "d" ? "D" : kind === "s" ? "S" : "B"}
-    </span>
+    <section className="pine-odds" aria-label={zh ? "底池赔率" : "Pot odds"}>
+      <dl>
+        <div><dt>{zh ? "跟注额" : "To call"}</dt><dd>{count(call)}</dd></div>
+        <div><dt>{zh ? "底池赔率" : "Pot odds"}</dt><dd>{call ? ((contestable - call) / call).toFixed(2) + " : 1" : "—"}</dd></div>
+        <div><dt>{zh ? "所需胜率" : "Break-even"}</dt><dd>{required === null ? "—" : (required * 100).toFixed(1) + "%"}</dd></div>
+      </dl>
+      {required !== null && <p>{zh
+        ? `跟注后可争取 ${count(contestable)} 颗松果。所需胜率只考虑本次跟注。`
+        : `Eligible pot after calling: ${count(contestable)} pine cones. Excludes future bets.`}</p>}
+    </section>
+  );
+}
+
+export function TexasHoldemTable({
+  locale, view: raw, myId, disabled, handoff, onAction, onRematch, playLog = [], chat, onChat, nameOf,
+}: PluginTableProps) {
+  const view = raw as View;
+  const zh = locale === "zh";
+  const [open, setOpen] = useState(false);
+  const [sound, setSound] = useState(false);
+  const sheet = useMediaQuery("(max-width: 1023px), (max-height: 540px)");
+  const rail = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const journal = useRef<HTMLButtonElement>(null);
+  const enableSound = useTableMotion(stage, view, sound);
+  const reduce = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const current = view.currentPlayerId;
+  const done = view.phase === "finished";
+  const hero = view.seats.find((s) => s.id === myId);
+  const pivot = hero?.index ?? 0;
+  const opponents = [...view.seats.slice(pivot + 1), ...view.seats.slice(0, pivot)];
+  const myTurn = current === myId;
+  const status = done
+    ? (zh ? "本手结束 · " : "Hand over · ") + view.winners.map((id) =>
+      (id === myId ? (zh ? "你" : "You") : nameOf?.(id) ?? id)
+        + (zh ? " 分得 " : id === myId ? " receive " : " receives ") + count(view.lastAward?.amounts[id] ?? 0)
+    ).join(zh ? "、" : ", ")
+    : myTurn ? (zh ? "轮到你行动" : "Your action")
+    : (zh ? "等待 " : "Waiting for ") + (current && nameOf?.(current) || "…");
+  const hand = view.you?.hole.length === 2 && view.board.length >= 3 && !hero?.folded
+    ? bestHandScore([...view.you.hole, ...view.board] as Card[]) : null;
+  const best = new Set(done && hand && hero?.wonAmount ? hand.bestFive.map((c) => c.id) : []);
+  const handLabel = hero?.folded ? (zh ? "已弃牌" : "Folded") :
+    hand ? CATEGORY_NAME[hand.category][zh ? "zh" : "en"] : streets[view.street][zh ? 0 : 1];
+  const title = zh ? "牌谱与赔率" : "History and odds";
+  const canContinue = view.seats.filter((s) => s.stack > 0).length >= 2;
+  const closeJournal = () => { setOpen(false); journal.current?.focus({ preventScroll: true }); };
+  useEffect(() => {
+    if (!open || sheet) return;
+    const escape = (e: KeyboardEvent) => { if (e.key === "Escape") closeJournal(); };
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, [open, sheet]);
+
+  useScrollActiveSeatIntoView({
+    activeSeatId: current, enabled: !handoff && sheet && !!current && !myTurn && !done,
+    smooth: !reduce, roots: [rail], resetKey: view.handNumber,
+  });
+  if (handoff) return null;
+  const panel = (
+    <PlayLogChatPanel locale={locale} playLog={playLog.filter((line) => !line.id.startsWith("think-"))}
+      chat={chat} onChat={onChat}
+      className="pine-log" nameOf={nameOf} header={<Odds view={view} zh={zh} />} />
+  );
+
+  return (
+    <div data-holdem-table="" className="pine-room" style={{
+      "--grove": image("grove"), "--portraits": image("forest-players"), "--cones": image("cones"),
+    } as CSSProperties}>
+      <div className="pine-bar">
+        <Link href={`/${locale}/games/texas-hold-em/`} prefetch={false} aria-label={zh ? "返回德州扑克" : "Back to Texas Hold'em"}>
+          <svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+          <span className="pine-cone" />
+          {zh ? "松林夜局" : "Pinewood Poker"}
+        </Link>
+        <div className="pine-meta">
+          <span>{zh ? `第 ${view.handNumber} 手` : `Hand ${view.handNumber}`}</span>
+          <span>{zh ? "盲注" : "Blinds"} {view.smallBlind} / {view.bigBlind}</span>
+        </div>
+        <div className="pine-tools">
+          <button type="button" aria-label={zh ? "音效" : "Sound"} title={zh ? "音效" : "Sound"}
+            aria-pressed={sound} onClick={() => { if (!sound) enableSound(); setSound(!sound); }}>
+            <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/>
+              <path d={sound ? "M16 8q4 4 0 8m3-11q7 7 0 14" : "m17 9 5 6m0-6-5 6"}/></svg>
+          </button>
+          <button type="button" aria-label={title} title={title} aria-expanded={open} ref={journal}
+            onClick={() => setOpen(!open)}>
+            <svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 17h16M8 8h8m-8 4h5"/></svg>
+            <span>{title}</span>
+          </button>
+        </div>
+      </div>
+      <div className="pine-body">
+        <div ref={stage} className="pine-stage" data-players={view.seats.length}>
+          <div className="pine-table" aria-hidden="true"><div className="pine-felt" /></div>
+          <PlayHorizontalRail ref={rail} data-testid="holdem-seat-rail" className="pine-seats"
+            aria-label={zh ? "对手" : "Opponents"}>
+            {opponents.map((seat, i) => (
+              <SeatView key={seat.id + "-" + view.handNumber} seat={seat} view={view}
+                location={layouts[opponents.length][i]} zh={zh} />
+            ))}
+          </PlayHorizontalRail>
+          <div className="pine-center">
+            <div className="pine-pot" data-pot="">
+              <span className="pine-cone" data-hoard={view.potTotal >= view.bigBlind * 6 || undefined}
+                data-pile={view.potTotal < view.bigBlind * 6 || undefined} />
+              <span>{zh ? "底池" : "Pot"}</span>
+              <b key={view.potTotal}>{count(view.potTotal)}</b>
+            </div>
+            <div className="pine-board" key={view.handNumber} aria-label={zh ? "公共牌" : "Community cards"}>
+              {Array.from({ length: 5 }, (_, i) => view.board[i]
+                ? <PlayingCard key={view.board[i].id} card={view.board[i]} zh={zh}
+                    delay={(i < 3 || done ? i : 0) * 105} highlight={best.has(view.board[i].id)} />
+                : <div key={i} className="pine-empty" aria-hidden="true" />)}
+            </div>
+            <span className="pine-phase">
+              {done ? view.seats.some((s) => s.handCategory) ? (zh ? "摊牌" : "Showdown") :
+                (zh ? "本手结束" : "Hand over") : streets[view.street][zh ? 0 : 1]}
+            </span>
+          </div>
+          {hero && (
+            <div className="pine-hero" key={view.handNumber + hero.id} data-seat-id={myId}
+              data-active={myTurn || undefined} data-win={!!hero.wonAmount || undefined}>
+              <div className="pine-hand" data-folded={hero.folded || undefined} aria-label={zh ? "你的底牌" : "Your cards"}>
+                {view.you?.hole.map((c) => <PlayingCard key={c.id} card={c} zh={zh} deal highlight={best.has(c.id)} />)}
+              </div>
+              <div className="pine-nameplate">
+                <Position seat={hero} zh={zh} />
+                <span className="pine-name" title={hero.name}>{zh ? "你" : "You"}</span>
+                <strong><span className="pine-cone" />{count(hero.stack)}</strong>
+                {!!hero.streetBet && <span className="pine-paid">{zh ? "已下 " : "In "}{count(hero.streetBet)}</span>}
+              </div>
+            </div>
+          )}
+        </div>
+        {open && !sheet && (
+          <aside className="pine-journal" aria-label={title}>
+            <div><strong>{title}</strong><button type="button" onClick={closeJournal}>{zh ? "关闭" : "Close"}</button></div>
+            {panel}
+          </aside>
+        )}
+      </div>
+      <BettingDock view={view} locale={locale} onAction={onAction} onRematch={canContinue ? onRematch : undefined}
+        summary={status} detail={done && !canContinue ? (zh ? "牌局结束" : "Session complete") : handLabel}
+        disabled={disabled || (!done && !myTurn) || (open && sheet)}
+        portrait={<Portrait index={pivot} />} />
+      <PlaySideSheet locale={locale} open={open && sheet} onClose={closeJournal} title={title}>{panel}</PlaySideSheet>
+    </div>
   );
 }

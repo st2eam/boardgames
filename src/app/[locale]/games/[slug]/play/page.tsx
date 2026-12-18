@@ -58,6 +58,7 @@ export default async function PlayPage({ params }: Props) {
   // Go: full width + minimal chrome so the board can dominate.
   return (
     <div
+      data-play-page={playConfig.pluginId}
       className={`mx-auto flex h-[calc(100dvh-var(--shelf-header-height))] w-full flex-col overflow-hidden ${
         isGo
           ? "max-w-none px-0 py-0"

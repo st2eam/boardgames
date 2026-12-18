@@ -62,6 +62,7 @@ export interface HoldemState {
     playerId: PlayerId;
     type: string;
     amount?: number;
+    opening?: boolean;
   };
   /** Chips awarded when the hand ended (fold win or showdown) */
   lastAward?: {

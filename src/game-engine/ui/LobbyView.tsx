@@ -328,7 +328,7 @@ export function LobbyView({
           {stakes && (
             <div className="shrink-0 rounded-xl border border-border bg-surface/80 p-3">
               <p className="mb-2 font-heading text-xs font-bold text-stone-500">
-                {zh ? "盲注 / 筹码" : "Blinds / Stack"}
+                {zh ? "盲注与松果" : "Blinds and pine cones"}
               </p>
               <div className="grid grid-cols-3 gap-2">
                 {(
@@ -337,7 +337,7 @@ export function LobbyView({
                     ["bigBlind", zh ? "大盲" : "BB", stakes.bigBlind],
                     [
                       "startingStack",
-                      zh ? "起始筹码" : "Stack",
+                      zh ? "起始松果" : "Pine cones",
                       stakes.startingStack,
                     ],
                   ] as const
@@ -363,8 +363,8 @@ export function LobbyView({
               </div>
               <p className="mt-1.5 text-[11px] text-stone-400">
                 {zh
-                  ? "大盲 ≥ 2×小盲；起始筹码 ≥ 20×大盲"
-                  : "BB ≥ 2×SB; stack ≥ 20×BB"}
+                  ? "大盲至少为小盲的 2 倍，起始松果至少为大盲的 20 倍。"
+                  : "The big blind is at least twice the small blind. Start with at least 20 big blinds in pine cones."}
               </p>
             </div>
           )}

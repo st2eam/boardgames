@@ -18,13 +18,13 @@ export function normalizeStakes(
   bigBlind: number;
   startingStack: number;
 } {
-  const sb = Math.max(1, Math.floor(cfg.smallBlind ?? 1));
-  let bb = Math.max(sb * 2, Math.floor(cfg.bigBlind ?? sb * 2));
-  if (bb < sb * 2) bb = sb * 2;
-  let stack = Math.floor(cfg.startingStack ?? bb * 100);
-  const minStack = bb * 20;
-  if (stack < minStack) stack = minStack;
-  if (stack > 100_000) stack = 100_000;
+  const integer = (value: number | undefined, fallback: number) =>
+    value != null && Number.isFinite(value) ? Math.floor(value) : fallback;
+  const maxStack = 100_000;
+  const maxBlind = maxStack / 20;
+  const sb = Math.min(maxBlind / 2, Math.max(1, integer(cfg.smallBlind, 1)));
+  const bb = Math.min(maxBlind, Math.max(sb * 2, integer(cfg.bigBlind, sb * 2)));
+  const stack = Math.min(maxStack, Math.max(bb * 20, integer(cfg.startingStack, bb * 100)));
   return { smallBlind: sb, bigBlind: bb, startingStack: stack };
 }
 
@@ -49,15 +49,16 @@ function nextIndex(state: HoldemState, from: number): number {
   return from;
 }
 
-function firstToActPreflop(state: HoldemState): number {
-  const n = state.players.length;
-  if (n === 2) {
-    // HU: BTN/SB acts first preflop
-    return state.buttonIndex;
-  }
-  // UTG = left of BB
-  const bbIdx = (state.buttonIndex + 2) % n;
-  return nextIndex(state, bbIdx);
+function canRaise(state: HoldemState, me: HoldemPlayer): boolean {
+  if (me.streetBet + me.stack <= state.currentBet) return false;
+  const canRespond = state.players.some(
+    (p) => p.id !== me.id && canAct(p) && p.streetBet + p.stack > state.currentBet,
+  );
+  if (!canRespond) return false;
+  // Multiple short all-ins can add up to a full raise for one player
+  // but not for someone who called in between.
+  const lastFullRaise = state.minRaiseTo - state.currentBet;
+  return !me.acted || state.currentBet - me.streetBet >= lastFullRaise;
 }
 
 function firstToActPostflop(state: HoldemState): number {
@@ -77,11 +78,17 @@ function commit(
   return pay;
 }
 
-function bettingClosed(state: HoldemState): boolean {
+function settleBettingRound(state: HoldemState): boolean {
   const contenders = state.players.filter((p) => !p.folded);
   if (contenders.length <= 1) return true;
   const actors = contenders.filter((p) => !p.allIn);
   if (actors.length === 0) return true;
+  if (actors.length === 1) {
+    // The only player with chips need only match the actual all-in,
+    // even if the big blind could not post the full amount.
+    state.currentBet = Math.max(...contenders.map((p) => p.streetBet));
+    return actors[0]!.streetBet >= state.currentBet;
+  }
   for (const p of actors) {
     if (p.streetBet < state.currentBet) return false;
     if (!p.acted) return false;
@@ -158,6 +165,14 @@ function clearStreetCommitments(state: HoldemState): void {
   }
 }
 
+function refundUncalled(state: HoldemState): void {
+  const [highest, second] = [...state.players].sort((a, b) => b.handBet - a.handBet);
+  if (highest && second && !highest.folded && highest.handBet > second.handBet) {
+    highest.stack += highest.handBet - second.handBet;
+    highest.handBet = second.handBet;
+  }
+}
+
 function awardFoldWin(state: HoldemState, events: Event[]): void {
   const alive = activePlayers(state);
   if (alive.length === 0) {
@@ -174,6 +189,7 @@ function awardFoldWin(state: HoldemState, events: Event[]): void {
     return;
   }
   const winner = alive[0]!;
+  refundUncalled(state);
   const pot = state.players.reduce((s, p) => s + p.handBet, 0);
   winner.stack += pot;
   clearStreetCommitments(state);
@@ -204,6 +220,8 @@ function showdown(state: HoldemState, events: Event[]): void {
     }
   }
 
+  // An unmatched excess is a refund, not a side pot or a showdown win.
+  refundUncalled(state);
   const contrib: Record<string, number> = {};
   const folded = new Set<string>();
   for (const p of state.players) {
@@ -238,8 +256,11 @@ function showdown(state: HoldemState, events: Event[]): void {
     if (potWinners.length === 0) continue;
     const share = Math.floor(pot.amount / potWinners.length);
     let rem = pot.amount - share * potWinners.length;
-    for (const id of potWinners) {
-      const p = state.players.find((x) => x.id === id)!;
+    // Award any odd chips clockwise, starting left of the button.
+    for (let i = 1; i <= state.players.length; i++) {
+      const p = state.players[(state.buttonIndex + i) % state.players.length]!;
+      const id = p.id;
+      if (!potWinners.includes(id)) continue;
       const gain = share + (rem > 0 ? 1 : 0);
       if (rem > 0) rem -= 1;
       p.stack += gain;
@@ -280,7 +301,7 @@ function afterAction(state: HoldemState, events: Event[]): void {
     awardFoldWin(state, events);
     return;
   }
-  if (!bettingClosed(state)) {
+  if (!settleBettingRound(state)) {
     state.toActIndex = nextIndex(state, state.toActIndex);
     return;
   }
@@ -302,7 +323,7 @@ function nextFundedIndex(state: HoldemState, from: number): number {
 }
 
 /** Deal holes, post blinds, set toAct — shared by create + next hand. Deck must already be shuffled. */
-function dealAndPostBlinds(state: HoldemState): void {
+function dealAndPostBlinds(state: HoldemState, events: Event[] = []): void {
   const n = state.players.length;
   const funded = state.players.filter((p) => p.stack > 0);
   if (funded.length < 2) {
@@ -350,11 +371,13 @@ function dealAndPostBlinds(state: HoldemState): void {
 
   commit(state.players[sbIdx]!, state.smallBlind);
   commit(state.players[bbIdx]!, state.bigBlind);
-  state.currentBet = state.players[bbIdx]!.streetBet;
+  // The full blind remains the bring-in for multiway betting.
+  state.currentBet = state.bigBlind;
   state.minRaiseTo = state.currentBet + state.bigBlind;
   state.players[sbIdx]!.acted = false;
   state.players[bbIdx]!.acted = false;
-  state.toActIndex = firstToActPreflop(state);
+  state.toActIndex = nextIndex(state, bbIdx);
+  if (settleBettingRound(state)) showdown(state, events);
 }
 
 export function createHoldemState(
@@ -416,18 +439,17 @@ export function createHoldemState(
  */
 export function continueHoldemMatch(
   prev: HoldemState,
-  ctx: ApplyContext,
+  ctx: ApplyContext & { events?: Event[] },
 ): HoldemState {
   const funded = prev.players.filter((p) => p.stack > 0);
   if (funded.length < 2) {
     throw new Error("not enough players with chips for another hand");
   }
-  const n = prev.players.length;
-  let buttonIndex = (prev.buttonIndex + 1) % n;
-  for (let i = 0; i < n; i++) {
-    if (prev.players[buttonIndex]!.stack > 0) break;
-    buttonIndex = (buttonIndex + 1) % n;
-  }
+  // When the table shrinks to heads-up, avoid a second consecutive big blind.
+  const buttonIndex =
+    funded.length === 2 && prev.players[prev.bigBlindIndex]?.stack > 0
+      ? prev.bigBlindIndex
+      : nextFundedIndex(prev, prev.buttonIndex);
 
   // Only chips (and identity) carry over — every other seat flag resets.
   const state: HoldemState = {
@@ -466,10 +488,7 @@ export function continueHoldemMatch(
       acted: false,
     })),
   };
-  dealAndPostBlinds(state);
-  if (state.phase !== "playing") {
-    throw new Error("not enough players with chips for another hand");
-  }
+  dealAndPostBlinds(state, ctx.events);
   return state;
 }
 
@@ -497,14 +516,15 @@ export function validateHoldemAction(
     return true;
   }
   if (action.type === "raise") {
-    const toAmount = action.payload.toAmount;
+    if (!canRaise(state, me)) return { error: "raise not available" };
+    const toAmount = action.payload?.toAmount;
     if (!Number.isFinite(toAmount) || toAmount !== Math.floor(toAmount)) {
       return { error: "invalid raise amount" };
     }
     // All-in for less than min raise is allowed if putting all chips
     const maxTo = me.streetBet + me.stack;
     if (toAmount > maxTo) return { error: "not enough chips" };
-    if (toAmount <= state.currentBet && toAmount < maxTo) {
+    if (toAmount <= state.currentBet) {
       return { error: "raise must exceed current bet" };
     }
     if (toAmount < state.minRaiseTo && toAmount < maxTo) {
@@ -569,10 +589,10 @@ export function applyHoldemAction(
       const need = toAmount - me.streetBet;
       const paid = commit(me, need);
       const raiseSize = me.streetBet - draft.currentBet;
-      if (me.streetBet > draft.currentBet) {
-        draft.minRaiseTo = me.streetBet + Math.max(raiseSize, draft.bigBlind);
-        draft.currentBet = me.streetBet;
-        // Re-open action for others
+      const lastFullRaise = draft.minRaiseTo - draft.currentBet;
+      draft.minRaiseTo = me.streetBet + Math.max(raiseSize, lastFullRaise);
+      draft.currentBet = me.streetBet;
+      if (raiseSize >= lastFullRaise) {
         for (const p of draft.players) {
           if (p.id !== me.id && canAct(p)) p.acted = false;
         }
@@ -583,12 +603,14 @@ export function applyHoldemAction(
         playerId: me.id,
         type: allIn ? "allin" : "raise",
         amount: me.streetBet,
+        opening: state.currentBet === 0,
       };
       events.push({
         type: "holdem/raise",
         payload: {
           playerId: me.id,
           toAmount: me.streetBet,
+          opening: state.currentBet === 0,
           paid,
           allIn,
         },
@@ -622,7 +644,7 @@ export function legalActions(state: HoldemState, playerId: PlayerId) {
   if (toCall <= 0) out.push({ type: "check" });
   else out.push({ type: "call", callAmount: Math.min(toCall, me.stack) });
   const maxTo = me.streetBet + me.stack;
-  if (maxTo > state.currentBet) {
+  if (canRaise(state, me)) {
     const minTo = Math.min(state.minRaiseTo, maxTo);
     out.push({ type: "raise", toAmount: minTo });
   }

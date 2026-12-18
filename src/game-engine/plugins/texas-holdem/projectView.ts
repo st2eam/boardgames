@@ -36,7 +36,7 @@ export function projectHoldemView(
     bigBlind: state.bigBlind,
     startingStack: state.startingStack,
     buttonIndex: state.buttonIndex,
-    currentPlayerId: state.players[state.toActIndex]?.id ?? null,
+    currentPlayerId: finished ? null : state.players[state.toActIndex]?.id ?? null,
     currentBet: state.currentBet,
     minRaiseTo: state.minRaiseTo,
     potTotal,
@@ -56,7 +56,9 @@ export function projectHoldemView(
           handBet: you.handBet,
           folded: you.folded,
           allIn: you.allIn,
-          toCall: Math.max(0, state.currentBet - you.streetBet),
+          toCall: finished || you.folded
+            ? 0
+            : Math.min(you.stack, Math.max(0, state.currentBet - you.streetBet)),
         }
       : null,
     seats: state.players.map((p, index) => {
@@ -95,7 +97,8 @@ export function projectHoldemView(
         hole:
           p.id === viewerId || reveal
             ? p.hole.map(publicCard)
-            : p.hole.map((c) => ({ id: c.id })),
+            // Deck IDs encode rank and suit. Only expose stable slot keys.
+            : p.hole.map((_, slot) => ({ id: `hidden:${index}:${slot}` })),
         handCategory:
           sd != null
             ? CATEGORY_NAME[sd.score[0] as 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8]

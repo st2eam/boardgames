@@ -34,7 +34,12 @@ export function buildPots(
       (id) => (contributions[id] ?? 0) >= level,
     );
     const amount = layer * payers.length;
-    if (amount > 0 && eligible.length > 0) {
+    // Eligible sets only shrink as levels increase. Folded contributions
+    // must not create extra odd-chip awards between identical contenders.
+    const prior = pots.at(-1);
+    if (prior && prior.eligible.length === eligible.length) {
+      prior.amount += amount;
+    } else if (amount > 0 && eligible.length > 0) {
       pots.push({ amount, eligible });
     } else if (amount > 0 && eligible.length === 0) {
       // Dead money: attach to previous pot, or keep for any still-active player

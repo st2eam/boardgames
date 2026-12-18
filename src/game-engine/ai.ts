@@ -24,6 +24,10 @@ export type AiIllegalRetry = {
 };
 
 export interface AiThinkOptions {
+  /** Local strategy input only. Never sent to a model or peer. */
+  localContext?: unknown;
+  /** Retry a failed local calculation without repeating expensive work. */
+  localFallback?: "timeout-or-error" | "illegal";
   onProgress?: (p: AiThinkProgress) => void;
   /** When set, the seat should correct this illegal Action (LLM retry). */
   illegalRetry?: AiIllegalRetry;

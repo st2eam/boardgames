@@ -880,6 +880,7 @@ function PlayRoom({
         const decide = withIdleTimeout(
           ({ ping }) =>
             seat.think(v, {
+              localContext: isLlm ? undefined : s.getLocalAiContext(),
               battleLog,
               onProgress: (p) => {
                 ping();
@@ -901,6 +902,8 @@ function PlayRoom({
         const remaining = Math.max(0, paceMs - (Date.now() - thinkStarted));
         const [decided] = await Promise.all([
           mock.think(s.getView(current), {
+            localContext: s.getLocalAiContext(),
+            localFallback: isLlm ? undefined : "timeout-or-error",
             battleLog,
             onProgress: (p) => {
               if (isCurrent() && (!parallelSelect || actors[0] === current)) {
@@ -1011,7 +1014,10 @@ function PlayRoom({
         const mock = modRef.current.createMockSeat(current);
         await sleep(400 + Math.floor(Math.random() * 400));
         if (!decided.isCurrent()) return true;
-        const retry = await mock.think(s.getView(current));
+        const retry = await mock.think(s.getView(current), {
+          localContext: s.getLocalAiContext(),
+          localFallback: decided.isLlm ? undefined : "illegal",
+        });
         if (!decided.isCurrent()) return true;
         action = { ...retry.action, playerId: current };
         speak = retry.speak;

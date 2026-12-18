@@ -11,7 +11,9 @@ async function openLobby(page: Page, seedByte = 2) {
         : random(bytes),
     });
   }, seedByte);
-  await page.goto("/boardgames/zh/games/texas-hold-em/play/");
+  // The delayed-artwork test deliberately holds an image until after play
+  // begins. Waiting for window.load here can deadlock that test in WebKit.
+  await page.goto("/boardgames/zh/games/texas-hold-em/play/", { waitUntil: "domcontentloaded" });
   await expect(page.getByTestId("lobby-seat")).toHaveCount(1);
 }
 

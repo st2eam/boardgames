@@ -52,6 +52,8 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
   private seed: string;
   private state: TState | null = null;
   private seq = 0;
+  private readonly temporary = new Set<PlayerId>();
+  private readonly observer;
   private chat: AiChatMessage[] = [];
   private canStartAi: () => boolean | Promise<boolean>;
   /** Extra fields merged into plugin createGame config (e.g. edition). */
@@ -66,6 +68,7 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
       gameConfig?: Record<string, unknown>;
     },
   ) {
+    this.observer = plugin.createLocalObserver?.();
     this.seed = opts.seed;
     this.gameConfig = opts.gameConfig ?? {};
     this.lobby = {
@@ -161,6 +164,7 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
     if (!seat) return false;
     if (seat.kind === "ai") return true; // already AI
     // A disconnected human never consents to sharing their hand with a model.
+    this.temporary.add(id);
     seat.computerMode = "local";
     seat.kind = "ai";
     seat.ready = true;
@@ -172,6 +176,7 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
     const index = this.lobby.seats.findIndex((s) => s.id === id);
     const seat = this.lobby.seats[index];
     if (!seat) return false;
+    this.temporary.delete(id);
     // Replace the seat to invalidate a pending takeover even after a second disconnect.
     this.lobby.seats[index] = {
       id, kind: "human", name: name?.trim().slice(0, 80) || seat.name, ready: true,
@@ -313,12 +318,17 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
     });
     if (v !== true) return { ok: false, error: v.error };
 
+    const before = this.observer && this.plugin.projectView?.(this.state, null);
     const result = this.plugin.applyAction(this.state, action, {
       rng: createRng(this.seed),
     });
     this.state = result.state;
     this.seq += 1;
     const events = result.events.map((e) => ({ ...e, actionSeq: this.seq }));
+    if (before) {
+      this.observer?.record(before, action, events, this.seq,
+        this.temporary.has(seat.id) ? "temporary" : seat.kind);
+    }
 
     const victory = this.plugin.checkVictory(this.state);
     if (victory) {
@@ -331,6 +341,10 @@ export class HostSession<TState = unknown, TAction extends Action = Action> {
     }
 
     return { ok: true, events, views: this.allViews(), seq: this.seq };
+  }
+
+  getLocalAiContext(): unknown {
+    return this.observer?.snapshot(this.temporary);
   }
 
   getView(viewerId: PlayerId): unknown {

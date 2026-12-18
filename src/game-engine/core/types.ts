@@ -47,6 +47,12 @@ export interface GamePlugin<TState = unknown, TAction = Action, TConfig = unknow
     pacing: "turn" | "simultaneous" | "realtime";
     tags?: string[];
   };
+  /** Host-only, per-session observations. Never serialized into a player view. */
+  createLocalObserver?(): {
+    record(before: unknown, action: TAction, events: Event[], seq: number,
+      controller: "human" | "ai" | "temporary"): void;
+    snapshot(temporary: ReadonlySet<PlayerId>): unknown;
+  };
   setup?(ctx: unknown): void | Promise<void>;
   createGame(config: TConfig, ctx: ApplyContext): TState;
   validateAction(

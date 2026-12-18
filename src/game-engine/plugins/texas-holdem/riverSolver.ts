@@ -82,12 +82,12 @@ class Reach {
 
 export async function solveRiverRanges(
   board: number[], pot: number, bet: number,
-  bettorPower: number, callerPower: number,
+  bettorPower: number | number[], callerPower: number | number[],
 ) {
   let deadline = performance.now() + 8;
   const hands = combinations(board); // all 1,081 pairs, including our actual cards
-  const bettors = hands.map((c) => c.prior ** bettorPower);
-  const callers = hands.map((c) => c.prior ** callerPower);
+  const bettors = Array.isArray(bettorPower) ? bettorPower : hands.map((c) => c.prior ** bettorPower);
+  const callers = Array.isArray(callerPower) ? callerPower : hands.map((c) => c.prior ** callerPower);
   const betPolicy = new Strategy(hands.length);
   const callPolicy = new Strategy(hands.length);
   const check = new Reach(hands);
@@ -127,7 +127,7 @@ export async function solveRiverRanges(
 // Read the hero's actual hand only after solving the public river game.
 export async function solveRiver(
   board: number[], hero: number[], pot: number, bet: number,
-  bettorPower: number, callerPower: number,
+  bettorPower: number | number[], callerPower: number | number[],
 ) {
   const { hands, betFrequency, callFrequency, check } =
     await solveRiverRanges(board, pot, bet, bettorPower, callerPower);

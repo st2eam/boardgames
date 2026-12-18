@@ -1,28 +1,16 @@
 import type { AiSeat } from "@/game-engine/ai";
 import { createRng, type PlayerId } from "@/game-engine/core";
 import { POSITION_TABLES, type Position } from "@/lib/texas-holdem/strategy";
-import { cardIndex, hasDraw, showdownShare, type Layer, type Opponent } from "./localEquity";
+import { cardIndex, yieldForInput } from "./localEquity";
+import { buildRanges, comboWeights, position } from "./ranges";
+import { adjustment, type Context } from "./observations";
+import { evaluate } from "./value";
 import { solveRiver } from "./riverSolver";
 import type { projectHoldemView } from "./projectView";
 import type { HoldemAction } from "./state";
 
 type View = ReturnType<typeof projectHoldemView>;
-type Seat = View["seats"][number];
 type Hero = NonNullable<View["you"]>;
-
-function position(seats: Seat[], id: string): Position | "BB" {
-  const index = seats.findIndex((s) => s.id === id);
-  if (seats[index]?.isButton) return "BTN";
-  if (seats[index]?.isBigBlind) return "BB";
-  if (seats[index]?.isSmallBlind) return "SB";
-  let distance = 0;
-  for (let i = 1; i <= seats.length; i++) {
-    const seat = seats[(index + i) % seats.length];
-    if (seat.holeCount !== 0) distance++;
-    if (seat.isButton) break;
-  }
-  return distance === 1 ? "CO" : distance === 2 ? "HJ" : "UTG";
-}
 
 // Use the same opening chart as the trainer for standard 6-max seats.
 // Heads-up, short stacks, limpers and raises are handled separately.
@@ -41,56 +29,6 @@ function opening(
   return entry === "R" || (entry === "M" && mix < 0.5);
 }
 
-function priorPower(seat: Seat, view: View) {
-  const previous = ((seat.handBet ?? 0) - (seat.streetBet ?? 0)) / view.bigBlind;
-  if (view.board.length) {
-    if (previous <= 1 && seat.isBigBlind) return 0;
-    return previous >= 10 ? 1.3 : previous >= 3 ? 1 : 0.62;
-  }
-  const bet = (seat.streetBet ?? 0) / view.bigBlind;
-  if (bet <= 1) return 0;
-  if (bet >= 20) return 6;
-  if (bet >= 7) return 3.8;
-  return seat.isButton || seat.isSmallBlind ? 1 : 1.8;
-}
-
-function opponent(seat: Seat, view: View, cap: number): Opponent {
-  const bet = seat.streetBet ?? 0;
-  const last = view.lastAction;
-  const aggressor = last?.playerId === seat.id &&
-    (last.type === "raise" || last.type === "allin");
-  const size = bet / Math.max(view.bigBlind, view.potTotal - bet);
-  return {
-    priorPower: priorPower(seat, view),
-    pressure: !view.board.length || !bet ? 0 :
-      Math.min(1, (aggressor ? 0.68 : 0.42) + size * 0.32),
-    cap: seat.allIn ? seat.handBet : cap,
-  };
-}
-
-// Count only chips the hero can win. Other live players are conservatively
-// assumed to continue for showdown equity, even when they haven't acted yet.
-function potLayers(view: View, cap: number, call: number): Layer[] {
-  const seats = view.seats;
-  if (!seats.every((s) => Number.isFinite(s.handBet)) || !cap) {
-    return [{ amount: view.potTotal + call, cap: 0 }];
-  }
-  const levels = new Set([cap]);
-  for (const seat of seats) {
-    if (seat.allIn && !seat.folded && seat.handBet < cap) levels.add(seat.handBet);
-  }
-  let before = 0;
-  return [...levels].sort((a, b) => a - b).map((level) => {
-    let amount = 0;
-    for (const seat of seats) {
-      const bet = seat.id === view.you?.id ? cap : seat.handBet;
-      amount += Math.max(0, Math.min(bet, level) - before);
-    }
-    before = level;
-    return { amount, cap: level };
-  });
-}
-
 function mixFrequency(view: View, hero: Hero) {
   // Use faces, never the identifiers on other players' face-down cards.
   const parts = [hero.id, view.street, ...hero.hole, ...view.board].map((c) =>
@@ -103,7 +41,12 @@ function mixFrequency(view: View, hero: Hero) {
   return (hash >>> 0) / 4294967296;
 }
 
-async function decide(view: View, hero: Hero): Promise<HoldemAction> {
+interface StrategyOptions {
+  random?: typeof createRng;
+  onRecovery?: (reason: "range-conflict" | "timeout-or-error" | "illegal") => void;
+}
+
+async function decide(view: View, hero: Hero, context: Context, options: StrategyOptions): Promise<HoldemAction> {
   const id = hero.id;
   const check = view.legal.some((a) => a.type === "check");
   const raise = view.legal.find((a) => a.type === "raise");
@@ -141,9 +84,17 @@ async function decide(view: View, hero: Hero): Promise<HoldemAction> {
   const depth = effective / bb;
   const premium = (pair && hi >= 12) || (hi === 14 && lo === 13);
 
+  const count = view.seats.filter((s) => s.holeCount !== 0).length;
+  const pressure = rivals.reduce((sum, s) =>
+    sum + adjustment(context.profiles.get(s.id), "foldRaise", 0.61), 0) / rivals.length;
   if (preflop && current <= bb && canRaise) {
     const limpers = rivals.filter((s) => s.streetBet === bb && !s.isBigBlind).length;
-    if (opening(hero, pos, rivals.length, depth, mix)) {
+    const late = pos === "BTN" || pos === "CO" || pos === "SB";
+    const steal = late && !limpers && pressure > 0.035 && (suited || hi >= 11) && mix < pressure * 3;
+    const marginal = !pair && hi < 14 && lo < 10 && (!suited || hi - lo > 3);
+    const tight = marginal && (limpers >= 2 || (depth < 27 && count >= 4) ||
+      (count > 6 && pos === "UTG") || pressure < -0.12);
+    if (steal || (!tight && opening(hero, pos, count - 1, depth, mix))) {
       const size = (pos === "SB" || pos === "BB" ? 3.5 : depth < 35 ? 2 : 2.5) + limpers;
       return raiseTo(depth <= 10 ? effective : size * bb);
     }
@@ -151,60 +102,96 @@ async function decide(view: View, hero: Hero): Promise<HoldemAction> {
       (pos === "BTN" && hu && lo >= 4 && mix < 0.55));
   }
 
+  const line = context.line.filter((a) => a.hand === view.handNumber && a.street === view.street);
+  const raises = line.filter((a) => a.fullRaise);
+  const last = raises.at(-1);
+  const stage = raises.length || (current > bb ? (current >= 8 * bb ? 2 : 1) : 0);
+  const callers = line.filter((a) => a.type === "call" && a.seq > (last?.seq ?? 0)).length;
+  if (preflop) {
+    const opener = last && position(view.seats, last.id);
+    const steal = opener === "BTN" || opener === "SB" || opener === "CO";
+    const wide = adjustment(context.profiles.get(last?.id ?? ""), "pfr", 0.2) > 0.065;
+    const squeeze = stage === 1 && callers > 0;
+    const bluff = suited && hi === 14 && lo <= 5 && stage === 1 && current <= 4 * bb &&
+      depth >= 50 && mix < (squeeze ? 0.24 : 0.12) + pressure;
+    const value = premium || (stage === 1 && (pair && hi >= (steal || wide ? 9 : 11) ||
+      hi === 14 && lo === 12 && (suited || steal || wide)));
+    if (pair && hi >= 13 && stage >= 2) return raiseTo(effective);
+    if (canRaise && (value || bluff) && (stage === 1 || (premium && stage === 2 && current <= 14 * bb))) {
+      const factor = stage === 2 ? (inPosition ? 2.25 : 2.6) : (inPosition ? 3.1 : 3.9) + callers;
+      const size = current * factor;
+      return raiseTo(size >= 0.35 * effective ? effective : size);
+    }
+    if (!pair && !suited && lo < 9 && hi < 14 && call >= 2 * bb && count > 2 &&
+        call > view.potTotal * 0.16) return passive(false);
+  }
+
   const board = view.board.map(cardIndex);
   const hole = hero.hole.map(cardIndex);
-  const cap = (hero.handBet ?? paid) + call;
-  const layers = potLayers(view, cap, call);
-  const pot = layers.reduce((sum, l) => sum + l.amount, 0);
+  const started = performance.now();
+  const ranges = buildRanges(view, board, hole, context);
+  if (performance.now() - started >= 8) await yieldForInput();
+  const seed = [id, view.handNumber, current, ...board, ...hole].join("-");
+  const targets = canRaise && !preflop ? [...new Set([0.34, 0.72, 1.16].map((fraction) => {
+    const target = current + Math.round((view.potTotal + call) * fraction);
+    return Math.max(min, Math.min(effective, target >= effective * 0.83 ? effective : target));
+  }))] : [];
+  const { equity, pot, passive: callEV, candidates } =
+    await evaluate(view, board, hole, ranges, targets, inPosition, seed, options.random,
+      () => options.onRecovery?.("range-conflict"));
   const price = call / Math.max(1, pot);
   const spr = Math.max(0, effective - current) / Math.max(1, pot);
-  const others = rivals.map((s) => opponent(s, view, cap));
-  const seed = [id, view.handNumber, current, ...board, ...hole].join("-");
-  const equity = await showdownShare(board, hole, others, layers, createRng(seed));
-
   if (preflop) {
-    if (pair && hi >= 13) return raiseTo(current >= 10 * bb || spr < 3 ? effective : current * 3.2);
-    const light = suited && hi === 14 && lo <= 5 && mix < 0.23 && hu;
-    const value = premium || (equity > 0.6 && (pair || lo >= 11));
-    if (canRaise && (value || light) && (current <= 5 * bb || (premium && current <= 12 * bb))) {
-      const size = current * (inPosition ? 3 : 3.8);
-      return raiseTo(size > 0.38 * effective ? effective : size);
-    }
+    if (pair && hi >= 13) return raiseTo(effective);
     const playable = pair || suited || lo >= 10;
-    const margin = (inPosition ? 0.04 : 0.085) + (playable ? 0 : 0.09);
-    return passive(equity >= price + (spr === 0 ? 0 : margin));
+    const margin = (inPosition ? 0.035 : 0.08) + (playable ? 0 : 0.1) +
+      (stage >= 2 && !premium ? 0.05 : 0) + (rivals.length > 2 && !pair ? 0.03 : 0);
+    const setMine = pair && depth >= 18 * call / bb && price <= 0.34;
+    return passive(setMine || equity >= price + (spr === 0 ? 0 : margin));
   }
 
-  const value = equity >= (call ? 0.77 : 0.61);
-  const size = spr < 1.2 ? effective : current + pot * (mix < 0.35 ? 0.5 : 0.82);
+  const { draw, texture, fold, blocked, advantage, nuts, aggression } = ranges;
+  const best = candidates.sort((a, b) => b.ev - a.ev)[0];
+  const edge = best ? (best.ev - Math.max(0, callEV)) / pot : -Infinity;
+  const value = equity >= (call ? 0.79 : hu ? 0.59 : 0.54);
+  const trap = hu && !call && !texture.wet && board.length < 5 && mix > 0.92;
+  if (best && value && !trap && edge > -0.025) return raiseTo(best.to);
+
+  const blocker = Math.min(0.2, Math.max(-0.08, blocked * 0.8)) + (hi === 14 ? 0.045 : 0);
+  const leverage = Math.max(-0.14, Math.min(0.18, advantage + nuts));
+  const light = !call && hu && equity < 0.37 && (inPosition || blocker > 0.08 || hi === 14);
   if (hu && board.length === 5 && paid === 0 && (call || canRaise)) {
-    if (call && value && canRaise) return raiseTo(size);
-    // Reconstruct the pot before the bet and discard any uncallable excess.
-    const wager = call || Math.max(min, Math.min(effective, Math.round(pot * 0.75)));
-    const self = view.seats.find((s) => s.id === id)!;
-    const ownPower = priorPower(self, view);
-    const rivalPower = others[0].priorPower;
-    const policy = await solveRiver(
-      board, hole, pot - 2 * call, Math.min(wager, effective),
-      call ? rivalPower : ownPower, call ? ownPower : rivalPower,
-    );
-    if (call) return passive(equity >= 0.65 || (equity > price * 0.6 && mix < policy.call));
-    // Retain occasional light pressure with an ace blocking strong top pairs.
-    const bluff = hi === 14 && equity < 0.36 ? 0.06 : 0;
-    return mix < Math.max(bluff, policy.bet) ? raiseTo(wager) : passive(true);
+    const wager = call || best.to - paid;
+    const own = comboWeights(ranges.publicHands, ranges.own.weights);
+    const rival = comboWeights(ranges.publicHands, ranges.rivals[0].weights);
+    // A facing bet is already evidence in the posterior used for EV.
+    // Solve the restricted subgame from the range BEFORE that bet.
+    const prior = call && line.at(-1)?.type === "raise" ?
+      buildRanges(view, board, hole, { ...context, line: context.line.slice(0, -1) }) : null;
+    const bettor = prior ? comboWeights(prior.publicHands, prior.rivals[0].weights) : rival;
+    const policy = await solveRiver(board, hole, pot - 2 * call, Math.min(wager, effective),
+      call ? bettor : own, call ? own : rival);
+    if (call) return passive(equity >= 0.5 ||
+      (callEV >= -pot * 0.025 && mix < policy.call + aggression + blocker));
+    if (light && mix < Math.max(blocker, hi === 14 ? 0.05 : 0, policy.bet * 0.54) + fold + leverage && edge > -0.26) {
+      return raiseTo(wager);
+    }
   }
-  const draw = hasDraw(board, hole[0], hole[1]);
-  const semiBluff = draw && equity > price && mix < (call ? 0.17 : 0.52);
-  const bluff = !call && !draw && equity < 0.24 && inPosition && mix < 0.18;
-  const pressure = (semiBluff || bluff) && hu && spr > 1;
-  const trap = !call && board.length < 5 && hu && mix > 0.86;
-  if (canRaise && ((value && !trap) || pressure)) return raiseTo(size);
-  const margin = board.length === 5 || spr === 0 ? 0 : inPosition ? 0.01 : 0.03;
-  return passive(equity >= price + margin);
+  const semi = draw && equity > price && mix < (call ? 0.14 : 0.55) + fold + leverage;
+  const bluff = light && mix < 0.16 + fold * 1.6 + blocker + leverage - (texture.wet ? 0.08 : 0);
+  // A table repeatedly releasing to small bets can be attacked even when
+  // only high cards remain. Drop the play as soon as calls become frequent.
+  if (best && hu && !call && inPosition && fold > 0.055 && equity < 0.48 &&
+      best.fold > 0.48 && edge > 0 && mix < Math.min(0.78, fold * 4)) return raiseTo(best.to);
+  if (best && hu && (semi || bluff) && spr > 0.8 && edge > (semi ? -0.12 : -0.07)) {
+    return raiseTo(best.to);
+  }
+  const caution = call && price > 0.15 ? (last?.raisesBefore ? 0.075 : 0.025) - aggression * 0.32 : 0;
+  return passive(callEV >= pot * caution || equity >= 0.5);
 }
 
 /** Local chart, range-weighted simulation and a restricted HU river solver. */
-export function createAggressiveHoldemSeat(id: PlayerId): AiSeat {
+export function createAggressiveHoldemSeat(id: PlayerId, options: StrategyOptions = {}): AiSeat {
   return {
     id,
     async think(raw, opts) {
@@ -213,7 +200,17 @@ export function createAggressiveHoldemSeat(id: PlayerId): AiSeat {
         throw new Error("missing private view or legal actions for Hold'em seat");
       }
       opts?.onProgress?.({ note: "本地策略计算中" });
-      const action = await decide(view, view.you);
+      const context = opts?.localContext as Context | undefined;
+      let action: HoldemAction;
+      try {
+        if (opts?.localFallback) throw new Error("local retry");
+        action = await decide(view, view.you, context ?? { line: [], profiles: new Map() }, options);
+      } catch {
+        options.onRecovery?.(opts?.localFallback ?? "timeout-or-error");
+        const check = view.legal.some((a) => a.type === "check");
+        const cheap = view.you.toCall <= view.potTotal / 8;
+        action = { type: check ? "check" : cheap ? "call" : "fold", playerId: id, payload: {} };
+      }
       const speak = { check: "过", call: "跟", fold: "弃牌", raise: "加注" }[action.type];
       return { action: { ...action, payload: action.payload ?? {} }, speak };
     },

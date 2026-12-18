@@ -6,6 +6,7 @@ import {
   createHoldemState,
   validateHoldemAction,
 } from "./rules";
+import { createHoldemObserver } from "./observations";
 import { projectHoldemView } from "./projectView";
 import type { HoldemAction, HoldemConfig, HoldemState } from "./state";
 
@@ -35,6 +36,7 @@ export const texasHoldemPlugin: GamePlugin<
 
   /** Cash session: keep stacks, rotate button, deal next hand. */
   continueMatch: continueHoldemMatch,
+  createLocalObserver: createHoldemObserver,
 
   validateAction(state, action) {
     return validateHoldemAction(state, action);

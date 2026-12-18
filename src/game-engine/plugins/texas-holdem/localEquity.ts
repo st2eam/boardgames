@@ -169,71 +169,104 @@ export interface Layer {
   amount: number;
 }
 
-// Each runout uses one physical deck: weighted opponent hands first, then
-// uniform remaining board cards. HU river needs no sampling.
-export async function showdownShare(
-  board: number[], hero: number[], seats: Opponent[], layers: Layer[], rng: Rng,
-): Promise<number> {
-  let deadline = performance.now() + 8;
-  const combos = combinations(board, hero);
-  const ranges = seats.map((s) => range(combos, s));
-  if (board.length === 5 && seats.length === 1) {
-    const score = strength(board, hero[0], hero[1]);
-    let win = 0;
-    for (let i = 0; i < combos.length; i++) {
-      const weight = ranges[0][i] - (ranges[0][i - 1] ?? 0);
-      win += weight * (score > combos[i].score ? 1 : score === combos[i].score ? 0.5 : 0);
-    }
-    return win / ranges[0][combos.length - 1];
+export function sampleIndex(
+  combos: readonly Combo[], cdf: Float64Array, used: Int32Array, n: number, rng: Rng, onConflict?: () => void,
+) {
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const i = drawCombo(cdf, rng), c = combos[i];
+    if (used[c.a] !== n && used[c.b] !== n) return i;
   }
+  onConflict?.();
+  // Conditional weighted draw when the range is very concentrated.
+  let chosen = -1, sum = 0;
+  for (let i = 0; i < combos.length; i++) {
+    const { a, b } = combos[i];
+    if (used[a] === n || used[b] === n) continue;
+    const w = cdf[i] - (cdf[i - 1] ?? 0);
+    sum += w;
+    if (chosen < 0 || rng.next() * sum < w) chosen = i;
+  }
+  if (chosen < 0) throw new Error("no disjoint hands");
+  return chosen;
+}
 
+export function share(scores: Int32Array, hero: number, caps: number[], layers: Layer[]) {
+  let amount = 0;
+  for (const layer of layers) {
+    let winners = 1;
+    for (let i = 0; i < scores.length; i++) {
+      if (caps[i] < layer.cap || scores[i] < 0) continue;
+      if (scores[i] > hero) { winners = 0; break; }
+      if (scores[i] === hero) winners++;
+    }
+    if (winners) amount += layer.amount / winners;
+  }
+  return amount;
+}
+
+type Visit = (hero: number, scores: Int32Array, indices: Int32Array, mass: number) => void;
+
+// Rotate the first sampled seat. One deal is shared by every candidate.
+// The clock changes scheduling only, never the sampling budget.
+export async function runouts(
+  board: number[], hero: number[], combos: readonly Combo[], ranges: Float64Array[],
+  rng: Rng, visit: Visit, batch: number, close: () => boolean, onConflict?: () => void,
+) {
+  let deadline = performance.now() + 8;
+  const count = ranges.length;
+  const indices = new Int32Array(count), scores = new Int32Array(count);
+  if (board.length === 5 && count === 1) {
+    const score = strength(board, hero[0], hero[1]);
+    for (let i = 0; i < combos.length; i++) {
+      indices[0] = i;
+      scores[0] = combos[i].score;
+      visit(score, scores, indices, ranges[0][i] - (ranges[0][i - 1] ?? 0));
+    }
+    return combos.length;
+  }
   const used = new Int32Array(52);
   for (const c of [...hero, ...board]) used[c] = -1;
   const runout = [...board];
-  const rivals = new Array<Combo>(seats.length);
-  const scores = new Int32Array(seats.length);
-  const samples = Math.ceil(4096 / (seats.length + 1));
-  const total = layers.reduce((sum, l) => sum + l.amount, 0);
-  let winnings = 0;
-  for (let n = 1; n <= samples; n++) {
-    // Rotate sampling order to avoid always giving the same seat priority.
-    for (let i = 0; i < seats.length; i++) {
-      const j = (n + i) % seats.length;
-      let c: Combo;
-      do {
-        c = combos[drawCombo(ranges[j], rng)];
-      } while (used[c.a] === n || used[c.b] === n);
+  for (let n = 1; n <= batch * 2; n++) {
+    for (let i = 0; i < count; i++) {
+      const j = (n + i) % count;
+      indices[j] = sampleIndex(combos, ranges[j], used, n, rng, onConflict);
+      const c = combos[indices[j]];
       used[c.a] = used[c.b] = n;
-      rivals[j] = c;
     }
     for (let i = board.length; i < 5; i++) {
-      let c: number;
-      do {
-        c = rng.int(0, 51);
-      } while (used[c] === -1 || used[c] === n);
+      let c = rng.int(0, 51);
+      for (let attempt = 0; used[c] === -1 || used[c] === n; attempt++) {
+        c = attempt < 12 ? rng.int(0, 51) : (c + 1) % 52;
+      }
       used[c] = n;
       runout[i] = c;
     }
-    const ourScore = strength(runout, hero[0], hero[1]);
-    for (let i = 0; i < seats.length; i++) {
-      scores[i] = strength(runout, rivals[i].a, rivals[i].b);
+    for (let i = 0; i < count; i++) {
+      const { a, b } = combos[indices[i]];
+      scores[i] = strength(runout, a, b);
     }
-    for (const layer of layers) {
-      let winners = 1;
-      for (let i = 0; i < seats.length; i++) {
-        if (seats[i].cap < layer.cap) continue;
-        if (scores[i] > ourScore) {
-          winners = 0;
-          break;
-        }
-        if (scores[i] === ourScore) winners++;
-      }
-      if (winners) winnings += layer.amount / winners;
-    }
+    visit(strength(runout, hero[0], hero[1]), scores, indices, 1);
+    if (n === batch && !close()) return n;
     if (n % 64 === 0 && performance.now() >= deadline) {
       await yieldForInput();
       deadline = performance.now() + 8;
     }
   }
-  return winnings / (samples * total);
+  return batch * 2;
+}
+
+export async function showdownShare(
+  board: number[], hero: number[], seats: Opponent[], layers: Layer[], rng: Rng,
+): Promise<number> {
+  const combos = combinations(board, hero);
+  const caps = seats.map((s) => s.cap);
+  const total = layers.reduce((sum, l) => sum + l.amount, 0);
+  let win = 0, sum = 0;
+  await runouts(board, hero, combos, seats.map((s) => range(combos, s)), rng,
+    (ours, scores, _, mass) => {
+      win += mass * share(scores, ours, caps, layers);
+      sum += mass;
+    }, Math.ceil(4096 / (seats.length + 1)), () => false);
+  return win / (sum * total);
 }

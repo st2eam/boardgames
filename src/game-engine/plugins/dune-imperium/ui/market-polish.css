@@ -84,7 +84,9 @@
     font-size: 6.25cqi;
     line-height: 1.1;
     padding-inline: 2%;
-    overflow: clip;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
     text-wrap: pretty;
   }
   .face-action {
@@ -94,11 +96,23 @@
     background: linear-gradient(122deg, var(--color-stone-300), var(--color-orange-100));
   }
   .face-reveal {
-    top: 83%;
+    top: 81%;
     bottom: 2.5%;
     background: linear-gradient(155deg, var(--color-slate-800), var(--color-indigo-950));
   }
-  .dune-face .dune-effect { gap: .1em .4em }
+  .face-reveal[data-long=true] {
+    top: 79%;
+    font-size: 5.25cqi;
+    line-height: 1.05;
+  }
+  .dune-face .dune-effect {
+    min-width: 0;
+    max-width: 100%;
+    justify-content: center;
+    gap: .1em .35em;
+    overflow-wrap: anywhere;
+  }
+  .dune-face .dune-effect .dune-resource { flex: 0 0 auto }
   .dune-face .dune-resource { font-size: 1.35em }
   .dune-face .dune-resource strong { color: inherit }
   .dune-face[data-lang=en] :is(.face-action, .face-reveal) { font-size: 5.25cqi }

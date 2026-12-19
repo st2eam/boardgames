@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { optionsAt, board } from "../board";
-import { applyDuneAction, duneAction, validateDuneAction } from "../rules";
+import { applyDuneAction, validateDuneAction } from "../rules";
 import { projectDuneView } from "../projectView";
 import { createDuneState } from "../setup";
 import { checkpoint } from "../undo";
@@ -44,22 +44,33 @@ describe("Player effect order", () => {
     expect(state.tasks).toEqual([]);
   });
 
-  it("waits for the player even when only one reveal effect remains", () => {
+  it("automatically resolves all fixed reveal effects", () => {
     const state = table();
     state.tasks = [];
     state.players[0].hand = ["convincingArgument", "dagger"];
-    const { legal } = projectDuneView(state, "a");
-    const reveal = legal.findIndex(choice => choice.type === "reveal");
-    const next = applyDuneAction(state, duneAction(state.step, "a", legal, reveal)).state;
-    expect(next.players[0]).toMatchObject({ persuasion: 0, swords: 0 });
-    act(next, { type: "resolve", card: "dagger" });
-    expect(next.players[0]).toMatchObject({ persuasion: 0, swords: 1 });
-    const restored = JSON.parse(JSON.stringify(next));
-    const pending = projectDuneView(restored, "a").legal;
-    expect(pending.filter(choice => choice.type === "resolve")).toHaveLength(1);
-    expect(pending.some(choice => choice.type === "pass")).toBe(false);
-    act(restored, { type: "resolve", card: "convincingArgument" });
-    expect(restored.players[0]).toMatchObject({ persuasion: 2, swords: 1 });
+    act(state, { type: "reveal" }, true);
+    expect(state.players[0]).toMatchObject({ persuasion: 2, swords: 1 });
+    expect(state.tasks).toEqual([]);
+  });
+
+  it("keeps special reveal effects as choices after fixed effects settle", () => {
+    const state = table();
+    state.tasks = [];
+    state.players[0].hand = ["convincingArgument", "28"];
+    act(state, { type: "reveal" }, true);
+    expect(state.players[0].persuasion).toBe(2);
+    expect(state.tasks).toHaveLength(1);
+    expect(state.tasks[0]).toMatchObject({ type: "resolve", source: "28", variant: "reveal" });
+  });
+
+  it("settles persuasion from a mixed reveal while keeping its ability selectable", () => {
+    const state = table();
+    state.tasks = [];
+    state.players[0].hand = ["42"];
+    act(state, { type: "reveal" }, true);
+    expect(state.players[0].persuasion).toBe(2);
+    expect(state.tasks[0]).toMatchObject({ type: "resolve", source: "42", variant: "reveal" });
+    expect(state.tasks[0].effect).toMatchObject({ ability: "calculus" });
   });
 });
 
@@ -86,8 +97,9 @@ describe("Leader portraits on pending effects", () => {
     state.tasks = [];
     Object.assign(state.players[0], { leader: "195", hand: ["signetRing"], spies: ["A"] });
     act(state, { type: "reveal" }, true);
+    expect(state.players[0].persuasion).toBe(1);
     expect(options(state).filter(c => c.type === "resolve").map(c => [c.card, c.sourceLeader]))
-      .toEqual([["signetRing", undefined], ["195", "195"]]);
+      .toEqual([["195", "195"]]);
     act(state, { type: "resolve", card: "195" });
     expect(options(state).find(c => c.target === "A")).toMatchObject({ sourceLeader: "195" });
   });

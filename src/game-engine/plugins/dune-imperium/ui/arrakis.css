@@ -67,6 +67,26 @@
 .dune-choices {display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:auto;flex-shrink:0;padding:5px;background:var(--color-table-rail);font-size:13px}
 .dune-choices > * {width:auto!important;flex-shrink:0;max-width:min(325px,80vw)}
 .zoom-board {display:none}
+.expansion-supply {
+  position:absolute; z-index:6; right:1%; bottom:1%; width:min(31%,290px); max-height:36%; overflow:auto;
+  display:grid; gap:6px; padding:7px; color:var(--ivory); background:#10171de8;
+  border:1px solid var(--rim); border-radius:6px; box-shadow:0 3px 10px #0008;
+  font-size:clamp(10px,1.05cqw,14px);
+}
+.expansion-supply section { min-width:0 }
+.expansion-supply h2 { display:flex; align-items:center; gap:4px; margin:0 0 3px; color:var(--sand); font-size:1.05em }
+.expansion-supply h2 .dune-resource { font-size:1.2em }
+.expansion-supply p { margin:0; line-height:1.25 }
+.expansion-supply-label { font-weight:700 }
+.expansion-supply-locations { color:var(--color-table-cream); overflow-wrap:anywhere }
+.expansion-supply-cards { display:flex; gap:4px; margin-top:4px; overflow-x:auto }
+.expansion-supply-card, .expansion-supply-empty { flex:0 0 clamp(38px,5cqw,58px); min-width:0; padding:1px; border:1px solid var(--rim); background:var(--night); color:var(--sand) }
+.expansion-supply-card:hover, .expansion-supply-card:focus-visible { border-color:var(--ready); outline:1px solid var(--ready) }
+.expansion-supply-empty { display:grid; place-items:center; aspect-ratio:3/2 }
+@media (max-width:1050px),(max-height:630px) {
+  .arrakis-map:not([data-zoom=true]) .expansion-supply { display:none }
+  .arrakis-map[data-zoom=true] .expansion-supply { width:min(42%,290px); max-height:40% }
+}
 @media (prefers-reduced-motion:no-preference){
   &:not([data-fast]) .dune-play :is(.agent-token,.conflict-arena b,.inventory strong,.hand button,.influence .house,.imperium-market button > span){animation:dune-arrive .26s var(--ease-shelf)}
   @keyframes dune-arrive{from{opacity:.4;translate:0 -8px}to{opacity:1;translate:0 0}}

@@ -8,7 +8,7 @@ import { conflictStandings } from "../combat";
 import { AgentToken, EffectIcons, ResourceIcon } from "./Resources";
 import { ShieldWall } from "./ShieldWall";
 import { locationArtwork } from "./locationArtwork";
-import { activeLocations, canPay, posts, spaceBenefits, type Location } from "../board";
+import { activeLocations, board, canPay, posts, spaceBenefits, type Location } from "../board";
 import { accessNames, factions, type Effect } from "../catalog";
 import { cardById } from "../library";
 import type { Choice } from "../state";
@@ -92,6 +92,37 @@ function Benefits({place,controls}:{place:Location;controls:TableControls}) {
   </>;
 }
 
+function ExpansionSupply({ controls }: { controls: TableControls }) {
+  const { view, language, inspect } = controls;
+  const zh = language === "zh";
+  const bloodlines = view.enabledExpansions.includes("bloodlines");
+  const technology = view.enabledExpansions.includes("technology");
+  if (!bloodlines && !technology) return null;
+  const commanderNames = view.commanders.map(id => board[id]?.name[language]).filter(Boolean);
+  return <aside className="expansion-supply" aria-label={zh ? "血脉永续供应区" : "Bloodlines supply"}>
+    {bloodlines && <section>
+      <h2><ResourceIcon kind="commanders" language={language}/>{zh ? "血脉永续" : "Bloodlines"}</h2>
+      <p className="expansion-supply-label">{zh ? "萨多卡指挥官" : "Sardaukar commanders"} · {view.commanders.length}</p>
+      <p className="expansion-supply-locations">{commanderNames.length ? commanderNames.join(" · ") : (zh ? "供应区已空" : "Supply is empty")}</p>
+      {view.skills.length > 0 && <div className="expansion-supply-cards" aria-label={zh ? "公开技能" : "Available skills"}>
+        {view.skills.map(id => <button type="button" key={id} className="expansion-supply-card"
+          aria-label={cardById(id).name[language]} onClick={() => inspect({ kind: "card", id })}>
+          <CardArt card={cardById(id)} language={language} className="aspect-[3/2] w-full" />
+        </button>)}
+      </div>}
+    </section>}
+    {technology && <section>
+      <h2>{zh ? "伊克斯技术" : "Ix technology"}</h2>
+      <div className="expansion-supply-cards" aria-label={zh ? "公开技术" : "Available technologies"}>
+        {(view.technologySlots ?? []).map((id, index) => id ? <button type="button" key={id} className="expansion-supply-card"
+          aria-label={cardById(id).name[language]} onClick={() => inspect({ kind: "card", id })}>
+          <CardArt card={cardById(id)} language={language} className="aspect-[3/2] w-full" />
+        </button> : <span key={`empty-${index}`} className="expansion-supply-empty" aria-label={zh ? "空技术叠" : "Empty technology stack"}>—</span>)}
+      </div>
+    </section>}
+  </aside>;
+}
+
 export function MarketRail({controls}: {controls: TableControls}) {
   const {view, language, inspect, submit} = controls;
   const [preview, setPreview] = useState<string>();
@@ -147,6 +178,7 @@ export function Arrakis({controls, selected, destination, deployment, choose}: {
     </button>
     <div className="arrakis-map" data-testid="dune-map" data-zoom={zoom}>
       <ShieldWall controls={controls} />
+      <ExpansionSupply controls={controls} />
       <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 size-full">
         {locations.flatMap(place => place.posts.map(post => {
           const [x,y] = eyes[post];

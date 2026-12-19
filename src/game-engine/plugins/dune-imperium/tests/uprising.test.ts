@@ -228,15 +228,15 @@ describe("Uprising reference positions", () => {
     expect(current(reordered)).toMatchObject({ water: 0, garrison: 4 });
     expect(legalChoices(reordered).some(choice => choice.type === "deploy" && choice.value === 3)).toBe(true);
   });
-  it("allows purchases between individually ordered reveals and preserves the command total", () => {
+  it("settles reveal persuasion before leaving conditional bonuses selectable", () => {
     const state = table();
     state.market = ["11"];
     Object.assign(current(state), { hand: ["101","convincingArgument","convincingArgument"], council: true });
     act(state, { type: "reveal" }, true);
-    expect(current(state).persuasion).toBe(2);
+    expect(current(state).persuasion).toBe(7);
     act(state, { type: "buyCard", card: "11" });
-    act(state, { type: "resolve", card: "convincingArgument" });
-    act(state, { type: "resolve", card: "convincingArgument" });
+    expect(state.tasks.map(task => task.source)).toEqual(["101", "180"]);
+    expect(state.tasks[0]).toMatchObject({ source: "101", variant: "reveal" });
     act(state, { type: "resolve", card: "101" });
     expect(current(state)).toMatchObject({ garrison: 5, persuasion: 6, spentPersuasion: 1 });
   });

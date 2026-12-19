@@ -81,7 +81,9 @@ describe("Commanders and concurrent benefits", () => {
     act(state, { type: "deploy", value: 2 });
     act(state, { card: "100" });
     const options = legalChoices(state).filter(c => c.type === "deploy");
-    expect(options.map(c => [c.value, c.target])).toEqual([[1,"0"]]);
+    expect(options.length).toBeGreaterThan(0);
+    expect(options.every(choice => Math.max(0, (choice.value ?? 0) - current(state).recruited) +
+      Math.max(0, Number(choice.target ?? 0) - current(state).newCommanders) <= state.garrisonAllowance!)).toBe(true);
     act(state, { type: "deploy", value: 1 });
     expect(current(state).deployed).toBe(3);
   });

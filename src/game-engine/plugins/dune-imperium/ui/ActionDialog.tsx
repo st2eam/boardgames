@@ -73,7 +73,7 @@ export function Confirmation({controls,choice,confirm,close}:{
           {face.name[language]}{face.reveal ? <EffectIcons effect={face.reveal} language={language}/> : "—"}
         </div>;
       })}
-      <p>{zh?"揭示后，本轮不能再派遣特工。请逐项选择要结算的效果。这里只显示基础收益。结算时检查触发条件。":"After you reveal, you cannot send more agents this round. Resolve each effect in the order you choose. This preview shows base effects. The game checks conditions when you resolve each effect."}</p>
+      <p>{zh?"揭示后，本轮不能再派遣特工。固定数值效果会自动结算，只有特殊效果需要选择。这里只显示基础收益，触发条件会在结算时检查。":"After you reveal, you cannot send more agents this round. Fixed numeric effects resolve automatically, and you choose only when a special effect needs a decision. This preview shows base effects. Conditions are checked when the effect resolves."}</p>
     </>}
     <button type="button" className="shelf-button shelf-button-primary w-full" disabled={controls.disabled}
       data-testid="confirm-choice" onClick={confirm}>{choice.label[language]}</button>

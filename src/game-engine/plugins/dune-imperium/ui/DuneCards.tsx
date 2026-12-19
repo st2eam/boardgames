@@ -87,7 +87,7 @@ export function CardArt({ card, language, className, mode = "face", price = card
           {card.agent && <EffectIcons effect={card.agent} language={language}/>}
           {card.rules?.[language]}
         </span>
-        <span className="face-reveal">
+        <span className="face-reveal" data-long={!!card.reveal?.ability || !!card.reveal?.condition || !!card.reveal?.bonus}>
           {card.reveal && <EffectIcons effect={card.reveal} language={language}/>}
         </span>
       </span>;

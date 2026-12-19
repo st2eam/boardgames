@@ -34,7 +34,7 @@ match. A rematch keeps the seats and options and deals again with a new seed.
    confirmation. Committed draws cannot be undone.
 3. When you send an agent, the game deducts the entry cost. Select each space,
    faction, card or contract effect in the order you want. After you reveal,
-   select each effect, even when only one remains. You can buy cards between
+   fixed numeric effects settle immediately, while abilities and conditional effects remain choices. You can buy cards between
    effects. Deploy troops and commanders using the strength preview, or keep
    them in the garrison.
 4. Open **Market** for the row, reserve and available expansion items. Select
@@ -92,7 +92,7 @@ spice before collecting the pile or afterwards, as explained on page 12 of the
 [Bloodlines rulebook](https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_BLOODLINES_Rulebook.pdf#page=12).
 
 The board shows the illustration or emblem from each of the [22 supplied tiles](../../public/images/game-engine/dune-imperium/locations/).
-The table calculates costs and rewards for the current game. Select **View tile**
+The table calculates costs and rewards for the current game. Bloodlines games also show the Sardaukar commander locations, public skills and technology stacks in the map supply panel. Select **View tile**
 during dispatch to inspect the full printed space. Closing it returns to the
 dispatch choices. Spaces you cannot visit open their details directly.
 

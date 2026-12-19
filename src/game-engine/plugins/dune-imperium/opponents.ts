@@ -131,7 +131,7 @@ export function chooseDuneAction(view: DuneView, id: string) {
     const value = score(view.legal[i], player, view);
     if (value > best) { index = i; best = value; }
   }
-  return duneAction(view.step, id, view.legal, index, false);
+  return duneAction(view.step, id, view.legal, index);
 }
 
 export function createDuneSeat(id: string): AiSeat {

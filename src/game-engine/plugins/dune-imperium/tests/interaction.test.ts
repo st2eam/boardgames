@@ -18,6 +18,32 @@ function table() {
 const undo = (state:DuneState) => ({type:"undo", playerId:"a", payload:{index:-1,step:state.step}});
 
 describe("Player effect order", () => {
+  it("automatically resolves a single fixed reveal effect", () => {
+    const state = table();
+    state.tasks = [];
+    state.players[0].hand = ["convincingArgument"];
+    act(state, { type: "reveal" }, true);
+    expect(state.players[0]).toMatchObject({ persuasion: 2, swords: 0 });
+    expect(state.tasks).toEqual([]);
+  });
+
+  it("applies fixed values before pausing for a generated choice", () => {
+    const state = table();
+    state.tasks = [{ type: "resolve", count: 1, effect: { troops: 1, deploy: 1 } }];
+    act(state, { type: "resolve" });
+    expect(state.players[0].garrison).toBe(4);
+    expect(state.tasks).toMatchObject([{ type: "deploy" }]);
+  });
+
+  it("automatically resolves a lone fixed space benefit", () => {
+    const state = table();
+    state.tasks = [];
+    state.players[0].hand = ["dagger"];
+    act(state, { card: "dagger", location: "gatherSupport" }, true);
+    expect(state.players[0].garrison).toBe(5);
+    expect(state.tasks).toEqual([]);
+  });
+
   it("waits for the player even when only one reveal effect remains", () => {
     const state = table();
     state.tasks = [];

@@ -1,6 +1,6 @@
 import { factions, text, type Effect } from "./catalog";
 import { makerSpaces } from "./board";
-import { advanceTactics, advanceInfluence, applyEffect, drawCards, strength, units, type Forces } from "./effects";
+import { advanceTactics, advanceInfluence, applyEffect, drawCards, isFixedEffect, strength, units, type Forces } from "./effects";
 import { cardById, describeEffect } from "./library";
 import type { DuneState, Player } from "./state";
 
@@ -235,13 +235,11 @@ export function reveal(state: DuneState, player: Player, manual = false) {
   if (state.occupants.assemblyHall?.includes(player.id)) player.persuasion++;
   // Resolve threshold bonuses only after all regular icons and passive effects.
   const deferred: { effect: Effect; source: string }[] = [];
+  const pending: { effect: Effect; source: string }[] = [];
   function resolve(effect: Effect | undefined, source: string) {
     if (!effect) return;
     if (manual) {
-      const name = cardById(source).name;
-      state.tasks.push({ type: "resolve", count: 1, source, effect, variant: "reveal", label: text(
-        name.zh + " · " + describeEffect(effect, "zh"), name.en + " · " + describeEffect(effect, "en"),
-      ) });
+      pending.push({ effect, source });
       return;
     }
     if (effect.condition === "command" || effect.condition === "sixStrength") {
@@ -254,6 +252,20 @@ export function reveal(state: DuneState, player: Player, manual = false) {
   for (const card of cards) resolve(card.reveal, card.id);
   for (const id of [player.leader!, ...player.technologies]) resolve(cardById(id).passive, id);
   if (player.deployedCommanders) for (const id of player.skills) resolve(cardById(id).reveal, id);
+  if (manual) {
+    // A single direct numeric effect has no ordering decision to expose.
+    // Multiple effects remain visible so players can interleave purchases.
+    if (pending.length === 1 && isFixedEffect(pending[0].effect)) {
+      applyEffect(state, player, pending[0].effect, pending[0].source);
+    } else {
+      for (const { effect, source } of pending) {
+        const name = cardById(source).name;
+        state.tasks.push({ type: "resolve", count: 1, source, effect, variant: "reveal", label: text(
+          name.zh + " · " + describeEffect(effect, "zh"), name.en + " · " + describeEffect(effect, "en"),
+        ) });
+      }
+    }
+  }
   for (const condition of ["sixStrength", "command"]) {
     for (const { effect, source } of deferred) if (effect.condition === condition) applyEffect(state, player, effect, source);
   }

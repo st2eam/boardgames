@@ -11,6 +11,17 @@ export const strength = (player: Forces) =>
 export const current = (state: DuneState) => state.players.find(player => player.id === state.currentPlayerId)!;
 export const randomSource = (state: DuneState) => createRng(state.seed + "/draw/" + state.shuffleCount++);
 
+const fixedEffectKeys = new Set<keyof Effect>([
+  "water", "solari", "spice", "persuasion", "swords", "points", "troops",
+]);
+
+/** Direct numeric effects do not open another decision. */
+export function isFixedEffect(effect?: Effect) {
+  if (!effect) return false;
+  const keys = Object.keys(effect) as (keyof Effect)[];
+  return keys.length > 0 && keys.every(key => fixedEffectKeys.has(key));
+}
+
 export function removeOne(items: string[], id: string) {
   const index = items.indexOf(id);
   if (index >= 0) items.splice(index, 1);

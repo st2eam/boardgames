@@ -6,13 +6,22 @@ import { discardCard, resolveAbility } from "./abilities";
 import { board, makerSpaces, optionsAt } from "./board";
 import { accessNames, factions, text, type Effect, type Faction } from "./catalog";
 import { advanceTurn, reveal, startRound } from "./combat";
-import { settleHarvest, commanderCost, retreatTroops, suspensorSuits, awardAlliance, gainSpice, onTrash, recruit, advanceInfluence, applyEffect, allowDeployment, completeContracts, drawCards, queue, randomSource, removeOne } from "./effects";
+import { settleHarvest, commanderCost, retreatTroops, suspensorSuits, awardAlliance, gainSpice, onTrash, recruit, advanceInfluence, applyEffect, allowDeployment, completeContracts, drawCards, isFixedEffect, queue, randomSource, removeOne } from "./effects";
 import { cardById, describeEffect } from "./library";
-import type { Choice, DuneState, Player } from "./state";
+import type { Choice, DuneState, Player, Task } from "./state";
 
 function replenish(row: string[], deck: string[], id: string, index = row.indexOf(id)) {
   if (deck.length) row.splice(index, 1, deck.pop()!);
   else row.splice(index, 1);
+}
+
+function isAutomaticSpaceBenefit(state: DuneState, player: Player, location: string, effect: Effect) {
+  const place = board[location];
+  if (!isFixedEffect(effect) || makerSpaces(state).includes(location)) return false;
+  if (["imperialPrivilege", "secrets", "sietchTabr", "swordmaster", "highCouncil"].includes(location)) return false;
+  if (place.access === "sisterhood" && player.leader === "200") return false;
+  if (["sisterhood", "fremen"].includes(place.access) && player.leader === "201") return false;
+  return true;
 }
 
 function sendAgent(state: DuneState, player: Player, choice: Choice, manual: boolean) {
@@ -75,19 +84,24 @@ function sendAgent(state: DuneState, player: Player, choice: Choice, manual: boo
   const smuggling = place.id === "tueksSietch" && card.agent?.signet && player.leader === "188";
   if (manual || smuggling) {
     if (smuggling && !manual) takeAgentBenefit(state, player, card.id);
-    state.tasks.push({ type: "resolve", count: 1, location: place.id, variant: choice.variant, effect: benefits,
-      label: text("地点 · " + place.name.zh, "Space · " + place.name.en) });
+    const pending: Task[] = [{ type: "resolve", count: 1, location: place.id, variant: choice.variant, effect: benefits,
+      label: text("地点 · " + place.name.zh, "Space · " + place.name.en) }];
     if (faction && influence) {
       const name = accessNames[faction];
-      state.tasks.push({ type: "resolve", count: 1, effect: { [faction]: influence },
+      pending.push({ type: "resolve", count: 1, effect: { [faction]: influence },
         label: text(name.zh + "影响力 +" + influence, name.en + " influence +" + influence) });
     }
-    if (agent && manual) state.tasks.push({ type: "resolve", count: 1, variant: "agent", source: card.id, effect: card.agent,
+    if (agent && manual) pending.push({ type: "resolve", count: 1, variant: "agent", source: card.id, effect: card.agent,
       label: text(card.name.zh + " · " + describeEffect(card.agent!, "zh"), card.name.en + " · " + describeEffect(card.agent!, "en")) });
     for (const id of onEntry) {
       const face = cardById(id);
-      state.tasks.push({ type: "resolve", count: 1, variant: "contracts", source: id,
+      pending.push({ type: "resolve", count: 1, variant: "contracts", source: id,
         label: text("完成契约 · " + face.name.zh, "Fulfill · " + face.name.en) });
+    }
+    if (pending.length === 1 && pending[0].location && isAutomaticSpaceBenefit(state, player, pending[0].location, pending[0].effect!)) {
+      takeSpaceBenefit(state, player, pending[0].location, pending[0].effect!, pending[0].variant);
+    } else {
+      state.tasks.push(...pending);
     }
   } else {
     takeSpaceBenefit(state, player, place.id, benefits, choice.variant);

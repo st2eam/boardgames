@@ -136,21 +136,20 @@
       }
       .dune-dock {
         pointer-events:none; z-index:5; position:absolute; inset:auto 0 0;
-        display:block; height:178px; min-height:0; padding:0; background:none; border:none;
+        display:block; height:260px; min-height:0; padding:0; background:none; border:none;
       }
       .dune-dock > :not(.dock-status,.dock-values,.hover-card) { pointer-events:auto }
       .dock-values { position:absolute; left:16%; bottom:16px; color:#fff; font-size:23px; min-width:0; gap:10px }
       .dock-values small { color:#ffe5b4 }
       .dune-dock .hand {
         position:absolute; left:50%; translate:-50% 0; bottom:0; margin:0;
-        width:930px; overflow-y:hidden; align-items:flex-start; padding:12px 8px 0; gap:0;
+        width:min(930px,calc(100% - 300px)); overflow:clip; scrollbar-width:none; align-items:flex-start; padding:12px 8px 0; gap:8px;
       }
       .dune-dock .hand button {
-        display:block; position:relative; width:178px; height:238px; flex-shrink:0; padding:0;
+        display:block; position:relative; width:auto; height:auto; min-width:0; max-width:178px; flex:1 1 0; aspect-ratio:5/7; padding:0;
         background:#07090c; border:3px solid #0a0b10; border-radius:6px;
-        margin-left:-37px; box-shadow:-5px 2px 9px #0006;
+        margin-left:0; box-shadow:-5px 2px 9px #0006;
       }
-      .dune-dock .hand button:first-child { margin-left:0 }
       .dune-dock .hand button:focus-visible { outline:3px solid var(--ready); outline-offset:-3px }
       .dune-dock .hand button > span:first-child { width:100%; height:auto }
       .dune-dock .hand button > span:last-child { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
@@ -159,9 +158,8 @@
       .dune-dock .hand button[data-chosen=true] { filter:brightness(.72); outline-color:var(--sand) }
       .dune-dock .hand button[data-chosen=true] + button { margin-left:4px }
       .hover-card { top:175px; bottom:auto; width:342px; left:1%; transform:none; border:2px solid #aededc; background:#0d1016; filter:drop-shadow(0 12px 18px #0009) }
-      .spent-hand { position:absolute; display:flex; bottom:0; left:21%; width:158px; height:155px; overflow-x:auto; scrollbar-width:thin; align-items:flex-start }
-      .spent-hand button { width:143px; flex:none; filter:brightness(.72); position:relative }
-      .spent-hand button + button { margin-left:-100px }
+      .spent-hand { position:absolute; display:flex; bottom:0; left:21%; width:clamp(158px,18vw,300px); height:155px; overflow:clip; scrollbar-width:none; align-items:flex-start; gap:4px }
+      .spent-hand button { width:auto; min-width:0; height:auto; aspect-ratio:5/7; flex:1 1 0; filter:brightness(.72); position:relative }
       .spent-hand button:is(:focus-visible,:hover) { z-index:2; filter:none }
       .dune-dock[data-event=true] { height:94px }
       .dune-dock[data-event=true] .spent-hand { height:94px }

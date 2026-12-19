@@ -20,8 +20,8 @@
   .dune-face > span { position: absolute }
   .face-title {
     inset: 0 0 auto;
-    height: 13%;
-    padding: 2.3% 4%;
+    height: clamp(20px, 15%, 48px);
+    padding: 2px 4% 1px;
     text-align: start;
     font-size: clamp(8px, 7.8cqi, 16px);
     font-weight: 600;
@@ -32,12 +32,13 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     line-height: 1.1;
   }
   .dune-face:has(.face-cost) .face-title { padding-right: 21% }
   .dune-face[data-lang=en] .face-title { font-size: clamp(8px, 6.6cqi, 15px) }
   .face-faction {
-    top: 12.5%;
+    top: clamp(20px, 15%, 48px);
     left: 0;
     min-width: 53%;
     padding: 1.5% 11% 1.5% 4%;

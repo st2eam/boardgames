@@ -191,7 +191,6 @@ export function Arrakis({controls, selected, destination, deployment, choose}: {
     </button>
     <div className="arrakis-map" data-testid="dune-map" data-zoom={zoom}>
       <ShieldWall controls={controls} />
-      <ExpansionSupply controls={controls} />
       <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 size-full">
         {locations.flatMap(place => place.posts.map(post => {
           const [x,y] = eyes[post];
@@ -279,16 +278,19 @@ export function Arrakis({controls, selected, destination, deployment, choose}: {
           <ResourceIcon kind="spy" language={language}/>
           {occupants.length ? markers(occupants.map(p => p.id)) : <span>{post}</span>}</button>;
       })}
-      {!!view.contracts.length && <div className="public-contracts">
-        <button type="button" className="contract-count" aria-haspopup="dialog"
-          aria-label={(zh?"查看公共契约 ":"View available contracts ") + view.contracts.length}
-          onClick={() => inspect({kind:"market"})}>
-          <ResourceIcon kind="contract" language={language} value={view.contracts.length}/>
-        </button>
-        {view.contracts.map((id,i) => <button type="button" key={i} aria-label={cardById(id).name[language]} title={cardById(id).name[language]} onClick={() => inspect({kind:"card",id})}>
-          <CardArt card={cardById(id)} language={language} mode="compact" className="mx-auto aspect-[8/5]"/>
-        </button>)}
-      </div>}
+      <div className="dune-public-panel" data-contracts={view.contracts.length ? "true" : "false"}>
+        {!!view.contracts.length && <div className="public-contracts">
+          <button type="button" className="contract-count" aria-haspopup="dialog"
+            aria-label={(zh?"查看公共契约 ":"View available contracts ") + view.contracts.length}
+            onClick={() => inspect({kind:"market"})}>
+            <ResourceIcon kind="contract" language={language} value={view.contracts.length}/>
+          </button>
+          {view.contracts.map((id,i) => <button type="button" key={i} aria-label={cardById(id).name[language]} title={cardById(id).name[language]} onClick={() => inspect({kind:"card",id})}>
+            <CardArt card={cardById(id)} language={language} mode="compact" className="mx-auto aspect-[8/5]"/>
+          </button>)}
+        </div>}
+        <ExpansionSupply controls={controls} />
+      </div>
       <Battlefield key={deployment ? "deploy" : "report"} controls={controls} deployment={deployment}/>
     </div>
   </div>;

@@ -844,8 +844,10 @@ The Game Shelf 保留暖木琥珀品牌。下表参数是本站适配值，代�
 | 通用 Modal | 最大高度 `calc(100dvh - 32px)`，弹层圆角 `20 px`，入场位移 `20 px`，入场缩放 `0.97`，弹簧 `420 / 40 / 0.5` | [本站适配值 · PlayModal](../src/game-engine/ui/PlayModal.tsx) |
 | 战报 SideSheet | 移动端高度 `70dvh`，桌面端最大宽 `512 px`，入场位移 `32 px`，弹簧 `420 / 40 / 0.5` | [本站适配值 · PlaySideSheet](../src/game-engine/ui/PlaySideSheet.tsx) |
 | 底部行动区 | 最小点击高度 `44 px`，底部安全区使用 `env(safe-area-inset-bottom)` | [本站适配值 · PlayMobileLayout](../src/game-engine/ui/PlayMobileLayout.tsx) · [Game Engine 移动端规范](game-engine-mobile-ui.md) |
-| Dune 血脉永续入口 | 最小高度 `44 px`，圆角 `8 px`，右侧偏移 `10.5%`，移动端右侧偏移 `48 px` | [本站适配值 · arrakis.css](../src/game-engine/plugins/dune-imperium/ui/arrakis.css) |
+| Dune 公共面板 | 桌面端位于棋盘右侧 `0.4%`，宽度 `18%`，高度 `22.3%`，契约与血脉入口各占 `1fr`；没有公共契约时宽度降为 `9%` | [本站适配值 · arrakis.css](../src/game-engine/plugins/dune-imperium/ui/arrakis.css) · [本站适配值 · board-polish.css](../src/game-engine/plugins/dune-imperium/ui/board-polish.css) |
+| Dune 血脉永续入口 | 最小高度 `44 px`，圆角 `8 px`，桌面端与公共契约并列，移动端为 `44 × 44 px` 图标入口并位于契约左侧 `48 px` | [本站适配值 · arrakis.css](../src/game-engine/plugins/dune-imperium/ui/arrakis.css) |
+| Dune 展开桌面操作栏 | 高度 `260 px`，地图和座位栏同步预留 `260 px`，保证角色卡与手牌不被遮挡 | [本站适配值 · flight.css](../src/game-engine/plugins/dune-imperium/ui/flight.css) · [本站适配值 · board-polish.css](../src/game-engine/plugins/dune-imperium/ui/board-polish.css) |
 | Dune 血脉永续弹层 | 最大宽 `720 px`，最大高 `calc(100dvh - 32px)`，圆角 `16 px`，内边距 `16 px` | [本站适配值 · arrakis.css](../src/game-engine/plugins/dune-imperium/ui/arrakis.css) |
-| Dune 牌面标题 | 标题区域高度 `13%`，字体范围 `8–16 px`，最多 `2` 行，允许任意位置换行 | [本站适配值 · market-polish.css](../src/game-engine/plugins/dune-imperium/ui/market-polish.css) |
+| Dune 牌面标题 | 标题区域高度 `clamp(20px, 15%, 48px)`，字体范围 `8–16 px`，最多 `2` 行，允许任意位置换行 | [本站适配值 · market-polish.css](../src/game-engine/plugins/dune-imperium/ui/market-polish.css) |
 
 实现继续保留每个游戏的主题色、棋盘背景和牌面素材。BeUI 的中性主题令牌只作为材质、层级和动效的参数来源，不覆盖游戏主题色。官方参数来源包括 [beUI 主题令牌](https://beui.dev/docs/theme)、[动效指南](https://beui.dev/docs/motion-patterns)、[Button](https://beui.dev/components/motion/button)、[Morphing Modal](https://beui.dev/components/motion/morphing-modal) 和 [Drawer](https://beui.dev/components/motion/drawer)。

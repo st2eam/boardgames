@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useLayoutEffect, useRef, type RefObject } from "react";
+import { useLayoutEffect, useRef, type RefObject } from "react";
 import { artStyle, type Theme } from "./themes/registry";
 import { transfer } from "./themes/wager";
 import type { projectHoldemView } from "../projectView";
@@ -24,47 +24,7 @@ function snapshot(view: View) {
 function createPlayer() {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const animations = new Map<Animation, HTMLElement | undefined>();
-  const notes = new Set<OscillatorNode>();
-  let audio: AudioContext | null = null;
   let previous: ReturnType<typeof snapshot> | null = null;
-
-  function unlock() {
-    if (typeof AudioContext === "undefined") return;
-    try {
-      audio ??= new AudioContext();
-      if (audio.state === "suspended") void audio.resume().catch(() => {});
-    } catch {
-      // A device without audio output can still play the full game.
-    }
-  }
-
-  function mute() {
-    if (audio) void audio.close().catch(() => {});
-    audio = null;
-    notes.clear();
-  }
-
-  function note(delay: number, from: number, to: number, length: number, volume: number) {
-    if (!audio || audio.state !== "running") return;
-    const time = audio.currentTime + delay / 1000;
-    const oscillator = audio.createOscillator();
-    const envelope = audio.createGain();
-    oscillator.type = from === to ? "sine" : "triangle";
-    oscillator.frequency.setValueAtTime(from, time);
-    oscillator.frequency.exponentialRampToValueAtTime(to, time + length);
-    envelope.gain.setValueAtTime(0, time);
-    envelope.gain.linearRampToValueAtTime(volume, time + 0.004);
-    envelope.gain.exponentialRampToValueAtTime(0.0001, time + length);
-    oscillator.connect(envelope).connect(audio.destination);
-    notes.add(oscillator);
-    oscillator.onended = () => {
-      oscillator.disconnect();
-      envelope.disconnect();
-      notes.delete(oscillator);
-    };
-    oscillator.start(time);
-    oscillator.stop(time + length);
-  }
 
   function track(animation: Animation, flight?: HTMLElement) {
     animations.set(animation, flight);
@@ -80,12 +40,9 @@ function createPlayer() {
       flight?.remove();
     }
     animations.clear();
-    for (const oscillator of notes) oscillator.stop();
-    notes.clear();
   }
 
-  function update(root: HTMLDivElement, view: View, sound: boolean, theme: Theme, ready: boolean) {
-    if (!sound && audio) mute();
+  function update(root: HTMLDivElement, view: View, theme: Theme, ready: boolean) {
     const before = previous;
     const now = snapshot(view);
     previous = now;
@@ -138,7 +95,6 @@ function createPlayer() {
       });
       destinations.forEach(({ x, y, rotate, translate }, i) => {
         const delay = gap * i;
-        note(delay, 1280 + (i % 3) * 80, 410, 0.043, 0.018);
         if (!motion) return;
         track(cards[i].animate([
           {
@@ -180,8 +136,6 @@ function createPlayer() {
       : [];
     if (bettor) {
       fly(point(bettor), pot, 0, 350, action.amount ?? 0);
-      note(0, 410, 185, 0.095, 0.065);
-      note(motion ? 275 : 55, 650, 335, 0.07, 0.045);
     }
     if (settling) {
       const flipped = now.board - (fresh ? 0 : before.board);
@@ -190,9 +144,6 @@ function createPlayer() {
       const reveal = flipped > 0 ? 400 + (now.board - 1) * 105 : 0;
       const delay = motion ? Math.max(bettor ? 360 : 0, reveal) : 0;
       recipients.forEach(({ to, amount }, i) => fly(pot, to, delay + i * 46, 450, amount));
-      [523.25, 659.25, 783.99].forEach((pitch, i) => {
-        note(delay + i * 85, pitch, pitch, 0.31, 0.045);
-      });
     }
   }
 
@@ -200,13 +151,11 @@ function createPlayer() {
   document.addEventListener("visibilitychange", onVisibility);
   reduced.addEventListener("change", stop);
   return {
-    unlock,
     update,
     dispose() {
       document.removeEventListener("visibilitychange", onVisibility);
       reduced.removeEventListener("change", stop);
       stop();
-      mute();
     },
   };
 }
@@ -214,10 +163,9 @@ function createPlayer() {
 export function useTableMotion(
   root: RefObject<HTMLDivElement | null>,
   view: View,
-  sound: boolean,
   theme: Theme,
   ready: boolean,
-): () => void {
+): void {
   const player = useRef<ReturnType<typeof createPlayer> | null>(null);
   useLayoutEffect(() => {
     const instance = createPlayer();
@@ -231,8 +179,8 @@ export function useTableMotion(
     // Commit before paint, but discard React Strict Mode's trial mount.
     const instance = player.current;
     queueMicrotask(() => {
-      if (instance === player.current && root.current) instance?.update(root.current, view, sound, theme, ready);
+      if (instance === player.current && root.current) instance?.update(root.current, view, theme, ready);
     });
   });
-  return useCallback(() => player.current?.unlock(), []);
+  return undefined;
 }

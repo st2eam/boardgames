@@ -14,6 +14,7 @@ import { battleLogLinesForAi } from "./formatPlayLog";
 import { createComputerSeat } from "./lobby-options";
 import type { PlayLogEntry, PluginPlayModule } from "./plugin-types";
 import { nextPendingLocalSeat } from "./hotseat";
+import { GameAudioToggle, shouldPlayClick, useGameAudio } from "./gameAudio";
 import {
   GuestRoomController,
   HostRoomController,
@@ -322,6 +323,14 @@ function PlayRoom({
   const autoAdvanceRunning = useRef(false);
   const localSeatIdsRef = useRef<Set<string>>(new Set([hostId]));
   const controllingIdRef = useRef(hostId);
+  const gameAudio = useGameAudio(pluginId, roomId);
+  const { playClick, resetEventHistory } = gameAudio;
+  const onClickCapture = useCallback((event: React.MouseEvent<HTMLDivElement>) => {
+    if (shouldPlayClick(event.target)) playClick();
+  }, [playClick]);
+  useEffect(() => {
+    resetEventHistory();
+  }, [resetEventHistory, pluginId, roomId]);
 
   useEffect(() => {
     modRef.current = mod;
@@ -350,6 +359,7 @@ function PlayRoom({
 
   const appendEvents = useCallback(
     (events: Event[], opts?: { stripBubbleFor?: string; snapshot?: LobbyState }) => {
+      gameAudio.playEvents(events);
       appendLog((names) => {
         const lines = modRef.current.formatEvents(events, locale, names);
         return opts?.stripBubbleFor
@@ -359,7 +369,7 @@ function PlayRoom({
           : lines;
       }, opts?.snapshot);
     },
-    [appendLog, locale],
+    [appendLog, gameAudio, locale],
   );
 
   const tick = useCallback(() => {
@@ -1330,6 +1340,7 @@ function PlayRoom({
       setError(result.error);
       return;
     }
+    resetEventHistory(`${pluginId}:${roomId || "local"}:rematch:${Date.now()}`);
     aiRunning.current = false;
     autoAdvanceRunning.current = false;
     for (const playerId of thinkingIds) {
@@ -1420,7 +1431,8 @@ function PlayRoom({
   const zhUi = locale === "zh";
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2 overflow-hidden">
+    <div className="relative flex h-full min-h-0 flex-col gap-2 overflow-hidden" onClickCapture={onClickCapture}>
+      <GameAudioToggle locale={locale} enabled={gameAudio.enabled} onChange={gameAudio.setEnabled} />
       {mod.lobby?.preloadImages?.map((image) => (
         <link key={image} rel="preload" as="image" href={gameImageUrl(pluginId, image)} />
       ))}

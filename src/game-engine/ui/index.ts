@@ -37,6 +37,9 @@ export type {
 } from "./plugin-types";
 export { PlayingCard, type PlayingCardProps } from "./components/PlayingCard";
 export { useMediaQuery, useIsMobileLayout } from "./useMediaQuery";
+export { GameAudioToggle, useGameAudio, eventSoundCue, gameAudioEventKey } from "./gameAudio";
+export type { GameAudioCue } from "./gameAudioManifest";
+export type { GameAudioController } from "./gameAudio";
 export {
   PlayActionDock,
   PlayHorizontalRail,

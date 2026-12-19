@@ -117,14 +117,13 @@ export function TexasHoldemTable({
   const view = raw as View;
   const zh = locale === "zh";
   const [open, setOpen] = useState(false);
-  const [sound, setSound] = useState(false);
   const sheet = useMediaQuery("(max-width: 1023px), (max-height: 540px)");
   const rail = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const journal = useRef<HTMLButtonElement>(null);
   const { theme, ready } = useTableTheme();
   const { settings } = usePlayPresentation();
-  const enableSound = useTableMotion(stage, view, sound, theme, ready);
+  useTableMotion(stage, view, theme, ready);
   const reduce = useMediaQuery("(prefers-reduced-motion: reduce)");
   const current = view.currentPlayerId;
   const done = view.phase === "finished";
@@ -179,11 +178,6 @@ export function TexasHoldemTable({
         </div>
         <div className="holdem-tools">
           {settings}
-          <button type="button" aria-label={zh ? "音效" : "Sound"} title={zh ? "音效" : "Sound"}
-            aria-pressed={sound} onClick={() => { if (!sound) enableSound(); setSound(!sound); }}>
-            <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/>
-              <path d={sound ? "M16 8q4 4 0 8m3-11q7 7 0 14" : "m17 9 5 6m0-6-5 6"}/></svg>
-          </button>
           <button type="button" aria-label={title} title={title} aria-expanded={open} ref={journal}
             onClick={() => setOpen(!open)}>
             <svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 17h16M8 8h8m-8 4h5"/></svg>

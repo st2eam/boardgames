@@ -833,3 +833,19 @@ The Game Shelf 保留暖木琥珀品牌。下表参数是本站适配值，代�
 | P3 | 在线试玩 · 页面容器、反馈状态 | 试玩返回控件高至少 `24 px`，对局主操作仍遵循 `44 px`。试玩高度为 `100dvh − 64 px`，扣减值来自共享页头变量。返回区和加载状态沿用共享视觉；`44 px` 桌面操作命中区、内区滚动和对局行为沿用 Game Engine 约定。 [本站适配值 · 试玩页面](../src/app/%5Blocale%5D/games/%5Bslug%5D/play/page.tsx) · [本站约定 · Game Engine 移动端](game-engine-mobile-ui.md) |
 
 **验证基准。** 中英文功能页以 `390 × 844 px` 和 `1440 × 900 px` 核对布局、键盘焦点、关闭操作和减少动态效果。在线试玩另以 `360 × 640 px`、`390 × 844 px`、`844 × 390 px` 核对锁定视口与区域滚动。 [本站约定 · Game Engine 移动端](game-engine-mobile-ui.md)
+
+### 当前 Game Engine 适配值
+
+以下数值对应本次共享棋桌与 Dune Imperium 的落地实现，来源均标为「本站适配值」：
+
+| 模块 | 适配值 | 来源 |
+| --- | --- | --- |
+| 共享棋桌面板 | 圆角 `16 px`，边框 `1 px`，玻璃模糊 `20 px`，饱和度 `160%`，外阴影 `0 24px 60px -24px rgb(0 0 0 / 0.45)` | [本站适配值 · globals.css](../src/app/globals.css) |
+| 通用 Modal | 最大高度 `calc(100dvh - 32px)`，弹层圆角 `20 px`，入场位移 `20 px`，入场缩放 `0.97`，弹簧 `420 / 40 / 0.5` | [本站适配值 · PlayModal](../src/game-engine/ui/PlayModal.tsx) |
+| 战报 SideSheet | 移动端高度 `70dvh`，桌面端最大宽 `512 px`，入场位移 `32 px`，弹簧 `420 / 40 / 0.5` | [本站适配值 · PlaySideSheet](../src/game-engine/ui/PlaySideSheet.tsx) |
+| 底部行动区 | 最小点击高度 `44 px`，底部安全区使用 `env(safe-area-inset-bottom)` | [本站适配值 · PlayMobileLayout](../src/game-engine/ui/PlayMobileLayout.tsx) · [Game Engine 移动端规范](game-engine-mobile-ui.md) |
+| Dune 血脉永续入口 | 最小高度 `44 px`，圆角 `8 px`，右侧偏移 `10.5%`，移动端右侧偏移 `48 px` | [本站适配值 · arrakis.css](../src/game-engine/plugins/dune-imperium/ui/arrakis.css) |
+| Dune 血脉永续弹层 | 最大宽 `720 px`，最大高 `calc(100dvh - 32px)`，圆角 `16 px`，内边距 `16 px` | [本站适配值 · arrakis.css](../src/game-engine/plugins/dune-imperium/ui/arrakis.css) |
+| Dune 牌面标题 | 标题区域高度 `13%`，字体范围 `8–16 px`，最多 `2` 行，允许任意位置换行 | [本站适配值 · market-polish.css](../src/game-engine/plugins/dune-imperium/ui/market-polish.css) |
+
+实现继续保留每个游戏的主题色、棋盘背景和牌面素材。BeUI 的中性主题令牌只作为材质、层级和动效的参数来源，不覆盖游戏主题色。官方参数来源包括 [beUI 主题令牌](https://beui.dev/docs/theme)、[动效指南](https://beui.dev/docs/motion-patterns)、[Button](https://beui.dev/components/motion/button)、[Morphing Modal](https://beui.dev/components/motion/morphing-modal) 和 [Drawer](https://beui.dev/components/motion/drawer)。

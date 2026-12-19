@@ -20,20 +20,24 @@
   .dune-face > span { position: absolute }
   .face-title {
     inset: 0 0 auto;
-    height: 10%;
+    height: 13%;
     padding: 2.3% 4%;
     text-align: start;
-    font-size: 9cqi;
+    font-size: clamp(8px, 7.8cqi, 16px);
     font-weight: 600;
     background: linear-gradient(105deg, black, var(--night));
     text-overflow: ellipsis;
-    overflow: clip;
-    white-space: nowrap;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.1;
   }
   .dune-face:has(.face-cost) .face-title { padding-right: 21% }
-  .dune-face[data-lang=en] .face-title { font-size: 7cqi }
+  .dune-face[data-lang=en] .face-title { font-size: clamp(8px, 6.6cqi, 15px) }
   .face-faction {
-    top: 9.4%;
+    top: 12.5%;
     left: 0;
     min-width: 53%;
     padding: 1.5% 11% 1.5% 4%;

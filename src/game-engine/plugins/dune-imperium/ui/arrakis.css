@@ -57,35 +57,35 @@
 .dune-seats .inventory{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .dune-seats .inventory > span{background:#ffffff12;padding:3px 0;text-align:center}
 .dune-seats .inventory strong{display:block;font-size:1.15em}
-.dune-play .dune-dock{display:flex;align-items:center;gap:10px;background:var(--color-primary-dark);border-color:var(--color-accent-dark);color:var(--color-table-cream);padding-top:5px}
+.dune-play .dune-dock{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--slate) 88%,transparent);border-color:var(--color-accent-dark);color:var(--color-table-cream);padding-top:5px;box-shadow:0 -16px 40px -28px #000;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
 .dune-dock .shelf-button,.deployment button,.deployment select{color:var(--color-primary-dark);background:var(--color-table-cream);min-width:44px;min-height:44px;padding:5px;border-radius:6px}
 .dune-dock .shelf-button-primary {background:var(--color-amber-200)}
 .dune-dock .shelf-button:hover,.deployment button:hover{background:white}
 .dune-dock .hand {flex:1;justify-content:safe center;padding:5px}
 .dune-dock .hand button{color:var(--color-primary-dark)}
 .dune-dock .hand button[aria-pressed=true]{outline:3px solid var(--color-amber-200);transform:translateY(-4px)}
+.dune-dock .hand button:focus-visible { outline:3px solid var(--ready); outline-offset:2px }
 .dune-choices {display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:auto;flex-shrink:0;padding:5px;background:var(--color-table-rail);font-size:13px}
 .dune-choices > * {width:auto!important;flex-shrink:0;max-width:min(325px,80vw)}
 .zoom-board {display:none}
-.expansion-supply {
-  position:absolute; z-index:6; right:1%; bottom:1%; width:min(31%,290px); max-height:36%; overflow:auto;
-  display:grid; gap:6px; padding:7px; color:var(--ivory); background:#10171de8;
-  border:1px solid var(--rim); border-radius:6px; box-shadow:0 3px 10px #0008;
-  font-size:clamp(10px,1.05cqw,14px);
-}
-.expansion-supply section { min-width:0 }
-.expansion-supply h2 { display:flex; align-items:center; gap:4px; margin:0 0 3px; color:var(--sand); font-size:1.05em }
-.expansion-supply h2 .dune-resource { font-size:1.2em }
-.expansion-supply p { margin:0; line-height:1.25 }
-.expansion-supply-label { font-weight:700 }
-.expansion-supply-locations { color:var(--color-table-cream); overflow-wrap:anywhere }
-.expansion-supply-cards { display:flex; gap:4px; margin-top:4px; overflow-x:auto }
-.expansion-supply-card, .expansion-supply-empty { flex:0 0 clamp(38px,5cqw,58px); min-width:0; padding:1px; border:1px solid var(--rim); background:var(--night); color:var(--sand) }
+.expansion-supply-trigger { position:absolute; z-index:6; top:3%; right:10.5%; display:flex; align-items:center; gap:6px; min-height:44px; padding:6px 10px; color:var(--sand); background:#10171de8; border:1px solid var(--rim); border-radius:8px; font-size:clamp(10px,1.05cqw,14px); transition:transform .15s var(--ease-shelf),border-color .15s var(--ease-shelf),background-color .15s var(--ease-shelf) }
+.expansion-supply-trigger .dune-resource { font-size:1.2em }
+.expansion-supply-trigger small { color:var(--ivory) }
+.expansion-supply-trigger:hover, .expansion-supply-trigger:focus-visible { border-color:var(--ready); outline:1px solid var(--ready); background:color-mix(in srgb,var(--slate) 86%,transparent) }
+.expansion-supply-trigger:active { transform:scale(.97) }
+.expansion-supply-dialog { width:min(720px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:16px; color:var(--ivory); background:color-mix(in srgb,var(--night) 92%,transparent); border:1px solid var(--rim); border-radius:16px; box-shadow:0 24px 60px -24px #000b; container-type:inline-size }
+.expansion-supply-dialog header { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; color:var(--sand) }
+.expansion-supply-dialog h2 { margin:0; font-size:1.25rem }
+.expansion-supply-dialog h3 { display:flex; align-items:center; gap:4px; margin:0 0 4px; color:var(--sand); font-size:1rem }
+.expansion-supply-dialog .shelf-link { min-height:44px; color:var(--ivory) }
+.expansion-supply-dialog section + section { margin-top:16px; border-top:1px solid var(--rim); padding-top:12px }
+.expansion-supply-locations { margin:0; color:var(--color-table-cream); overflow-wrap:anywhere }
+.expansion-supply-cards { display:flex; gap:6px; margin-top:6px; overflow-x:auto }
+.expansion-supply-card, .expansion-supply-empty { flex:0 0 clamp(48px,12cqw,82px); min-width:0; padding:1px; border:1px solid var(--rim); background:var(--night); color:var(--sand) }
 .expansion-supply-card:hover, .expansion-supply-card:focus-visible { border-color:var(--ready); outline:1px solid var(--ready) }
 .expansion-supply-empty { display:grid; place-items:center; aspect-ratio:3/2 }
 @media (max-width:1050px),(max-height:630px) {
-  .arrakis-map:not([data-zoom=true]) .expansion-supply { display:none }
-  .arrakis-map[data-zoom=true] .expansion-supply { width:min(42%,290px); max-height:40% }
+  .expansion-supply-trigger { top:0; right:48px; min-height:44px }
 }
 @media (prefers-reduced-motion:no-preference){
   &:not([data-fast]) .dune-play :is(.agent-token,.conflict-arena b,.inventory strong,.hand button,.influence .house,.imperium-market button > span){animation:dune-arrive .26s var(--ease-shelf)}

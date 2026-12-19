@@ -31,7 +31,7 @@ export function PlayTableShell({
     <div
       data-testid="play-table-shell"
       className={[
-        "flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-primary-dark/25 bg-table-cream shadow-card",
+        "play-table-shell flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-primary-dark/25 bg-table-cream shadow-card",
         className,
       ]
         .filter(Boolean)

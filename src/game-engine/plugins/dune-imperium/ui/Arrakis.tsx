@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { PlayModal } from "@/game-engine/ui";
 import { Portrait } from "./Portrait";
 import { unavailableLocation } from "./DuneBoard";
 import { conflictStandings } from "../combat";
@@ -94,33 +95,45 @@ function Benefits({place,controls}:{place:Location;controls:TableControls}) {
 
 function ExpansionSupply({ controls }: { controls: TableControls }) {
   const { view, language, inspect } = controls;
+  const [open, setOpen] = useState(false);
   const zh = language === "zh";
   const bloodlines = view.enabledExpansions.includes("bloodlines");
   const technology = view.enabledExpansions.includes("technology");
   if (!bloodlines && !technology) return null;
   const commanderNames = view.commanders.map(id => board[id]?.name[language]).filter(Boolean);
-  return <aside className="expansion-supply" aria-label={zh ? "血脉永续供应区" : "Bloodlines supply"}>
-    {bloodlines && <section>
-      <h2><ResourceIcon kind="commanders" language={language}/>{zh ? "血脉永续" : "Bloodlines"}</h2>
-      <p className="expansion-supply-label">{zh ? "萨多卡指挥官" : "Sardaukar commanders"} · {view.commanders.length}</p>
-      <p className="expansion-supply-locations">{commanderNames.length ? commanderNames.join(" · ") : (zh ? "供应区已空" : "Supply is empty")}</p>
-      {view.skills.length > 0 && <div className="expansion-supply-cards" aria-label={zh ? "公开技能" : "Available skills"}>
-        {view.skills.map(id => <button type="button" key={id} className="expansion-supply-card"
-          aria-label={cardById(id).name[language]} onClick={() => inspect({ kind: "card", id })}>
-          <CardArt card={cardById(id)} language={language} className="aspect-[3/2] w-full" />
-        </button>)}
-      </div>}
-    </section>}
-    {technology && <section>
-      <h2>{zh ? "伊克斯技术" : "Ix technology"}</h2>
-      <div className="expansion-supply-cards" aria-label={zh ? "公开技术" : "Available technologies"}>
-        {(view.technologySlots ?? []).map((id, index) => id ? <button type="button" key={id} className="expansion-supply-card"
-          aria-label={cardById(id).name[language]} onClick={() => inspect({ kind: "card", id })}>
-          <CardArt card={cardById(id)} language={language} className="aspect-[3/2] w-full" />
-        </button> : <span key={`empty-${index}`} className="expansion-supply-empty" aria-label={zh ? "空技术叠" : "Empty technology stack"}>—</span>)}
-      </div>
-    </section>}
-  </aside>;
+  const title = zh ? "血脉永续供应区" : "Bloodlines supply";
+  return <>
+    <button type="button" className="expansion-supply-trigger" aria-haspopup="dialog" aria-label={title}
+      onClick={() => setOpen(true)}>
+      <ResourceIcon kind="commanders" language={language}/>
+      <span>{zh ? "血脉永续" : "Bloodlines"}</span>
+      <small>{bloodlines ? `${view.commanders.length} · ${view.skills.length}` : ""}{technology ? " · Ix" : ""}</small>
+    </button>
+    {open && <PlayModal label={title} onDismiss={() => setOpen(false)} testId="dune-expansion-supply">
+      <section className="expansion-supply-dialog">
+        <header><h2>{title}</h2><button type="button" className="shelf-link" onClick={() => setOpen(false)}>{zh ? "关闭" : "Close"}</button></header>
+        {bloodlines && <section>
+          <h3><ResourceIcon kind="commanders" language={language}/>{zh ? "萨多卡指挥官" : "Sardaukar commanders"} · {view.commanders.length}</h3>
+          <p className="expansion-supply-locations">{commanderNames.length ? commanderNames.join(" · ") : (zh ? "供应区已空" : "Supply is empty")}</p>
+          {view.skills.length > 0 && <div className="expansion-supply-cards" aria-label={zh ? "公开技能" : "Available skills"}>
+            {view.skills.map(id => <button type="button" key={id} className="expansion-supply-card"
+              aria-label={cardById(id).name[language]} onClick={() => inspect({ kind: "card", id })}>
+              <CardArt card={cardById(id)} language={language} className="aspect-[3/2] w-full" />
+            </button>)}
+          </div>}
+        </section>}
+        {technology && <section>
+          <h3>{zh ? "伊克斯技术" : "Ix technology"}</h3>
+          <div className="expansion-supply-cards" aria-label={zh ? "公开技术" : "Available technologies"}>
+            {(view.technologySlots ?? []).map((id, index) => id ? <button type="button" key={id} className="expansion-supply-card"
+              aria-label={cardById(id).name[language]} onClick={() => inspect({ kind: "card", id })}>
+              <CardArt card={cardById(id)} language={language} className="aspect-[3/2] w-full" />
+            </button> : <span key={`empty-${index}`} className="expansion-supply-empty" aria-label={zh ? "空技术叠" : "Empty technology stack"}>—</span>)}
+          </div>
+        </section>}
+      </section>
+    </PlayModal>}
+  </>;
 }
 
 export function MarketRail({controls}: {controls: TableControls}) {

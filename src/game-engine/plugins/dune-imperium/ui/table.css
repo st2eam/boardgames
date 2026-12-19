@@ -61,6 +61,8 @@
   .market-preview { position: absolute; top: 50%; translate: 0 -50%; right: 9%; z-index: 10; width: min(29%,42dvh);
     background: var(--night); border: 1px solid var(--sand); padding: 8px; text-align: center; box-shadow: var(--lift); pointer-events: none }
   dialog:modal { border-radius: 8px; box-shadow: var(--lift) }
+  dialog.play-modal { border-radius: 16px; box-shadow: 0 24px 60px -24px #000b }
+  dialog.play-modal::backdrop { background: #070d13b8; backdrop-filter: blur(10px) saturate(140%) }
   dialog::backdrop { background: #070d13bb }
   .decision > header, .inspection > header {
     background: var(--slate); color: var(--ivory); border-bottom: 2px solid var(--sand); min-height: 52px;

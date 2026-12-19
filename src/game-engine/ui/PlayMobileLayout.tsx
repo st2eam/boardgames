@@ -61,7 +61,7 @@ export const PlayActionDock = forwardRef<
       ref={ref}
       {...props}
       className={cx(
-        "shrink-0 border-t border-border/70 bg-white/95 px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-3",
+        "play-action-dock engine-glass-surface shrink-0 border-t border-border/70 px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-3",
         className,
       )}
     >

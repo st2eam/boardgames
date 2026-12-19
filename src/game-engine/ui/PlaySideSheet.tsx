@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, type PointerEvent, type ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { shelfEaseOut, shelfPanel } from "@/shared/ui/shelf-motion";
 
 export type PlaySideSheetProps = {
   locale: string;
@@ -22,6 +24,7 @@ export function PlaySideSheet({ locale, open, onClose, title, children }: PlaySi
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const backdropPressed = useRef(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -35,10 +38,13 @@ export function PlaySideSheet({ locale, open, onClose, title, children }: PlaySi
   }, [open]);
 
   return (
-    <dialog
+    <motion.dialog
       ref={dialogRef}
       aria-labelledby={titleId}
       closedby="any"
+      initial={{ opacity: 0, y: reduce ? 0 : 32 }}
+      animate={{ opacity: open ? 1 : 0, y: open || reduce ? 0 : 32 }}
+      transition={reduce ? { duration: 0.15, ease: shelfEaseOut } : shelfPanel}
       onClose={(event) => {
         if (open && !event.currentTarget.open) onClose();
       }}
@@ -52,7 +58,7 @@ export function PlaySideSheet({ locale, open, onClose, title, children }: PlaySi
           event.currentTarget.close();
         }
       }}
-      className="fixed inset-x-0 top-auto bottom-0 mx-auto h-[70dvh] max-h-[70dvh] w-full max-w-none overscroll-contain overflow-hidden rounded-t-2xl border border-border bg-table-cream text-primary-dark shadow-dialog backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-black/45 lg:bottom-4 lg:max-w-lg lg:rounded-2xl"
+      className="play-side-sheet engine-panel-surface fixed inset-x-0 top-auto bottom-0 mx-auto h-[70dvh] max-h-[70dvh] w-full max-w-none overscroll-contain overflow-hidden rounded-t-2xl border border-border bg-table-cream text-primary-dark shadow-dialog backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-black/45 lg:bottom-4 lg:max-w-lg lg:rounded-2xl"
     >
       <div className="flex h-full min-h-0 flex-col pb-[env(safe-area-inset-bottom)]">
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-1">
@@ -70,6 +76,6 @@ export function PlaySideSheet({ locale, open, onClose, title, children }: PlaySi
           {open && children}
         </div>
       </div>
-    </dialog>
+    </motion.dialog>
   );
 }

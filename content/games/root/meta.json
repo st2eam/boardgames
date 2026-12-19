@@ -1,0 +1,22 @@
+{
+  "name": {
+    "en": "Root",
+    "zh": "茂林源记"
+  },
+  "players": "2-4",
+  "duration": "60-90 min",
+  "difficulty": "hard",
+  "tags": [
+    "asymmetric",
+    "area-control",
+    "war",
+    "strategy",
+    "variable-player-powers"
+  ],
+  "category": "board",
+  "family": "root",
+  "familyOrder": 0,
+  "variantType": "base",
+  "price": 15,
+  "bggRank": 34
+}

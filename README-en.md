@@ -12,7 +12,7 @@ The Game Shelf is a bilingual board game reference with interactive rules, strat
 - Play supported games in your browser. Online guests can rejoin their seats by refreshing the original invite page while the host remains connected.
 - Ask the DeepSeek chat assistant about the site’s rules with your own API key. The browser reads game metadata and rule JSON for its context. The key and chat history are stored in IndexedDB.
 
-The [game index](content/games/index.json) lists **81** games, including expansions and variants. Run `node scripts/print-project-stats.mjs` for counts.
+The [game index](content/games/index.json) lists **82** games, including expansions and variants. Run `node scripts/print-project-stats.mjs` for counts.
 
 ## Quick Start
 

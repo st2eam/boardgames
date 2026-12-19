@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="title desc">
+  <title id="title">Rule of a clearing</title><desc id="desc">A move checks rule in the origin, destination, or both clearings.</desc>
+  <rect width="720" height="280" rx="24" fill="#FAFAF5"/><text x="36" y="42" fill="#5D4037" font-family="Georgia, serif" font-size="24" font-weight="700">Rule before moving / 移动前检查统治</text>
+  <g fill="none" stroke="#5D4037" stroke-width="4" stroke-linecap="round"><path d="M214 144h292"/><path d="M494 132l18 12-18 12"/></g>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle"><circle cx="126" cy="144" r="74" fill="#fff" stroke="#C4952A" stroke-width="5"/><circle cx="594" cy="144" r="74" fill="#fff" stroke="#C4952A" stroke-width="5"/><text x="126" y="132" fill="#5D4037" font-size="21" font-weight="700">Leave</text><text x="126" y="163" fill="#8D6E63" font-size="18">离开地</text><text x="594" y="132" fill="#5D4037" font-size="21" font-weight="700">Enter</text><text x="594" y="163" fill="#8D6E63" font-size="18">进入地</text><text x="360" y="105" fill="#5D4037" font-size="20" font-weight="700">one path / 一条小径</text><text x="360" y="203" fill="#C4952A" font-size="19" font-weight="700">Rule one or both / 至少统治一端</text></g>
+  <g fill="#5D4037"><circle cx="96" cy="214" r="8"/><circle cx="126" cy="214" r="8"/><circle cx="156" cy="214" r="8"/><circle cx="564" cy="214" r="8"/><circle cx="594" cy="214" r="8"/><circle cx="624" cy="214" r="8"/></g>
+</svg>

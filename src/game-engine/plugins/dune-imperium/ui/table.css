@@ -80,9 +80,11 @@
   .leader-preview h2 { font: 700 22px var(--font-heading); color: var(--sand) }
   .leader-preview .shelf-button { background: var(--ivory); color: var(--night) }
   .leader-roster { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(125px,45%),1fr)); gap: 8px }
-  .leader-roster button { align-self: start; background: var(--night); border: 1px solid var(--rim); padding: 5px; font-size: 14px }
+  .leader-roster button { align-self: start; display: grid; gap: 5px; background: var(--night); border: 1px solid var(--rim); padding: 5px; font-size: 14px; text-align: left }
   .leader-roster button[data-preview=true] { border-color: var(--ready); color: var(--ready); box-shadow: var(--lift) }
-  .leader-roster button > span:last-child { display: block; margin-top: 5px }
+  .leader-roster-name { display: block; font-weight: 700; line-height: 1.25 }
+  .leader-roster-summary { display: block; color: var(--ivory); font-size: .86em; line-height: 1.35; overflow-wrap: anywhere }
+  .leader-roster button[data-preview=true] .leader-roster-summary { color: inherit }
   .standings { max-width: 960px; border-block: 3px solid var(--sand) }
   .standings li:first-child { color: var(--color-accent-dark) }
   @media (min-width: 720px) and (min-height: 520px) {

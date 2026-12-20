@@ -330,7 +330,8 @@ export function LeaderDraft({ controls }: { controls: TableControls }) {
             onPointerEnter={event=>{if(event.pointerType==="mouse") preview(face.id);}}
             onFocus={()=>preview(face.id)} onClick={()=>controls.submit(choice)}>
             <CardArt card={face} language={language} className="aspect-[3/2] w-full"/>
-            <span>{face.name[language]}</span>
+            <span className="leader-roster-name">{face.name[language]}</span>
+            <span className="leader-roster-summary" data-testid="dune-leader-abilities">{describeCard(face, language)}</span>
           </button>;
         })}
       </div>

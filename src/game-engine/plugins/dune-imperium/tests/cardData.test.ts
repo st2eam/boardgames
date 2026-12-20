@@ -141,6 +141,16 @@ describe("Dune card data", () => {
     }
   });
 
+  it("describes leader signets together with passive and persistent rules", () => {
+    const muadDib = describeCard(cardById("180"), "zh");
+    expect(muadDib).toContain("印戒");
+    expect(muadDib).toContain("每次揭示");
+
+    const piter = describeCard(cardById("187"), "zh");
+    expect(piter).toContain("印戒");
+    expect(piter).toContain("每轮开始时");
+  });
+
   it("never charges an automatic effect or asks for a disabled expansion", () => {
     function checkEffect(card: Card, effect: Effect, allowsCost: boolean) {
       for (const [key, value] of Object.entries(effect)) {

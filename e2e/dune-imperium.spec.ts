@@ -55,6 +55,11 @@ test("Uprising gates expansions and external opponents before a local match", as
   await start.click();
   const table = page.getByTestId("dune-table");
   await expect(table).toBeVisible();
+  const leaderChoices = table.locator('[data-action="chooseLeader"]');
+  const abilitySummaries = table.getByTestId("dune-leader-abilities");
+  await expect(abilitySummaries).toHaveCount(await leaderChoices.count());
+  await expect(abilitySummaries.first()).toBeVisible();
+  expect((await abilitySummaries.allTextContents()).every(text => text.trim().length > 0)).toBe(true);
   const leader = table.locator('[data-testid="dune-choice"][data-action="chooseLeader"]').filter({ hasNotText: "亚孔" }).first();
   // The random start order can put both computer seats ahead of the host.
   await expect(leader).toBeEnabled({ timeout: 18_000 });

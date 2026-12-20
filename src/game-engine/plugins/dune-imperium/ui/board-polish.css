@@ -38,7 +38,7 @@
     display:block; position:relative; height:100%; width:100%; background:transparent;
   }
   .public-contracts button:is(:hover,:focus-visible) { outline:2px solid var(--ready) }
-  .public-contracts .contract-count { display:none }
+  .public-contracts .contract-count { display:grid; grid-column:1/-1; place-items:center; min-height:34px }
   .watch-post[data-spies]:not([data-spies="0"]) { border-color:var(--house) }
   .market-preview { pointer-events:none }
   .space-hint { display:none }
@@ -81,20 +81,21 @@
   [data-testid="dune-table"][data-expanded=true] .field[data-map=true] {
     /* Shared map rectangle with the shield, spy nodes and battle controls. */
     .dune-seats {
-      flex:0 0 288px; margin-bottom:260px; padding:12px 12px 0 0; gap:8px;
-      background:transparent; overflow:visible;
+      flex:0 0 288px; min-height:0; margin-bottom:0; padding:12px 12px 0 0; gap:8px;
+      background:transparent; overflow:auto;
     }
-    .arrakis-window { margin:50px 0 260px; overflow:visible }
+    .arrakis-window { margin:0; overflow:hidden }
+    .arrakis-map-region { min-height:0; overflow:hidden }
     .imperium-market {
-      margin:100px 0 195px; flex:0 0 120px; gap:8px; padding:0 10px 12px;
-      overflow:visible; background:linear-gradient(90deg, color-mix(in srgb,var(--slate) 74%,transparent),var(--night));
+      margin:0; flex:0 0 120px; gap:8px; padding:12px 10px;
+      overflow:auto; background:linear-gradient(90deg, color-mix(in srgb,var(--slate) 74%,transparent),var(--night));
     }
 
     /* Avatar and agent availability form the top row. The local seat stays
        anchored to the hand, even at two and three players. */
     .dune-seats button {
       position:relative; isolation:isolate; display:grid; grid-template-columns:86px minmax(0,1fr);
-      grid-template-rows:64px 38px 44px; flex:0 0 auto;
+      grid-template-rows:64px 38px 44px; flex:1 1 0; min-height:0;
       width:256px; padding:0; gap:0; border:none; border-radius:0;
       color:var(--ivory); font-size:18px; background:none;
       --corner:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);
@@ -112,7 +113,7 @@
       outline:none; filter:drop-shadow(1px 1px 8px color-mix(in srgb,var(--house) 62%,transparent));
     }
     .dune-seats button:focus-visible { outline:3px solid var(--ready); outline-offset:1px }
-    .dune-seats button[data-self=true] { width:276px; grid-template-rows:72px 38px 44px 42px; margin-bottom:4px }
+    .dune-seats button[data-self=true] { width:276px; grid-template-rows:72px 38px 44px 42px; margin-bottom:0 }
     .dune-seats button .seat-portrait:first-child {
       width:72px; height:64px; max-height:none; align-self:end; border-bottom:3px solid var(--house);
       clip-path:polygon(0 0,84% 0,100% 14%,100% 100%,0 100%);
@@ -284,8 +285,10 @@
     .arrakis-map .watch-post:is([aria-pressed=true],[data-lit=true],:hover,:focus-visible) {
       color:var(--ivory); background:var(--color-sky-900); border-color:var(--ready);
     }
-    .dune-public-panel { right:.4%; width:18%; top:4%; height:22.3%; gap:6px }
-    .dune-public-panel[data-contracts=false] { width:9%; grid-template-columns:1fr }
+    .dune-public-panel { position:static; width:344px; min-width:344px; height:100%; gap:8px }
+    .dune-public-panel[data-contracts=false] { width:344px; grid-template-columns:1fr }
+    .expansion-supply-panel { container-type:inline-size }
+    .expansion-supply-panel .expansion-supply-cards { flex-wrap:wrap; overflow:hidden }
     .public-contracts button { border:0; background:transparent }
     .imperium-market button { border:2px solid var(--night) }
     .imperium-market button b {

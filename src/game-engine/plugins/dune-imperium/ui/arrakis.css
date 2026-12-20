@@ -8,7 +8,8 @@
 .dune-play button:focus-visible {outline:3px solid var(--color-accent)!important;outline-offset:-2px}
 .dune-play .field {display:flex;flex:1;min-height:0;min-width:0;background-position:center;background-size:cover;position:relative;isolation:isolate}
 .field:before {content:"";position:absolute;inset:0;background:linear-gradient(115deg,black 4%,transparent 74%,black 110%);opacity:.72;z-index:-1}
-.arrakis-window {flex:1;min-width:0;position:relative;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.arrakis-window {flex:1;min-width:0;min-height:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:12px;overflow:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+.arrakis-map-region {position:relative;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .arrakis-map {width:100%;height:100%;min-height:460px;min-width:800px;position:relative;container-type:size;font-size:clamp(11px,1.37cqw,16px)}
 .arrakis-map button {transition:opacity .16s,background-color .16s;line-height:1.24}
 .arrakis-map button:hover,.arrakis-map button:focus-visible {background-color:var(--color-primary);color:white;z-index:5}
@@ -68,14 +69,24 @@
 .dune-choices {display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:auto;flex-shrink:0;padding:5px;background:var(--color-table-rail);font-size:13px}
 .dune-choices > * {width:auto!important;flex-shrink:0;max-width:min(325px,80vw)}
 .zoom-board {display:none}
-.dune-public-panel { position:absolute; z-index:6; top:3%; right:.45%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; width:18%; height:25%; font-size:clamp(10px,1cqw,14px) }
-.dune-public-panel[data-contracts=false] { width:9%; grid-template-columns:1fr }
-.dune-public-panel .public-contracts { position:static; width:auto; height:auto; min-width:0 }
-.expansion-supply-trigger { position:static; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-width:0; min-height:44px; width:100%; height:100%; padding:6px 8px; color:var(--sand); background:#10171de8; border:1px solid var(--rim); border-radius:8px; font-size:inherit; transition:transform .15s var(--ease-shelf),border-color .15s var(--ease-shelf),background-color .15s var(--ease-shelf) }
+.dune-public-panel { position:static; z-index:6; display:grid; grid-template-columns:128px minmax(0,1fr); gap:8px; width:344px; min-width:344px; min-height:0; height:100%; padding:8px; font-size:clamp(10px,1cqw,14px); background:color-mix(in srgb,var(--slate) 74%,var(--night)); border:1px solid var(--rim); border-radius:6px; box-shadow:var(--lift) }
+.dune-public-panel[data-contracts=false] { grid-template-columns:1fr }
+.dune-public-panel .public-contracts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; gap:6px; min-width:0; min-height:0; overflow:auto; scrollbar-width:thin }
+.public-contracts button { min-width:0; min-height:0; padding:2px; overflow:hidden; color:var(--ivory); background:var(--night); border:1px solid var(--rim); border-radius:4px }
+.public-contracts button .dune-contract-face { max-width:100% }
+.expansion-supply { display:grid; grid-template-rows:auto minmax(0,1fr); min-width:0; min-height:0; gap:6px }
+.expansion-supply-trigger { display:none; position:static; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-width:0; min-height:44px; width:100%; height:100%; padding:6px 8px; color:var(--sand); background:#10171de8; border:1px solid var(--rim); border-radius:8px; font-size:inherit; transition:transform .15s var(--ease-shelf),border-color .15s var(--ease-shelf),background-color .15s var(--ease-shelf) }
 .expansion-supply-trigger .dune-resource { font-size:1.2em }
 .expansion-supply-trigger small { color:var(--ivory) }
 .expansion-supply-trigger:hover, .expansion-supply-trigger:focus-visible { border-color:var(--ready); outline:1px solid var(--ready); background:color-mix(in srgb,var(--slate) 86%,transparent) }
 .expansion-supply-trigger:active { transform:scale(.97) }
+.expansion-supply-panel { min-width:0; min-height:0; overflow:hidden; padding:8px; color:var(--ivory); background:color-mix(in srgb,var(--night) 88%,transparent); border:1px solid var(--rim); border-radius:6px }
+.expansion-supply-panel > header { display:flex; align-items:center; justify-content:space-between; gap:4px; margin-bottom:8px; color:var(--sand) }
+.expansion-supply-panel > header h3 { min-width:0; margin:0; font-size:1rem; overflow-wrap:anywhere }
+.expansion-supply-panel > header small { flex:none; color:var(--ivory) }
+.expansion-supply-body { min-width:0; min-height:0; height:calc(100% - 34px); overflow:auto; scrollbar-width:thin }
+.expansion-supply-section + .expansion-supply-section { margin-top:10px; padding-top:10px; border-top:1px solid var(--rim) }
+.expansion-supply-section h3 { display:flex; align-items:center; gap:4px; margin:0 0 4px; color:var(--sand); font-size:.9rem; overflow-wrap:anywhere }
 .expansion-supply-dialog { width:min(720px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:16px; color:var(--ivory); background:color-mix(in srgb,var(--night) 92%,transparent); border:1px solid var(--rim); border-radius:16px; box-shadow:0 24px 60px -24px #000b; container-type:inline-size }
 .expansion-supply-dialog header { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; color:var(--sand) }
 .expansion-supply-dialog h2 { margin:0; font-size:1.25rem }
@@ -88,12 +99,18 @@
 .expansion-supply-card:hover, .expansion-supply-card:focus-visible { border-color:var(--ready); outline:1px solid var(--ready) }
 .expansion-supply-empty { display:grid; place-items:center; aspect-ratio:3/2 }
 @media (max-width:1050px),(max-height:630px) {
-  .dune-public-panel { top:0; right:0; display:block; width:44px; height:44px }
+  .arrakis-window { display:block; overflow:auto }
+  .arrakis-map-region { height:100%; overflow:auto }
+  .dune-public-panel { position:absolute; top:0; right:0; display:block; width:44px; min-width:44px; height:44px; padding:0; overflow:visible; background:none; border:0; box-shadow:none }
   .dune-public-panel[data-contracts=false] { width:44px; grid-template-columns:1fr }
-  .dune-public-panel .public-contracts { position:absolute; inset:0; width:44px; height:44px }
-  .dune-public-panel .expansion-supply-trigger { position:absolute; top:0; right:48px; width:44px; height:44px; padding:0; gap:0 }
+  .dune-public-panel .public-contracts { position:absolute; inset:0; width:44px; height:44px; overflow:visible }
+  .dune-public-panel .public-contracts > button:not(.contract-count) { display:none }
+  .dune-public-panel .public-contracts > .contract-count { display:grid; place-items:center; width:44px; height:44px; padding:0; grid-column:auto }
+  .dune-public-panel .expansion-supply { display:block; width:44px; height:44px }
+  .dune-public-panel .expansion-supply-trigger { display:flex; position:absolute; top:0; right:48px; width:44px; height:44px; padding:0; gap:0 }
   .dune-public-panel .expansion-supply-trigger > span,
   .dune-public-panel .expansion-supply-trigger > small { display:none }
+  .dune-public-panel .expansion-supply-panel { display:none }
 }
 @media (prefers-reduced-motion:no-preference){
   &:not([data-fast]) .dune-play :is(.agent-token,.conflict-arena b,.inventory strong,.hand button,.influence .house,.imperium-market button > span){animation:dune-arrive .26s var(--ease-shelf)}

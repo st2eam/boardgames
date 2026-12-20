@@ -99,7 +99,7 @@ function Hand({ controls, selected, location, pick, highlight }: {
               className={`group relative flex w-16 shrink-0 cursor-pointer flex-col items-center gap-1 rounded-lg border-2 p-0.5 text-xs sm:w-20 short-table:w-32 short-table:flex-row short-table:p-1 motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 ${playable ? "border-accent bg-accent-light" : "border-border bg-surface"}`}
             >
               <CardArt mode="compact" card={card} language={language} className="aspect-[5/7] h-[clamp(3.25rem,9dvh,6.25rem)] short-table:h-9" />
-              <span className="block w-full truncate font-semibold short-table:w-auto">
+              <span className="line-clamp-2 block w-full wrap-anywhere font-semibold leading-tight short-table:w-auto">
                 {card.name[language]}
               </span>
             </button>

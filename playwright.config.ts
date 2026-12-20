@@ -14,12 +14,13 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   projects: [
+    { name: "dune-desktop", testMatch: /dune-layout\.spec\.ts/, use: { viewport: { width: 1920, height: 1080 } } },
     { name: "android-compact", use: { viewport: { width: 360, height: 640 } } },
     { name: "phone-portrait", use: { viewport: { width: 390, height: 844 } } },
     { name: "phone-landscape", use: { viewport: { width: 844, height: 390 } } },
   ],
   webServer: {
-    command: "npm run dev -- --hostname 127.0.0.1",
+    command: "npx next dev --webpack --hostname 127.0.0.1",
     url: "http://127.0.0.1:3000/boardgames/zh/",
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

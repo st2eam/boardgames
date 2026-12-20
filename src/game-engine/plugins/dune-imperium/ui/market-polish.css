@@ -126,14 +126,19 @@
     position: absolute;
     inset: 0 0 auto;
     height: 21%;
-    padding-left: 4%;
-    display: flex;
-    align-items: center;
+    padding: 2% 4%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
     background: var(--night);
     font-weight: 600;
     font-size: 9.8cqi;
     text-align: left;
-    white-space: nowrap;
+    line-height: 1.05;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .dune-contract-face[data-long=true] > span { height: 32%; font-size: 9cqi }
   .dune-intrigue-face { background: linear-gradient(155deg,var(--color-amber-700),var(--color-amber-950)) }

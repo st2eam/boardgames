@@ -126,9 +126,12 @@ function SupplySections({ controls, bloodlines, technology }: {
   </>;
 }
 
-function ExpansionSupply({ controls }: { controls: TableControls }) {
+function ExpansionSupply({ controls, onOpen, testId }: {
+  controls: TableControls;
+  onOpen: () => void;
+  testId: string;
+}) {
   const { view, language } = controls;
-  const [open, setOpen] = useState(false);
   const zh = language === "zh";
   const bloodlines = view.enabledExpansions.includes("bloodlines");
   const technology = view.enabledExpansions.includes("technology");
@@ -136,23 +139,48 @@ function ExpansionSupply({ controls }: { controls: TableControls }) {
   const title = zh ? "血脉永续供应区" : "Bloodlines supply";
   const count = `${bloodlines ? `${view.commanders.length} · ${view.skills.length}` : ""}${technology ? " · Ix" : ""}`;
   return <div className="expansion-supply">
-    <button type="button" className="expansion-supply-trigger" data-testid="dune-expansion-supply-trigger" aria-haspopup="dialog" aria-label={title}
-      onClick={() => setOpen(true)}>
+    <button type="button" className="expansion-supply-trigger" data-testid={testId === "dune-expansion-supply" ? "dune-expansion-supply-trigger" : "dune-expansion-supply-mobile-trigger"} aria-haspopup="dialog" aria-label={title}
+      onClick={onOpen}>
       <ResourceIcon kind="commanders" language={language}/>
       <span>{zh ? "血脉永续" : "Bloodlines"}</span>
       <small>{count}</small>
     </button>
-    <section className="expansion-supply-panel" data-testid="dune-expansion-supply" aria-label={title}>
+    <section className="expansion-supply-panel" data-testid={testId} aria-label={title}>
       <header><h3>{title}</h3><small>{count}</small></header>
       <div className="expansion-supply-body"><SupplySections controls={controls} bloodlines={bloodlines} technology={technology}/></div>
     </section>
-    {open && <PlayModal label={title} onDismiss={() => setOpen(false)} testId="dune-expansion-supply-dialog">
-      <section className="expansion-supply-dialog">
-        <header><h2>{title}</h2><button type="button" className="shelf-link" onClick={() => setOpen(false)}>{zh ? "关闭" : "Close"}</button></header>
-        <SupplySections controls={controls} bloodlines={bloodlines} technology={technology}/>
-      </section>
-    </PlayModal>}
   </div>;
+}
+
+function PublicServicePanel({ controls, mobile, onOpenSupply }: {
+  controls: TableControls;
+  mobile: boolean;
+  onOpenSupply: () => void;
+}) {
+  const { view, language, inspect } = controls;
+  const zh = language === "zh";
+  const bloodlines = view.enabledExpansions.includes("bloodlines");
+  const technology = view.enabledExpansions.includes("technology");
+  const hasContracts = view.contracts.length > 0;
+  const hasExpansion = bloodlines || technology;
+  if (!hasContracts && !hasExpansion) return null;
+  return <aside className={`dune-public-panel ${mobile ? "dune-public-panel-mobile" : "dune-public-panel-desktop"}`}
+    data-testid={mobile ? "dune-public-panel-mobile" : "dune-public-panel"}
+    data-contracts={hasContracts ? "true" : "false"} data-expansion={hasExpansion ? "true" : "false"}>
+    {hasContracts && <div className="public-contracts" aria-label={zh ? "公共契约" : "Public contracts"}>
+      <button type="button" className="contract-count" aria-haspopup="dialog"
+        aria-label={(zh ? "查看公共契约 " : "View available contracts ") + view.contracts.length}
+        onClick={() => inspect({ kind: "market" })}>
+        <ResourceIcon kind="contract" language={language} value={view.contracts.length}/>
+      </button>
+      {view.contracts.map((id, i) => <button type="button" key={i} aria-label={cardById(id).name[language]} title={cardById(id).name[language]}
+        onClick={() => inspect({ kind: "card", id })}>
+        <CardArt card={cardById(id)} language={language} mode="compact" className="mx-auto aspect-[8/5]"/>
+      </button>)}
+    </div>}
+    {hasExpansion && <ExpansionSupply controls={controls} onOpen={onOpenSupply}
+      testId={mobile ? "dune-expansion-supply-mobile" : "dune-expansion-supply"}/>}
+  </aside>;
 }
 
 export function MarketRail({controls}: {controls: TableControls}) {
@@ -198,8 +226,15 @@ export function Arrakis({controls, selected, destination, deployment, choose}: {
   const [hoverPost,setHoverPost] = useState("");
   const connected = hoverPost || eye;
   const [zoom, setZoom] = useState(false);
+  const [supplyOpen, setSupplyOpen] = useState(false);
+  const hasContracts = view.contracts.length > 0;
+  const hasExpansion = view.enabledExpansions.includes("bloodlines") || view.enabledExpansions.includes("technology");
+  const hasPublicService = hasContracts || hasExpansion;
+  const supplyTitle = zh ? "血脉永续供应区" : "Bloodlines supply";
   const markers = (ids: string[]) => ids.map(id => <i className="house" key={id} data-house={view.players.findIndex(p => p.id === id)} title={name(id)}>{view.players.findIndex(p => p.id === id)+1}</i>);
-  return <div className="arrakis-window">
+  return <div className="arrakis-window" data-service={hasPublicService ? "true" : "false"}
+    data-contracts={hasContracts ? "true" : "false"} data-expansion={hasExpansion ? "true" : "false"}>
+    {hasPublicService && <PublicServicePanel controls={controls} mobile onOpenSupply={() => setSupplyOpen(true)}/>}
     <div className="arrakis-map-region">
       <button type="button" className="zoom-board" aria-pressed={zoom}
         aria-label={zoom ? (zh ? "全图":"Fit") : (zh ? "放大":"Zoom")} onClick={() => setZoom(!zoom)}>
@@ -301,19 +336,13 @@ export function Arrakis({controls, selected, destination, deployment, choose}: {
       <Battlefield key={deployment ? "deploy" : "report"} controls={controls} deployment={deployment}/>
       </div>
     </div>
-    <aside className="dune-public-panel" data-testid="dune-public-panel" data-contracts={view.contracts.length ? "true" : "false"}>
-      {!!view.contracts.length && <div className="public-contracts" aria-label={zh ? "公共契约" : "Public contracts"}>
-        <button type="button" className="contract-count" aria-haspopup="dialog"
-          aria-label={(zh?"查看公共契约 ":"View available contracts ") + view.contracts.length}
-          onClick={() => inspect({kind:"market"})}>
-          <ResourceIcon kind="contract" language={language} value={view.contracts.length}/>
-        </button>
-        {view.contracts.map((id,i) => <button type="button" key={i} aria-label={cardById(id).name[language]} title={cardById(id).name[language]} onClick={() => inspect({kind:"card",id})}>
-          <CardArt card={cardById(id)} language={language} mode="compact" className="mx-auto aspect-[8/5]"/>
-        </button>)}
-      </div>}
-      <ExpansionSupply controls={controls} />
-    </aside>
+    {hasPublicService && <PublicServicePanel controls={controls} mobile={false} onOpenSupply={() => setSupplyOpen(true)}/>}
+    {supplyOpen && <PlayModal label={supplyTitle} onDismiss={() => setSupplyOpen(false)} testId="dune-expansion-supply-dialog">
+      <section className="expansion-supply-dialog">
+        <header><h2>{supplyTitle}</h2><button type="button" className="shelf-link" onClick={() => setSupplyOpen(false)}>{zh ? "关闭" : "Close"}</button></header>
+        <SupplySections controls={controls} bloodlines={view.enabledExpansions.includes("bloodlines")} technology={view.enabledExpansions.includes("technology")}/>
+      </section>
+    </PlayModal>}
   </div>;
 }
 

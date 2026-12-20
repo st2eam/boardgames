@@ -285,10 +285,10 @@
     .arrakis-map .watch-post:is([aria-pressed=true],[data-lit=true],:hover,:focus-visible) {
       color:var(--ivory); background:var(--color-sky-900); border-color:var(--ready);
     }
-    .dune-public-panel { position:static; width:344px; min-width:344px; height:100%; gap:8px }
-    .dune-public-panel[data-contracts=false] { width:344px; grid-template-columns:1fr }
+    .dune-public-panel-desktop { position:static; width:100%; min-width:0; height:100%; gap:8px }
+    .dune-public-panel-desktop[data-contracts=false] { grid-template-columns:1fr }
     .expansion-supply-panel { container-type:inline-size }
-    .expansion-supply-panel .expansion-supply-cards { flex-wrap:wrap; overflow:hidden }
+    .expansion-supply-panel .expansion-supply-cards { flex-wrap:wrap; overflow:auto; scrollbar-width:thin; scrollbar-gutter:stable }
     .public-contracts button { border:0; background:transparent }
     .imperium-market button { border:2px solid var(--night) }
     .imperium-market button b {

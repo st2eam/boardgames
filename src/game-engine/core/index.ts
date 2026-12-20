@@ -3,6 +3,7 @@ export type {
   ApplyContext,
   ApplyResult,
   Event,
+  GameAudioCue,
   GamePlugin,
   PlayerId,
   ValidationError,

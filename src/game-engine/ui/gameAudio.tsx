@@ -17,7 +17,26 @@ export function gameAudioEventKey(event: Event, index: number, sessionKey: strin
   return `${sessionKey}:${event.actionSeq ?? "none"}:${index}:${event.type}:${payload}`;
 }
 
+/** Preserve every new event while filtering repeated transport snapshots. */
+export function eventAudioCues(events: Event[], sessionKey: string, seen: Set<string>): GameAudioCue[] {
+  const cues: GameAudioCue[] = [];
+  events.forEach((event, index) => {
+    const key = gameAudioEventKey(event, index, sessionKey);
+    if (seen.has(key)) return;
+    seen.add(key);
+    cues.push(eventSoundCue(event));
+  });
+  return cues;
+}
+
 export function eventSoundCue(event: Event): GameAudioCue {
+  if (event.payload && typeof event.payload === "object" && "audioCue" in event.payload) {
+    const cue = (event.payload as { audioCue?: unknown }).audioCue;
+    if (typeof cue === "string" && [
+      "click", "action", "agent", "reveal", "card", "recruit", "sandworm", "spy", "combat",
+      "resource", "success", "warning", "victory", "defeat", "notification",
+    ].includes(cue)) return cue as GameAudioCue;
+  }
   const type = event.type.toLowerCase();
   if (type.includes("winner") || type.includes("victory") || type.includes("matchended") || type.includes("gameended")) {
     return "victory";
@@ -45,7 +64,64 @@ export function shouldPlayClick(target: EventTarget | null): boolean {
   return !target.closest("button:disabled, [aria-disabled='true'], input:disabled, select:disabled, textarea:disabled, [data-game-audio-ignore]");
 }
 
-type AudioSource = { element: HTMLAudioElement };
+type AudioVoice = { element: HTMLAudioElement; busy: boolean };
+type AudioQueue = {
+  src: string;
+  volume: number;
+  pending: number;
+  active: boolean;
+  voices: AudioVoice[];
+};
+
+function createAudioQueue(src: string, volume: number): AudioQueue {
+  const element = new Audio(src);
+  element.preload = "auto";
+  element.volume = volume;
+  element.load();
+  return { src, volume, pending: 0, active: false, voices: [{ element, busy: false }] };
+}
+
+function disposeAudioQueues(queues: Map<GameAudioCue, AudioQueue>) {
+  for (const queue of queues.values()) {
+    queue.pending = 0;
+    queue.active = false;
+    for (const voice of queue.voices) {
+      voice.element.pause();
+      voice.element.src = "";
+    }
+  }
+  queues.clear();
+}
+
+function drainAudioQueue(queue: AudioQueue) {
+  if (queue.active || queue.pending <= 0) return;
+  const voice = queue.voices.find(item => !item.busy) ?? (() => {
+    const element = new Audio(queue.src);
+    element.preload = "auto";
+    element.volume = queue.volume;
+    return queue.voices[queue.voices.push({ element, busy: false }) - 1];
+  })();
+  queue.pending--;
+  queue.active = true;
+  voice.busy = true;
+  voice.element.currentTime = 0;
+  let settled = false;
+  const finish = () => {
+    if (settled) return;
+    settled = true;
+    voice.element.removeEventListener("ended", finish);
+    voice.busy = false;
+    queue.active = false;
+    drainAudioQueue(queue);
+  };
+  voice.element.addEventListener("ended", finish, { once: true });
+  void voice.element.play().catch(finish);
+}
+
+function enqueueAudio(queue: AudioQueue) {
+  queue.pending++;
+  drainAudioQueue(queue);
+}
 
 export interface GameAudioController {
   enabled: boolean;
@@ -69,11 +145,12 @@ export function GameAudioToggle({
     <button
       type="button"
       data-game-audio-toggle="true"
+      data-game-audio-ignore="true"
       aria-label={zh ? "音效" : "Sound effects"}
       aria-pressed={enabled}
       title={zh ? (enabled ? "关闭音效" : "打开音效") : (enabled ? "Mute sound effects" : "Enable sound effects")}
       onClick={() => onChange(!enabled)}
-      className="absolute right-2 top-2 z-30 inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/95 px-3 text-sm text-primary-dark shadow-card backdrop-blur focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="absolute left-1/2 top-2 z-30 inline-flex min-h-10 min-w-10 -translate-x-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/95 px-3 text-sm text-primary-dark shadow-card backdrop-blur focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current stroke-2">
         <path d="M4 9h4l5-4v14l-5-4H4z" />
@@ -90,7 +167,7 @@ export function useGameAudio(pluginId: string, roomKey: string): GameAudioContro
   const enabledRef = useRef(enabled);
   const sessionKeyRef = useRef(`${pluginId}:${roomKey || "local"}`);
   const seenRef = useRef<Set<string>>(new Set());
-  const sourcesRef = useRef<Map<GameAudioCue, AudioSource>>(new Map());
+  const queuesRef = useRef<Map<GameAudioCue, AudioQueue>>(new Map());
   const pack = useMemo(() => audioPackFor(pluginId), [pluginId]);
 
   useEffect(() => {
@@ -104,34 +181,30 @@ export function useGameAudio(pluginId: string, roomKey: string): GameAudioContro
   useEffect(() => {
     enabledRef.current = enabled;
     if (hydratedRef.current && typeof window !== "undefined") window.localStorage.setItem(STORAGE_KEY, enabled ? "1" : "0");
-    if (!enabled || typeof window === "undefined") return;
-    const sources = sourcesRef.current;
+    if (!enabled || typeof window === "undefined") {
+      if (!enabled) disposeAudioQueues(queuesRef.current);
+      return;
+    }
+    const queues = queuesRef.current;
     for (const cue of Object.keys(pack) as GameAudioCue[]) {
-      if (sources.has(cue)) continue;
-      const src = gameAudioUrl(pack[cue]);
-      const element = new window.Audio(src);
-      element.preload = "auto";
-      element.volume = cue === "click" ? 0.32 : 0.46;
-      sources.set(cue, { element });
-      element.load();
+      if (!queues.has(cue)) queues.set(cue, createAudioQueue(gameAudioUrl(pack[cue]), cue === "click" ? 0.32 : 0.46));
     }
   }, [enabled, pack]);
 
   useEffect(() => () => {
-    for (const source of sourcesRef.current.values()) {
-      source.element.pause();
-      source.element.src = "";
-    }
-    sourcesRef.current.clear();
+    disposeAudioQueues(queuesRef.current);
   }, []);
 
   const play = useCallback((cue: GameAudioCue) => {
     if (!enabledRef.current || typeof window === "undefined") return;
-    const source = sourcesRef.current.get(cue);
-    if (!source) return;
-    source.element.currentTime = 0;
-    void source.element.play().catch(() => {});
-  }, []);
+    const queues = queuesRef.current;
+    const queue = queues.get(cue) ?? (() => {
+      const created = createAudioQueue(gameAudioUrl(pack[cue]), cue === "click" ? 0.32 : 0.46);
+      queues.set(cue, created);
+      return created;
+    })();
+    enqueueAudio(queue);
+  }, [pack]);
 
   const setEnabled = useCallback((next: boolean) => {
     enabledRef.current = next;
@@ -145,12 +218,7 @@ export function useGameAudio(pluginId: string, roomKey: string): GameAudioContro
 
   const playEvents = useCallback((events: Event[]) => {
     const sessionKey = sessionKeyRef.current;
-    events.forEach((event, index) => {
-      const key = gameAudioEventKey(event, index, sessionKey);
-      if (seenRef.current.has(key)) return;
-      seenRef.current.add(key);
-      play(eventSoundCue(event));
-    });
+    for (const cue of eventAudioCues(events, sessionKey, seenRef.current)) play(cue);
   }, [play]);
 
   const resetEventHistory = useCallback((sessionKey = `${pluginId}:${roomKey || "local"}`) => {

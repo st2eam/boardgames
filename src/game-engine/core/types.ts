@@ -1,5 +1,23 @@
 export type PlayerId = string;
 
+/** Shared sound vocabulary carried by append-only game events. */
+export type GameAudioCue =
+  | "click"
+  | "action"
+  | "agent"
+  | "reveal"
+  | "card"
+  | "recruit"
+  | "sandworm"
+  | "spy"
+  | "combat"
+  | "resource"
+  | "success"
+  | "warning"
+  | "victory"
+  | "defeat"
+  | "notification";
+
 export interface Action<T extends string = string, P = unknown> {
   type: T;
   playerId: PlayerId;

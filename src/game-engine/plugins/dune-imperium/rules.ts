@@ -1,4 +1,4 @@
-import type { Event, ValidationError, VictoryResult } from "@/game-engine/core";
+import type { Event, GameAudioCue, ValidationError, VictoryResult } from "@/game-engine/core";
 import { text, type Text } from "./catalog";
 import { isTwistedIntrigue } from "./twistedIntrigues";
 import { checkpoint } from "./undo";
@@ -8,6 +8,7 @@ import { current, refreshDeployment, resolvePendingCommand } from "./effects";
 import { cardById, describeEffect } from "./library";
 import type { Choice, DuneAction, DuneState } from "./state";
 import { finishDraftStep, playChoice } from "./turns";
+import { duneAudioCueForChoice } from "./audio";
 
 function matchChoice(state: DuneState, action: DuneAction) {
   if (state.phase === "finished" || action.playerId !== state.currentPlayerId ||
@@ -35,7 +36,7 @@ export function duneAction(step: number, playerId: string, choices: Choice[], in
   return action;
 }
 
-export interface PublicLog { playerId?: string; label: Text }
+export interface PublicLog { playerId?: string; label: Text; audioCue?: GameAudioCue }
 
 export function applyDuneAction(state: DuneState, action: DuneAction) {
   const choice = matchChoice(state, action);
@@ -43,7 +44,8 @@ export function applyDuneAction(state: DuneState, action: DuneAction) {
   if (choice.type === "undo") {
     const restored: DuneState = { ...structuredClone(state.undoSnapshot!), step: state.step + 1 };
     const event: Event<"dune/public", PublicLog> = {
-      type: "dune/public", actionSeq: restored.step, payload: { playerId: action.playerId, label: choice.label },
+      type: "dune/public", actionSeq: restored.step,
+      payload: { playerId: action.playerId, label: choice.label, audioCue: "notification" },
     };
     return { state: restored, events: [event] };
   }
@@ -99,8 +101,10 @@ export function applyDuneAction(state: DuneState, action: DuneAction) {
     resume();
   }
   const events: Event<"dune/public", PublicLog>[] = [];
-  const log = (label: Text, playerId?: string) => events.push({
-    type: "dune/public", payload: { label, ...(playerId ? { playerId } : {}) }, actionSeq: next.step,
+  const log = (label: Text, playerId?: string, audioCue?: GameAudioCue) => events.push({
+    type: "dune/public",
+    payload: { label, ...(playerId ? { playerId } : {}), ...(audioCue ? { audioCue } : {}) },
+    actionSeq: next.step,
   });
   // The other card in a gift, discard or trash choice stays private.
   const publicLabel = choice.type === "playIntrigue" && choice.card && isTwistedIntrigue(choice.card)
@@ -113,7 +117,7 @@ export function applyDuneAction(state: DuneState, action: DuneAction) {
     ? text("完成了换取阴谋的契约", "Completed the intrigue exchange contract")
     : choice.type === "trash" && choice.target === "hand"
       ? text("销毁了1张手牌", "Trashed a card from hand") : choice.label;
-  log(publicLabel, player.id);
+  log(publicLabel, player.id, duneAudioCueForChoice(choice));
   if (state.round !== next.round || (state.phase !== "endgame" && next.phase === "endgame")) {
     for (const { player: seat, power, rank, reward } of conflictStandings(state)) {
       const multiplier = seat.sandworms ? " ×2" : "";
@@ -121,14 +125,14 @@ export function applyDuneAction(state: DuneState, action: DuneAction) {
       log(text(
         `战力 ${power} · ${reward ? describeEffect(reward, "zh") + multiplier + icon : "无奖励"}`,
         `Strength ${power} · ${reward ? describeEffect(reward, "en") + multiplier + icon : "No prize"}`,
-      ), seat.id);
+      ), seat.id, "combat");
     }
     for (const seat of next.players) {
-      log(text("轮末累计 " + seat.points + " 胜利点", "Total at round end · " + seat.points + " VP"), seat.id);
+      log(text("轮末累计 " + seat.points + " 胜利点", "Total at round end · " + seat.points + " VP"), seat.id, "notification");
     }
-    if (next.phase !== "endgame") log(text("第 " + next.round + " 轮", "Round " + next.round));
+    if (next.phase !== "endgame") log(text("第 " + next.round + " 轮", "Round " + next.round), undefined, "notification");
   }
-  if (next.phase === "finished") log(text("赢得对局", "Won the match"), next.ranking[0]);
+  if (next.phase === "finished") log(text("赢得对局", "Won the match"), next.ranking[0], "victory");
   const snapshot = checkpoint(state, next, choice);
   if (snapshot) next.undoSnapshot = snapshot;
   return { state: next, events };

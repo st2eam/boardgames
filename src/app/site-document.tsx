@@ -1,28 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Nunito, Noto_Sans_SC } from "next/font/google";
+import localFont from "next/font/local";
 import { BASE_PATH, SITE_NAME, SITE_URL, getDefaultOgImage } from "@/lib/seo";
 import "./globals.css";
 import type { ReactNode } from "react";
 
-const fredoka = Fredoka({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+const fredoka = localFont({
+  src: "./fonts/fredoka-latin.woff2",
   display: "swap",
   variable: "--font-fredoka",
+  weight: "500 700",
 });
 
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const nunito = localFont({
+  src: "./fonts/nunito-latin.woff2",
   display: "swap",
   variable: "--font-nunito",
+  weight: "400 700",
 });
 
-const notoSansSC = Noto_Sans_SC({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+const notoSansSC = localFont({
+  src: "./fonts/noto-sans-sc-latin.woff2",
   display: "swap",
   variable: "--font-noto-sc",
+  weight: "400 700",
 });
 
 export const viewport: Viewport = { themeColor: "#d97706" };

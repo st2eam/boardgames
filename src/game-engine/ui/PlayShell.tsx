@@ -1651,6 +1651,7 @@ function PlayRoom({
           )}
           <ErrorBoundary>
             <Table
+              audio={gameAudio}
               handoff={!!(mod.lobby?.privateTurnHandoff && hotseatHandoffId)}
               locale={locale}
               view={view}

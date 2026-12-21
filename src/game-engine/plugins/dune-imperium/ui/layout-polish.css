@@ -1,0 +1,325 @@
+/* Desktop dimensions are logical pixels. TableViewport scales this whole
+   surface, including the pointer targets, exactly once. */
+[data-testid=dune-table] {
+  --night:#0b1018; --slate:#151d28; --sand:#d6ad6b; --ivory:#f2e8d5;
+  --muted:#93a0b2; --ready:#63d6c1; --alert:#d96558; --line:#384352;
+  --type:16px;
+  &[data-size=compact] { --type:14px }
+  &[data-size=large] { --type:18px }
+  .turn-owner,.personal-tray,.seat-turn,.battle-ranking,.recent-events,.forecast>strong,.projection,.spent-hand { display:none }
+  .forecast { display:contents }
+  .stack-count { position:absolute; right:3px; bottom:4px; padding:1px 6px; background:var(--sand); color:var(--night); border-radius:4px }
+  .reveal-warning { color:#95382c; font-weight:700 }
+  .table-preferences { display:grid; gap:8px; margin:0 8px 16px }
+  .table-preferences label { display:flex; align-items:center; justify-content:space-between; min-height:38px }
+  .table-preferences select { border:1px solid var(--rim); padding:5px 12px; border-radius:4px }
+  &[data-speed=quick] * { animation-duration:150ms!important; transition-duration:100ms!important }
+  &[data-speed=off] * { animation:none!important; transition:none!important }
+  @media (prefers-reduced-motion:reduce) {
+    & * { animation:none!important; transition:none!important }
+  }
+}
+@media (min-width:1051px) and (min-height:631px) {
+  [data-testid=dune-table][data-expanded] .map-active {
+    --left:260px; --right:360px; --dock:224px;
+    position:absolute; top:50%; left:50%; width:1920px; height:1080px;
+    transform:translate(-50%,-50%) scale(var(--table-scale,1)); border:none;
+    display:grid; grid-template-rows:56px 1024px; overflow:clip;
+    & > div:first-child { position:relative; height:56px; padding:0 18px; border-bottom:1px solid var(--line); background:var(--night) }
+    & > div:first-child p {
+      display:flex; flex:auto; align-items:center; gap:34px; font-size:18px; color:var(--sand);
+      white-space:normal; line-height:1.18; overflow:visible;
+    }
+    .table-emblem { display:none }
+    .turn-owner { display:flex; align-items:center; gap:20px; color:var(--ivory); max-width:440px; overflow-wrap:anywhere }
+    .turn-owner span { color:var(--muted); font-size:var(--type); flex:none }
+    & > div:first-child .turn-prompt {
+      position:static; translate:none; font-size:calc(var(--type) + 6px); max-width:870px;
+      overflow:visible; color:var(--ivory); font-weight:600; padding-left:30px; border-left:1px solid var(--rim);
+    }
+    & > div:first-child .table-tool { padding:4px 13px; color:var(--sand) }
+    & > div:nth-child(2) { display:grid; grid-template-rows:800px var(--dock); position:relative; padding:0; gap:0; overflow:visible }
+    .field[data-map=true] {
+      display:grid; grid-template-columns:var(--left) minmax(0,1fr) var(--right); grid-template-rows:520px 280px;
+      height:800px; isolation:auto; background:none; overflow:visible; padding:0; margin:0; gap:0;
+      .round-notice { display:none }
+      .arrakis-window { display:contents; overflow:visible }
+      .arrakis-map-region { grid-area:1/2/3/3; overflow:visible; scrollbar-gutter:auto }
+      .arrakis-map { min-width:0; min-height:0 }
+      .dune-seats {
+        grid-area:1/1; display:flex; flex-direction:column; align-items:stretch; padding:8px; gap:6px;
+        margin:0; background:var(--night); overflow:visible;
+      }
+      .dune-seats button {
+        position:relative; flex:1 1 0; max-height:123px; min-height:0; width:100%; margin:0;
+        display:grid; grid-template-columns:52px 1fr; grid-template-rows:52px 31px 26px;
+        align-content:center; align-items:center; gap:0 8px; padding:4px 8px; color:var(--ivory);
+        border:1px solid var(--line); border-left:3px solid var(--house); border-radius:3px;
+        background:linear-gradient(115deg,color-mix(in srgb,var(--house) 6%,var(--slate)),var(--slate));
+        font-size:var(--type); line-height:1.12;
+        &[aria-current=step] { border-color:var(--sand); background:linear-gradient(110deg,#3f3325,#1d242f) }
+        &:hover { border-color:var(--ready) }
+        .seat-portrait:first-child { width:52px; height:48px; grid-area:1/1; max-height:none; border-radius:3px }
+        .seat-id { grid-area:1/2; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; text-align:left; gap:2px 4px }
+        .truncate { white-space:normal; overflow:visible; overflow-wrap:anywhere; text-overflow:clip }
+        .seat-leader { display:block; grid-area:2/1/3/3; color:#c1cbd7; font-size:14px; line-height:17px; padding-bottom:1px }
+        .seat-score { grid-area:1/2; align-items:center; gap:4px; margin:0; font-size:15px }
+        .first-player { position:absolute; bottom:11px; right:66px; color:var(--sand) }
+        .inventory { grid-area:2/1/3/3; display:flex; justify-content:space-between; align-items:center; gap:1px; padding:0; border-top:1px solid #ffffff16 }
+        .inventory .dune-resource { display:inline-flex; padding:0; font-size:15px; gap:1px }
+        .inventory svg { width:18px; height:18px }
+        .inventory [data-resource=agents] { display:none }
+        .seat-agents { grid-area:3/1/4/3; display:flex; height:23px; gap:3px }
+        .seat-turn { grid-area:3/2; justify-self:end; display:block; font-size:14px; color:var(--muted) }
+        &[aria-current] .seat-turn { color:var(--sand); font-weight:bold }
+      }
+      .recent-events { grid-area:2/1; display:block; margin:0 8px; padding:14px; font-size:14px; color:#b9c6d6; background:#111a26ed; line-height:1.45 }
+      .recent-events button { display:block; color:var(--sand); font-size:var(--type); margin-bottom:10px }
+      .recent-events p { border-top:1px solid var(--line); padding:8px 0; overflow-wrap:anywhere }
+      .arrakis-map .influence { left:2.6%; width:4%; border-color:#897558 }
+      .influence div .house { width:10px; height:14px; flex:none }
+      .influence-reward { padding:1px; font-size:12px }
+      .arrakis-map .destination {
+        --edge:#576471; --slot:5px; grid-template-columns:45px minmax(0,1fr); filter:none;
+        .location-window { inset:1px; background:#0b1018 }
+        .location-window::after { background:linear-gradient(90deg,#0b10184d,#0b101882) }
+        .space-access { background:color-mix(in srgb,var(--district) 15%,#101723de); font-size:14px }
+        .space-access>.dune-resource { font-size:21px }
+        .space-access [data-missing=true] { color:#ff9185 }
+        & > b { white-space:normal; overflow:visible; text-overflow:clip; line-height:1.18; font-size:var(--type); padding:2px 3px; text-wrap:balance; overflow-wrap:anywhere }
+        & > .benefit { font-size:15px; gap:2px; padding:0 1px 3px }
+        .benefit .dune-effect { gap:3px }
+        .benefit svg { width:1.28em; height:1.28em }
+        &:not([data-pieces="0"]) { --slot:30px }
+        &:not([data-pieces="0"]) > b { font-size:15px }
+        .board-pieces { width:29px; height:66%; top:21% }
+        &:is([data-pieces="2"],[data-pieces="3"],[data-pieces="4"]) {
+          --slot:39px;
+          .board-pieces { width:38px; height:76% }
+        }
+        &[data-muted=true] { filter:brightness(.78) }
+        &[data-highlight=true] { --edge:var(--ready); filter:drop-shadow(0 0 3px #63d6c142) }
+        &[data-highlight=true] .location-window { inset:2px }
+        &[data-preview=true], &:is(:hover,:focus-visible) { --edge:var(--sand); filter:brightness(1.16); outline:none }
+        &[data-preview=true] .location-window { inset:3px }
+        &:is(:hover,:focus-visible) .space-hint { display:none }
+      }
+      .arrakis-map .watch-post { min-width:32px; min-height:32px; font-size:12px }
+      .arrakis-map .conflict-arena {
+        inset:70.4% 3% 1% 52%; width:auto; height:auto; border:1px solid #867052; grid-template-columns:1fr;
+        background:#101721ed; font-size:15px; box-shadow:none;
+        .battle-heading { background:linear-gradient(100deg,#3a2522,#6c392d); padding:4px 12px }
+        .battle-grid,.prizes { display:none }
+        .battle-ranking { display:grid; grid-template-rows:23px; grid-auto-rows:1fr; padding:0 10px 4px; line-height:1.1 }
+        .rank-row { display:grid; grid-template-columns:9% 25% 13% 14% 16% 23%; align-items:center; border-top:1px solid #ffffff18 }
+        .rank-row > b,.rank-row > span:nth-child(2) { color:var(--house); overflow-wrap:anywhere }
+        .rank-row strong { position:relative; isolation:isolate; font-size:17px; padding:2px 5px }
+        .rank-row i { position:absolute; inset:0; z-index:-1; background:color-mix(in srgb,var(--house) 24%,transparent) }
+        .rank-row small,.rank-heading { color:#bdc8d7; font-size:13px }
+        .rank-row .dune-effect { font-size:14px; gap:1px }
+        &:has([data-combat=true]) { right:1%; left:51.8%; border-color:var(--sand) }
+        .deploy-controls { padding:2px; gap:8px }
+        .deploy-controls button { min-height:36px; font-size:16px }
+      }
+    }
+  }
+}
+@media (min-width:1051px) and (min-height:631px) {
+  [data-testid=dune-table][data-expanded] .map-active {
+    .field[data-map=true] {
+      .dune-seats { width:100% }
+      .dune-seats button[aria-current] { outline-color:var(--sand) }
+      .imperium-market {
+        grid-area:1/3; display:grid; grid-template-rows:35px 20px 97px 20px minmax(0,1fr);
+        width:100%; gap:5px; padding:8px 12px; margin:0; overflow:visible;
+        background:linear-gradient(130deg,#182331,#0e151e); border-left:1px solid var(--line);
+        &[data-collapsed=true] { align-self:start; grid-template-rows:35px }
+        header { display:flex; align-items:center; justify-content:space-between; font-size:19px; color:var(--ivory); font-weight:600 }
+        header .dune-resource { margin-left:auto; margin-right:20px }
+        .toggle-market { color:var(--sand); border:1px solid var(--rim); padding:4px 12px; font-size:14px; border-radius:3px }
+        h3 { font-size:14px; color:var(--muted); letter-spacing:.08em }
+        .reserve-offers,.row-offers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; min-height:0 }
+        .row-offers { grid-template-rows:repeat(3,minmax(0,1fr)) }
+        .row-offers[data-many=true] { grid-template-rows:repeat(4,minmax(0,1fr)) }
+        [data-slot] {
+          display:grid; grid-template-columns:42% minmax(0,1fr); grid-template-rows:1fr auto; padding:4px; gap:0 6px;
+          margin:0; text-align:left; align-items:center; background:#202c39; border:1px solid #394756; border-radius:4px;
+          .dune-face { grid-area:1/1/3/2; width:100%; max-height:100%; height:auto }
+          .offer-name { font-size:clamp(14px,var(--type),16px); color:var(--ivory); line-height:1.24; padding-bottom:2px; overflow-wrap:anywhere }
+          b { position:static; width:auto; height:auto; padding:0; font-size:16px; background:none; border:none; color:var(--muted) }
+          &[data-affordable=true] b { color:var(--ready) }
+          &:hover,&[data-buy=true] { outline:1px solid var(--ready) }
+        }
+      }
+      &:not(:has(.dune-public-panel-desktop)) .imperium-market:not([data-collapsed=true]) {
+        grid-row:1/3; grid-template-rows:44px 24px 145px 24px minmax(0,1fr);
+        [data-slot] { grid-template-columns:55% minmax(0,1fr) }
+      }
+      .dune-public-panel-desktop {
+        grid-area:2/3; grid-template-columns:1fr; grid-template-rows:auto auto; align-content:start;
+        padding:8px 12px; gap:6px; background:var(--slate); border:1px solid var(--line); border-radius:0; font-size:14px;
+        .public-contracts { display:flex; gap:10px; height:59px; overflow:visible; align-items:center; justify-content:space-between }
+        .public-contracts button { height:100%; width:96px; padding:0; overflow:visible }
+        .public-contracts .contract-count { width:86px; display:flex; align-items:center; justify-content:center; gap:4px }
+        .contract-count > .dune-resource:only-child { position:static; width:auto; height:auto; background:none }
+        .public-contracts .dune-contract-face { height:100% }
+        .expansion-supply,.expansion-supply-panel { display:block; padding:0; background:none; border:0; overflow:visible }
+        .expansion-supply-panel > header { display:none }
+        .expansion-supply-body { overflow:visible; line-height:1.17 }
+        .expansion-supply-section { margin:0; padding:0 }
+        .expansion-supply-section h3 { font-size:14px; margin:0 }
+        .expansion-supply-section + section { display:grid; grid-template-columns:80px 1fr; margin-top:6px; padding-top:6px }
+        .expansion-supply-locations { font-size:13px; color:#c6d2df; margin-top:3px }
+        .expansion-supply-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; overflow:visible }
+        [data-expansion-section=technology] .expansion-supply-cards { grid-template-columns:repeat(3,minmax(0,1fr)); margin:0 }
+        .expansion-supply-card > span { display:block; font-size:13px; line-height:1.2 }
+      }
+      .event-bar {
+        top:810px; left:870px; bottom:auto; width:max-content; max-width:1150px; font-size:16px;
+        .event-options,.event-options > .grid { font-size:15px; gap:6px; flex-wrap:wrap; overflow:visible; justify-content:center }
+        .event-options { padding:6px }
+        .event-options button { min-height:44px; padding:4px 8px; white-space:normal; line-height:1.2 }
+        .event-options [data-action=sendAgent] { background:var(--sand); color:var(--night); min-height:54px }
+        .event-options [data-action=sendAgent] small { color:inherit; font-weight:700 }
+      }
+    }
+    .dune-dock {
+      position:relative; z-index:auto; display:grid; grid-template-columns:285px 1fr 455px; grid-template-rows:130px 94px;
+      height:var(--dock); padding:0; gap:0; border-top:1px solid var(--line); background:var(--night); box-shadow:none;
+      overflow:visible; backdrop-filter:none; -webkit-backdrop-filter:none;
+      .personal-tray { grid-area:1/1; display:grid; gap:10px; font-size:var(--type); padding:0 16px; color:var(--ivory) }
+      .personal-tray div { display:flex; gap:10px; align-items:center }
+      .personal-tray b,.forecast>strong { color:var(--sand); font-size:var(--type) }
+      .spent-hand { grid-area:2/1; display:flex; gap:5px; padding:0 16px }
+      .spent-hand button { max-width:54px; min-width:0; flex:1 }
+      .private-cards { grid-area:1/2/3/3; display:flex; align-items:center; height:100%; min-width:0; gap:10px }
+      .hand {
+        display:flex; flex:1; align-items:center; justify-content:center; flex-wrap:nowrap; min-width:0; margin:0;
+        gap:10px; height:100%; padding:20px 8px 4px; overflow:visible;
+        button {
+          display:block; min-width:0; flex:1 1 0; max-width:138px; height:auto; padding:0;
+          background:#101721; border:2px solid var(--line); border-radius:6px; translate:none;
+          & > span:first-child { height:auto; width:100% }
+          & > span:last-child { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+          &[data-playable=false] { filter:brightness(.77) }
+          &[data-playable=true] { border-color:#498477 }
+          &:is(:hover,:focus-visible) { transform:translateY(-16px) scale(1.035); border-color:var(--ready); filter:none }
+          &[aria-pressed=true] { outline:2px solid var(--sand); border-color:var(--sand); transform:translateY(-12px) }
+        }
+      }
+      .intrigue-rack { --card-width:74px; max-width:310px; font-size:14px }
+      &[data-event=true] .private-cards { align-self:end; height:123px }
+      &[data-event=true] .hand button { max-width:69px }
+      &[data-event=true] .intrigue-rack { --card-width:56px }
+      .forecast { grid-area:1/3; display:grid; gap:7px; padding:8px 18px; color:var(--ivory) }
+      .forecast>strong { display:block }
+      .dock-values { display:flex; flex-direction:row; align-items:center; justify-content:start; gap:22px; font-size:20px }
+      .dock-values>span { display:flex; align-items:center; flex-direction:row; gap:6px }
+      .dock-values small { font-size:14px; color:#c3ccdb }
+      .dock-values b { color:var(--ready) }
+      .projection { display:flex; align-items:center; gap:10px; font-size:16px; min-height:24px }
+      .projection small { color:#b9c6d6 }
+      .projection[data-blocked=true] { color:#ffae99; line-height:1.2 }
+      .dock-status,.dispatch-hint>span { display:none }
+      :is(.dock-actions,.dispatch-hint,#dune-deploy-dock) {
+        grid-area:2/3; display:flex; gap:8px; align-items:center; justify-content:start; margin:0; padding:0 14px;
+        button:nth-child(2) { white-space:normal; max-width:260px; overflow:visible }
+        button { font-size:var(--type); min-width:0; min-height:48px; padding:6px 14px; color:var(--ivory); border:1px solid var(--rim); background:var(--slate); border-radius:4px }
+        .shelf-button-primary,.deploy-confirm { background:var(--sand); color:var(--night); font-weight:700 }
+        button:enabled:hover { border-color:var(--ready); filter:brightness(1.23) }
+      }
+    }
+    .hover-card,.field[data-map=true] .market-preview {
+      position:absolute; inset:auto auto 5px 34px; width:192px; translate:none; transform:none;
+      background:var(--night); pointer-events:none; box-shadow:none; border:none;
+    }
+    .field[data-map=true] .market-preview {
+      position:static; grid-area:2/1; place-self:center; padding:0; height:auto;
+    }
+    .dune-dock .hover-card { bottom:calc(100% + 5px) }
+    &:has(.hover-card,.market-preview) .recent-events { visibility:hidden }
+  }
+  [data-testid=dune-table][data-expanded=false] { overflow:clip }
+  [data-testid=dune-table][data-expanded=false]:has(.map-active) :is(.inspection,.decision) { width:720px; zoom:var(--table-scale,1) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-testid=dune-table]:not([data-fast]) .personal-tray .dune-resource strong {
+    position:relative; animation:dune-value .28s ease-out;
+    &::after { content:""; position:absolute; left:50%; top:0; width:3px; height:3px; border-radius:50%;
+      pointer-events:none; opacity:0; box-shadow:-6px 2px var(--sand),3px -4px var(--ready),8px 3px var(--sand); animation:dune-dust .32s ease-out }
+  }
+  @keyframes dune-value { from { color:var(--ready); transform:translateY(3px) } }
+  @keyframes dune-dust { from { opacity:1; transform:scale(.4) } to { opacity:0; transform:translateY(-8px) scale(1.2) } }
+}
+
+/* Keep the active face and every leader choice in the same viewport. */
+[data-testid=dune-table] .intrigue-ready { display:none }
+@media (min-width:1051px) and (min-height:631px) {
+  [data-testid=dune-table][data-expanded] {
+    .dune-play:not(.map-active) .dune-seats .truncate { white-space:normal; overflow-wrap:anywhere; overflow:visible }
+    .standings { margin:16px auto; padding:20px; font-size:16px }
+    .standings li { padding-block:5px }
+    .leader-draft { padding:16px; gap:24px; grid-template-columns:min(27%,440px) minmax(0,1fr) }
+    .leader-roster { gap:10px; grid-template-columns:repeat(4,minmax(0,1fr)) }
+    .leader-roster button {
+      grid-template-columns:60px minmax(0,1fr); align-self:stretch; align-content:start; align-items:center;
+      gap:5px; padding:6px; font-size:16px;
+    }
+    .leader-roster-summary { grid-column:1/-1; line-height:1.23; font-size:13px }
+    .leader-preview { top:16px; line-height:1.45; gap:16px }
+    .dune-play .intrigue-ready { display:block; font-size:12px }
+    .map-active .planet-surface { pointer-events:none }
+    .map-active .dune-dock .hand[data-dense=true] { gap:6px }
+    .map-active .dune-dock .hand .face-title { height:17%; padding-top:1%; font-size:8cqi; display:block; line-height:1.06; overflow:visible }
+    .map-active .dune-dock .hand [data-lang=en] .face-title { font-size:6.5cqi }
+    .map-active .dune-dock .hand .face-faction { top:17% }
+    .map-active .dune-dock .hand .face-action { bottom:19%; background:#eee0ca }
+    .map-active .dune-dock .hand .face-action:empty { background:#c4b59e }
+    .map-active .dune-dock .hand .face-reveal { top:81%; border-top:1px solid #84704a }
+    .map-active .dune-dock .hand .face-reveal .dune-resource { font-size:1.55em }
+    .map-active .dune-dock .hand .face-reveal[data-long=true] { font-size:5cqi }
+    .map-active .field .imperium-market [data-slot] b { clip-path:none; justify-content:start }
+    .map-active .field .imperium-market .offer-name { text-wrap:pretty }
+    .map-active .field .imperium-market [data-many=true] .offer-name { font-size:13px }
+    .map-active .field .dune-public-panel-desktop .contract-count > .dune-resource { position:static; width:auto; height:auto }
+    .map-active .field .dune-public-panel-desktop .dune-contract-face > span { height:auto; min-height:21%; padding:1% 10% 1% 3%; display:block; line-height:1.15 }
+    .map-active .field .dune-public-panel-desktop .expansion-supply-card { aspect-ratio:3/2 }
+    .map-active .field .dune-public-panel-desktop .expansion-supply-card > span { height:100% }
+    .map-active .field .dune-public-panel-desktop .expansion-supply-card span span { line-height:1.15; font-size:13px; padding:2px }
+    .contract-picker { width:864px; max-width:none; zoom:var(--table-scale,1); font-size:17px }
+    .contract-picker .dune-contract-face > span {
+      height:auto; min-height:22%; padding:1% 12% 1% 3%; display:block; line-height:1.2; overflow:visible;
+    }
+    .contract-picker h2 { font-size:26px }
+    .contract-picker .contract-offers { gap:56px }
+    .contract-picker .event-options,.contract-picker .event-options>.grid { flex-wrap:wrap }
+    .inspection[data-panel=market] .detail-cards button { width:99px; padding:2px }
+    .inspection[data-panel=market] .detail-cards button:has(.aspect-\[3\/2\]) { width:124px }
+    .inspection[data-panel=market] .detail-cards button > span:last-child { font-size:13px; line-height:1.2 }
+    .inspection[data-panel=market] > div { padding:12px 22px }
+    .inspection[data-panel=player] { width:1080px }
+    .inspection[data-panel=player] > div > div { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; align-items:start }
+    .inspection[data-panel=player] > div > div > * { margin:0 }
+    .inspection[data-panel=player] .detail-cards button { max-width:74px; padding:1px }
+    .inspection[data-panel=player] .detail-cards button:has(.aspect-\[3\/2\]) { max-width:95px }
+    .market-surface .market-sheet { margin-inline:18% 10% }
+    .market-surface .reveal-preview,.market-surface .reveal-preview[data-left=true] {
+      position:absolute; inset:13% auto auto 1%; width:16%; translate:none;
+    }
+    .market-surface .market-action-tray { margin-left:18%; width:38% }
+    .market-surface .market-offers .reveal-tile { flex-shrink:1 }
+    .market-surface .market-piles .reveal-tile { flex-shrink:1 }
+    .market-surface .market-finish button,.market-surface button[data-testid=confirm-choice] {
+      background:var(--sand); color:var(--night);
+    }
+  }
+}
+
+@media (max-width:680px) and (orientation:portrait),(max-height:500px) and (orientation:landscape) {
+  [data-testid=dune-table] .arrakis-map:not([data-zoom=true]) .destination:has(.board-pieces) {
+    padding-right:12px;
+    .board-pieces { top:0; right:0; width:12px; height:100%; display:flex; flex-direction:column }
+    .board-pieces > svg { flex:1; width:12px; min-height:0; max-height:100%; margin:0 }
+    > b { margin:0 }
+  }
+}

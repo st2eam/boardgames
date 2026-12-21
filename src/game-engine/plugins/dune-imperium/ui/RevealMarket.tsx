@@ -5,6 +5,7 @@ import { PlayModal } from "@/game-engine/ui";
 import { cardById, describeCard } from "../library";
 import type { Choice } from "../state";
 import { CardArt, IntrigueRack, type TableControls } from "./DuneCards";
+import { marketOffers } from "./marketOffers";
 import { ResourceIcon } from "./Resources";
 
 // played also includes cards turned face up during reveal. Remove just the
@@ -35,7 +36,8 @@ export function RevealMarket({controls, close, buy, children}: {
   const submittedStep = useRef<number | undefined>(undefined);
   const selected = pick?.step === view.step ? pick : undefined;
   const preview = zoom?.card.step === view.step ? zoom : undefined;
-  const offers = [...view.market, ...view.reserve, ...view.heldMarket ?? []];
+  const slots=marketOffers(view);
+  const offers=slots.map(item=>item.id);
   const purchases = view.legal.filter(move => move.type === "buyCard");
   const pass = view.legal.find(move => move.type === "pass");
   const acquired = view.acquiredThisReveal ?? [];
@@ -67,8 +69,8 @@ export function RevealMarket({controls, close, buy, children}: {
   function tile(id: string, index: number, section: "offer" | "played" | "revealed" | "acquired") {
     const card = cardById(id);
     const offer = section === "offer";
-    const held = offer && index >= view.market.length + view.reserve.length;
-    const price = offer ? Math.max(0, (card.cost ?? 0) - Number(held)) : undefined;
+    const held = offer && slots[index].held;
+    const price = offer ? slots[index].price : undefined;
     const item: Pick = {step: view.step, id, key: section + index, slot: offer ? index : undefined, price};
     const available = offer && choiceFor(item);
     const short = Math.max(0, (price ?? 0) - self.persuasion);

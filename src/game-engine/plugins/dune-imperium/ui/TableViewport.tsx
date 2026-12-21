@@ -4,8 +4,8 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 // Scale only the game surface. Native dialogs use the top layer, outside the
 // transformed board, so apply the same factor to their contents in CSS.
-export function TableViewport({ expanded, fast, children, cancel }: {
-  expanded: boolean; fast: boolean; children: ReactNode; cancel: () => void;
+export function TableViewport({ size, speed, expanded, fast, children, cancel }: {
+  size:string; speed:string; expanded: boolean; fast: boolean; children: ReactNode; cancel: () => void;
 }) {
   const frame = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -19,7 +19,7 @@ export function TableViewport({ expanded, fast, children, cancel }: {
     return () => observer.disconnect();
   }, []);
   return (
-    <div ref={frame} data-testid="dune-table" data-fast={fast || undefined} data-expanded={expanded}
+    <div ref={frame} data-size={size} data-speed={speed} data-testid="dune-table" data-fast={fast || undefined} data-expanded={expanded}
       onKeyDown={event => {
         if (event.key === "Escape" && !event.currentTarget.querySelector("dialog[open]")) cancel();
       }}

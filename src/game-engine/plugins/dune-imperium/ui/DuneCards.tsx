@@ -24,6 +24,7 @@ export interface TableControls {
   disabled: boolean;
   name: (id: string) => string;
   inspect: (inspection: Inspection) => void;
+  aim: (location?:string,branch?:Choice)=>void;
   submit: (choice: Choice) => void;
 }
 
@@ -115,6 +116,7 @@ export function IntrigueRack({ controls, expanded = false }: { controls: TableCo
   const zh = language === "zh";
   const title = zh ? "密牌" : "Intrigues";
   const playable = new Set(view.legal.filter(c => c.type === "playIntrigue").map(c => c.card));
+  const available = disabled ? 0 : cards.filter(id=>playable.has(id)).length;
   const columns = Math.min(cards.length, Math.ceil(Math.sqrt(cards.length * 3)));
   const rows = Math.ceil(cards.length / columns);
   return <section className={expanded ? "intrigue-gallery" : "intrigue-rack"}
@@ -123,6 +125,7 @@ export function IntrigueRack({ controls, expanded = false }: { controls: TableCo
       aria-label={zh ? `查看全部密牌，共${cards.length}张` : `View all intrigues (${cards.length})`}
       onClick={() => inspect({ kind: "intrigues" })}>
       {title}<strong>{cards.length}</strong>
+      <small className="intrigue-ready">{zh?"可用 ":"Ready "}{available}</small>
     </button>}
     <div className="intrigue-grid" style={{ "--columns": columns, "--rows": rows } as React.CSSProperties}>
       {cards.map((id, index) => {
@@ -168,6 +171,10 @@ export function ChoiceButton({ controls, choice, primary = false, preview = fals
       data-action={choice.type}
       data-source-leader={choice.sourceLeader}
       title={leaderName}
+      onPointerEnter={()=>controls.aim(undefined,choice)}
+      onPointerLeave={()=>controls.aim()}
+      onFocus={()=>controls.aim(undefined,choice)}
+      onBlur={()=>controls.aim()}
       aria-label={leaderName ? leaderName + " · " + label : undefined}
       onClick={() => controls.submit(choice)}
       className={`shelf-button w-full rounded-xl px-3 py-2 leading-snug ${primary ? "shelf-button-primary" : ""} ${place ? "flex-col gap-1" : ""}`}
@@ -225,7 +232,7 @@ export function CardRow({ controls, cards, title, wide = false, compact = false 
   return (
     <section className="min-w-0">
       <h3 className="mb-1 font-heading text-sm font-bold text-primary-dark">{title} · {cards.length}</h3>
-      <PlayHorizontalRail className="lg:justify-start!">
+      <PlayHorizontalRail className="detail-cards lg:justify-start!">
         {cards.map((id, index) => {
           const card = cardById(id);
           const playable = view.legal.some(choice => choice.card === id);
@@ -240,7 +247,7 @@ export function CardRow({ controls, cards, title, wide = false, compact = false 
               className={`group shrink-0 cursor-pointer rounded-lg border-2 p-1 text-xs hover:border-primary ${wide ? "w-32" : compact ? "w-[4.75rem]" : "w-24"} ${playable ? "border-accent bg-accent-light" : "border-transparent"}`}
             >
               <CardArt card={card} language={language} className={wide ? "aspect-[3/2]" : "aspect-[5/7]"} />
-              <span className="mt-1 block truncate font-semibold group-hover:underline">{card.name[language]}</span>
+              <span className="mt-1 block wrap-anywhere font-semibold group-hover:underline">{card.name[language]}</span>
             </button>
           );
         })}

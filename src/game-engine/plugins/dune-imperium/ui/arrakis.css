@@ -111,7 +111,8 @@
   .dune-public-panel-mobile .public-contracts > .contract-count { display:grid; place-items:center; width:44px; height:44px; padding:0; grid-column:auto }
   .dune-public-panel-mobile .expansion-supply { display:block; width:44px; height:44px }
   .dune-public-panel-mobile .expansion-supply-trigger { display:flex; position:static; width:44px; height:44px; padding:0; gap:0 }
-  .dune-public-panel-mobile .expansion-supply-trigger > span,
+  .dune-public-panel-mobile .expansion-supply-trigger > .dune-resource { display:inline-flex; font-size:18px }
+  .dune-public-panel-mobile .expansion-supply-trigger > span:not(.dune-resource),
   .dune-public-panel-mobile .expansion-supply-trigger > small { display:none }
   .dune-public-panel-mobile .expansion-supply-panel { display:none }
   .arrakis-map-region { flex:1 1 auto; height:auto; min-height:0; overflow:auto }

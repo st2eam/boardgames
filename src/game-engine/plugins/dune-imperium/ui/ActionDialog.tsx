@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { PlayModal } from "@/game-engine/ui";
 import type { Choice } from "../state";
 import { board, canSummon, optionsAt } from "../board";
@@ -73,6 +73,7 @@ export function Confirmation({controls,choice,confirm,close}:{
           {face.name[language]}{face.reveal ? <EffectIcons effect={face.reveal} language={language}/> : "—"}
         </div>;
       })}
+      {seat.agents>0 && <p className="reveal-warning">{zh?"仍有 "+seat.agents+" 名特工可用。":"You still have "+seat.agents+" agents."}</p>}
       <p>{zh?"揭示后，本轮不能再派遣特工。固定数值效果会自动结算，只有特殊效果需要选择。这里只显示基础收益，触发条件会在结算时检查。":"After you reveal, you cannot send more agents this round. Fixed numeric effects resolve automatically, and you choose only when a special effect needs a decision. This preview shows base effects. Conditions are checked when the effect resolves."}</p>
     </>}
     <button type="button" className="shelf-button shelf-button-primary w-full" disabled={controls.disabled}
@@ -100,15 +101,15 @@ function EventBar({title, close, closeLabel, children}: {
   </div>;
 }
 
-export function Orders({controls,location,choices,close,changeCard}:{
-  controls:TableControls; location:string; choices:Choice[]; close:()=>void; changeCard:(id:string)=>void;
+export function Orders({routeIndex,setRoute,controls,location,choices,close,changeCard}:{
+  routeIndex:number; setRoute:(index:number)=>void; controls:TableControls; location:string; choices:Choice[]; close:()=>void; changeCard:(id:string)=>void;
 }) {
   const {language,view,myId} = controls;
   const zh = language==="zh";
   const place = board[location];
   const seat = view.players.find(player=>player.id===myId)!;
   const variants = new Map(optionsAt(view,seat,place));
-  const [routeIndex,setRoute] = useState(0);
+
   const routes = [...new Set(choices.map(c=>[c.target,c.intelligence].join("/")))];
   const cards = [...new Set(view.legal.filter(c=>c.type==="sendAgent" && c.location===location).map(c=>c.card!))];
   const group = choices.filter(c=>[c.target,c.intelligence].join("/") === routes[routeIndex]);
@@ -157,6 +158,8 @@ export function Orders({controls,location,choices,close,changeCard}:{
         return <span className="event-alternative" key={index}>
           {index > 0 && (zh?"或":"or")}
           <button type="button" data-action="sendAgent" data-testid="dune-choice"
+            onPointerEnter={()=>controls.aim(location,choice)} onPointerLeave={()=>controls.aim()}
+            onFocus={()=>controls.aim(location,choice)} onBlur={()=>controls.aim()}
             disabled={controls.disabled} aria-label={label} title={label} onClick={()=>controls.submit(choice)}>
             <EffectIcons effect={effect} language={language}/>
             {location==="swordmaster" && <ResourceIcon kind="agents" value={1} signed language={language}/>}

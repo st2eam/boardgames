@@ -60,6 +60,13 @@ export interface Conflict {
   symbol: string;
   rewards: Effect[];
 }
+export interface DispatchEstimate {
+  cost: Partial<Record<"water"|"spice"|"solari",number>>;
+  gain: Partial<Record<Faction|"hooks"|"council"|"water"|"spice"|"solari"|"garrison"|"points"|"swords"|"sandworms"|"commanders",number>>;
+  persuasion: number;
+  strength: number;
+  pending: boolean;
+}
 export interface Choice {
   /** Leader who triggered this option, independent of its target card. */
   sourceLeader?: string;
@@ -93,6 +100,8 @@ export interface DuneView {
   /** Private estimate before revealing. Never used to validate purchases. */
   persuasionOnReveal?: number;
   /** Estimates for this viewer's current legal dispatch indices. */
+  estimates?: Record<number,DispatchEstimate>;
+  revealStrength?: number;
   dispatchPersuasion?: Record<number, number>;
   /** Ordered receipt for the active viewer, including duplicate cards. */
   acquiredThisReveal?: string[];
@@ -174,7 +183,7 @@ export type Task = {
   count: number;
   location?: string;
 };
-export interface DuneState extends Omit<DuneView, "persuasionOnReveal" | "dispatchPersuasion" | "acquiredThisReveal" | "canUndo" | "pendingChoice" | "personalContractAvailable" | "legal" | "prompt" | "navigation" | "hand" | "intrigues" | "players" | "technologies" | "firstPlayerId"> {
+export interface DuneState extends Omit<DuneView, "estimates" | "revealStrength" | "persuasionOnReveal" | "dispatchPersuasion" | "acquiredThisReveal" | "canUndo" | "pendingChoice" | "personalContractAvailable" | "legal" | "prompt" | "navigation" | "hand" | "intrigues" | "players" | "technologies" | "firstPlayerId"> {
   players: Player[];
   undoSnapshot?: Omit<DuneState, "undoSnapshot">;
   settlementStart?: RoundResult;

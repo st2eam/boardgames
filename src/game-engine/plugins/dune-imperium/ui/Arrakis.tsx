@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PlayModal } from "@/game-engine/ui";
+import { marketOffers } from "./marketOffers";
 import { Portrait } from "./Portrait";
 import { unavailableLocation } from "./DuneBoard";
 import { conflictStandings } from "../combat";
@@ -107,6 +108,7 @@ function SupplySections({ controls, bloodlines, technology }: {
     {bloodlines && <section className="expansion-supply-section" data-expansion-section="bloodlines">
       <h3><ResourceIcon kind="commanders" language={language}/>{zh ? "萨多卡指挥官" : "Sardaukar commanders"} · {view.commanders.length}</h3>
       <p className="expansion-supply-locations">{commanderNames.length ? commanderNames.join(" · ") : (zh ? "供应区已空" : "Supply is empty")}</p>
+      {!view.skills.length && <p>{zh?"技能已耗尽":"Skills depleted"}</p>}
       {view.skills.length > 0 && <div className="expansion-supply-cards" aria-label={zh ? "公开技能" : "Available skills"}>
         {view.skills.map((id, index) => <button type="button" key={`${id}-${index}`} className="expansion-supply-card"
           aria-label={cardById(id).name[language]} onClick={() => inspect({ kind: "card", id })}>
@@ -161,7 +163,7 @@ function PublicServicePanel({ controls, mobile, onOpenSupply }: {
   const zh = language === "zh";
   const bloodlines = view.enabledExpansions.includes("bloodlines");
   const technology = view.enabledExpansions.includes("technology");
-  const hasContracts = view.contracts.length > 0;
+  const hasContracts = view.enabledExpansions.includes("choam");
   const hasExpansion = bloodlines || technology;
   if (!hasContracts && !hasExpansion) return null;
   return <aside className={`dune-public-panel ${mobile ? "dune-public-panel-mobile" : "dune-public-panel-desktop"}`}
@@ -171,7 +173,7 @@ function PublicServicePanel({ controls, mobile, onOpenSupply }: {
       <button type="button" className="contract-count" aria-haspopup="dialog"
         aria-label={(zh ? "查看公共契约 " : "View available contracts ") + view.contracts.length}
         onClick={() => inspect({ kind: "market" })}>
-        <ResourceIcon kind="contract" language={language} value={view.contracts.length}/>
+        {!mobile && (view.contracts.length ? (zh?"契约":"Pacts") : (zh?"耗尽":"Empty"))}<ResourceIcon kind="contract" language={language} value={view.contracts.length}/>
       </button>
       {view.contracts.map((id, i) => <button type="button" key={i} aria-label={cardById(id).name[language]} title={cardById(id).name[language]}
         onClick={() => inspect({ kind: "card", id })}>
@@ -187,28 +189,43 @@ export function MarketRail({controls}: {controls: TableControls}) {
   const {view, language, inspect, submit} = controls;
   const [preview, setPreview] = useState<string>();
   const player = view.players.find(seat => seat.id === controls.myId);
-  const cards = [...view.reserve,...view.market];
-  return <><aside className="imperium-market" aria-label={language === "zh" ? "帝国牌列" : "Imperium row"}>
-    {player && <div className="market-power">
-      <ResourceIcon kind="persuasion" value={view.persuasionOnReveal ?? player.persuasion} language={language}/>
-    </div>}
-    {cards.map((id,index) => {
-      const card = cardById(id);
-      const slot = index < view.reserve.length ? view.market.length + index : index - view.reserve.length;
-      const buy = view.legal.find(choice => choice.type === "buyCard" && choice.slot === slot);
-      return <button key={index} type="button" aria-label={card.name[language]}
+  const [collapsed,toggle]=useState(false);
+  const zh=language==="zh";
+  const offers=marketOffers(view);
+  const power=view.persuasionOnReveal ?? player?.persuasion ?? 0;
+  const reserve=offers.filter(item=>item.reserve);
+  const market=offers.filter(item=>!item.reserve);
+  const tile=({id,slot,buy,price,held}:typeof offers[number])=>{
+    const card=cardById(id);
+    return <button key={slot+"-"+id} type="button" aria-label={card.name[language]} data-slot={slot}
         onPointerEnter={event => { if (event.pointerType==="mouse") setPreview(id); }}
         onPointerLeave={()=>setPreview(undefined)}
         onFocus={event=>{ if (event.currentTarget.matches(":focus-visible")) setPreview(id); }}
         onBlur={()=>setPreview(undefined)}
-        data-buy={!!buy} onClick={() => {setPreview(undefined); if (buy) submit(buy); else inspect({kind:"card",id});}}
+        data-affordable={power>=price} data-buy={!!buy}
+        onClick={() => {setPreview(undefined); if (buy) submit(buy); else inspect({kind:"card",id});}}
         onContextMenu={event => { event.preventDefault(); inspect({kind:"card",id}); }}>
-        <CardArt key={id} card={card} language={language} mode="compact" className="h-full w-full"/>
-        <b>{card.cost}</b>
+        <CardArt card={card} price={price} language={language} mode="compact" className="aspect-[5/7]"/>
+        <span className="offer-name">{held && (zh?"预留 · ":"Held · ")}{card.name[language]}</span>
+        <b>◆ {price}</b>
       </button>;
-    })}
+  };
+  return <><aside className="imperium-market" aria-label={zh?"帝国牌列":"Imperium row"} data-collapsed={collapsed}>
+    <header>{zh?"帝国牌市":"Imperium row"}
+      <ResourceIcon kind="persuasion" value={power} language={language}/>
+      <button type="button" className="toggle-market" aria-expanded={!collapsed} onClick={()=>toggle(!collapsed)}>
+        {collapsed ? (zh?"展开":"Expand") : (zh?"收起":"Collapse")}</button>
+    </header>
+    {!collapsed && <>
+      <h3>{zh?"常备牌":"Reserve"}</h3>
+      <div className="reserve-offers">{reserve.length ? reserve.map(tile) : (zh?"售罄":"Sold out")}</div>
+      <h3>{zh?"公共牌列":"Market"}</h3>
+      <div className="row-offers" data-many={market.length>6}>
+        {market.length ? market.map(tile) : (zh?"售罄":"Sold out")}
+      </div>
+    </>}
   </aside>
-    {preview && cards.includes(preview) && <div aria-hidden="true" className="market-preview">
+    {!collapsed && preview && offers.some(item=>item.id===preview) && <div aria-hidden="true" className="market-preview">
       <CardArt card={cardById(preview)} language={language} mode="large" className="aspect-[5/7] w-full"/>
     </div>}
   </>;
@@ -227,7 +244,7 @@ export function Arrakis({controls, selected, destination, deployment, choose}: {
   const connected = hoverPost || eye;
   const [zoom, setZoom] = useState(false);
   const [supplyOpen, setSupplyOpen] = useState(false);
-  const hasContracts = view.contracts.length > 0;
+  const hasContracts = view.enabledExpansions.includes("choam");
   const hasExpansion = view.enabledExpansions.includes("bloodlines") || view.enabledExpansions.includes("technology");
   const hasPublicService = hasContracts || hasExpansion;
   const supplyTitle = zh ? "血脉永续供应区" : "Bloodlines supply";
@@ -290,6 +307,8 @@ export function Arrakis({controls, selected, destination, deployment, choose}: {
             width: sietchPair ? "13.2%" : centerOf(id)[1] < 150 && centerOf(id)[0] > 250 ? (id === "highCouncil" ? "21%" : "14%") : undefined,
           }} data-active={active === id} data-occupied={!!agents.length} data-protected={protectedSpace} data-open={open} data-highlight={highlight} data-muted={!highlight && !!(selected || connected)}
           title={hint ? undefined : place.name[language]+" · "+place.description[language]}
+          onFocus={e=>{if(e.currentTarget.matches(":focus-visible")) controls.aim(id);}} onBlur={()=>controls.aim()}
+          onPointerEnter={e=>{if(e.pointerType==="mouse") controls.aim(id);}} onPointerLeave={()=>controls.aim()}
           aria-describedby={hint ? "dune-hint-"+id : undefined} onClick={() => {setEye("");choose(id);}}
           onDragOver={event => {
             if (open && selected) {event.preventDefault(); event.dataTransfer.dropEffect="move";}
@@ -347,6 +366,7 @@ export function Arrakis({controls, selected, destination, deployment, choose}: {
 }
 
 export interface DeploymentPlan {
+  troops:number; commanders:number; adjust:(troops:number,commanders:number)=>void;
   choices: Choice[];
   dock: HTMLDivElement | null;
   close: () => void;
@@ -373,8 +393,9 @@ function Formation({ seat, language }: {
 function Battlefield({controls, deployment}: {controls:TableControls; deployment?:DeploymentPlan}) {
   const { view, myId, language, name, inspect, submit } = controls;
   const zh = language === "zh";
-  const [troops, setTroops] = useState(0);
-  const [commanders, setCommanders] = useState(0);
+  const {troops,commanders}=deployment ?? {troops:0,commanders:0};
+  const setTroops=(n:number)=>deployment?.adjust(n,commanders);
+  const setCommanders=(n:number)=>deployment?.adjust(troops,n);
   const panel = useRef<HTMLDivElement>(null);
   const options = deployment?.choices ?? [];
   const find = (n:number, c:number) => options.find(move => move.type === "deploy" && move.value === n && Number(move.target) === c);
@@ -409,6 +430,27 @@ function Battlefield({controls, deployment}: {controls:TableControls; deployment
         <b>{zh ? "已选 " : "Selected "}{count} / {maximum}</b>
         <span className="sr-only">{zh?"战力 ":"Strength "}{forecast?.power ?? 0}</span>
       </span> : <span className="battle-round">{view.conflict.symbol}　{view.round}/10</span>}
+    </span>
+    <span className="battle-ranking" data-combat={view.phase==="combat" || !!deployment}>
+      <span className="rank-row rank-heading">
+        <span>{zh?"暂列":"Rank"}</span><span>{zh?"玩家":"Player"}</span><span>{zh?"驻军":"Base"}</span>
+        <span>{zh?"参战":"Field"}</span><span>{zh?"战力 / 落后":"Power / gap"}</span><span>{zh?"暂定奖励":"Prize"}</span>
+      </span>
+      {[...standings.map(row=>row.player),...players.filter(seat=>!standings.some(row=>row.player===seat))].map(seat=>{
+        const row=standings.find(entry=>entry.player===seat);
+        const lead=standings[0]?.power ?? 0;
+        const gap=lead-(row?.power ?? 0);
+        return <span key={seat.id} className="rank-row" data-house={players.indexOf(seat)} data-self={seat.id===myId}>
+          <b>{row ? (row.tied?"=":"")+String(row.position+1) : "—"}</b>
+          <span>{name(seat.id)}</span>
+          <span>{seat.garrison}{!!seat.commanders && " +♛"+seat.commanders}</span>
+          <span>{seat.deployed}{!!seat.deployedCommanders && " +♛"+seat.deployedCommanders}
+            {!!seat.sandworms && <ResourceIcon kind="sandworm" value={seat.sandworms} language={language}/>}</span>
+          <strong><i style={{width:(row?.power ?? 0)/Math.max(1,lead)*100+"%"}}/>{row?.power ?? 0}
+            {gap>0 && <small> −{gap}</small>}</strong>
+          <span>{row?.reward ? <><EffectIcons effect={row.reward} language={language}/>{row.multiplier>1 && "×2"}</> : "—"}</span>
+        </span>;
+      })}
     </span>
     <span className="battle-grid grid">
       <span className="arena-mark" aria-hidden="true"><ResourceIcon kind="strength" language={language}/></span>
@@ -450,7 +492,7 @@ function Battlefield({controls, deployment}: {controls:TableControls; deployment
         <button type="button" aria-label={zh?"增加指挥官":"Add commander"} disabled={!find(troops,commanders+1)} onClick={()=>setCommanders(commanders+1)}>+</button>
       </>}
       <button type="button" disabled={!largest || count===maximum}
-        onClick={()=>{if (largest) {setTroops(largest.value!); setCommanders(Number(largest.target));}}}>{zh?"全派":"Max"}</button>
+        onClick={()=>{if (largest) {deployment.adjust(largest.value!,Number(largest.target));}}}>{zh?"全派":"Max"}</button>
     </div>
     {deployment.dock && createPortal(<>
       <button type="button" className="deploy-back" onClick={deployment.close}>{zh?"返回":"Back"}</button>

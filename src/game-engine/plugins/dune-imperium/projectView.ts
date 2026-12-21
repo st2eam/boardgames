@@ -30,7 +30,7 @@ function previewPersuasion(state: DuneState, self?: Player) {
   player.deck = [];
   player.discard = [];
   reveal(preview, player);
-  return player.persuasion;
+  return { persuasionOnReveal:player.persuasion, revealStrength:strength(player) };
 }
 
 export function projectDuneView(state: DuneState, viewer: string | null): DuneView {
@@ -45,8 +45,8 @@ export function projectDuneView(state: DuneState, viewer: string | null): DuneVi
     conflict: phase === "leaders" ? { name: { zh: "尚未揭开", en: "Hidden" }, level: 1, symbol: "", rewards: [] } : conflict,
     shieldWall, occupants, control, spiceBonus, commanders, alliances, ranking,
     lastLocation: state.lastLocation,
-    persuasionOnReveal: previewPersuasion(state, self),
-    dispatchPersuasion: dispatchEstimates(state, self, legal),
+    ...previewPersuasion(state, self),
+    ...dispatchEstimates(state, self, legal),
     acquiredThisReveal: self?.acquiredThisReveal,
     previousRound: state.previousRound, scoreHistory: state.scoreHistory,
     personalContractAvailable: !!self?.personalContracts.length,

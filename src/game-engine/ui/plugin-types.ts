@@ -38,6 +38,7 @@ export interface PlayPresentation {
 
 /** Props every plugin table UI must accept (PlayShell contract). */
 export interface PluginTableProps {
+  audio?: { enabled: boolean; setEnabled: (enabled:boolean)=>void };
   locale: string;
   view: unknown;
   /** Seat this client may view / act as */

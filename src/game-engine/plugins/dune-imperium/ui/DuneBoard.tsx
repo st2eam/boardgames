@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { locationArtwork } from "./locationArtwork";
 import { useScrollActiveSeatIntoView } from "@/game-engine/ui";
-import { board, optionsAt, swordmasterPrice } from "../board";
+import { board, spaceBenefits, optionsAt, swordmasterPrice } from "../board";
 import { accessNames, factions, text, type Text } from "../catalog";
 import { cardById } from "../library";
 import type { PublicPlayer } from "../state";
@@ -58,6 +58,8 @@ export function Seats({ controls }: { controls: TableControls }) {
               <ResourceIcon key={kind} kind={kind} language={language} value={player[kind]}/>)}
             <ResourceIcon kind="intrigue" value={player.intrigueCount} language={language}/>
           </span>
+          <span className="seat-turn">{view.currentPlayerId===player.id ? (chinese?"行动中":"Active") :
+            player.revealed ? (chinese?"已揭示":"Revealed") : (chinese?"待行动":"Waiting")}</span>
           {player.id === myId && <span className="seat-deck">
             <ResourceIcon kind="deckCount" language={language} value={player.deckCount}/>
             <ResourceIcon kind="discardCount" language={language} value={player.discard.length}/>
@@ -227,7 +229,14 @@ export function unavailableLocation(id: string, controls: TableControls) {
     const faction = accessNames[place.threshold];
     return text(faction.zh + "影响力需至少为2。", "You need at least 2 influence with " + faction.en + ".");
   }
-  if (!optionsAt(view, self, place).length) return text("资源不足，无法支付地点费用。", "You do not have enough resources to pay the cost.");
+  if (!optionsAt(view,self,place).length) {
+    const [,effect]=spaceBenefits(view,self,place)[0];
+    const key=(["water","spice","solari"] as const).find(k=>self[k]+(effect[k] ?? 0)<0);
+    if (key) {
+      const missing=-effect[key]!-self[key];
+      return text("还差 "+missing+" "+({water:"水",spice:"香料",solari:"索拉里"})[key], "Need "+missing+" more "+key);
+    }
+  }
   return text("你没有能派遣特工到此处的手牌。", "No card in hand grants access to this space.");
 }
 

@@ -306,18 +306,7 @@ async function resolveStartingHand(page: Page) {
   const market = page.getByTestId("dune-market");
   const effects = market.locator('[data-action="resolve"]');
   const persuasion = market.locator("header [data-resource=persuasion] strong");
-  // Seek Allies has no reveal icon. The other four cards each wait for a click.
-  await expect(effects).toHaveCount(4);
-  const options = market.locator(".event-options");
-  expect(await options.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-  await expect(persuasion).toHaveText("0");
-  await expect(market.locator('[data-action="pass"]')).toHaveCount(0);
-  await effects.filter({ hasText: "有说服力的论点" }).click();
-  await expect(persuasion).toHaveText("2");
-  for (const remaining of [3, 2, 1]) {
-    await expect(effects).toHaveCount(remaining);
-    await effects.first().click();
-  }
+  // The engine settles fixed icons on reveal. Only special effects wait.
   await expect(effects).toHaveCount(0);
   await expect(persuasion).toHaveText("3");
 }

@@ -1,4 +1,4 @@
-/* Only the expanded desktop match uses the 1920 × 1080 logical canvas.
+/* The desktop match uses the 1920 × 1080 logical canvas.
    Menus, the draft, and short touch screens keep their intrinsic sizing. */
 [data-testid="dune-table"] {
   .dune-play .field { background-image:var(--planet) }
@@ -95,20 +95,10 @@
     .contract-picker { padding-block:6px 12px }
     .contract-picker header { min-height:44px; padding-bottom:0 }
     .contract-picker .contract-confirm { margin-top:6px }
-    &[data-expanded=true] .map-active {
+    &[data-expanded] .map-active {
       isolation:isolate; background:#050915;
-      & > div:first-child {
-        position:absolute; inset:0 0 auto 15%; z-index:10; height:50px;
-        padding:0 10px 0 28px; background:transparent; border:none; pointer-events:none;
-      }
-      & > div:first-child > p { color:#d8c6ac; font-weight:500; font-size:18px }
-      & > div:first-child .table-emblem { display:none }
-      & > div:first-child .turn-prompt { left:41.2%; color:#fff6e6; font-size:24px; font-weight:500; max-width:59%; text-shadow:0 2px 4px #000 }
-      & > div:first-child .table-tool { padding:2px 9px; pointer-events:auto; border-radius:0 }
-      .table-tool svg { width:29px; height:29px }
-      & > div:nth-child(2) { height:100%; position:relative }
-      .field[data-map=true] {
-        position:absolute; inset:0; overflow:hidden; background-color:#040915;
+      & > div:nth-child(2) {
+        isolation:isolate;
         background:
           radial-gradient(1.5px circle at 7% 38%,#ebf1ff,transparent) 0 0 / 191px 139px,
           radial-gradient(1px circle at 77% 15%,#d8e7ff,transparent) 0 0 / 67px 93px,
@@ -125,56 +115,16 @@
           radial-gradient(ellipse 28% 38% at 80% 38%,#c4752f42,transparent 90%),
           radial-gradient(ellipse 49% 41% at 32% -10%,#24476254,transparent);
       }
-      .field[data-map=true]::after {
-        content:"";z-index:-1;pointer-events:none;position:absolute;
+      .planet-surface { position:absolute; inset:0; z-index:-1; overflow:clip; pointer-events:none }
+      .planet-surface::before {
+        content:""; position:absolute;
         left:25%;width:73.5%;top:28%;aspect-ratio:1;border-radius:50%;
         background:
           radial-gradient(circle at 100% 22%,transparent 4%,#43210020 37%,#110d0be5 78%,#09090c 98%),
           linear-gradient(115deg,#120e0b91,#a66d2736), var(--planet) center top / 137% auto;
         box-shadow:inset -6px 3px 12px #fee4b3,inset -18px 0 42px #fd9f49,0 -3px 20px #f3a95896,0 -22px 80px #ea9d4933;
-        filter:saturate(.69);
+        filter:saturate(.69) brightness(.7);
       }
-      .dune-dock {
-        pointer-events:none; z-index:5; position:absolute; inset:auto 0 0;
-        display:block; height:260px; min-height:0; padding:0; background:none; border:none;
-      }
-      .dune-dock > :not(.dock-status,.dock-values,.hover-card) { pointer-events:auto }
-      .dock-values { position:absolute; left:16%; bottom:16px; color:#fff; font-size:23px; min-width:0; gap:10px }
-      .dock-values small { color:#ffe5b4 }
-      .dune-dock .hand {
-        position:absolute; left:50%; translate:-50% 0; bottom:0; margin:0;
-        width:min(930px,calc(100% - 300px)); overflow:clip; scrollbar-width:none; align-items:flex-start; padding:12px 8px 0; gap:8px;
-      }
-      .dune-dock .hand button {
-        display:block; position:relative; width:auto; height:auto; min-width:0; max-width:178px; flex:1 1 0; aspect-ratio:5/7; padding:0;
-        background:#07090c; border:3px solid #0a0b10; border-radius:6px;
-        margin-left:0; box-shadow:-5px 2px 9px #0006;
-      }
-      .dune-dock .hand button:focus-visible { outline:3px solid var(--ready); outline-offset:-3px }
-      .dune-dock .hand button > span:first-child { width:100%; height:auto }
-      .dune-dock .hand button > span:last-child { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
-      .dune-dock .hand button[data-playable=true] { border-color:#7bb4bc }
-      .dune-dock .hand button:is(:hover,:focus-visible,[aria-pressed=true]) { z-index:1; transform:translateY(-8px); border-color:#ffe49c }
-      .dune-dock .hand button[data-chosen=true] { filter:brightness(.72); outline-color:var(--sand) }
-      .dune-dock .hand button[data-chosen=true] + button { margin-left:4px }
-      .hover-card { top:175px; bottom:auto; width:342px; left:1%; transform:none; border:2px solid #aededc; background:#0d1016; filter:drop-shadow(0 12px 18px #0009) }
-      .spent-hand { position:absolute; display:flex; bottom:0; left:21%; width:clamp(158px,18vw,300px); height:155px; overflow:clip; scrollbar-width:none; align-items:flex-start; gap:4px }
-      .spent-hand button { width:auto; min-width:0; height:auto; aspect-ratio:5/7; flex:1 1 0; filter:brightness(.72); position:relative }
-      .spent-hand button:is(:focus-visible,:hover) { z-index:2; filter:none }
-      .dune-dock[data-event=true] { height:94px }
-      .dune-dock[data-event=true] .spent-hand { height:94px }
-      .dune-dock :is(.dispatch-hint,.dock-actions,#dune-deploy-dock) {
-        position:absolute; right:16px; bottom:18px; gap:14px; max-width:456px;
-      }
-      .dune-dock :is(.dispatch-hint,.dock-actions,#dune-deploy-dock) button {
-        min-height:56px; min-width:94px; font-size:20px; padding-inline:18px;
-      }
-      .dune-dock .dock-actions .shelf-button-primary, #dune-deploy-dock .deploy-confirm { min-width:190px; font-size:24px }
-      .event-bar,.round-notice { bottom:96px; font-size:19px; max-width:66%; z-index:8 }
-      .round-notice { bottom:185px; font-size:17px; max-width:39%; min-width:240px; background:#121d2efa }
-      .event-bar .event-options { font-size:18px }
-      .event-bar .event-options button { font-size:inherit }
-      .event-bar .event-group .dune-resource { font-size:1.27em }
     }
   }
   @media (max-width:1050px),(max-height:630px) {
@@ -308,26 +258,6 @@
       left: 57%;
       max-width: 31%;
       --card-width: min(6cqw, 9cqh);
-    }
-    &[data-expanded=true] .map-active {
-      .private-cards > .intrigue-rack {
-        position: absolute;
-        right: 143px;
-        bottom: 88px;
-        --card-width: 91px;
-        max-width: 350px;
-        pointer-events: auto;
-      }
-      .intrigue-count { font-size: 18px; padding-inline: 5px }
-      &:has(.intrigue-rack) .event-bar { max-width: 48% }
-    }
-    &[data-expanded=false] .private-cards:has(.intrigue-rack) {
-      grid-column: 2;
-      display: flex;
-      min-width: 0;
-      gap: 8px;
-      align-items: center;
-      .intrigue-rack { max-width: 60% }
     }
   }
   @media (max-width:1050px), (max-height:630px) {

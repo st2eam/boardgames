@@ -4,22 +4,22 @@ const rankings = "/boardgames/zh/games/dune-imperium/rankings/";
 
 test.use({ hasTouch: true });
 
-test("tier lists stay on the rules page and out of tutorial headers", async ({ page }) => {
+test("tier lists stay on the tutorial page and out of rules headers", async ({ page }) => {
   const game = "/boardgames/zh/games/dune-imperium/";
   await page.goto(game);
-  await expect(page.getByRole("link", { name: "强度榜", exact: true })).toHaveAttribute("href", rankings);
+  await expect(page.getByRole("link", { name: "强度榜", exact: true })).toHaveCount(0);
   await page.getByRole("link", { name: "进阶教程", exact: true }).click();
   await page.waitForURL(`${game}tutorial/`);
   const header = page.locator("main header");
   await expect(header.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(header.locator('a[href*="/rankings/"]')).toHaveCount(0);
+  await expect(header.getByRole("link", { name: "卡牌与领袖强度榜", exact: true })).toHaveAttribute("href", rankings);
 });
 
-test("the English tutorial keeps its reading link without a tier list shortcut", async ({ page }) => {
+test("the English tutorial keeps its tier list shortcut", async ({ page }) => {
   await page.goto("/boardgames/en/games/dune-imperium/tutorial/");
   const header = page.locator("main header");
   await expect(header.getByRole("link", { name: "Start reading" })).toBeVisible();
-  await expect(header.locator('a[href*="/rankings/"]')).toHaveCount(0);
+  await expect(header.getByRole("link", { name: "Card & Leader Tier Lists", exact: true })).toHaveAttribute("href", "/boardgames/en/games/dune-imperium/rankings/");
 });
 
 test("each Dune list opens the card and notes in one tap", async ({ page }) => {
@@ -141,8 +141,7 @@ for (const [slug, category, expected, box, count, query, name] of [
 }
 
 test("box updates share one entry and category changes clear local filters", async ({ page }) => {
-  await page.goto("/boardgames/zh/games/wingspan-asia/");
-  await page.getByRole("link", { name: "强度榜", exact: true }).click();
+  await page.goto("/boardgames/zh/games/wingspan/rankings/#birds");
   await expect(page.locator("tbody button")).toHaveCount(90);
   await page.getByRole("combobox", { name: "全部栖息地" }).selectOption("Forest");
   await page.locator('a[href="#bonus"]').click();

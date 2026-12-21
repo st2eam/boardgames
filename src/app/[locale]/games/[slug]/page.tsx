@@ -1,5 +1,4 @@
 import { GameFactory } from "@/lib/content/GameFactory";
-import { expansionGuides } from "@/features/rankings/guides";
 import { GameRepository } from "@/lib/content/GameRepository";
 import { GameHeader } from "@/features/rules/GameHeader";
 import { RuleDocumentExperience } from "@/features/rules/RuleDocumentExperience";
@@ -64,7 +63,6 @@ export default async function GamePage({ params }: Props) {
   const tutorialHref = tutorialSlug
     ? `/${locale}/games/${tutorialSlug}/tutorial/${tutorialSection ? `#rule-${tutorialSection}` : ""}`
     : undefined;
-  const [rankingSlug, box] = expansionGuides[slug] ?? [slug];
   const gameName = game.meta.name[locale as "en" | "zh"] ?? game.meta.name.en;
 
   const trainerConfig = await GameRepository.getTrainerConfig(slug);
@@ -111,9 +109,6 @@ export default async function GamePage({ params }: Props) {
             hasScore={GameRepository.hasScoreConfig(slug)}
             hasTrainer={GameRepository.hasTrainerConfig(slug)}
             tutorialHref={tutorialHref}
-            rankingsHref={GameRepository.hasRankings(rankingSlug)
-              ? `/${locale}/games/${rankingSlug}/rankings/${box ? `?box=${box}` : ""}`
-              : undefined}
             hasCalculator={GameRepository.hasCalculatorConfig(slug)}
             trainerType={trainerConfig?.type}
             rules={game.rules}

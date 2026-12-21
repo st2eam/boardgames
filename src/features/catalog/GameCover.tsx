@@ -20,6 +20,7 @@ export function GameCover({ cover, sizes, priority, gradient, className = "", ch
           <img
             src={cover.src}
             alt=""
+            style={{ objectPosition: cover.objectPosition }}
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : undefined}

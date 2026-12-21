@@ -5,7 +5,15 @@ import { BASE_PATH } from "@/lib/seo";
 export interface CatalogCover {
   src: string;
   srcSet?: string;
+  objectPosition?: string;
 }
+
+// Keep the printed titles in frame when square artwork fills a wide card.
+const coverPositions: Record<string, string> = {
+  "texas-hold-em": "50% 29%",
+  rummikub: "50% 16%",
+  blackjack: "50% 24%",
+};
 
 interface Thumbnail {
   file: string;
@@ -32,17 +40,14 @@ export function loadCatalogCovers(slugs: string[]): Record<string, CatalogCover>
     const extension = originals[slug];
     if (!extension) continue;
 
-    const src = `${BASE_PATH}/images/games/${slug}.${extension}`;
+    const cover: CatalogCover = { src: `${BASE_PATH}/images/games/${slug}.${extension}` };
+    if (coverPositions[slug]) cover.objectPosition = coverPositions[slug];
     const variants = thumbnails[slug];
     if (variants?.length) {
       const directory = `${BASE_PATH}/images/game-thumbnails`;
-      covers[slug] = {
-        src,
-        srcSet: variants.map(({ file, width }) => `${directory}/${file} ${width}w`).join(", "),
-      };
-    } else {
-      covers[slug] = { src };
+      cover.srcSet = variants.map(({ file, width }) => `${directory}/${file} ${width}w`).join(", ");
     }
+    covers[slug] = cover;
   }
 
   return covers;
